@@ -13,6 +13,8 @@ SDK for Rafael Micro RT58x, RT584 and RF1301 wireless SoCs — BLE, BLE Mesh, Zi
 [Get started](sdk/SDK_Setup/sdk_setup.md){ .md-button .md-button--primary }
 [Download the SDK](https://github.com/RafaelMicro/Rafael-IoT-SDK){ .md-button }
 
+<small>These docs follow SDK **{{ sdk_version }}** and the latest `main` · [What's new](sdk/RELEASE_NOTES.md) · Docs for an older release: open that [release tag](https://github.com/RafaelMicro/Rafael-IoT-SDK/tags) on GitHub and browse `docs/`.</small>
+
 </div>
 
 <div class="grid cards" markdown>

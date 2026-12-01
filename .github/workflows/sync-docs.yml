@@ -38,13 +38,16 @@ jobs:
           git clone --depth 1 --branch "$SDK_BRANCH" --filter=blob:none --sparse "$url" sdk-src
           git -C sdk-src sparse-checkout set docs
           echo "SDK_DOCS_SHA=$(git -C sdk-src rev-parse HEAD:docs)" >> "$GITHUB_ENV"
+          ver=$(git ls-remote --tags --refs --sort=-v:refname "$url" 'v*' | head -1 | sed 's#.*refs/tags/##')
+          echo "SDK_VERSION=$ver" >> "$GITHUB_ENV"
 
       - name: Check for changes
         id: check
         run: |
           last=$(cat .sdk-docs-sha 2>/dev/null || true)
-          echo "last=$last now=$SDK_DOCS_SHA"
-          if [ "$last" = "$SDK_DOCS_SHA" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          last_ver=$(cat .sdk-version 2>/dev/null || true)
+          echo "last=$last now=$SDK_DOCS_SHA version $last_ver -> $SDK_VERSION"
+          if [ "$last" = "$SDK_DOCS_SHA" ] && [ "$last_ver" = "$SDK_VERSION" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
 
       - name: Stop — SDK docs unchanged
         if: steps.check.outputs.changed == 'false' && github.event_name == 'schedule'
@@ -60,8 +63,9 @@ jobs:
         run: |
           python sync_from_sdk.py --sdk sdk-src --repo-url "https://github.com/${SDK_REPO}/blob/${SDK_BRANCH}"
           echo "$SDK_DOCS_SHA" > .sdk-docs-sha
-          git add -A docs/sdk .sdk-docs-sha
-          git commit -m "Sync SDK docs ${SDK_DOCS_SHA:0:7}" || echo "no file changes"
+          echo "$SDK_VERSION" > .sdk-version
+          git add -A docs/sdk .sdk-docs-sha .sdk-version
+          git commit -m "Sync SDK docs ${SDK_VERSION} ${SDK_DOCS_SHA:0:7}" || echo "no file changes"
           git push
 
       - name: Build and deploy

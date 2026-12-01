@@ -13,6 +13,8 @@ Rafael Micro RT58x、RT584、RF1301 無線 SoC 開發套件 — BLE、BLE Mesh�
 [開始使用](sdk/SDK_Setup/sdk_setup.md){ .md-button .md-button--primary }
 [下載 SDK](https://github.com/RafaelMicro/Rafael-IoT-SDK){ .md-button }
 
+<small>本文件對應 SDK **{{ sdk_version }}** 與最新 `main` · [版本說明](sdk/RELEASE_NOTES.md) · 要看舊版文件：到 GitHub 開啟該版的 [release tag](https://github.com/RafaelMicro/Rafael-IoT-SDK/tags)，瀏覽 `docs/` 資料夾。</small>
+
 </div>
 
 <div class="grid cards" markdown>
