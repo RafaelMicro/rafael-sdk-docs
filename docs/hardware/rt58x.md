@@ -34,4 +34,4 @@ RT582, QFN 5x5 40-pin:
 ## Related
 
 - [Flash layout](../sdk/SDK_Overview/Flash_Layout_Overview.md)
-- [Bootloader & FOTA](../sdk/Fota/Bootloader_FOTA_Guide.md)
+- [Bootloader & FOTA](../sdk/Fota/RT58x_Bootloader_FOTA_Guide.md)

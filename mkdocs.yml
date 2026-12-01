@@ -11,8 +11,6 @@ theme:
   logo: assets/logo-w.png
   favicon: assets/favicon.png
   features:
-    - navigation.instant
-    - navigation.instant.prefetch
     - navigation.tabs
     - navigation.tabs.sticky
     - navigation.sections

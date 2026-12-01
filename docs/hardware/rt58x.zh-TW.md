@@ -34,4 +34,4 @@ RT582，QFN 5x5 40-pin：
 ## 相關文件
 
 - [Flash 配置](../sdk/SDK_Overview/Flash_Layout_Overview.md)
-- [Bootloader 與 FOTA](../sdk/Fota/Bootloader_FOTA_Guide.md)
+- [Bootloader 與 FOTA](../sdk/Fota/RT58x_Bootloader_FOTA_Guide.md)
