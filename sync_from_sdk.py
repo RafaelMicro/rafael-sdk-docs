@@ -1,5 +1,6 @@
 """Copy customer-facing docs from an SDK checkout into docs/sdk/ and point source-code links at GitHub."""
 import argparse
+import posixpath
 import re
 import shutil
 from pathlib import Path, PurePosixPath
@@ -37,6 +38,9 @@ def to_repo_path(md_rel: PurePosixPath, target: str) -> str | None:
 
 def rewrite_links(text: str, md_rel: PurePosixPath, base_url: str) -> str:
     def sub(m: re.Match) -> str:
+        if m.group(2).startswith("/docs/"):
+            rel = posixpath.relpath(m.group(2)[len("/docs/"):], md_rel.parent.as_posix() or ".")
+            return f"{m.group(1)}{rel}{m.group(3)}"
         repo_path = to_repo_path(md_rel, m.group(2))
         return m.group(0) if repo_path is None else f"{m.group(1)}{base_url}/{repo_path}{m.group(3)}"
     return LINK_RE.sub(sub, text)
@@ -57,8 +61,13 @@ def main() -> None:
 
     src = Path(args.sdk) / "docs"
     dst = Path(__file__).parent / "docs" / "sdk"
+    from_sdk = {out_name(f.relative_to(src)).as_posix() for f in src.rglob("*") if f.is_file()}
     if dst.exists():
-        shutil.rmtree(dst)
+        for f in dst.rglob("*"):
+            rel = f.relative_to(dst).as_posix()
+            # translations kept here are ours unless the SDK itself ships that file
+            if f.is_file() and not (f.name.endswith(".zh-TW.md") and rel not in from_sdk):
+                f.unlink()
 
     copied = 0
     for f in src.rglob("*"):

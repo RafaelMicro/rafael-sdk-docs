@@ -1,12 +1,20 @@
 site_name: Rafael IoT SDK
 site_description: Developer documentation for Rafael Micro RT58x, RT584 and RF1301 SoCs
-copyright: Copyright &copy; 2026 Rafael Microelectronics
+copyright: Copyright &copy; 2026 Rafael Microelectronics, Inc.
+repo_url: https://github.com/RafaelMicro/Rafael-IoT-SDK
+repo_name: Rafael-IoT-SDK
+use_directory_urls: false
 
 theme:
   name: material
   language: en
+  logo: assets/logo-w.png
+  favicon: assets/favicon.png
   features:
+    - navigation.instant
+    - navigation.instant.prefetch
     - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.sections
     - navigation.top
     - navigation.footer
@@ -18,16 +26,21 @@ theme:
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: indigo
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: indigo
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
         name: Light mode
+
+extra_css:
+  - stylesheets/extra.css
 
 plugins:
   - search
@@ -47,32 +60,56 @@ plugins:
           site_description: Rafael Micro RT58x、RT584 與 RF1301 開發文件
           nav_translations:
             Home: 首頁
-            Get Started: 快速開始
+            Get Started: 開始使用
             Set Up the SDK: 安裝 SDK
             Build Your First Example: 編譯第一個範例
-            VS Code Extension: VS Code 擴充套件
-            Extension Overview: 擴充套件總覽
-            Debugging: 除錯
+            Flash and Debug: 燒錄與除錯
             J-Link Setup: J-Link 設定
+            Develop on WSL: 在 WSL 上開發
             WSL Setup: WSL 設定
             WSL Debugging: WSL 除錯
+            VS Code Extension: VS Code 擴充套件
+            Overview: 總覽
+            User Guide: 使用手冊
             Hardware: 硬體
             Chip Overview: 晶片總覽
             GPIO Availability: GPIO 可用腳位
             Flash Layout: Flash 配置
-            Guides: 開發指南
+            Development Guides: 開發指南
             SDK Architecture: SDK 架構
-            Peripherals: 周邊
-            Bootloader & Security: Bootloader 與安全
-            Secure Boot (RT584): Secure Boot（RT584）
-            Reference: 參考
+            Build System: 建置系統
             Kconfig Configuration: Kconfig 設定
             CMake Build Flow: CMake 編譯流程
+            BLE User Guide: BLE 使用手冊
+            BLE Application Guide: BLE 應用開發指南
+            Services & Profiles: Service 與 Profile
+            BLE Mesh Application Guide: BLE Mesh 應用開發指南
+            Zigbee Application Note: Zigbee 應用說明
+            Thread User Guide: Thread 使用手冊
+            Sub-GHz Overview: Sub-GHz 總覽
+            RF Sub-GHz User Guide: RF Sub-GHz 使用手冊
+            Quick Start: 快速開始
+            Topology and Ping: 拓撲與 Ping
+            Frequency Bands: 頻段
+            miu-ftd Example: miu-ftd 範例
+            miu-mtd Example: miu-mtd 範例
+            miu-sniffer Example: miu-sniffer 範例
+            Multi-Protocol: 多協定
+            Peripherals: 周邊
+            "App Note: Zero-Cross PWM Dimmer": 應用說明：過零同步 PWM 調光
+            OTA & Security: OTA 與安全
+            Bootloader & FOTA: Bootloader 與 FOTA
+            Bootloader & FOTA (RT58x): Bootloader 與 FOTA（RT58x）
+            Secure Boot (RT584): Secure Boot（RT584）
+            Reference: 參考
             Command Manuals: 指令手冊
+            ESL AP (RT584): ESL AP（RT584）
             Release Notes: 版本說明
 
 hooks:
   - hooks/drop_missing_nav.py
+  - hooks/stale_translation.py
+  - hooks/i18n_assets.py
 
 markdown_extensions:
   - admonition
@@ -98,12 +135,14 @@ nav:
   - Get Started:
       - Set Up the SDK: sdk/SDK_Setup/sdk_setup.md
       - Build Your First Example: sdk/SDK_Setup/sdk_build_examples.md
-      - VS Code Extension: sdk/SDK_Setup/sdk_extension_user_guide.md
-      - Extension Overview: sdk/SDK_Setup/sdk_extension.md
-      - Debugging: sdk/SDK_Setup/sdk_debug.md
+      - Flash and Debug: sdk/SDK_Setup/sdk_debug.md
       - J-Link Setup: sdk/SDK_Setup/sdk-setup-jlink.md
-      - WSL Setup: sdk/SDK_Setup/sdk-wsl-setup.md
-      - WSL Debugging: sdk/SDK_Setup/sdk-wsl-debug.md
+      - Develop on WSL:
+          - WSL Setup: sdk/SDK_Setup/sdk-wsl-setup.md
+          - WSL Debugging: sdk/SDK_Setup/sdk-wsl-debug.md
+  - VS Code Extension:
+      - Overview: sdk/SDK_Setup/sdk_extension.md
+      - User Guide: sdk/SDK_Setup/sdk_extension_user_guide.md
   - Hardware:
       - Chip Overview: hardware/index.md
       - RT58x (RT581 / RT582 / RT583): hardware/rt58x.md
@@ -111,49 +150,51 @@ nav:
       - RF1301: hardware/rf1301.md
       - GPIO Availability: sdk/SDK_Overview/pin_out.md
       - Flash Layout: sdk/SDK_Overview/Flash_Layout_Overview.md
-  - Guides:
+  - Development Guides:
       - SDK Architecture: sdk/SDK_Overview/SDK_Application_Overview.md
+      - Build System:
+          - Kconfig Configuration: sdk/SDK_Development/SDK_ConfigurationSystem(Kconfig).md
+          - CMake Build Flow: sdk/SDK_Development/SDK_CompilerFlow(RafaelCMAKE).md
       - BLE:
           - BLE User Guide: sdk/BLE/RT58x_BLE_SDK_User_Guide.md
           - BLE Application Guide: sdk/BLE/RT58x_BLE_SDK_Application_Guide.md
           - Services & Profiles: sdk/BLE/RT58x_BLE_SDK_Service_Profile_Guide.md
-          - BLE OTA: sdk/BLE/RT58x_BLE_SDK_OTA_Guide.md
-      - BLE Mesh:
           - BLE Mesh Application Guide: sdk/BLE/RT58x_BLE_Mesh_SDK_Application_Guide.md
       - Zigbee:
           - Zigbee Application Note: sdk/Zigbee/zigbee_application_note.md
-          - Zigbee OTA: sdk/Zigbee/zigbee_ota_guide.md
       - Thread:
           - Thread User Guide: sdk/Thread/Thread_User_Guid.md
       - Sub-GHz:
           - Sub-GHz Overview: sdk/SubG/README.md
-          - RF Sub-G User Guide: sdk/SubG/RT58x_RF_SubG_User_Guide.md
-          - Mesh It Up Overview: sdk/SubG/mesh-it-up/README.md
-          - Mesh It Up Quick Start: sdk/SubG/mesh-it-up/Quick-start.md
+          - RF Sub-GHz User Guide: sdk/SubG/RT58x_RF_SubG_User_Guide.md
+      - Mesh It Up:
+          - Overview: sdk/SubG/mesh-it-up/README.md
+          - Quick Start: sdk/SubG/mesh-it-up/Quick-start.md
           - miu-ftd Example: sdk/SubG/mesh-it-up/example/miu-ftd-guide.md
           - miu-mtd Example: sdk/SubG/mesh-it-up/example/miu-mtd-guide.md
           - miu-sniffer Example: sdk/SubG/mesh-it-up/example/miu-sniffer-guide.md
           - Topology and Ping: sdk/SubG/mesh-it-up/topology-guide.md
-          - Mesh It Up OTA: sdk/SubG/mesh-it-up/OTA-guide.md
           - Frequency Bands: sdk/SubG/mesh-it-up/frequency-band-reference.md
       - Multi-Protocol:
-          - Zigbee/BLE Multi-Protocol: sdk/Multi_Protocol/RT58x_Multi_Protocol_Application_Guide.md
+          - Zigbee + BLE: sdk/Multi_Protocol/RT58x_Multi_Protocol_Application_Guide.md
       - Peripherals:
           - PWM: sdk/peripheral/pwm.md
           - Timer: sdk/peripheral/timer.md
           - "App Note: Zero-Cross PWM Dimmer": sdk/peripheral/pwm-zerocross-dimmer.md
-      - Bootloader & Security:
-          - Bootloader & FOTA: sdk/Fota/Bootloader_FOTA_Guide.md
-          - Bootloader & FOTA (RT58x): sdk/Fota/RT58x_Bootloader_FOTA_Guide.md
-          - Secure Boot (RT584): sdk/Fota/RT584_Secure_Boot_User_Manual.md
+  - OTA & Security:
+      - Bootloader & FOTA: sdk/Fota/Bootloader_FOTA_Guide.md
+      - Bootloader & FOTA (RT58x): sdk/Fota/RT58x_Bootloader_FOTA_Guide.md
+      - BLE OTA: sdk/BLE/RT58x_BLE_SDK_OTA_Guide.md
+      - Zigbee OTA: sdk/Zigbee/zigbee_ota_guide.md
+      - Mesh It Up OTA: sdk/SubG/mesh-it-up/OTA-guide.md
+      - Secure Boot (RT584): sdk/Fota/RT584_Secure_Boot_User_Manual.md
   - Reference:
-      - Kconfig Configuration: sdk/SDK_Development/SDK_ConfigurationSystem(Kconfig).md
-      - CMake Build Flow: sdk/SDK_Development/SDK_CompilerFlow(RafaelCMAKE).md
       - Command Manuals:
           - BLE Mesh Gateway: sdk/BLE/RT58x_BLE_Mesh_Gateway_Command_Manual.md
           - ESL AP (RT584): sdk/BLE/RT584_ESL_AP_Command_Manual.md
           - Zigbee Gateway: sdk/Zigbee/RT58x_Zigbee_Gateway_Command_Manual.md
       - Release Notes: sdk/RELEASE_NOTES.md
+
 validation:
   links:
     absolute_links: info

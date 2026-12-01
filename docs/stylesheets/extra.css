@@ -1,0 +1,71 @@
+/* Colors follow www.rafaelmicro.com: charcoal header, gold accent, logo yellow/green */
+:root {
+  --rafael-charcoal: #2f2f2f;
+  --rafael-charcoal-dark: #2b2b2b;
+  --rafael-gold: #c9a24a;
+  --rafael-gold-dark: #9a7a28;
+  --rafael-green: #99b323;
+}
+
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: var(--rafael-charcoal);
+  --md-primary-fg-color--light: #3f3f3f;
+  --md-primary-fg-color--dark: var(--rafael-charcoal-dark);
+  --md-primary-bg-color: #fff;
+  --md-primary-bg-color--light: rgba(255, 255, 255, .7);
+}
+
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: var(--rafael-gold);
+  --md-accent-fg-color--transparent: rgba(201, 162, 74, .1);
+  --md-accent-bg-color: #fff;
+}
+
+[data-md-color-scheme="default"] {
+  --md-typeset-a-color: var(--rafael-gold-dark);
+}
+
+[data-md-color-scheme="slate"] {
+  --md-typeset-a-color: var(--rafael-gold);
+  --md-default-bg-color: #1f1f1f;
+}
+
+/* tabs bar a shade darker than the header, like the site's nav */
+.md-tabs { background-color: #3f3f3f; }
+.md-tabs__link--active, .md-tabs__item:hover .md-tabs__link { color: var(--rafael-gold); opacity: 1; }
+
+.md-header__button.md-logo img { height: 1.9rem; }
+.md-header__title { margin-left: .6rem; }
+
+.md-typeset .md-button { border-radius: 4px; }
+.md-typeset .md-button--primary {
+  background-color: var(--rafael-gold);
+  border-color: var(--rafael-gold);
+  color: #2b2b2b;
+}
+.md-typeset .md-button--primary:hover {
+  background-color: #b48d38;
+  border-color: #b48d38;
+  color: #fff;
+}
+
+.md-typeset .grid.cards > ul > li:hover { border-color: var(--rafael-gold); }
+
+.md-typeset h1 { color: var(--md-default-fg-color); font-weight: 600; }
+.md-typeset h2 { border-bottom: 2px solid var(--rafael-gold); padding-bottom: .2em; }
+
+.md-footer { background-color: var(--rafael-charcoal-dark); }
+
+/* hero on the landing page */
+.rafael-hero {
+  background: linear-gradient(135deg, #2b2b2b 0%, #3f3f3f 100%);
+  color: #fff;
+  border-radius: 6px;
+  padding: 2rem 2rem 1.6rem;
+  margin: 0 0 1.6rem;
+  border-left: 6px solid var(--rafael-gold);
+}
+.rafael-hero h1 { color: #fff !important; margin: 0 0 .4rem; }
+.rafael-hero p { color: rgba(255, 255, 255, .85); margin: 0 0 1rem; }
+.rafael-hero .md-button:not(.md-button--primary) { color: #fff; border-color: rgba(255, 255, 255, .6); }
+.rafael-hero .md-button:not(.md-button--primary):hover { background: rgba(255, 255, 255, .1); color: #fff; }

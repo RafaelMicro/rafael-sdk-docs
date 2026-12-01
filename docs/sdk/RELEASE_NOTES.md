@@ -100,7 +100,7 @@
   - Real-time trace  
 
 📷 **Rafael CMSIS-DAP**  
-![Rafael CMSIS-DAP](/docs/SDK_Overview/picture/rafael-cmsis-dap.jpg)  
+![Rafael CMSIS-DAP](SDK_Overview/picture/rafael-cmsis-dap.jpg)  
 
 ---
 

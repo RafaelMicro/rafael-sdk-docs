@@ -32,6 +32,8 @@ Enable Pages once: **Settings → Pages → Deploy from branch → `gh-pages` / 
 | `mkdocs.yml` | this repo | nav, nav Chinese titles (`nav_translations`) |
 
 - A page with no `.zh-TW.md` shows the English text on the Chinese site.
+- Chinese translations of SDK pages live next to them in `docs/sdk/` as `xxx.zh-TW.md`. The bot keeps them when it re-syncs.
+- When the English page changes after translation, the Chinese page shows a "英文原文已更新" warning. After updating the translation, run `python mark_translated.py docs/sdk/<path>.md` and commit `translations.lock.json`.
 - SDK files named `xxx_zh-TW.md` become the Chinese version of `xxx.md` automatically.
 - A nav entry whose file is missing is hidden (`hooks/drop_missing_nav.py`).
 - Links to source code outside `docs/` are rewritten to GitHub URLs.

@@ -60,7 +60,7 @@ jobs:
         run: |
           python sync_from_sdk.py --sdk sdk-src --repo-url "https://github.com/${SDK_REPO}/blob/${SDK_BRANCH}"
           echo "$SDK_DOCS_SHA" > .sdk-docs-sha
-          git add docs/sdk .sdk-docs-sha
+          git add -A docs/sdk .sdk-docs-sha
           git commit -m "Sync SDK docs ${SDK_DOCS_SHA:0:7}" || echo "no file changes"
           git push
 

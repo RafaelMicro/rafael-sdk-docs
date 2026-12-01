@@ -4,44 +4,64 @@ hide:
   - toc
 ---
 
+<div class="rafael-hero" markdown>
+
 # Rafael IoT SDK
 
-Rafael Micro RT58x、RT584、RF1301 無線 SoC 的 SDK：BLE、BLE Mesh、Zigbee、Thread、Sub-GHz 與多協定。
+Rafael Micro RT58x、RT584、RF1301 無線 SoC 開發套件 — BLE、BLE Mesh、Zigbee、Thread、Sub-GHz 與多協定。
 
-!!! note "翻譯說明"
-    尚未翻譯的頁面會自動顯示英文版。
+[開始使用](sdk/SDK_Setup/sdk_setup.md){ .md-button .md-button--primary }
+[下載 SDK](https://github.com/RafaelMicro/Rafael-IoT-SDK){ .md-button }
+
+</div>
 
 <div class="grid cards" markdown>
 
--   :material-rocket-launch: **快速開始**
+-   :material-rocket-launch: **開始使用**
 
     ---
 
-    安裝 VS Code、toolchain 與 Rafael 擴充套件，編譯並燒錄第一個範例。
+    安裝 toolchain、編譯範例、燒錄與除錯。
 
     [:octicons-arrow-right-24: 安裝 SDK](sdk/SDK_Setup/sdk_setup.md)
+
+-   :material-microsoft-visual-studio-code: **VS Code 擴充套件**
+
+    ---
+
+    在 Rafael 擴充套件裡編譯、燒錄、除錯與看 log。
+
+    [:octicons-arrow-right-24: 使用手冊](sdk/SDK_Setup/sdk_extension_user_guide.md)
 
 -   :material-chip: **硬體**
 
     ---
 
-    各晶片規格、RAM / Flash、時脈、GPIO 可用腳位與 Flash 配置。
+    各晶片的 RAM / Flash、時脈、GPIO 與 Flash 配置。
 
     [:octicons-arrow-right-24: 晶片總覽](hardware/index.md)
 
--   :material-access-point: **協定指南**
+-   :material-access-point: **開發指南**
 
     ---
 
-    BLE、BLE Mesh、Zigbee、Thread、Sub-GHz 與多協定開發指南。
+    BLE、BLE Mesh、Zigbee、Thread、Sub-GHz、Mesh It Up 與多協定。
 
-    [:octicons-arrow-right-24: BLE 使用手冊](sdk/BLE/RT58x_BLE_SDK_User_Guide.md)
+    [:octicons-arrow-right-24: SDK 架構](sdk/SDK_Overview/SDK_Application_Overview.md)
+
+-   :material-shield-lock: **OTA 與安全**
+
+    ---
+
+    Bootloader、空中更新韌體與 Secure Boot。
+
+    [:octicons-arrow-right-24: Bootloader 與 FOTA](sdk/Fota/RT58x_Bootloader_FOTA_Guide.md)
 
 -   :material-book-open-variant: **參考**
 
     ---
 
-    Kconfig、CMake 編譯流程、指令手冊與版本說明。
+    Gateway 指令手冊與版本說明。
 
     [:octicons-arrow-right-24: 版本說明](sdk/RELEASE_NOTES.md)
 
@@ -60,6 +80,6 @@ Rafael Micro RT58x、RT584、RF1301 無線 SoC 的 SDK：BLE、BLE Mesh、Zigbee
 | 知道晶片有多少 RAM / Flash | [晶片總覽](hardware/index.md) |
 | 知道我的封裝有哪些 GPIO | [GPIO 可用腳位](sdk/SDK_Overview/pin_out.md) |
 | 知道 App、OTA bank、NVM 在 Flash 的哪裡 | [Flash 配置](sdk/SDK_Overview/Flash_Layout_Overview.md) |
-| 空中更新韌體 | [Bootloader 與 FOTA](sdk/Fota/Bootloader_FOTA_Guide.md) |
-| 開啟 Secure Boot | [Secure Boot（RT584）](sdk/Fota/RT584_Secure_Boot_User_Manual.md) |
+| 空中更新韌體 | [Bootloader 與 FOTA](sdk/Fota/RT58x_Bootloader_FOTA_Guide.md) |
 | 修改編譯選項 | [Kconfig](sdk/SDK_Development/SDK_ConfigurationSystem(Kconfig).md) |
+| 建 Sub-GHz mesh 網路 | [Mesh It Up 快速開始](sdk/SubG/mesh-it-up/Quick-start.md) |

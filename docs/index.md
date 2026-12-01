@@ -4,9 +4,16 @@ hide:
   - toc
 ---
 
+<div class="rafael-hero" markdown>
+
 # Rafael IoT SDK
 
-SDK for Rafael Micro RT58x, RT584 and RF1301 wireless SoCs: BLE, BLE Mesh, Zigbee, Thread, Sub-GHz and multi-protocol.
+SDK for Rafael Micro RT58x, RT584 and RF1301 wireless SoCs — BLE, BLE Mesh, Zigbee, Thread, Sub-GHz and multi-protocol.
+
+[Get started](sdk/SDK_Setup/sdk_setup.md){ .md-button .md-button--primary }
+[Download the SDK](https://github.com/RafaelMicro/Rafael-IoT-SDK){ .md-button }
+
+</div>
 
 <div class="grid cards" markdown>
 
@@ -14,31 +21,47 @@ SDK for Rafael Micro RT58x, RT584 and RF1301 wireless SoCs: BLE, BLE Mesh, Zigbe
 
     ---
 
-    Install VS Code, the toolchain and the Rafael extension, then build and flash your first example.
+    Install the toolchain, build an example, flash and debug it.
 
     [:octicons-arrow-right-24: Set up the SDK](sdk/SDK_Setup/sdk_setup.md)
+
+-   :material-microsoft-visual-studio-code: **VS Code Extension**
+
+    ---
+
+    Build, flash, debug and monitor from the Rafael extension.
+
+    [:octicons-arrow-right-24: User guide](sdk/SDK_Setup/sdk_extension_user_guide.md)
 
 -   :material-chip: **Hardware**
 
     ---
 
-    Chip specs, RAM / flash, clocks, GPIO availability and flash layout for each SoC.
+    RAM / flash, clocks, GPIO and flash layout of each chip.
 
     [:octicons-arrow-right-24: Chip overview](hardware/index.md)
 
--   :material-access-point: **Protocol Guides**
+-   :material-access-point: **Development Guides**
 
     ---
 
-    BLE, BLE Mesh, Zigbee, Thread, Sub-GHz and multi-protocol development guides.
+    BLE, BLE Mesh, Zigbee, Thread, Sub-GHz, Mesh It Up and multi-protocol.
 
-    [:octicons-arrow-right-24: BLE User Guide](sdk/BLE/RT58x_BLE_SDK_User_Guide.md)
+    [:octicons-arrow-right-24: SDK architecture](sdk/SDK_Overview/SDK_Application_Overview.md)
+
+-   :material-shield-lock: **OTA & Security**
+
+    ---
+
+    Bootloader, firmware update over the air and Secure Boot.
+
+    [:octicons-arrow-right-24: Bootloader & FOTA](sdk/Fota/RT58x_Bootloader_FOTA_Guide.md)
 
 -   :material-book-open-variant: **Reference**
 
     ---
 
-    Kconfig, CMake build flow, command manuals and release notes.
+    Gateway command manuals and release notes.
 
     [:octicons-arrow-right-24: Release notes](sdk/RELEASE_NOTES.md)
 
@@ -46,9 +69,9 @@ SDK for Rafael Micro RT58x, RT584 and RF1301 wireless SoCs: BLE, BLE Mesh, Zigbe
 
 ## Three steps to your first build
 
-1. **Install** VS Code, the ARM toolchain and the Rafael extension — [SDK Setup](sdk/SDK_Setup/sdk_setup.md).
-2. **Build** an example — [Build Your First Example](sdk/SDK_Setup/sdk_build_examples.md).
-3. **Flash and debug** — [Extension User Guide](sdk/SDK_Setup/sdk_extension_user_guide.md).
+1. **Install** VS Code, the ARM toolchain and the Rafael extension — [Set up the SDK](sdk/SDK_Setup/sdk_setup.md).
+2. **Build** an example — [Build your first example](sdk/SDK_Setup/sdk_build_examples.md).
+3. **Flash and debug** — [Extension user guide](sdk/SDK_Setup/sdk_extension_user_guide.md).
 
 ## I want to…
 
@@ -57,6 +80,6 @@ SDK for Rafael Micro RT58x, RT584 and RF1301 wireless SoCs: BLE, BLE Mesh, Zigbe
 | Know how much RAM / flash my chip has | [Chip overview](hardware/index.md) |
 | Know which GPIOs exist on my package | [GPIO availability](sdk/SDK_Overview/pin_out.md) |
 | Know where my app, OTA bank and NVM live in flash | [Flash layout](sdk/SDK_Overview/Flash_Layout_Overview.md) |
-| Update firmware over the air | [Bootloader & FOTA](sdk/Fota/Bootloader_FOTA_Guide.md) |
-| Turn on Secure Boot | [Secure Boot (RT584)](sdk/Fota/RT584_Secure_Boot_User_Manual.md) |
+| Update firmware over the air | [Bootloader & FOTA](sdk/Fota/RT58x_Bootloader_FOTA_Guide.md) |
 | Change a build option | [Kconfig](sdk/SDK_Development/SDK_ConfigurationSystem(Kconfig).md) |
+| Build a Sub-GHz mesh | [Mesh It Up quick start](sdk/SubG/mesh-it-up/Quick-start.md) |
