@@ -1,0 +1,72 @@
+name: Sync SDK docs and publish
+
+on:
+  schedule:
+    - cron: "0 16 * * *"   # every day 00:00 Taiwan time (16:00 UTC)
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs
+  cancel-in-progress: false
+
+env:
+  SDK_REPO: ${{ vars.SDK_REPO || 'RafaelMicro/Rafael-IoT-SDK' }}
+  SDK_BRANCH: ${{ vars.SDK_BRANCH || 'main' }}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set bot identity
+        run: |
+          git config user.name "docs-bot"
+          git config user.email "docs-bot@users.noreply.github.com"
+
+      - name: Fetch SDK docs
+        env:
+          TOKEN: ${{ secrets.SDK_TOKEN }}
+        run: |
+          url="https://github.com/${SDK_REPO}.git"
+          if [ -n "$TOKEN" ]; then url="https://x-access-token:${TOKEN}@github.com/${SDK_REPO}.git"; fi
+          git clone --depth 1 --branch "$SDK_BRANCH" --filter=blob:none --sparse "$url" sdk-src
+          git -C sdk-src sparse-checkout set docs
+          echo "SDK_DOCS_SHA=$(git -C sdk-src rev-parse HEAD:docs)" >> "$GITHUB_ENV"
+
+      - name: Check for changes
+        id: check
+        run: |
+          last=$(cat .sdk-docs-sha 2>/dev/null || true)
+          echo "last=$last now=$SDK_DOCS_SHA"
+          if [ "$last" = "$SDK_DOCS_SHA" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Stop — SDK docs unchanged
+        if: steps.check.outputs.changed == 'false' && github.event_name == 'schedule'
+        run: echo "SDK docs unchanged since last sync, nothing to do."
+
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.changed == 'true' || github.event_name != 'schedule'
+        with:
+          python-version: "3.12"
+
+      - name: Sync and commit
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          python sync_from_sdk.py --sdk sdk-src --repo-url "https://github.com/${SDK_REPO}/blob/${SDK_BRANCH}"
+          echo "$SDK_DOCS_SHA" > .sdk-docs-sha
+          git add docs/sdk .sdk-docs-sha
+          git commit -m "Sync SDK docs ${SDK_DOCS_SHA:0:7}" || echo "no file changes"
+          git push
+
+      - name: Build and deploy
+        if: steps.check.outputs.changed == 'true' || github.event_name != 'schedule'
+        run: |
+          pip install -r requirements.txt
+          git fetch origin gh-pages:gh-pages || true
+          mkdocs gh-deploy --force
