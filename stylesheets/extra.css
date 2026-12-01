@@ -69,3 +69,16 @@
 .rafael-hero p { color: rgba(255, 255, 255, .85); margin: 0 0 1rem; }
 .rafael-hero .md-button:not(.md-button--primary) { color: #fff; border-color: rgba(255, 255, 255, .6); }
 .rafael-hero .md-button:not(.md-button--primary):hover { background: rgba(255, 255, 255, .1); color: #fff; }
+
+.sdk-version {
+  display: inline-block;
+  margin-left: .6em;
+  padding: 0 .5em;
+  border: 1px solid var(--md-accent-fg-color);
+  border-radius: .2rem;
+  color: var(--md-accent-fg-color);
+  font-size: .65rem;
+  font-weight: 700;
+  line-height: 1.5;
+  vertical-align: middle;
+}
