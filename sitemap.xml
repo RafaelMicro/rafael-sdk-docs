@@ -1,0 +1,619 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <url>
+        <loc>None./</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="None"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/"/>
+    </url>
+    <url>
+        <loc>Nonehardware/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonehardware/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/hardware/"/>
+    </url>
+    <url>
+        <loc>Nonehardware/rf1301/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonehardware/rf1301/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/hardware/rf1301/"/>
+    </url>
+    <url>
+        <loc>Nonehardware/rt584/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonehardware/rt584/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/hardware/rt584/"/>
+    </url>
+    <url>
+        <loc>Nonehardware/rt58x/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonehardware/rt58x/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/hardware/rt58x/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/RELEASE_NOTES/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/RELEASE_NOTES/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/RELEASE_NOTES/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/BLE/RT584_ESL_AP_Command_Manual/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/BLE/RT584_ESL_AP_Command_Manual/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/BLE/RT584_ESL_AP_Command_Manual/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/BLE/RT58x_BLE_Mesh_Gateway_Command_Manual/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/BLE/RT58x_BLE_Mesh_Gateway_Command_Manual/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/BLE/RT58x_BLE_Mesh_Gateway_Command_Manual/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/BLE/RT58x_BLE_Mesh_SDK_Application_Guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/BLE/RT58x_BLE_Mesh_SDK_Application_Guide/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/BLE/RT58x_BLE_Mesh_SDK_Application_Guide/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/BLE/RT58x_BLE_SDK_Application_Guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/BLE/RT58x_BLE_SDK_Application_Guide/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/BLE/RT58x_BLE_SDK_Application_Guide/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/BLE/RT58x_BLE_SDK_OTA_Guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/BLE/RT58x_BLE_SDK_OTA_Guide/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/BLE/RT58x_BLE_SDK_OTA_Guide/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/BLE/RT58x_BLE_SDK_Service_Profile_Guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/BLE/RT58x_BLE_SDK_Service_Profile_Guide/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/BLE/RT58x_BLE_SDK_Service_Profile_Guide/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/BLE/RT58x_BLE_SDK_User_Guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/BLE/RT58x_BLE_SDK_User_Guide/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/BLE/RT58x_BLE_SDK_User_Guide/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/Fota/RT58x_Bootloader_FOTA_Guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/Fota/RT58x_Bootloader_FOTA_Guide/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/Fota/RT58x_Bootloader_FOTA_Guide/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/Multi_Protocol/RT58x_Multi_Protocol_Application_Guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/Multi_Protocol/RT58x_Multi_Protocol_Application_Guide/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/Multi_Protocol/RT58x_Multi_Protocol_Application_Guide/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SDK_Development/SDK_CompilerFlow%28RafaelCMAKE%29/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Development/SDK_CompilerFlow%28RafaelCMAKE%29/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Development/SDK_CompilerFlow%28RafaelCMAKE%29/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SDK_Overview/Flash_Layout_Overview/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Overview/Flash_Layout_Overview/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Overview/Flash_Layout_Overview/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SDK_Overview/Platform_Getting_Started/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Overview/Platform_Getting_Started/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Overview/Platform_Getting_Started/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SDK_Overview/SDK_Application_Overview/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Overview/SDK_Application_Overview/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Overview/SDK_Application_Overview/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SDK_Overview/SDK_Quick_Started/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Overview/SDK_Quick_Started/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Overview/SDK_Quick_Started/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SDK_Overview/pin_out/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Overview/pin_out/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Overview/pin_out/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SDK_Setup/sdk-setup-jlink/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Setup/sdk-setup-jlink/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Setup/sdk-setup-jlink/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SDK_Setup/sdk-wsl-debug/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Setup/sdk-wsl-debug/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Setup/sdk-wsl-debug/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SDK_Setup/sdk-wsl-setup/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Setup/sdk-wsl-setup/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Setup/sdk-wsl-setup/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SDK_Setup/sdk_build_examples/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Setup/sdk_build_examples/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Setup/sdk_build_examples/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SDK_Setup/sdk_debug/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Setup/sdk_debug/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Setup/sdk_debug/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SDK_Setup/sdk_extension/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Setup/sdk_extension/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Setup/sdk_extension/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SDK_Setup/sdk_extension_user_guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Setup/sdk_extension_user_guide/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Setup/sdk_extension_user_guide/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SDK_Setup/sdk_setup/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Setup/sdk_setup/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Setup/sdk_setup/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SubG/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SubG/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SubG/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SubG/RT58x_RF_SubG_User_Guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SubG/RT58x_RF_SubG_User_Guide/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SubG/RT58x_RF_SubG_User_Guide/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SubG/mesh-it-up/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SubG/mesh-it-up/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SubG/mesh-it-up/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SubG/mesh-it-up/OTA-guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SubG/mesh-it-up/OTA-guide/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SubG/mesh-it-up/OTA-guide/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SubG/mesh-it-up/Quick-start/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SubG/mesh-it-up/Quick-start/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SubG/mesh-it-up/Quick-start/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SubG/mesh-it-up/frequency-band-reference/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SubG/mesh-it-up/frequency-band-reference/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SubG/mesh-it-up/frequency-band-reference/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SubG/mesh-it-up/topology-guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SubG/mesh-it-up/topology-guide/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SubG/mesh-it-up/topology-guide/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SubG/mesh-it-up/example/miu-ftd-guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SubG/mesh-it-up/example/miu-ftd-guide/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SubG/mesh-it-up/example/miu-ftd-guide/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SubG/mesh-it-up/example/miu-mtd-guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SubG/mesh-it-up/example/miu-mtd-guide/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SubG/mesh-it-up/example/miu-mtd-guide/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/SubG/mesh-it-up/example/miu-sniffer-guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SubG/mesh-it-up/example/miu-sniffer-guide/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SubG/mesh-it-up/example/miu-sniffer-guide/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/Thread/Thread_User_Guid/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/Thread/Thread_User_Guid/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/Thread/Thread_User_Guid/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/Zigbee/RT58x_Zigbee_Gateway_Command_Manual/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/Zigbee/RT58x_Zigbee_Gateway_Command_Manual/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/Zigbee/RT58x_Zigbee_Gateway_Command_Manual/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/Zigbee/zigbee_application_note/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/Zigbee/zigbee_application_note/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/Zigbee/zigbee_application_note/"/>
+    </url>
+    <url>
+        <loc>Nonesdk/Zigbee/zigbee_ota_guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/Zigbee/zigbee_ota_guide/"/>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/Zigbee/zigbee_ota_guide/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="None"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/hardware/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/hardware/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonehardware/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/hardware/rf1301/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/hardware/rf1301/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonehardware/rf1301/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/hardware/rt584/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/hardware/rt584/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonehardware/rt584/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/hardware/rt58x/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/hardware/rt58x/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonehardware/rt58x/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/RELEASE_NOTES/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/RELEASE_NOTES/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/RELEASE_NOTES/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/BLE/RT584_ESL_AP_Command_Manual/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/BLE/RT584_ESL_AP_Command_Manual/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/BLE/RT584_ESL_AP_Command_Manual/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/BLE/RT58x_BLE_Mesh_Gateway_Command_Manual/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/BLE/RT58x_BLE_Mesh_Gateway_Command_Manual/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/BLE/RT58x_BLE_Mesh_Gateway_Command_Manual/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/BLE/RT58x_BLE_Mesh_SDK_Application_Guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/BLE/RT58x_BLE_Mesh_SDK_Application_Guide/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/BLE/RT58x_BLE_Mesh_SDK_Application_Guide/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/BLE/RT58x_BLE_SDK_Application_Guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/BLE/RT58x_BLE_SDK_Application_Guide/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/BLE/RT58x_BLE_SDK_Application_Guide/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/BLE/RT58x_BLE_SDK_OTA_Guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/BLE/RT58x_BLE_SDK_OTA_Guide/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/BLE/RT58x_BLE_SDK_OTA_Guide/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/BLE/RT58x_BLE_SDK_Service_Profile_Guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/BLE/RT58x_BLE_SDK_Service_Profile_Guide/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/BLE/RT58x_BLE_SDK_Service_Profile_Guide/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/BLE/RT58x_BLE_SDK_User_Guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/BLE/RT58x_BLE_SDK_User_Guide/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/BLE/RT58x_BLE_SDK_User_Guide/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/Fota/RT58x_Bootloader_FOTA_Guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/Fota/RT58x_Bootloader_FOTA_Guide/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/Fota/RT58x_Bootloader_FOTA_Guide/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/Multi_Protocol/RT58x_Multi_Protocol_Application_Guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/Multi_Protocol/RT58x_Multi_Protocol_Application_Guide/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/Multi_Protocol/RT58x_Multi_Protocol_Application_Guide/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SDK_Development/SDK_CompilerFlow%28RafaelCMAKE%29/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Development/SDK_CompilerFlow%28RafaelCMAKE%29/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Development/SDK_CompilerFlow%28RafaelCMAKE%29/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SDK_Overview/Flash_Layout_Overview/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Overview/Flash_Layout_Overview/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Overview/Flash_Layout_Overview/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SDK_Overview/Platform_Getting_Started/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Overview/Platform_Getting_Started/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Overview/Platform_Getting_Started/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SDK_Overview/SDK_Application_Overview/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Overview/SDK_Application_Overview/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Overview/SDK_Application_Overview/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SDK_Overview/SDK_Quick_Started/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Overview/SDK_Quick_Started/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Overview/SDK_Quick_Started/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SDK_Overview/pin_out/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Overview/pin_out/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Overview/pin_out/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SDK_Setup/sdk-setup-jlink/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Setup/sdk-setup-jlink/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Setup/sdk-setup-jlink/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SDK_Setup/sdk-wsl-debug/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Setup/sdk-wsl-debug/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Setup/sdk-wsl-debug/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SDK_Setup/sdk-wsl-setup/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Setup/sdk-wsl-setup/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Setup/sdk-wsl-setup/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SDK_Setup/sdk_build_examples/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Setup/sdk_build_examples/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Setup/sdk_build_examples/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SDK_Setup/sdk_debug/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Setup/sdk_debug/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Setup/sdk_debug/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SDK_Setup/sdk_extension/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Setup/sdk_extension/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Setup/sdk_extension/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SDK_Setup/sdk_extension_user_guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Setup/sdk_extension_user_guide/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Setup/sdk_extension_user_guide/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SDK_Setup/sdk_setup/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SDK_Setup/sdk_setup/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SDK_Setup/sdk_setup/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SubG/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SubG/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SubG/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SubG/RT58x_RF_SubG_User_Guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SubG/RT58x_RF_SubG_User_Guide/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SubG/RT58x_RF_SubG_User_Guide/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SubG/mesh-it-up/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SubG/mesh-it-up/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SubG/mesh-it-up/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SubG/mesh-it-up/OTA-guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SubG/mesh-it-up/OTA-guide/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SubG/mesh-it-up/OTA-guide/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SubG/mesh-it-up/Quick-start/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SubG/mesh-it-up/Quick-start/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SubG/mesh-it-up/Quick-start/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SubG/mesh-it-up/frequency-band-reference/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SubG/mesh-it-up/frequency-band-reference/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SubG/mesh-it-up/frequency-band-reference/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SubG/mesh-it-up/topology-guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SubG/mesh-it-up/topology-guide/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SubG/mesh-it-up/topology-guide/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SubG/mesh-it-up/example/miu-ftd-guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SubG/mesh-it-up/example/miu-ftd-guide/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SubG/mesh-it-up/example/miu-ftd-guide/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SubG/mesh-it-up/example/miu-mtd-guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SubG/mesh-it-up/example/miu-mtd-guide/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SubG/mesh-it-up/example/miu-mtd-guide/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/SubG/mesh-it-up/example/miu-sniffer-guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/SubG/mesh-it-up/example/miu-sniffer-guide/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/SubG/mesh-it-up/example/miu-sniffer-guide/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/Thread/Thread_User_Guid/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/Thread/Thread_User_Guid/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/Thread/Thread_User_Guid/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/Zigbee/RT58x_Zigbee_Gateway_Command_Manual/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/Zigbee/RT58x_Zigbee_Gateway_Command_Manual/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/Zigbee/RT58x_Zigbee_Gateway_Command_Manual/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/Zigbee/zigbee_application_note/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/Zigbee/zigbee_application_note/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/Zigbee/zigbee_application_note/"/>
+    </url>
+    <url>
+        <loc>Nonezh-TW/sdk/Zigbee/zigbee_ota_guide/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/sdk/Zigbee/zigbee_ota_guide/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="Nonesdk/Zigbee/zigbee_ota_guide/"/>
+    </url>
+</urlset>

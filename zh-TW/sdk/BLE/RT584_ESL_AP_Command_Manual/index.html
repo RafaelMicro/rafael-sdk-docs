@@ -1,0 +1,4082 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Rafael Micro RT58x、RT584 與 RF1301 開發文件">
+      
+      
+      
+      
+        <link rel="prev" href="../RT58x_BLE_Mesh_Gateway_Command_Manual/">
+      
+      
+        <link rel="next" href="../../Zigbee/RT58x_Zigbee_Gateway_Command_Manual/">
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>ESL AP (RT584) - Rafael IoT SDK</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rt584-esl-ap-command-manual" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../../../" title="Rafael IoT SDK" class="md-header__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Rafael IoT SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ESL AP (RT584)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="選擇語言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../sdk/BLE/RT584_ESL_AP_Command_Manual/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="zh-TW" class="md-select__link">
+              繁體中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="標籤" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  首頁
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../SDK_Setup/sdk_setup/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  快速開始
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../hardware/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  硬體
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../SDK_Overview/SDK_Application_Overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  開發指南
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  參考
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../" title="Rafael IoT SDK" class="md-nav__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Rafael IoT SDK
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    首頁
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    快速開始
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            快速開始
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    安裝 SDK
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_build_examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    編譯第一個範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_extension_user_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    VS Code 擴充套件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_extension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    擴充套件總覽
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    除錯
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-setup-jlink/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    J-Link 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-wsl-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-wsl-debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 除錯
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../hardware/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    硬體
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            硬體
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rt58x/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT58x (RT581 / RT582 / RT583)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rt584/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT584 (RT584H / RT584L / RT584HA4)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rf1301/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF1301
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/pin_out/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    GPIO 可用腳位
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/Flash_Layout_Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Flash 配置
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    開發指南
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            開發指南
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/SDK_Application_Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SDK 架構
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            BLE
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_BLE_SDK_User_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_BLE_SDK_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Application Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_BLE_SDK_Service_Profile_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Services & Profiles
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_BLE_SDK_OTA_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            BLE Mesh
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_BLE_Mesh_SDK_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Application Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Zigbee
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            Zigbee
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/zigbee_application_note/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Application Note
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/zigbee_ota_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Thread
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            Thread
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Thread/Thread_User_Guid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Thread User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../SubG/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Sub-GHz
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            Sub-GHz
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/RT58x_RF_SubG_User_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF Sub-G User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/Quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up Quick Start
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-ftd-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-ftd Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-mtd-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-mtd Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-sniffer-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-sniffer Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/topology-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Topology and Ping
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/OTA-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/frequency-band-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Frequency Bands
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Multi-Protocol
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            Multi-Protocol
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Multi_Protocol/RT58x_Multi_Protocol_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee/BLE Multi-Protocol
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Bootloader 與安全
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            Bootloader 與安全
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Fota/RT58x_Bootloader_FOTA_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bootloader & FOTA (RT58x)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    參考
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            參考
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kconfig 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Development/SDK_CompilerFlow%28RafaelCMAKE%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CMake 編譯流程
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    指令手冊
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            指令手冊
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_BLE_Mesh_Gateway_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    ESL AP (RT584)
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    ESL AP (RT584)
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introduction
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hardware-interface-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      Hardware Interface Setup
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#command-data-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      Command Data Format
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-ble-control-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. BLE Control Commands
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. BLE Control Commands">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-scan-control-0x01" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 Scan control — 0x01
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-create-connection-0x02" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Create connection — 0x02
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-enhance-create-connection-0x03" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Enhance create connection — 0x03
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-connection-cancel-0x04" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 Connection cancel — 0x04
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-disconnect-0x05" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.5 Disconnect — 0x05
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-sync-configuration-0x07" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.6 Sync configuration — 0x07
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-sync-control-0x08" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.7 Sync control — 0x08
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-set-periodic-advertising-information-transfer-0x09" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.8 Set periodic advertising information transfer — 0x09
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-application-control-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Application Control Commands
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Application Control Commands">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-esl-ap-configuration-0x20" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 ESL AP configuration — 0x20
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-esl-tag-configuration-0x21" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 ESL tag configuration — 0x21
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-esl-image-information-0x22" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 ESL image information — 0x22
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-esl-image-transfer-0x23" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 ESL image transfer — 0x23
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25215-esl-device-commands-ping-unassociate-service-reset-factory-reset-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5–2.15 ESL device commands (Ping, Unassociate, Service Reset, Factory Reset, Update
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#216-ota-image-0x2f" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.16 OTA image — 0x2F
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#217-ota-control-0x30" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.17 OTA control — 0x30
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-events-responses" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Events &amp; Responses
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-error-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Error Codes
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Error Codes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-error-code-of-ble-control-application-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Error code of BLE control &amp; application control
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-error-code-of-command-complete-event" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Error code of command complete event
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-error-code-of-error-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Error code of error response
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-command-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Command Flow
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Command Flow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-join-an-esl-device-into-the-esl-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 Join an ESL device into the ESL network
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-control-a-synchronized-esl-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 Control a synchronized ESL device
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/RT58x_Zigbee_Gateway_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RELEASE_NOTES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    版本說明
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introduction
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hardware-interface-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      Hardware Interface Setup
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#command-data-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      Command Data Format
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-ble-control-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. BLE Control Commands
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. BLE Control Commands">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-scan-control-0x01" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 Scan control — 0x01
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-create-connection-0x02" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Create connection — 0x02
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-enhance-create-connection-0x03" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Enhance create connection — 0x03
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-connection-cancel-0x04" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 Connection cancel — 0x04
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-disconnect-0x05" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.5 Disconnect — 0x05
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-sync-configuration-0x07" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.6 Sync configuration — 0x07
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#17-sync-control-0x08" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.7 Sync control — 0x08
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#18-set-periodic-advertising-information-transfer-0x09" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.8 Set periodic advertising information transfer — 0x09
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-application-control-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Application Control Commands
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Application Control Commands">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-esl-ap-configuration-0x20" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 ESL AP configuration — 0x20
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-esl-tag-configuration-0x21" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 ESL tag configuration — 0x21
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-esl-image-information-0x22" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 ESL image information — 0x22
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-esl-image-transfer-0x23" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 ESL image transfer — 0x23
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25215-esl-device-commands-ping-unassociate-service-reset-factory-reset-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5–2.15 ESL device commands (Ping, Unassociate, Service Reset, Factory Reset, Update
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#216-ota-image-0x2f" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.16 OTA image — 0x2F
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#217-ota-control-0x30" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.17 OTA control — 0x30
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-events-responses" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Events &amp; Responses
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-error-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Error Codes
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Error Codes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-error-code-of-ble-control-application-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Error code of BLE control &amp; application control
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-error-code-of-command-complete-event" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Error code of command complete event
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-error-code-of-error-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Error code of error response
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-command-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Command Flow
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Command Flow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-join-an-esl-device-into-the-esl-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 Join an ESL device into the ESL network
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-control-a-synchronized-esl-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 Control a synchronized ESL device
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="rt584-esl-ap-command-manual">RT584 ESL AP Command Manual<a class="headerlink" href="#rt584-esl-ap-command-manual" title="Permanent link">&para;</a></h1>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<p>This document specifies the binary UART command protocol used to control an ESL (Electronic
+Shelf Label) Access Point module. It covers BLE network configuration commands and ESL
+application commands, plus the events/responses the module sends back.</p>
+<p>This is the wire protocol implemented by
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/central/central-esl-ap"><code>central-esl-ap</code></a> — see
+<code>ble_esl_ap_cmd_handle.c</code> for the command dispatch table and <code>ble_esl_ap_cmd.h</code> for every
+parameter/event struct. The ESL Tool GUI and the demo's CLI (see
+<code>RT58x_BLE_SDK_Application_Guide.md</code>, section 3.3) are two different front ends to this same
+protocol.</p>
+<h2 id="hardware-interface-setup">Hardware Interface Setup<a class="headerlink" href="#hardware-interface-setup" title="Permanent link">&para;</a></h2>
+<p>The ESL AP module is connected to the host control unit over UART. Default settings: 115200
+baud, 8-bit data, no parity, 1 stop bit.</p>
+<h2 id="command-data-format">Command Data Format<a class="headerlink" href="#command-data-format" title="Permanent link">&para;</a></h2>
+<p>Commands and events use the same little-endian frame:</p>
+<table>
+<thead>
+<tr>
+<th>Header</th>
+<th>Length</th>
+<th>Command ID / Event code</th>
+<th>Parameter</th>
+<th>Checksum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 octets</td>
+<td>2 octets</td>
+<td>1 octet</td>
+<td>n octets</td>
+<td>1 octet</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Header</strong> — 4 bytes: <code>0xFF 0xFC 0xFC 0xFF</code> for BLE-control/application-control commands,
+  <code>0xFF 0xFD 0xFD 0xFF</code> for events/responses.</li>
+<li><strong>Length</strong> — 2 octets (<code>uint16_t</code>). The sum of the Command ID/Event code field and the
+  Parameter field's lengths (i.e. everything between Length and Checksum).</li>
+<li><strong>Command ID / Event code</strong> — 1 byte: the command ID for a command frame, or the event code
+  for an event/response frame.</li>
+<li><strong>Parameter</strong> — variable length, defined per command/event below.</li>
+<li><strong>Checksum</strong> — 1 byte: bitwise NOT of the sum of every byte from Length through the end of
+  Parameter (header excluded): <code>checksum = ~(length_lo + length_hi + command_id + parameter[0] + ... + parameter[n-1])</code>.</li>
+</ul>
+<h2 id="1-ble-control-commands">1. BLE Control Commands<a class="headerlink" href="#1-ble-control-commands" title="Permanent link">&para;</a></h2>
+<h3 id="11-scan-control-0x01">1.1 Scan control — <code>0x01</code><a class="headerlink" href="#11-scan-control-0x01" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size (octets)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interval</td>
+<td>2</td>
+<td>Scan interval</td>
+</tr>
+<tr>
+<td>Window</td>
+<td>2</td>
+<td>Scan window</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>1</td>
+<td>1 = start scan, 0 = stop scan</td>
+</tr>
+</tbody>
+</table>
+<p>Scan interval/window unit is 0.625ms; range <strong>0x0004–0x4000</strong> (2.5ms–10.24s) for both.</p>
+<p><strong>Event(s):</strong> a Command Complete event follows; if successful, discovered advertisers are
+reported via the Advertising Report event.</p>
+<h3 id="12-create-connection-0x02">1.2 Create connection — <code>0x02</code><a class="headerlink" href="#12-create-connection-0x02" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size (octets)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scan interval</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>Scan window</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>Connection interval</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>Connection timeout</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>Address type</td>
+<td>1</td>
+<td>Peer address type</td>
+</tr>
+<tr>
+<td>Address</td>
+<td>6</td>
+<td>Peer address</td>
+</tr>
+</tbody>
+</table>
+<p>Connection interval unit is 1.25ms, range <strong>0x0006–0x0C80</strong> (7.5ms–4s). Connection timeout unit
+is 10ms, range <strong>0x000A–0x0C80</strong> (100ms–32s).</p>
+<p><strong>Event(s):</strong> Command Complete, then Connection Complete once established.</p>
+<h3 id="13-enhance-create-connection-0x03">1.3 Enhance create connection — <code>0x03</code><a class="headerlink" href="#13-enhance-create-connection-0x03" title="Permanent link">&para;</a></h3>
+<p>Same fields as Create Connection, plus:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size (octets)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Group ID</td>
+<td>1</td>
+<td>The group of the peer address</td>
+</tr>
+</tbody>
+</table>
+<p>Used to connect to a specific tag over PAwR rather than through normal scannable advertising
+(see the Application Guide's central-esl-ap "enhanced create connection" walkthrough).</p>
+<p><strong>Event(s):</strong> Command Complete, then Connection Complete once established.</p>
+<h3 id="14-connection-cancel-0x04">1.4 Connection cancel — <code>0x04</code><a class="headerlink" href="#14-connection-cancel-0x04" title="Permanent link">&para;</a></h3>
+<p>No parameters. Cancels an in-progress create-connection.</p>
+<p><strong>Event(s):</strong> Command Complete.</p>
+<h3 id="15-disconnect-0x05">1.5 Disconnect — <code>0x05</code><a class="headerlink" href="#15-disconnect-0x05" title="Permanent link">&para;</a></h3>
+<p>No parameters. Disconnects the current connection.</p>
+<p><strong>Event(s):</strong> Command Complete, then Disconnection Complete once torn down.</p>
+<h3 id="16-sync-configuration-0x07">1.6 Sync configuration — <code>0x07</code><a class="headerlink" href="#16-sync-configuration-0x07" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size (octets)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Periodic interval</td>
+<td>2</td>
+<td>Periodic advertising interval</td>
+</tr>
+<tr>
+<td>Number of subevents</td>
+<td>1</td>
+<td>Total subevent count</td>
+</tr>
+<tr>
+<td>Subevent interval</td>
+<td>1</td>
+<td>Interval between subevents</td>
+</tr>
+<tr>
+<td>Response slot delay</td>
+<td>1</td>
+<td>Delay before the first response slot</td>
+</tr>
+<tr>
+<td>Slot spacing</td>
+<td>1</td>
+<td>Spacing between response slots</td>
+</tr>
+<tr>
+<td>Number of response slots</td>
+<td>1</td>
+<td>Total response slot count</td>
+</tr>
+</tbody>
+</table>
+<p>Configures PAwR parameters. Periodic interval unit is 1.25ms, range <strong>0x0006–0xFFFF</strong>
+(7.5ms–81.91875s). Number of subevents: <strong>0x00–0x80</strong>. Slot spacing unit is 0.125ms, range
+<strong>0x02–0xFF</strong> (0.25ms–31.875ms). Number of response slots: <strong>1–0xFF</strong>.</p>
+<p><strong>Event(s):</strong> Command Complete.</p>
+<h3 id="17-sync-control-0x08">1.7 Sync control — <code>0x08</code><a class="headerlink" href="#17-sync-control-0x08" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size (octets)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control</td>
+<td>1</td>
+<td>Enable/disable PAwR</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Event(s):</strong> Command Complete.</p>
+<h3 id="18-set-periodic-advertising-information-transfer-0x09">1.8 Set periodic advertising information transfer — <code>0x09</code><a class="headerlink" href="#18-set-periodic-advertising-information-transfer-0x09" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size (octets)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skip</td>
+<td>2</td>
+<td>Number of periodic ADV packets that may be missed since the last successful receive</td>
+</tr>
+<tr>
+<td>Sync timeout</td>
+<td>2</td>
+<td>Synchronization timeout for PAwR</td>
+</tr>
+<tr>
+<td>Service data</td>
+<td>2</td>
+<td>Application-defined value</td>
+</tr>
+</tbody>
+</table>
+<p>Skip range: <strong>0–0x01F3</strong>. Sync timeout unit is 10ms, range <strong>0x000A–0x4000</strong> (100ms–163.84s).</p>
+<p><strong>Event(s):</strong> Command Complete.</p>
+<h2 id="2-application-control-commands">2. Application Control Commands<a class="headerlink" href="#2-application-control-commands" title="Permanent link">&para;</a></h2>
+<h3 id="21-esl-ap-configuration-0x20">2.1 ESL AP configuration — <code>0x20</code><a class="headerlink" href="#21-esl-ap-configuration-0x20" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size (octets)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AP sync key</td>
+<td>16</td>
+<td>Input to the encrypted message the AP sends to ESL tags</td>
+</tr>
+<tr>
+<td>AP sync nonce</td>
+<td>8</td>
+<td>Input to the encrypted message the AP sends to ESL tags</td>
+</tr>
+<tr>
+<td>ESL response key</td>
+<td>16</td>
+<td>Input used by ESL tags to send encrypted messages to the AP</td>
+</tr>
+<tr>
+<td>ESL response nonce</td>
+<td>8</td>
+<td>Input used by ESL tags to send encrypted messages to the AP</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Event(s):</strong> Command Complete.</p>
+<h3 id="22-esl-tag-configuration-0x21">2.2 ESL tag configuration — <code>0x21</code><a class="headerlink" href="#22-esl-tag-configuration-0x21" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size (octets)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Group ID</td>
+<td>1</td>
+<td>The tag's group</td>
+</tr>
+<tr>
+<td>ESL ID</td>
+<td>1</td>
+<td>Unique ID within the group</td>
+</tr>
+</tbody>
+</table>
+<p>An ESL address is the 7-bit Group ID + 8-bit ESL ID pair.</p>
+<p><strong>Event(s):</strong> Command Complete.</p>
+<h3 id="23-esl-image-information-0x22">2.3 ESL image information — <code>0x22</code><a class="headerlink" href="#23-esl-image-information-0x22" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size (octets)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Image index</td>
+<td>1</td>
+<td>Unique index for the image</td>
+</tr>
+<tr>
+<td>Part</td>
+<td>1</td>
+<td>Part of the image (e.g. black or red plane, for multi-part images sharing one index)</td>
+</tr>
+<tr>
+<td>Image length</td>
+<td>2</td>
+<td>Length of the image data that follows</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Event(s):</strong> Command Complete; if successful, an ESL Image Information Response follows.</p>
+<h3 id="24-esl-image-transfer-0x23">2.4 ESL image transfer — <code>0x23</code><a class="headerlink" href="#24-esl-image-transfer-0x23" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size (octets)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Image data</td>
+<td>n</td>
+<td>Image data, max 240 bytes per command</td>
+</tr>
+</tbody>
+</table>
+<p>The first two bytes of the first image-data chunk must contain the total image length.</p>
+<p><strong>Event(s):</strong> Command Complete; if successful, an ESL Image Transfer Complete event follows.</p>
+<h3 id="25215-esl-device-commands-ping-unassociate-service-reset-factory-reset-update">2.5–2.15 ESL device commands (Ping, Unassociate, Service Reset, Factory Reset, Update<a class="headerlink" href="#25215-esl-device-commands-ping-unassociate-service-reset-factory-reset-update" title="Permanent link">&para;</a></h3>
+<p>Complete, Read Sensor Data, Refresh Display, Display Image, Display Timed Image, LED Control,
+LED Timed Control)</p>
+<p>These 11 commands all share one envelope:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size (octets)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Over encrypted ADV</td>
+<td>1</td>
+<td>1 = send via encrypted periodic advertising, 0 = send via the BLE ESL GATT service</td>
+</tr>
+<tr>
+<td>Group ID</td>
+<td>1</td>
+<td>Target group</td>
+</tr>
+<tr>
+<td>Entries[n]</td>
+<td>see below</td>
+<td>One fixed-size entry per targeted ESL, back-to-back (not separate parallel arrays)</td>
+</tr>
+</tbody>
+</table>
+<p>Each entry starts with a 1-byte opcode (fixed per command, matching the ESL Control Point opcode
+used over both transports) and the target's 1-byte ESL ID, followed by any command-specific
+fields:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Command ID</th>
+<th>Opcode</th>
+<th>Entry layout (per targeted ESL)</th>
+<th>Entry size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESL ping</td>
+<td><code>0x24</code></td>
+<td><code>0x00</code></td>
+<td>opcode, esl_id</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Unassociated from AP</td>
+<td><code>0x25</code></td>
+<td><code>0x01</code></td>
+<td>opcode, esl_id</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Service reset</td>
+<td><code>0x26</code></td>
+<td><code>0x02</code></td>
+<td>opcode, esl_id</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Factory reset</td>
+<td><code>0x27</code></td>
+<td><code>0x03</code></td>
+<td>opcode, esl_id</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Update complete</td>
+<td><code>0x28</code></td>
+<td><code>0x04</code></td>
+<td>opcode, esl_id</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Read sensor data</td>
+<td><code>0x29</code></td>
+<td><code>0x10</code></td>
+<td>opcode, esl_id, sensor_index</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Refresh display</td>
+<td><code>0x2A</code></td>
+<td><code>0x11</code></td>
+<td>opcode, esl_id, display_index</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Display image</td>
+<td><code>0x2B</code></td>
+<td><code>0x20</code></td>
+<td>opcode, esl_id, display_index, image_index</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Display timed image</td>
+<td><code>0x2C</code></td>
+<td><code>0x60</code></td>
+<td>opcode, esl_id, display_index, image_index, absolute_time (4 bytes)</td>
+<td>8</td>
+</tr>
+<tr>
+<td>LED control</td>
+<td><code>0x2D</code></td>
+<td><code>0xB0</code></td>
+<td>opcode, esl_id, led_index, color (1 byte), pattern (7 bytes), repeat (2 bytes)</td>
+<td>13</td>
+</tr>
+<tr>
+<td>LED timed control</td>
+<td><code>0x2E</code></td>
+<td><code>0xF0</code></td>
+<td>opcode, esl_id, led_index, color (1), pattern (7), repeat (2), absolute_time (4)</td>
+<td>17</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Color</strong> byte (bitfields, LSB first): <code>color_red</code>:2, <code>color_green</code>:2, <code>color_blue</code>:2,
+<code>brightness</code>:2 (0=25%, 1=50%, 2=75%, 3=100%).</p>
+<p><strong>Pattern</strong> (7 bytes): the LED's flashing pattern.</p>
+<p><strong>Repeat</strong> (2 bytes, bitfields): <code>repeat_type</code>:1, <code>repeat_duration</code>:15. If <code>repeat_type</code> is 0,
+<code>repeat_duration</code> is an integer repeat count of the pattern; otherwise it's a duration in
+seconds.</p>
+<p><strong>Absolute time</strong> (4 bytes, timed commands only): when the display/LED state change should take
+effect.</p>
+<p><strong>Event(s):</strong> every command above gets a Command Complete event; on success:
+- Ping / Unassociate / Service Reset → Basic State Response
+- Read Sensor Data → Sensor Value Response
+- Refresh Display / Display Image / Display Timed Image → Display State Response
+- LED Control / LED Timed Control → LED State Response
+- Factory Reset / Update Complete → Command Complete only (no follow-up response documented)</p>
+<h3 id="216-ota-image-0x2f">2.16 OTA image — <code>0x2F</code><a class="headerlink" href="#216-ota-image-0x2f" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size (octets)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Address</td>
+<td>4</td>
+<td>Flash address where the image data is stored</td>
+</tr>
+<tr>
+<td>Image data</td>
+<td>n</td>
+<td>Upgrade image data</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Event(s):</strong> Command Complete.</p>
+<h3 id="217-ota-control-0x30">2.17 OTA control — <code>0x30</code><a class="headerlink" href="#217-ota-control-0x30" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size (octets)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OTA command</td>
+<td>1</td>
+<td>See table below</td>
+</tr>
+<tr>
+<td>Command data</td>
+<td>n</td>
+<td>Payload, depends on OTA command</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>OTA command</th>
+<th>Value</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Query</td>
+<td><code>0x00</code></td>
+<td>Query current system information; no command data</td>
+</tr>
+<tr>
+<td>Start</td>
+<td><code>0x01</code></td>
+<td>Start FW OTA upgrade</td>
+</tr>
+<tr>
+<td>Erase</td>
+<td><code>0x02</code></td>
+<td>Erase legacy FW; no command data</td>
+</tr>
+<tr>
+<td>Apply</td>
+<td><code>0x03</code></td>
+<td>Apply new FW</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Start</strong> command data:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size (octets)</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FW length</td>
+<td>4</td>
+<td>Length of the new FW</td>
+</tr>
+<tr>
+<td>FW CRC</td>
+<td>4</td>
+<td>CRC of the new FW</td>
+</tr>
+<tr>
+<td>Notify interval</td>
+<td>4</td>
+<td>Interval for progress notifications</td>
+</tr>
+<tr>
+<td>FW information</td>
+<td>1</td>
+<td>1 = compressed, 2 = needs signature check, 3 = both</td>
+</tr>
+<tr>
+<td>Signature length</td>
+<td>3</td>
+<td>FW length used for signature calculation when compressed</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Apply</strong> command data:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size (octets)</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start address</td>
+<td>4</td>
+<td>Starting address for storing the new FW</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Event(s):</strong> Command Complete; if successful, an OTA Control Response follows.</p>
+<h2 id="3-events-responses">3. Events &amp; Responses<a class="headerlink" href="#3-events-responses" title="Permanent link">&para;</a></h2>
+<p>All events/responses use the <code>0xFF 0xFD 0xFD 0xFF</code> header.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Code</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Command complete</td>
+<td><code>0x01</code></td>
+<td><code>command</code> (1): the command ID this completes; <code>error_code</code> (1): result, see <a href="#42-error-code-of-command-complete-event">§4.2</a></td>
+</tr>
+<tr>
+<td>Advertising report</td>
+<td><code>0x02</code></td>
+<td><code>address_type</code> (1): 0=public/1=random/2=public-identity/3=random-identity; <code>address</code> (6)</td>
+</tr>
+<tr>
+<td>Connection complete</td>
+<td><code>0x03</code></td>
+<td><code>status</code> (1); <code>address_type</code> (1); <code>address</code> (6); <code>interval</code> (2); <code>latency</code> (2); <code>timeout</code> (2)</td>
+</tr>
+<tr>
+<td>Disconnection complete</td>
+<td><code>0x04</code></td>
+<td><code>status</code> (1); <code>reason</code> (1)</td>
+</tr>
+<tr>
+<td>Basic state response</td>
+<td><code>0x05</code></td>
+<td><code>group_id</code> (1); <code>esl_id</code> (1); <code>basic_state</code> (16): bit0=service needed, bit1=synchronized, bit2=active LED, bit3=pending LED update, bit4=pending display update, bits5–15=RFU</td>
+</tr>
+<tr>
+<td>Sensor value response</td>
+<td><code>0x06</code></td>
+<td><code>group_id</code> (1); <code>esl_id</code> (1); <code>sensor_index</code> (1); <code>sensor_value</code> (n)</td>
+</tr>
+<tr>
+<td>Display state response</td>
+<td><code>0x07</code></td>
+<td><code>group_id</code> (1); <code>esl_id</code> (1); <code>display_index</code> (1); <code>image_index</code> (1)</td>
+</tr>
+<tr>
+<td>LED state response</td>
+<td><code>0x08</code></td>
+<td><code>group_id</code> (1); <code>esl_id</code> (1); <code>led_index</code> (1)</td>
+</tr>
+<tr>
+<td>Error response</td>
+<td><code>0x09</code></td>
+<td><code>group_id</code> (1); <code>esl_id</code> (1); <code>error_code</code> (1), see <a href="#43-error-code-of-error-response">§4.3</a></td>
+</tr>
+<tr>
+<td>OTA control response</td>
+<td><code>0x0A</code></td>
+<td><code>ota_command</code> (1): which OTA command this responds to; <code>ota_command_error_code</code> (1); <code>response_data</code> (n): varies per command/error</td>
+</tr>
+<tr>
+<td>OTA download response</td>
+<td><code>0x0B</code></td>
+<td><code>ota_notify_code</code> (1); <code>ota_notify_data</code> (n), see table below</td>
+</tr>
+<tr>
+<td>ESL image information response</td>
+<td><code>0x0C</code></td>
+<td><code>error_code</code> (1); <code>mtu_size</code> (1): current MTU size</td>
+</tr>
+<tr>
+<td>ESL image transfer complete</td>
+<td><code>0x0D</code></td>
+<td><code>complete_number</code> (1): count completed by the ESL Image Transfer command</td>
+</tr>
+</tbody>
+</table>
+<p><strong>OTA download response — <code>ota_notify_code</code> values:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Description</th>
+<th>Notify data</th>
+<th>Size (octets)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x00</code></td>
+<td>Periodic notification</td>
+<td>Expected address</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>0x01</code></td>
+<td>FOTA data not received within the expected interval</td>
+<td>—</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>0x02</code></td>
+<td>Received FOTA data's address was not continuous</td>
+<td>Expected address</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>0x03</code></td>
+<td>Received FOTA data length incorrect</td>
+<td>Length of current OTA data</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>0x04</code></td>
+<td>Total received FOTA data length exceeds bank size</td>
+<td>Length of total received OTA data</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>0x05</code></td>
+<td>Received FOTA data's address exceeds bank size</td>
+<td>—</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>0x06</code></td>
+<td>FOTA data received but FOTA procedure wasn't started</td>
+<td>—</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-error-codes">4. Error Codes<a class="headerlink" href="#4-error-codes" title="Permanent link">&para;</a></h2>
+<h3 id="41-error-code-of-ble-control-application-control">4.1 Error code of BLE control &amp; application control<a class="headerlink" href="#41-error-code-of-ble-control-application-control" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Success</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Unknown type</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Not initial</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Duplicate init</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Data malloc fail</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Queue malloc fail</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Thread malloc fail</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Semaphore malloc fail</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Wrong configuration</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Busy</td>
+</tr>
+<tr>
+<td>10</td>
+<td>SENDTO pointer NULL</td>
+</tr>
+<tr>
+<td>11</td>
+<td>SENDTO fail</td>
+</tr>
+<tr>
+<td>12</td>
+<td>RECVFROM pointer NULL</td>
+</tr>
+<tr>
+<td>13</td>
+<td>RECVFROM no data</td>
+</tr>
+<tr>
+<td>14</td>
+<td>RECVFROM fail</td>
+</tr>
+<tr>
+<td>15</td>
+<td>RECVFROM length error</td>
+</tr>
+<tr>
+<td>16</td>
+<td>RECVFROM memory fail</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Timer op</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Invalid state</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Invalid parameter</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Command not supported</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Invalid host ID</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Invalid BLE handle</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Host peripheral database parsing still in progress</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Sequential protocol violation (another GATT request already in progress — wait and retry)</td>
+</tr>
+<tr>
+<td>25</td>
+<td>BLE TX command queue full</td>
+</tr>
+<tr>
+<td>26</td>
+<td>BLE TX data queue full</td>
+</tr>
+<tr>
+<td>27</td>
+<td>BLE resource not enough</td>
+</tr>
+<tr>
+<td>28</td>
+<td>BLE L2CAP data channel does not exist</td>
+</tr>
+<tr>
+<td>29</td>
+<td>BLE L2CAP data destination ID mismatch</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-error-code-of-command-complete-event">4.2 Error code of command complete event<a class="headerlink" href="#42-error-code-of-command-complete-event" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x00</td>
+<td>Success</td>
+</tr>
+<tr>
+<td>0x01</td>
+<td>Unknown HCI command</td>
+</tr>
+<tr>
+<td>0x02</td>
+<td>Unknown connection identifier</td>
+</tr>
+<tr>
+<td>0x03</td>
+<td>Hardware failure</td>
+</tr>
+<tr>
+<td>0x04</td>
+<td>Page timeout</td>
+</tr>
+<tr>
+<td>0x05</td>
+<td>Authentication failure</td>
+</tr>
+<tr>
+<td>0x06</td>
+<td>PIN or key missing</td>
+</tr>
+<tr>
+<td>0x07</td>
+<td>Memory capacity exceeded</td>
+</tr>
+<tr>
+<td>0x08</td>
+<td>Connection timeout</td>
+</tr>
+<tr>
+<td>0x09</td>
+<td>Connection limit exceeded</td>
+</tr>
+<tr>
+<td>0x0A</td>
+<td>Synchronous connection limit to a device exceeded</td>
+</tr>
+<tr>
+<td>0x0B</td>
+<td>Connection already exists</td>
+</tr>
+<tr>
+<td>0x0C</td>
+<td>Command disallowed</td>
+</tr>
+<tr>
+<td>0x0D</td>
+<td>Connection rejected due to limited resources</td>
+</tr>
+<tr>
+<td>0x0E</td>
+<td>Connection rejected due to security reasons</td>
+</tr>
+<tr>
+<td>0x0F</td>
+<td>Connection rejected due to unacceptable BD_ADDR</td>
+</tr>
+<tr>
+<td>0x10</td>
+<td>Connection accept timeout exceeded</td>
+</tr>
+<tr>
+<td>0x11</td>
+<td>Unsupported feature or parameter value</td>
+</tr>
+<tr>
+<td>0x12</td>
+<td>Invalid HCI command parameters</td>
+</tr>
+<tr>
+<td>0x13</td>
+<td>Remote user terminated connection</td>
+</tr>
+<tr>
+<td>0x14</td>
+<td>Remote device terminated connection due to low resources</td>
+</tr>
+<tr>
+<td>0x15</td>
+<td>Remote device terminated connection due to power off</td>
+</tr>
+<tr>
+<td>0x16</td>
+<td>Connection terminated by local host</td>
+</tr>
+<tr>
+<td>0x17</td>
+<td>Repeated attempts</td>
+</tr>
+<tr>
+<td>0x18</td>
+<td>Pairing not allowed</td>
+</tr>
+<tr>
+<td>0x19</td>
+<td>Unknown LMP PDU</td>
+</tr>
+<tr>
+<td>0x1A</td>
+<td>Unsupported remote feature</td>
+</tr>
+<tr>
+<td>0x1B</td>
+<td>SCO offset rejected</td>
+</tr>
+<tr>
+<td>0x1C</td>
+<td>SCO interval rejected</td>
+</tr>
+<tr>
+<td>0x1D</td>
+<td>SCO air mode rejected</td>
+</tr>
+<tr>
+<td>0x1E</td>
+<td>Invalid LMP parameters / invalid LL parameters</td>
+</tr>
+<tr>
+<td>0x1F</td>
+<td>Unspecified error</td>
+</tr>
+<tr>
+<td>0x20</td>
+<td>Unsupported LMP parameter value / unsupported LL parameter value</td>
+</tr>
+<tr>
+<td>0x21</td>
+<td>Role change not allowed</td>
+</tr>
+<tr>
+<td>0x22</td>
+<td>LMP response timeout / LL response timeout</td>
+</tr>
+<tr>
+<td>0x23</td>
+<td>LMP error transaction collision / LL procedure collision</td>
+</tr>
+<tr>
+<td>0x24</td>
+<td>LMP PDU not allowed</td>
+</tr>
+<tr>
+<td>0x25</td>
+<td>Encryption mode not acceptable</td>
+</tr>
+<tr>
+<td>0x26</td>
+<td>Link key cannot be changed</td>
+</tr>
+<tr>
+<td>0x27</td>
+<td>Requested QoS not supported</td>
+</tr>
+<tr>
+<td>0x28</td>
+<td>Instant passed</td>
+</tr>
+<tr>
+<td>0x29</td>
+<td>Pairing with unit key not supported</td>
+</tr>
+<tr>
+<td>0x2A</td>
+<td>Different transaction collision</td>
+</tr>
+<tr>
+<td>0x2C</td>
+<td>QoS unacceptable parameter</td>
+</tr>
+<tr>
+<td>0x2D</td>
+<td>QoS rejected</td>
+</tr>
+<tr>
+<td>0x2E</td>
+<td>Channel classification not supported</td>
+</tr>
+<tr>
+<td>0x2F</td>
+<td>Insufficient security</td>
+</tr>
+<tr>
+<td>0x30</td>
+<td>Parameter out of mandatory range</td>
+</tr>
+<tr>
+<td>0x32</td>
+<td>Role switch pending</td>
+</tr>
+<tr>
+<td>0x34</td>
+<td>Reserved slot violation</td>
+</tr>
+<tr>
+<td>0x35</td>
+<td>Role switch failed</td>
+</tr>
+<tr>
+<td>0x36</td>
+<td>Extended inquiry response too large</td>
+</tr>
+<tr>
+<td>0x37</td>
+<td>Secure simple pairing not supported by host</td>
+</tr>
+<tr>
+<td>0x38</td>
+<td>Host busy - pairing</td>
+</tr>
+<tr>
+<td>0x39</td>
+<td>Connection rejected due to no suitable channel found</td>
+</tr>
+<tr>
+<td>0x3A</td>
+<td>Controller busy</td>
+</tr>
+<tr>
+<td>0x3B</td>
+<td>Unacceptable connection parameters</td>
+</tr>
+<tr>
+<td>0x3C</td>
+<td>Advertising timeout</td>
+</tr>
+<tr>
+<td>0x3D</td>
+<td>Connection terminated due to MIC failure</td>
+</tr>
+<tr>
+<td>0x3E</td>
+<td>Connection failed to be established / synchronization timeout</td>
+</tr>
+<tr>
+<td>0x3F</td>
+<td>MAC connection failed</td>
+</tr>
+<tr>
+<td>0x40</td>
+<td>Coarse clock adjustment rejected but will try to adjust using clock dragging</td>
+</tr>
+<tr>
+<td>0x41</td>
+<td>Type0 submap not defined</td>
+</tr>
+<tr>
+<td>0x42</td>
+<td>Unknown advertising identifier</td>
+</tr>
+<tr>
+<td>0x43</td>
+<td>Limit reached</td>
+</tr>
+<tr>
+<td>0x44</td>
+<td>Operation cancelled by host</td>
+</tr>
+<tr>
+<td>0x45</td>
+<td>Packet too long</td>
+</tr>
+<tr>
+<td>0xFE</td>
+<td>Connection parameter update rejected</td>
+</tr>
+<tr>
+<td>0xFF</td>
+<td>Command timeout</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43-error-code-of-error-response">4.3 Error code of error response<a class="headerlink" href="#43-error-code-of-error-response" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0x00</td>
+<td>RFU</td>
+</tr>
+<tr>
+<td>0x01</td>
+<td>Unspecified error</td>
+</tr>
+<tr>
+<td>0x02</td>
+<td>Invalid opcode</td>
+</tr>
+<tr>
+<td>0x03</td>
+<td>Invalid state</td>
+</tr>
+<tr>
+<td>0x04</td>
+<td>Invalid image index</td>
+</tr>
+<tr>
+<td>0x05</td>
+<td>Image not available</td>
+</tr>
+<tr>
+<td>0x06</td>
+<td>Invalid parameters</td>
+</tr>
+<tr>
+<td>0x07</td>
+<td>Capacity limit</td>
+</tr>
+<tr>
+<td>0x08</td>
+<td>Insufficient battery</td>
+</tr>
+<tr>
+<td>0x09</td>
+<td>Insufficient resources</td>
+</tr>
+<tr>
+<td>0x0A</td>
+<td>Retry</td>
+</tr>
+<tr>
+<td>0x0B</td>
+<td>Queue full</td>
+</tr>
+<tr>
+<td>0x0C</td>
+<td>Implausible absolute time</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-command-flow">5. Command Flow<a class="headerlink" href="#5-command-flow" title="Permanent link">&para;</a></h2>
+<h3 id="51-join-an-esl-device-into-the-esl-network">5.1 Join an ESL device into the ESL network<a class="headerlink" href="#51-join-an-esl-device-into-the-esl-network" title="Permanent link">&para;</a></h3>
+<p>Actors: <strong>UART tool</strong> (host), <strong>AP</strong>, <strong>ESL</strong> (tag, starts <em>Unassociated</em>).</p>
+<ol>
+<li><strong>Configure AP</strong> — UART tool → AP: ESL AP configuration (<code>0x20</code>); AP → UART tool: Command
+   Complete (<code>0x01</code>). Then UART tool → AP: Sync configuration (<code>0x07</code>); AP → UART tool: Command
+   Complete (<code>0x01</code>). Meanwhile the ESL tag is broadcasting plain (unencrypted) ADV.</li>
+<li><strong>Start AP</strong> — UART tool → AP: Sync control (<code>0x08</code>); AP → UART tool: Command Complete
+   (<code>0x01</code>). The AP now transmits Periodic ADV.</li>
+<li><strong>Scan for unassociated devices</strong> — UART tool → AP: Scan control (<code>0x01</code>, enable); AP → UART
+   tool: Command Complete (<code>0x01</code>). The AP continues Periodic ADV in parallel while scanning.</li>
+<li><strong>Found unassociated device</strong> — AP → UART tool: an Advertising Report event (<code>0x02</code>) arrives
+   for each discovered tag.</li>
+<li><strong>Configure the unassociated device:</strong></li>
+<li>UART tool → AP: Scan control (<code>0x01</code>, disable); AP → UART tool: Command Complete (<code>0x01</code>).</li>
+<li>UART tool → AP: Create connection (<code>0x02</code>); AP → UART tool: Command Complete (<code>0x01</code>), then
+     Connection Complete (<code>0x03</code>) once the AP↔ESL link is up.</li>
+<li>UART tool → AP: ESL tag configuration (<code>0x21</code>); AP → UART tool: Command Complete (<code>0x01</code>).
+     The tag moves to <em>Configuring</em>.</li>
+<li>UART tool → AP: Update complete (<code>0x28</code>); AP → UART tool: Command Complete (<code>0x01</code>).</li>
+<li>UART tool → AP: Set periodic ADV info transfer (<code>0x09</code>); AP → UART tool: Command Complete
+     (<code>0x01</code>). The AP forwards this as a periodic-adv sync transfer over the connection.</li>
+<li>On receiving the sync transfer, the tag sets its PAwR subevent
+     (<code>ble_cmd_periodic_sync_subevent_set()</code>), marks itself <code>synchronized = 1</code>, turns on its
+     status LED, and actively terminates the connection itself
+     (<code>ble_cmd_conn_terminate()</code>) — again, the tag disconnects, not the AP. AP → UART tool:
+     Disconnection Complete (<code>0x04</code>). The tag moves to <em>Synchronized</em> and stops normal
+     connectable advertising.</li>
+<li>UART tool → AP: Scan control (<code>0x01</code>, enable); AP → UART tool: Command Complete (<code>0x01</code>) to
+   continue looking for more unassociated devices.</li>
+</ol>
+<h3 id="52-control-a-synchronized-esl-device">5.2 Control a synchronized ESL device<a class="headerlink" href="#52-control-a-synchronized-esl-device" title="Permanent link">&para;</a></h3>
+<p>Actors: same three, ESL tag starts <em>Synchronized</em>.</p>
+<ol>
+<li><strong>Ping over PAwR</strong> — UART tool → AP: ESL ping (<code>0x24</code>); AP → UART tool: Command Complete
+   (<code>0x01</code>), then Basic State Response (<code>0x05</code>) once the tag replies in its response slot.</li>
+<li><strong>Enhanced create connection</strong> — UART tool → AP: Enhance create connection (<code>0x03</code>); AP →
+   UART tool: Command Complete (<code>0x01</code>), then Connection Complete (<code>0x03</code>) once connected via
+   the tag's PAwR subevent. The tag moves to <em>Updating</em>.</li>
+<li><strong>Image update over the enhanced connection:</strong></li>
+<li>UART tool → AP: ESL image info (<code>0x22</code>); AP → UART tool: Command Complete (<code>0x01</code>), then
+     ESL Image Information Response (<code>0x0C</code>).</li>
+<li>UART tool → AP: ESL image transfer (<code>0x23</code>); AP → UART tool: Command Complete (<code>0x01</code>), then
+     ESL Image Transfer Complete (<code>0x0D</code>) — repeated for each chunk/image.</li>
+<li>Once all transfers are done, UART tool → AP: Update complete (<code>0x28</code>); AP → UART tool:
+     Command Complete (<code>0x01</code>). The AP forwards this over the connection to the tag as the
+     <code>ESL_CMD_UPDATE_COMPLETE</code> opcode.</li>
+<li>The tag checks whether it is synchronized (<code>esl_ctrl_info.synchronized</code>); since it is (it
+     only reaches <em>Updating</em> via an enhanced connection to an already-synchronized tag), the tag
+     itself actively terminates the connection (<code>ble_cmd_conn_terminate()</code>) — the AP does not
+     initiate the disconnect here. AP → UART tool: Disconnection Complete (<code>0x04</code>). The tag
+     returns to <em>Synchronized</em>.</li>
+<li><strong>Display an image over PAwR</strong> — UART tool → AP: Display image (<code>0x2B</code>); AP → UART tool:
+   Command Complete (<code>0x01</code>), then Display State Response (<code>0x07</code>).</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="頁腳" >
+        
+          
+          <a href="../RT58x_BLE_Mesh_Gateway_Command_Manual/" class="md-footer__link md-footer__link--prev" aria-label="上一頁: BLE Mesh Gateway">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一頁
+              </span>
+              <div class="md-ellipsis">
+                BLE Mesh Gateway
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../Zigbee/RT58x_Zigbee_Gateway_Command_Manual/" class="md-footer__link md-footer__link--next" aria-label="下一頁: Zigbee Gateway">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一頁
+              </span>
+              <div class="md-ellipsis">
+                Zigbee Gateway
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Rafael Microelectronics
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2989 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Rafael Micro RT58x、RT584 與 RF1301 開發文件">
+      
+      
+      
+      
+        <link rel="prev" href="../RT58x_BLE_SDK_Service_Profile_Guide/">
+      
+      
+        <link rel="next" href="../RT58x_BLE_Mesh_SDK_Application_Guide/">
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>BLE OTA - Rafael IoT SDK</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rt58x-ble-sdk-ota-guide" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../../../" title="Rafael IoT SDK" class="md-header__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Rafael IoT SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              BLE OTA
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="選擇語言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../sdk/BLE/RT58x_BLE_SDK_OTA_Guide/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="zh-TW" class="md-select__link">
+              繁體中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="標籤" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  首頁
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../SDK_Setup/sdk_setup/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  快速開始
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../hardware/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  硬體
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../SDK_Overview/SDK_Application_Overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  開發指南
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  參考
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../" title="Rafael IoT SDK" class="md-nav__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Rafael IoT SDK
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    首頁
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    快速開始
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            快速開始
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    安裝 SDK
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_build_examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    編譯第一個範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_extension_user_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    VS Code 擴充套件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_extension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    擴充套件總覽
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    除錯
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-setup-jlink/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    J-Link 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-wsl-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-wsl-debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 除錯
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../hardware/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    硬體
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            硬體
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rt58x/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT58x (RT581 / RT582 / RT583)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rt584/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT584 (RT584H / RT584L / RT584HA4)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rf1301/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF1301
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/pin_out/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    GPIO 可用腳位
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/Flash_Layout_Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Flash 配置
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    開發指南
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            開發指南
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/SDK_Application_Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SDK 架構
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            BLE
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_BLE_SDK_User_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_BLE_SDK_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Application Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_BLE_SDK_Service_Profile_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Services & Profiles
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    BLE OTA
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE OTA
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introduction
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-running-fota-update-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Running FOTA Update Demo
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Running FOTA Update Demo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-build-the-ble-bin-file-with-ble-system-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 Build the BLE bin File with BLE System Information
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-using-the-iot-evaluation-tool-to-get-a-fota-bin-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Using the IOT Evaluation Tool to Get a FOTA bin File
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2 Using the IOT Evaluation Tool to Get a FOTA bin File">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-normal-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2.1 Normal Mode
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-security-boot-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2.2 Security Boot Mode
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-complete-steps-to-operate-security-boot-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2.3 Complete Steps to Operate Security Boot Mode
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-start-the-fota-update-using-the-mobile-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Start the FOTA Update Using the Mobile App
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-start-the-fota-update-for-multiple-devices-using-the-mobile-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 Start the FOTA Update for Multiple Devices Using the Mobile App
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-fota-communication-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. FOTA Communication Flow
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. FOTA Communication Flow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-fota-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 FOTA Command
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-fota-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 FOTA Data
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            BLE Mesh
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_BLE_Mesh_SDK_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Application Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Zigbee
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            Zigbee
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/zigbee_application_note/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Application Note
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/zigbee_ota_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Thread
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            Thread
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Thread/Thread_User_Guid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Thread User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../SubG/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Sub-GHz
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_6" id="__nav_4_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            Sub-GHz
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/RT58x_RF_SubG_User_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF Sub-G User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/Quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up Quick Start
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-ftd-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-ftd Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-mtd-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-mtd Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-sniffer-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-sniffer Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/topology-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Topology and Ping
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/OTA-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/frequency-band-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Frequency Bands
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Multi-Protocol
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            Multi-Protocol
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Multi_Protocol/RT58x_Multi_Protocol_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee/BLE Multi-Protocol
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Bootloader 與安全
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            Bootloader 與安全
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Fota/RT58x_Bootloader_FOTA_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bootloader & FOTA (RT58x)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    參考
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            參考
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kconfig 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Development/SDK_CompilerFlow%28RafaelCMAKE%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CMake 編譯流程
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    指令手冊
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            指令手冊
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_BLE_Mesh_Gateway_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT584_ESL_AP_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ESL AP (RT584)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/RT58x_Zigbee_Gateway_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RELEASE_NOTES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    版本說明
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introduction
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-running-fota-update-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Running FOTA Update Demo
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Running FOTA Update Demo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-build-the-ble-bin-file-with-ble-system-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 Build the BLE bin File with BLE System Information
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-using-the-iot-evaluation-tool-to-get-a-fota-bin-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Using the IOT Evaluation Tool to Get a FOTA bin File
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2 Using the IOT Evaluation Tool to Get a FOTA bin File">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-normal-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2.1 Normal Mode
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-security-boot-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2.2 Security Boot Mode
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-complete-steps-to-operate-security-boot-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2.3 Complete Steps to Operate Security Boot Mode
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-start-the-fota-update-using-the-mobile-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Start the FOTA Update Using the Mobile App
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-start-the-fota-update-for-multiple-devices-using-the-mobile-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 Start the FOTA Update for Multiple Devices Using the Mobile App
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-fota-communication-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. FOTA Communication Flow
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. FOTA Communication Flow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-fota-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 FOTA Command
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-fota-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 FOTA Data
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="rt58x-ble-sdk-ota-guide">RT58x BLE SDK OTA Guide<a class="headerlink" href="#rt58x-ble-sdk-ota-guide" title="Permanent link">&para;</a></h1>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<p>RT58x BLE SDK uses dual-bank flash to perform firmware over-the-air (FOTA) updates so a valid
+image is always active. Bank 0 is the active FW block; Bank 1 is the FW update buffer that new
+firmware is streamed into before it's applied.</p>
+<div class="highlight"><pre><span></span><code>+----------------------+
+| bootloader           |  32K
++----------------------+
+| Bank 0 — Active FW   |
+| ...                  |  928K (Bank 0 + Bank 1)
++----------------------+
+| Bank 1 — FW update   |
+| buffer               |
++----------------------+
+| MP Sector            |  64K
++----------------------+
+</code></pre></div>
+<p>These sizes are for a 1MB-flash chip variant. Exact bank addresses/sizes are chip-specific —
+see <code>FOTA_UPDATE_BANK_INFO_ADDRESS</code>, <code>FOTA_UPDATE_BUFFER_FW_ADDRESS</code>, <code>SIZE_OF_FOTA_BANK</code>, and
+<code>APP_START_ADDRESS</code> per <code>CONFIG_RT581</code>/<code>RT582</code>/<code>RT583</code>/<code>RT584H</code>/<code>RT584HA4</code>/<code>RT584L</code>/<code>RF1301</code> in
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/common/fota/Include/fota_define.h"><code>components/common/fota/Include/fota_define.h</code></a>.</p>
+<p>A complete FOTA update involves four tools/actors:</p>
+<ol>
+<li>The new FW is built as a plain <code>.bin</code> file.</li>
+<li><strong>PC tool</strong> combines the new FW binary with system-information/address metadata into a FOTA
+   bin file.</li>
+<li><strong>Smart phone</strong> app loads the FOTA bin file, parses out the system information and new FW,
+   and queries the BLE device's current system information.</li>
+<li><strong>BLE device</strong> reports its current FW information; the phone decides whether to proceed with
+   the update, then streams the new FW over the connection.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>Build tool        PC tool                    Smart phone                BLE device
+   |                |                            |                        |
+   |-- BLE bin ----&gt;|                            |                        |
+   |         combine FW + sysinfo                |                        |
+   |                |-- FOTA bin file ----------&gt;|                        |
+   |                |                     parse FW info &amp; new FW          |
+   |                |                            |-- Write req ----------&gt;|
+   |                |                            |&lt;- Write rsp -----------|
+   |                |                            |   (exchange current FW information)
+   |                |                            |&lt;- indication ----------|
+   |                |                            |-- confirmation -------&gt;|
+   |                |                            |-- Write cmd ----------&gt;|
+   |                |                            |   (transfer new FW over the air)
+</code></pre></div>
+<h2 id="1-running-fota-update-demo">1. Running FOTA Update Demo<a class="headerlink" href="#1-running-fota-update-demo" title="Permanent link">&para;</a></h2>
+<p>Prerequisites: the target BLE device must already have the bootloader and the FOTA update
+service programmed. A ready-made demo that exposes this service is
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/peripheral/periph-trsp-fota"><code>periph-trsp-fota</code></a> (advertised device
+name <code>TRSP_FOTA_DEMO</code>), which wires up the TRSP and FOTA GATT services and drives the FOTA state
+machine from <code>ble_fota_cmd()</code>/<code>ble_fota_data()</code>/<code>ble_fota_timerexpiry_handler()</code>.</p>
+<ol>
+<li>Build a new BLE <code>.bin</code> file with updated BLE system information (e.g. FW version string).</li>
+<li>Load the new BLE <code>.bin</code> file into the PC tool and key in the address information; the tool
+   combines these into a FOTA bin file.</li>
+<li>Use the mobile app to query the BLE device's current FW version and compare it against the
+   FOTA bin file's version to decide whether to perform the update.</li>
+</ol>
+<h3 id="11-build-the-ble-bin-file-with-ble-system-information">1.1 Build the BLE bin File with BLE System Information<a class="headerlink" href="#11-build-the-ble-bin-file-with-ble-system-information" title="Permanent link">&para;</a></h3>
+<p>BLE system information is the <code>systeminfo</code> array defined in
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/bluetooth/ble-host/fota/src/ble_fota.c"><code>components/network/bluetooth/ble-host/fota/src/ble_fota.c</code></a>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="n">sys_information_t</span><span class="w"> </span><span class="n">systeminfo</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">prefix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"VerGet"</span><span class="p">,</span><span class="w">          </span><span class="cm">/* Specific string for FOTA tool to search system information, in the code base should not appear second string like this */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">sysinfo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BLE_VERSION</span><span class="p">,</span><span class="w">      </span><span class="cm">/* An example of current system information, able to modify by user */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">feature_list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BLE_FOTA_IMAGE_COMPRESS_SUPPORT</span><span class="p">,</span>
+<span class="p">};</span>
+</code></pre></div>
+<p><code>sys_information_t</code> is <code>{ prefix[7]; sysinfo[16]; feature_list; }</code> — a 7-byte fixed prefix
+string, up to 16 bytes of free-form version/system info (<code>BLE_VERSION</code>, default <code>"sys ver 0001"</code>),
+and a 1-byte feature bitmask (currently just <code>BLE_FOTA_IMAGE_COMPRESS_SUPPORT = 0x01</code>). The
+string <code>"VerGet"</code> is what the PC tool searches for in the built <code>.bin</code> to locate this structure —
+it must not appear anywhere else in the firmware image.</p>
+<h3 id="12-using-the-iot-evaluation-tool-to-get-a-fota-bin-file">1.2 Using the IOT Evaluation Tool to Get a FOTA bin File<a class="headerlink" href="#12-using-the-iot-evaluation-tool-to-get-a-fota-bin-file" title="Permanent link">&para;</a></h3>
+<p>Open the IOT Evaluation Tool and click the "FOTA" icon to reach the "FOTA update tool" page.</p>
+<h4 id="121-normal-mode">1.2.1 Normal Mode<a class="headerlink" href="#121-normal-mode" title="Permanent link">&para;</a></h4>
+<ol>
+<li>Set the active FW start address (default <code>0x8000</code>) — usually left unchanged.</li>
+<li>Select the <code>.bin</code> file already built.</li>
+<li>Click "Output" to produce the FOTA bin file.</li>
+</ol>
+<p>Since SDK v1.3.0, it's recommended to check the "Compress(LZMA)" option.</p>
+<h4 id="122-security-boot-mode">1.2.2 Security Boot Mode<a class="headerlink" href="#122-security-boot-mode" title="Permanent link">&para;</a></h4>
+<p>Security Boot Mode wraps <a href="http://slproweb.com/products/Win32OpenSSL.html">OpenSSL</a> to generate an
+ECDSA (SHA-256) key pair and sign firmware images, so the bootloader can verify a signature before
+accepting an update. ECDSA is preferred over RSA here for its shorter keys at equivalent security,
+and faster sign/verify.</p>
+<p>Tool workflow (6 steps):</p>
+<ol>
+<li>Type a private-key filename (e.g. <code>private.pem</code>) and click "GENERATE".</li>
+<li>Type a public-key filename (e.g. <code>public.pem</code>) and click "GENERATE" — this also produces a
+   <code>public.der</code> certificate.</li>
+<li>Set the active FW start address (default <code>0x8000</code>; ignored when signing <code>bootloader.bin</code>).</li>
+<li>Select the file to sign (e.g. <code>bootloader.bin</code>).</li>
+<li>Check the "signature" option.</li>
+<li>Click "Output" — the tool appends the signature to the end of the file and reports the output
+   path/filename.</li>
+</ol>
+<p>The <code>bootloader.bin</code> file cannot have "Compress(LZMA)" checked.</p>
+<p>The PC tool generates 32 bytes of signing information, stored at the front of the FOTA bin file:</p>
+<div class="highlight"><pre><span></span><code>Octet: 0               4               8               12  13           16
+       +---------------+---------------+---------------+---+------------+
+       |                      BLE FW information                        |   &lt;- PC-tool generated
+       +---------------+---------------+---------------+---+------------+
+       |      CRC      |     Start     |      End      |OTA| Signature  |   &lt;- PC-tool generated
+       |               |               |               |inf| image len  |
+       +---------------+---------------+---------------+---+------------+
+       |     Padding data (= active FW start address, default 0x8000)   |   &lt;- PC-tool generated
+       +----------------------------------------------------------------+
+       |                      Updating FW (built)                       |
+       +----------------------------------------------------------------+
+</code></pre></div>
+<p>The last 4 bytes of the second row (offsets 28–31 of the FOTA bin file) were previously
+reserved and are now used as follows:</p>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Size</th>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>28</td>
+<td>1 byte</td>
+<td>OTA information</td>
+<td>bit0 = 1: the image is compressed (LZMA).<br>bit1 = 1: the image is signed.<br>Other bits are reserved.</td>
+</tr>
+<tr>
+<td>29–31</td>
+<td>3 bytes</td>
+<td>Signature image length</td>
+<td>Valid only when bit1 of OTA information is 1: the length of the signed image (the data covered by the signature), stored big-endian (offset 29 = most significant byte).</td>
+</tr>
+</tbody>
+</table>
+<h4 id="123-complete-steps-to-operate-security-boot-mode">1.2.3 Complete Steps to Operate Security Boot Mode<a class="headerlink" href="#123-complete-steps-to-operate-security-boot-mode" title="Permanent link">&para;</a></h4>
+<p>Worked example with three prebuilt binaries (<code>bootloader.bin</code>,
+<code>TRSP_FOTA_Periph_0001.bin</code>, <code>TRSP_FOTA_Periph_0002.bin</code>) and six tool-generated outputs:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td><code>private.pem</code></td>
+<td>FOTA private key</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>public.pem</code></td>
+<td>FOTA public key</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>bootloader_Signature.bin</code></td>
+<td>Signed bootloader, for the ISP tool</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>TRSP_FOTA_Periph_0001_Signature_ISP.bin</code></td>
+<td>Signed app image case 1, for the ISP tool</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>TRSP_FOTA_Periph_0001_Signature_FOTA.bin</code></td>
+<td>Signed app image case 1, for the mobile app</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>TRSP_FOTA_Periph_0002_Signature_FOTA.bin</code></td>
+<td>Signed app image case 2, for the mobile app</td>
+</tr>
+</tbody>
+</table>
+<p>Generate <code>private.pem</code> and <code>public.pem</code> first (both land next to <code>IoT_EVALUATION_TOOL.exe</code>) —
+everything else depends on them. Then:</p>
+<ul>
+<li><strong>#6</strong> — sign <code>bootloader.bin</code> with "signature" checked; this becomes the bootloader the ISP
+  tool flashes for security mode.</li>
+<li><strong>#7</strong> — sign <code>TRSP_FOTA_Periph_0001.bin</code> with both "Signature" and "Output bin For ISP Tool"
+  checked, for the initial ISP flash.</li>
+<li><strong>#8</strong> — sign the same <code>TRSP_FOTA_Periph_0001.bin</code> with only "Signature" checked, for
+  distribution through the FOTA app.</li>
+<li><strong>#9</strong> — same as #8, for <code>TRSP_FOTA_Periph_0002.bin</code> (the FW version used to test an
+  over-the-air update once the device is already in security mode).</li>
+</ul>
+<p><strong>Put the DUT into Security Mode:</strong></p>
+<ol>
+<li>Flash <code>bootloader_Signature.bin</code> and <code>TRSP_FOTA_Periph_0001_Signature_ISP.bin</code> to the DUT with
+   the ISP tool — same steps as any ISP download, just using the signed binaries.</li>
+<li>Write <code>public.pem</code> to the DUT's security page. This is the step that actually switches the
+   device into security mode: from then on, it checks the public key on every reset. When
+   pressing "Write", reset the DUT within 7 seconds to enter ISP-connect mode; success prints
+   "write MAC address and public key OK".</li>
+</ol>
+<p>Once in security mode, use the mobile app's FOTA function to transfer
+<code>TRSP_FOTA_Periph_0002_Signature_FOTA.bin</code> to the DUT — it should update successfully. Sending an
+unsigned bin file will fail the update.</p>
+<h3 id="13-start-the-fota-update-using-the-mobile-app">1.3 Start the FOTA Update Using the Mobile App<a class="headerlink" href="#13-start-the-fota-update-using-the-mobile-app" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Put the generated FOTA bin file into the phone's <code>download/fota_bin</code> folder.</li>
+<li>Open the "Rafael BLE" app, scan for and connect to the BLE device.</li>
+<li>Open the FOTA update page for the connected device. No BLE pairing/bonding is required — the
+   FOTA service's GATT attributes all have bonding/encryption/authentication permissions
+   disabled (<code>ble_service_fotas.c</code>), so a plain GATT connection is sufficient.</li>
+<li>On the FOTA update page:</li>
+<li><strong>Step 1</strong> — select the FOTA bin file.</li>
+<li><strong>Step 2</strong> — the app parses the FOTA bin file's system information and queries the device's
+     current system information.</li>
+<li><strong>Step 3</strong> — the app checks the device's FW update buffer and determines whether this is a
+     resumed or a new transmission. If an incomplete previous update is found in the buffer and
+     it doesn't match the new FW, the app sends an Erase command (see §3.1) — after that,
+     reconnect from the scan page and restart from Step 1. Otherwise, the app resumes from the
+     last aborted address.</li>
+<li><strong>Step 4</strong> — start transferring the FW over the air; the app shows progress and log
+     information.</li>
+<li><strong>Step 5</strong> — once the device confirms it received the FW completely, it reboots to apply
+     the new FW.</li>
+</ol>
+<h3 id="14-start-the-fota-update-for-multiple-devices-using-the-mobile-app">1.4 Start the FOTA Update for Multiple Devices Using the Mobile App<a class="headerlink" href="#14-start-the-fota-update-for-multiple-devices-using-the-mobile-app" title="Permanent link">&para;</a></h3>
+<p>For updating several devices in one pass:</p>
+<ol>
+<li>Put the FOTA bin file into <code>download/fota_bin</code> as above.</li>
+<li>Open the app and scan; since no connection is made yet, select devices using their checkbox
+   rather than tapping to connect.</li>
+<li>Once more than one device is selected, a "TO DO OTA" button appears — press it to enter the
+   multi-device OTA screen, which re-displays each selected device's name/MAC for confirmation
+   (return to the scan screen to reselect if anything looks wrong).</li>
+<li>On the multi-device page:</li>
+<li><strong>Step 1</strong> — select the FOTA bin file.</li>
+<li><strong>Step 2</strong> — start the loop below over every selected device.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>loop over each selected device:
+    connect device
+    check version              [§1.3 step 2]
+    check Bank 1 state         [§1.3 step 3]
+    download FW                [§1.3 step 4]
+    CRC check and reboot       [§1.3 step 5]
+    disconnect
+more devices? -&gt; yes: repeat / no: continue
+
+save log [download/fota_log]
+finish
+</code></pre></div>
+<h2 id="2-fota-communication-flow">2. FOTA Communication Flow<a class="headerlink" href="#2-fota-communication-flow" title="Permanent link">&para;</a></h2>
+<p>Once the BLE device is paired with the phone, the full handshake proceeds as:</p>
+<div class="highlight"><pre><span></span><code>Smart phone                                              BLE device
+    |&lt;----------------------- Adv_ind ------------------------------|   (x3)
+    |======================= connection established ================|
+    |------ FOTA command: Query -----------------------------------&gt;|
+    |&lt;----- Indication: BLE system information ---------------------|   (Query BLE FW information)
+    |------ FOTA command: Start -----------------------------------&gt;|
+    |&lt;----- Indication: Start result -------------------------------|   (Return start result by bank status)
+    |------ FOTA command: Erase (optional) ------------------------&gt;|
+    |&lt;----- Indication: Success ------------------------------------|
+    |====== disconnect &amp; back to standby, erase legacy FW ==========|   (if Bank 1 has useless legacy FW)
+    |------ FOTA data (Write cmd, repeated) -----------------------&gt;|
+    |&lt;----- Notification (optional) --------------------------------|   (programming FOTA data into bank if valid)
+    |====== disconnect &amp; system reboot if updating FW is valid =====|
+</code></pre></div>
+<p>Two functions in
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/bluetooth/ble-host/fota/src/ble_fota.c"><code>ble_fota.c</code></a> drive this:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">ble_fota_cmd</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_data</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">ble_fota_data</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_data</span><span class="p">);</span>
+</code></pre></div>
+<h3 id="21-fota-command">2.1 FOTA Command<a class="headerlink" href="#21-fota-command" title="Permanent link">&para;</a></h3>
+<p><code>ble_fota_cmd()</code> parses one command per call. The first payload byte is the command ID
+(<code>fota_cmd_t</code>, <code>ble_fota.h</code>); each ID carries different trailing data.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>ID</th>
+<th>Parameters</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Query</td>
+<td><code>0x00</code></td>
+<td>—</td>
+<td>Query current system information</td>
+</tr>
+<tr>
+<td>Start</td>
+<td><code>0x01</code></td>
+<td>FW length:4, FW CRC:4, Notify interval:4, FW info:1, Signature length:3</td>
+<td>See below</td>
+</tr>
+<tr>
+<td>Erase</td>
+<td><code>0x02</code></td>
+<td>—</td>
+<td>Terminate the connection and erase legacy FW + FW info; only sent if the device reports a leftover FW in Bank 1 that doesn't match the incoming update</td>
+</tr>
+<tr>
+<td>Apply</td>
+<td><code>0x03</code></td>
+<td>Bank0 address:4</td>
+<td>Apply the new FW once its length/CRC matched the Start command</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Start command detail</strong> — <code>fota_cmd_start_t</code> packs <code>fw_info</code> (1 byte) and <code>signature_len</code> (3
+bytes) into one 4-byte field, so the full Start payload (after the 1-byte command ID) is 16
+bytes:</p>
+<div class="highlight"><pre><span></span><code>octets    |1          |4       |4    |4         |1     |3          |
+parameter | CommandID | FW     | FW  | Notify   | FW   | Signature |
+          | (0x01)    | length | CRC | interval | info | length    |
+</code></pre></div>
+<p>(matches the format comment above <code>OTA_CMD_START</code> in <code>ble_fota.c</code>). <code>fw_info</code> is a bitmask
+(<code>fota_define.h</code>): bit 0 = image is LZMA-compressed, bit 1 = image carries an ECDSA signature
+(<code>signature_len</code> is only meaningful when this bit is set). For backward compatibility,
+<code>ble_fota_cmd()</code> also still accepts a legacy 12-byte payload (length+CRC+interval only, no
+<code>fw_info</code>/<code>signature_len</code> at all) — a 13-byte payload (matching only <code>fw_info</code> with no signature
+field) is not one of the two currently accepted sizes.</p>
+<p>If a Start command arrives while a FOTA update is already in progress, the device does not start
+over — it responds with the "Already start" indication (below) instead, and the phone resumes
+from the reported address.</p>
+<p><strong>Indications</strong> — every command gets an indication in response, with a 1-byte error code
+(<code>fota_errcode_t</code>, <code>ble_fota.h</code>) plus, for some codes, extra parameters:</p>
+<table>
+<thead>
+<tr>
+<th>Error code</th>
+<th>Value</th>
+<th>Extra parameters</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No error</td>
+<td><code>0x00</code></td>
+<td>none, <strong>except</strong> for a successful Query response, which appends the full system info: Info:16, Feature list:1</td>
+<td></td>
+</tr>
+<tr>
+<td>Command error</td>
+<td><code>0x01</code></td>
+<td>—</td>
+<td>Unsupported command ID</td>
+</tr>
+<tr>
+<td>Already start</td>
+<td><code>0x02</code></td>
+<td>Updating FW length:4, Updating FW CRC:4, Updating FW next-expect address:3</td>
+<td>FOTA procedure already started; the third field is the already-buffered length, which doubles as the resume address (source names it <code>stored_fw_len</code>)</td>
+</tr>
+<tr>
+<td>Update not started</td>
+<td><code>0x03</code></td>
+<td>—</td>
+<td>Apply received before Start</td>
+</tr>
+<tr>
+<td>Flash erase error</td>
+<td><code>0x04</code></td>
+<td>—</td>
+<td>Bank flash erase failed</td>
+</tr>
+<tr>
+<td>FW CRC error</td>
+<td><code>0x05</code></td>
+<td>—</td>
+<td>Received FW's CRC didn't match</td>
+</tr>
+<tr>
+<td>FW length error</td>
+<td><code>0x06</code></td>
+<td>—</td>
+<td>Received FW's length didn't match</td>
+</tr>
+<tr>
+<td>Out of bank size</td>
+<td><code>0x07</code></td>
+<td>Current FW bank size:4</td>
+<td>Updating FW's length is larger than the bank</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-fota-data">2.2 FOTA Data<a class="headerlink" href="#22-fota-data" title="Permanent link">&para;</a></h3>
+<p><code>ble_fota_data()</code> handles the actual FW transfer. Every data packet starts with a 4-byte header:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size (octets)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data programming address</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>Data programming length</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Data</td>
+<td>variable</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>If the header is invalid, the device replies with a notification (below); otherwise there is no
+reply unless the phone configured periodic notifications via the Start command's notify
+interval.</p>
+<table>
+<thead>
+<tr>
+<th>Notify reason</th>
+<th>Value</th>
+<th>Extra parameters</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Periodic</td>
+<td><code>0x00</code></td>
+<td>Updating FW next-expect address:3</td>
+<td>Sent every <code>notify_interval</code> bytes, per the Start command</td>
+</tr>
+<tr>
+<td>Timeout</td>
+<td><code>0x01</code></td>
+<td>—</td>
+<td>Defined in <code>ble_fota.h</code> but not currently triggered anywhere in <code>ble_fota.c</code> — no code path sets this notify reason</td>
+</tr>
+<tr>
+<td>Address unexpected</td>
+<td><code>0x02</code></td>
+<td>Updating FW next-expect address:3</td>
+<td>Received data's address wasn't the expected next address</td>
+</tr>
+<tr>
+<td>Length error</td>
+<td><code>0x03</code></td>
+<td>Received FOTA data length:1</td>
+<td></td>
+</tr>
+<tr>
+<td>Total length error</td>
+<td><code>0x04</code></td>
+<td>Total received FOTA data length:4</td>
+<td>Total received length would exceed the bank size</td>
+</tr>
+<tr>
+<td>Address error</td>
+<td><code>0x05</code></td>
+<td>—</td>
+<td>Received data's address is larger than the bank size</td>
+</tr>
+<tr>
+<td>Not started</td>
+<td><code>0x06</code></td>
+<td>—</td>
+<td>Data received but no FOTA procedure has started</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="頁腳" >
+        
+          
+          <a href="../RT58x_BLE_SDK_Service_Profile_Guide/" class="md-footer__link md-footer__link--prev" aria-label="上一頁: Services &amp; Profiles">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一頁
+              </span>
+              <div class="md-ellipsis">
+                Services & Profiles
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../RT58x_BLE_Mesh_SDK_Application_Guide/" class="md-footer__link md-footer__link--next" aria-label="下一頁: BLE Mesh Application Guide">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一頁
+              </span>
+              <div class="md-ellipsis">
+                BLE Mesh Application Guide
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Rafael Microelectronics
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>

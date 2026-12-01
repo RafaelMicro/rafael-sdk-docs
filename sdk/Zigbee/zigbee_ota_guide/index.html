@@ -1,0 +1,2914 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Developer documentation for Rafael Micro RT58x, RT584 and RF1301 SoCs">
+      
+      
+      
+      
+        <link rel="prev" href="../zigbee_application_note/">
+      
+      
+        <link rel="next" href="../../Thread/Thread_User_Guid/">
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Zigbee OTA - Rafael IoT SDK</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#zigbee-ota-upgrade-guide" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Rafael IoT SDK" class="md-header__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Rafael IoT SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Zigbee OTA
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../zh-TW/sdk/Zigbee/zigbee_ota_guide/" hreflang="zh-TW" class="md-select__link">
+              繁體中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../SDK_Setup/sdk_setup/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Get Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../hardware/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Hardware
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../SDK_Overview/SDK_Application_Overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Rafael IoT SDK" class="md-nav__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Rafael IoT SDK
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Get Started
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Get Started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Set Up the SDK
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_build_examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Build Your First Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_extension_user_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    VS Code Extension
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_extension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Extension Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Debugging
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-setup-jlink/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    J-Link Setup
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-wsl-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL Setup
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-wsl-debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL Debugging
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../hardware/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Hardware
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Hardware
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rt58x/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT58x (RT581 / RT582 / RT583)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rt584/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT584 (RT584H / RT584L / RT584HA4)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rf1301/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF1301
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/pin_out/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    GPIO Availability
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/Flash_Layout_Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Flash Layout
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Guides
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Guides
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/SDK_Application_Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SDK Architecture
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            BLE
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_User_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Application Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_Service_Profile_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Services & Profiles
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_OTA_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            BLE Mesh
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_Mesh_SDK_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Application Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Zigbee
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            Zigbee
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zigbee_application_note/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Application Note
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Zigbee OTA
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee OTA
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introduction
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ota-file-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      OTA File Format
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OTA File Format">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zigbee-ota-header-56-bytes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Zigbee OTA header (56 bytes)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#upgrade-image-sub-element" class="md-nav__link">
+    <span class="md-ellipsis">
+      Upgrade image sub-element
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rafael-image-header-16-bytes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rafael image header (16 bytes)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      Payload
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hash-sub-element" class="md-nav__link">
+    <span class="md-ellipsis">
+      Hash sub-element
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creating-the-ota-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      Creating the OTA File
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Creating the OTA File">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#getting-the-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      Getting the tool
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#building-an-ota-file-in-the-gui" class="md-nav__link">
+    <span class="md-ellipsis">
+      Building an OTA file in the GUI
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uploading-the-ota-file-to-the-gateway-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      Uploading the OTA File to the Gateway Module
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#device-side-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      Device-Side Behavior
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Device-Side Behavior">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requirements-on-the-device-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      Requirements on the device application
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#download-and-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      Download and upgrade
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      Troubleshooting
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Thread
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            Thread
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Thread/Thread_User_Guid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Thread User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../SubG/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Sub-GHz
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_6" id="__nav_4_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            Sub-GHz
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/RT58x_RF_SubG_User_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF Sub-G User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/Quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up Quick Start
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-ftd-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-ftd Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-mtd-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-mtd Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-sniffer-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-sniffer Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/topology-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Topology and Ping
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/OTA-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/frequency-band-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Frequency Bands
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Multi-Protocol
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            Multi-Protocol
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Multi_Protocol/RT58x_Multi_Protocol_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee/BLE Multi-Protocol
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Bootloader & Security
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            Bootloader & Security
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Fota/RT58x_Bootloader_FOTA_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bootloader & FOTA (RT58x)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Reference
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kconfig Configuration
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Development/SDK_CompilerFlow%28RafaelCMAKE%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CMake Build Flow
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Command Manuals
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            Command Manuals
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_Mesh_Gateway_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT584_ESL_AP_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ESL AP (RT584)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_Zigbee_Gateway_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RELEASE_NOTES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Release Notes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introduction
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ota-file-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      OTA File Format
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="OTA File Format">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zigbee-ota-header-56-bytes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Zigbee OTA header (56 bytes)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#upgrade-image-sub-element" class="md-nav__link">
+    <span class="md-ellipsis">
+      Upgrade image sub-element
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rafael-image-header-16-bytes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rafael image header (16 bytes)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      Payload
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hash-sub-element" class="md-nav__link">
+    <span class="md-ellipsis">
+      Hash sub-element
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creating-the-ota-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      Creating the OTA File
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Creating the OTA File">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#getting-the-tool" class="md-nav__link">
+    <span class="md-ellipsis">
+      Getting the tool
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#building-an-ota-file-in-the-gui" class="md-nav__link">
+    <span class="md-ellipsis">
+      Building an OTA file in the GUI
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uploading-the-ota-file-to-the-gateway-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      Uploading the OTA File to the Gateway Module
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#device-side-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      Device-Side Behavior
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Device-Side Behavior">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requirements-on-the-device-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      Requirements on the device application
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#download-and-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      Download and upgrade
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      Troubleshooting
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="zigbee-ota-upgrade-guide">Zigbee OTA Upgrade Guide<a class="headerlink" href="#zigbee-ota-upgrade-guide" title="Permanent link">&para;</a></h1>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<p>This document describes how to upgrade the firmware of an RT58x Zigbee device over the air (OTA)
+through the Rafael Zigbee gateway module. It covers:</p>
+<ul>
+<li>The OTA file format used by RT58x Zigbee devices</li>
+<li>How to create an OTA file (LZMA compression and optional ECDSA signing) with the OTA Upload Tool</li>
+<li>How to upload the OTA file to the gateway module</li>
+<li>What happens on the device during and after the download</li>
+</ul>
+<p>The overall flow is:</p>
+<div class="highlight"><pre><span></span><code> firmware .bin
+      |
+      |  OTA Upload Tool (tools/Zigbee_Tool/ota_upload_tool.7z)
+      |  - LZMA compression (always)
+      |  - ECDSA P-256 signing (optional)
+      |  - Rafael image header + Zigbee OTA header + AES-MMO hash
+      v
+   .ota file  --- UART (Gateway OTA commands 0xF000-xxxx) ---&gt;  Gateway module (OTA server)
+                                                                     |
+                                                                     | Zigbee OTA Upgrade cluster
+                                                                     v
+                                                               Zigbee device (OTA client)
+                                                               - stores the image in the FOTA bank
+                                                               - reboots, bootloader verifies,
+                                                                 decompresses and installs it
+</code></pre></div>
+<h2 id="ota-file-format">OTA File Format<a class="headerlink" href="#ota-file-format" title="Permanent link">&para;</a></h2>
+<p>The OTA file follows the Zigbee OTA File Format (Zigbee document 095264, section 6.3). All
+multi-byte fields are little endian.</p>
+<div class="highlight"><pre><span></span><code> offset 0    +-------------------------------------------+
+             | Zigbee OTA header                (56 B)   |
+ offset 56   +-------------------------------------------+
+             | Upgrade image sub-element                 |
+             |   tag 0x0000 (2 B) | length (4 B)         |
+ offset 62   |   +---------------------------------------+
+             |   | Rafael image header         (16 B)    |
+ offset 78   |   +---------------------------------------+
+             |   | Payload (compressed / signed image)   |
+             +---+---------------------------------------+
+             | Hash sub-element                          |
+             |   tag 0x0003 (2 B) | length 16 (4 B)      |
+             |   AES-MMO hash (16 B)                     |
+             +-------------------------------------------+
+</code></pre></div>
+<h3 id="zigbee-ota-header-56-bytes">Zigbee OTA header (56 bytes)<a class="headerlink" href="#zigbee-ota-header-56-bytes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OTA upgrade file identifier</td>
+<td>4</td>
+<td><code>0x0BEEF11E</code></td>
+</tr>
+<tr>
+<td>OTA header version</td>
+<td>2</td>
+<td><code>0x0100</code></td>
+</tr>
+<tr>
+<td>OTA header length</td>
+<td>2</td>
+<td><code>0x0038</code> (56)</td>
+</tr>
+<tr>
+<td>OTA header field control</td>
+<td>2</td>
+<td><code>0x0010</code></td>
+</tr>
+<tr>
+<td>Manufacturer code</td>
+<td>2</td>
+<td>Must match the device's Manufacturer ID attribute (SDK examples: <code>0x007B</code>)</td>
+</tr>
+<tr>
+<td>Image type</td>
+<td>2</td>
+<td>Must match the device's image type (SDK default: <code>0x0141</code>)</td>
+</tr>
+<tr>
+<td>File version</td>
+<td>4</td>
+<td>Version of the new firmware, entered as <code>vAA.BB.CC.DD</code></td>
+</tr>
+<tr>
+<td>Zigbee stack version</td>
+<td>2</td>
+<td><code>0x0002</code> (Zigbee PRO)</td>
+</tr>
+<tr>
+<td>OTA header string</td>
+<td>32</td>
+<td><code>"The latest and greatest upgrade."</code></td>
+</tr>
+<tr>
+<td>Total image size</td>
+<td>4</td>
+<td>Size of the whole OTA file in bytes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="upgrade-image-sub-element">Upgrade image sub-element<a class="headerlink" href="#upgrade-image-sub-element" title="Permanent link">&para;</a></h3>
+<p>Tag <code>0x0000</code>, followed by a 4-byte length, then the Rafael image header and the payload. The
+device stores everything from file offset 62 (the Rafael image header) onwards.</p>
+<h3 id="rafael-image-header-16-bytes">Rafael image header (16 bytes)<a class="headerlink" href="#rafael-image-header-16-bytes" title="Permanent link">&para;</a></h3>
+<p>The Rafael image header tells the device how the payload was built, so the bootloader knows
+whether it must verify a signature and decompress the image.</p>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Field</th>
+<th>Size</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Magic</td>
+<td>4</td>
+<td><code>0x544F4652</code> (<code>"RFOT"</code>)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Version</td>
+<td>1</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Header size</td>
+<td>1</td>
+<td><code>16</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Image info</td>
+<td>1</td>
+<td>Bit 0 (<code>0x01</code>): compressed. Bit 1 (<code>0x02</code>): signed</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Reserved</td>
+<td>1</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Signature length</td>
+<td>4</td>
+<td>Signed images: length of the compressed data covered by the outer signature. Unsigned: <code>0</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Image length</td>
+<td>4</td>
+<td>Length of the payload that follows the header</td>
+</tr>
+</tbody>
+</table>
+<h3 id="payload">Payload<a class="headerlink" href="#payload" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Image info</th>
+<th>Payload</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x01</code> (compressed)</td>
+<td><code>LZMA(firmware)</code></td>
+</tr>
+<tr>
+<td><code>0x03</code> (compressed + signed)</td>
+<td><code>sign(LZMA(sign(firmware)))</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Compression</strong> is always applied. The format is LZMA "alone" (<code>.lzma</code>): 5-byte properties,
+  8-byte uncompressed size, then the LZMA1 stream (dictionary 64 KB, lc=3, lp=0, pb=2).</li>
+<li><strong>Signing</strong> uses ECDSA P-256 with SHA-256. The firmware is signed, then compressed, then the
+  compressed data is signed again, so the device can check the image before and after
+  decompression. Each signature is appended as a 256-byte trailer, aligned to 256 bytes (magic
+  <code>0x58BF4E53</code>, data length, then the signature r and s values). Before the first signature, the
+  firmware length is written at offset <code>0x28</code> of the firmware image.</li>
+<li>The firmware (after signing, if enabled) must not exceed 1984 KB, and the payload must fit in the
+  device's FOTA bank.</li>
+</ul>
+<h3 id="hash-sub-element">Hash sub-element<a class="headerlink" href="#hash-sub-element" title="Permanent link">&para;</a></h3>
+<p>Tag <code>0x0003</code>, length 16, followed by the AES-MMO hash (Zigbee spec B.6) of everything from the
+first byte of the OTA header to the end of the upgrade image sub-element.</p>
+<h2 id="creating-the-ota-file">Creating the OTA File<a class="headerlink" href="#creating-the-ota-file" title="Permanent link">&para;</a></h2>
+<p>Use the OTA Upload Tool to create the OTA file. It compresses the firmware, optionally signs it,
+and builds all the headers above.</p>
+<h3 id="getting-the-tool">Getting the tool<a class="headerlink" href="#getting-the-tool" title="Permanent link">&para;</a></h3>
+<p>Extract <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/tools/Zigbee_Tool/ota_upload_tool.7z"><code>tools/Zigbee_Tool/ota_upload_tool.7z</code></a> and
+launch the tool. It opens the <strong>Zigbee OTA Upload Tool</strong> window, which has two tabs:</p>
+<ul>
+<li><strong>OTA build / upload</strong>: creates an OTA file from a firmware <code>.bin</code> and/or uploads an OTA file to
+  the gateway module.</li>
+<li><strong>Sign image</strong>: signs a firmware <code>.bin</code> only, without compression or OTA headers.</li>
+</ul>
+<p>The tool's source code is in
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee/gateway-module/ota_upload_tool_src"><code>examples/zigbee/gateway-module/ota_upload_tool_src/</code></a>.
+To run it from source, install Python 3 with <code>pyserial</code> (and <code>cryptography</code> if you need signing),
+then run <code>start_gui.bat</code> or <code>python ota_gui.py</code>.</p>
+<h3 id="building-an-ota-file-in-the-gui">Building an OTA file in the GUI<a class="headerlink" href="#building-an-ota-file-in-the-gui" title="Permanent link">&para;</a></h3>
+<p>The numbers in the screenshot match the steps below.</p>
+<p><img alt="Zigbee OTA Upload Tool" src="../images/ota_gui_tool.png" /></p>
+<ol>
+<li>On the <strong>OTA build / upload</strong> tab, select <strong>Build from firmware .bin</strong>.</li>
+<li><strong>Firmware</strong>: select the device firmware <code>.bin</code> produced by the SDK build
+   (<code>&lt;project&gt;_&lt;CHIP&gt;.bin</code> in the build directory).</li>
+<li><strong>Save OTA as</strong>: the output <code>.ota</code> file (filled in automatically).</li>
+<li>Set the OTA header fields:</li>
+<li><strong>File version</strong>: <code>vAA.BB.CC.DD</code> (hexadecimal, for example <code>v01.02.01.01</code>). Use a version
+     different from (normally higher than) the device's current firmware version.</li>
+<li><strong>Manufacturer code</strong>: four hex digits, for example <code>0x007B</code>. Must match the device.</li>
+<li><strong>Image type</strong>: four hex digits, for example <code>0x0141</code>. Must match the device.</li>
+<li>Compression (LZMA) is always on. To sign the image, check <strong>Sign image (ECDSA P-256)</strong> and select:</li>
+<li><strong>Private key</strong>: ECDSA P-256 (prime256v1) private key, unencrypted PEM.</li>
+<li><strong>Public key</strong> (optional): the matching public key, PEM. When given, the tool verifies each
+     signature right after signing.</li>
+<li>Click <strong>Create OTA only</strong> to write the <code>.ota</code> file. To write it and upload it to the gateway
+   module in one step, first select the <strong>Gateway serial port</strong> and <strong>Baudrate</strong>, then click
+   <strong>Create &amp;&amp; Upload</strong> (see the next section).</li>
+</ol>
+<p>The log shows the size before and after compression, the signature length and the AES-MMO hash
+of the generated file.</p>
+<p>A key pair can be generated with OpenSSL, for example:</p>
+<div class="highlight"><pre><span></span><code>openssl<span class="w"> </span>ecparam<span class="w"> </span>-name<span class="w"> </span>prime256v1<span class="w"> </span>-genkey<span class="w"> </span>-noout<span class="w"> </span>-out<span class="w"> </span>private.pem
+openssl<span class="w"> </span>ec<span class="w"> </span>-in<span class="w"> </span>private.pem<span class="w"> </span>-pubout<span class="w"> </span>-out<span class="w"> </span>public.pem
+</code></pre></div>
+<p>Keep the private key secret. The device's bootloader must hold the matching public key to accept
+signed images.</p>
+<h2 id="uploading-the-ota-file-to-the-gateway-module">Uploading the OTA File to the Gateway Module<a class="headerlink" href="#uploading-the-ota-file-to-the-gateway-module" title="Permanent link">&para;</a></h2>
+<p>The gateway module acts as the Zigbee OTA server. The OTA file is first uploaded to it over UART
+with the gateway OTA commands (<code>0xF000-xxxx</code>), then the gateway serves it to the Zigbee devices.</p>
+<p>For the command protocol, the upload flow and the rules the host must follow (block order,
+retransmission, CRC32 check, busy status while a device is downloading), refer to
+<a href="../RT58x_Zigbee_Gateway_Command_Manual/#5-over-the-airota-upgrade-management">RT58x Zigbee Gateway Command Manual, section 5 "Over the Air(OTA) Upgrade Management"</a>.
+In short, the upload sequence is:</p>
+<ol>
+<li>OTA Upload Start Request (<code>0xF000-0000</code>), with the CRC32 of the whole OTA file</li>
+<li>OTA Image Block Request (<code>0xF000-0001</code>) for every block, until OTA Upload End Response (<code>0xF000-8002</code>)</li>
+<li>Insert OTA Candidate Request (<code>0xF000-0005</code>)</li>
+<li>OTA File Insert Request (<code>0xF000-0003</code>)</li>
+</ol>
+<p>You can implement this sequence in your own host software, or use the OTA Upload Tool:</p>
+<ol>
+<li>Connect the gateway module's command UART to the PC.</li>
+<li>On the <strong>OTA build / upload</strong> tab, either build from a firmware <code>.bin</code> as described above, or
+   select <strong>Use existing .ota file</strong> and pick an <code>.ota</code> file. For an existing file, the file
+   version, manufacturer code and image type are read from its header.</li>
+<li>Under <strong>Gateway serial port</strong>, select the port and baudrate (default 115200).</li>
+<li>Click <strong>Create &amp;&amp; Upload</strong> (or <strong>Upload</strong> for an existing <code>.ota</code> file).</li>
+<li>Wait for "OTA image uploaded and set as candidate." Erasing the FOTA bank at the start and
+   verifying the image at the end can each take several seconds.</li>
+</ol>
+<p>The tool only accepts <code>.ota</code> files that contain the Rafael image header and are compressed. OTA
+files made by older tools must be rebuilt from the firmware <code>.bin</code>.</p>
+<p>After the image is inserted, the gateway notifies the devices (Image Notify), and every device
+whose manufacturer code and image type match downloads it.</p>
+<h2 id="device-side-behavior">Device-Side Behavior<a class="headerlink" href="#device-side-behavior" title="Permanent link">&para;</a></h2>
+<p>The OTA client handling is implemented in <code>raf_device_cb()</code> in
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/zigbee/zboss_port/src/zb_freertos.c"><code>components/network/zigbee/zboss_port/src/zb_freertos.c</code></a>.</p>
+<h3 id="requirements-on-the-device-application">Requirements on the device application<a class="headerlink" href="#requirements-on-the-device-application" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The device must declare the OTA Upgrade cluster in the client role (see
+  <code>ota_upgrade_cli_attr_list</code> in the example <code>zcl_construction.c</code> files).</li>
+<li>The image's <strong>manufacturer code</strong> must equal the device's Manufacturer ID attribute
+  (<code>manufacturer</code> in the examples, default <code>123</code> = <code>0x007B</code>).</li>
+<li>The image's <strong>image type</strong> must equal <code>raf_image_type</code> (default <code>321</code> = <code>0x0141</code>). It is a weak
+  symbol: define <code>uint16_t raf_image_type</code> in your application to use another value, and build the
+  OTA file with the same image type.</li>
+<li>The current firmware version is the CurrentFileVersion attribute (<code>file_version</code> in the
+  examples). Update it in each new firmware release.</li>
+</ul>
+<p>If the manufacturer code or the image type does not match, the device rejects the image at the
+start of the download.</p>
+<h3 id="download-and-upgrade">Download and upgrade<a class="headerlink" href="#download-and-upgrade" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Start</strong>: the device checks the manufacturer code and image type and erases its FOTA bank.</li>
+<li><strong>Receive</strong>: blocks must arrive in order. The device skips the 62-byte Zigbee OTA header,
+   parses the Rafael image header (magic, version, image info, signature length and image length
+   are validated), and writes the payload into the FOTA bank. The hash sub-element after the
+   payload is not stored.</li>
+<li><strong>Check</strong>: the download succeeds only if a valid Rafael image header was received and the whole
+   payload was stored.</li>
+<li><strong>Finish</strong>: the device writes the FOTA information for the bootloader (image info, signature
+   length, image length, CRC32 of the FOTA bank and the new file version), then reboots after
+   about 3 seconds.</li>
+<li><strong>Bootloader</strong>: verifies the signature(s) for signed images, decompresses the image and
+   installs it to the application area.</li>
+</ol>
+<p>If any check fails, the device reports an error to the OTA server and does not mark the image as
+ready, so the current firmware keeps running.</p>
+<h3 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h3>
+<p>The device prints these messages on its debug UART:</p>
+<table>
+<thead>
+<tr>
+<th>Log message</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OTA: Rafael image header not found</code></td>
+<td>The OTA file was not made by the OTA Upload Tool (or an older version of it). Rebuild it from the <code>.bin</code>.</td>
+</tr>
+<tr>
+<td><code>OTA: unsupported Rafael header version ...</code></td>
+<td>The OTA file was made by a newer tool than the device firmware supports.</td>
+</tr>
+<tr>
+<td><code>OTA: unknown image info 0x..</code></td>
+<td>The image info field has bits other than compressed/signed set.</td>
+</tr>
+<tr>
+<td><code>OTA: invalid image length ...</code></td>
+<td>The payload is empty, larger than the FOTA bank, or larger than the OTA file.</td>
+</tr>
+<tr>
+<td><code>OTA: invalid signature length ...</code></td>
+<td>The signature length of a signed image is inconsistent with the image length.</td>
+</tr>
+<tr>
+<td><code>OTA: image incomplete, ...</code></td>
+<td>The download ended before the whole payload was received.</td>
+</tr>
+<tr>
+<td><code>OTA: no valid image in the FOTA bank, skip update</code></td>
+<td>No valid image was stored; the device does not reboot into the bootloader update.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../zigbee_application_note/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Zigbee Application Note">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Zigbee Application Note
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../Thread/Thread_User_Guid/" class="md-footer__link md-footer__link--next" aria-label="Next: Thread User Guide">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Thread User Guide
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Rafael Microelectronics
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>

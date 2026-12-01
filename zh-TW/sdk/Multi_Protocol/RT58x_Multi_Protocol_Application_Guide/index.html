@@ -1,0 +1,4206 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Rafael Micro RT58x、RT584 與 RF1301 開發文件">
+      
+      
+      
+      
+        <link rel="prev" href="../../SubG/mesh-it-up/frequency-band-reference/">
+      
+      
+        <link rel="next" href="../../Fota/RT58x_Bootloader_FOTA_Guide/">
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Zigbee/BLE Multi-Protocol - Rafael IoT SDK</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rt58x-zigbeeble-multi-protocol-application-guide" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../../../" title="Rafael IoT SDK" class="md-header__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Rafael IoT SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Zigbee/BLE Multi-Protocol
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="選擇語言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../sdk/Multi_Protocol/RT58x_Multi_Protocol_Application_Guide/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="zh-TW" class="md-select__link">
+              繁體中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="標籤" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  首頁
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../SDK_Setup/sdk_setup/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  快速開始
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../hardware/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  硬體
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../SDK_Overview/SDK_Application_Overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  開發指南
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  參考
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../" title="Rafael IoT SDK" class="md-nav__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Rafael IoT SDK
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    首頁
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    快速開始
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            快速開始
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    安裝 SDK
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_build_examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    編譯第一個範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_extension_user_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    VS Code 擴充套件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_extension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    擴充套件總覽
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    除錯
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-setup-jlink/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    J-Link 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-wsl-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-wsl-debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 除錯
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../hardware/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    硬體
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            硬體
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rt58x/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT58x (RT581 / RT582 / RT583)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rt584/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT584 (RT584H / RT584L / RT584HA4)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rf1301/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF1301
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/pin_out/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    GPIO 可用腳位
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/Flash_Layout_Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Flash 配置
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    開發指南
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            開發指南
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/SDK_Application_Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SDK 架構
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            BLE
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_User_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Application Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_Service_Profile_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Services & Profiles
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_OTA_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            BLE Mesh
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_Mesh_SDK_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Application Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Zigbee
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            Zigbee
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/zigbee_application_note/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Application Note
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/zigbee_ota_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Thread
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            Thread
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Thread/Thread_User_Guid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Thread User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../SubG/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Sub-GHz
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_6" id="__nav_4_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            Sub-GHz
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/RT58x_RF_SubG_User_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF Sub-G User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/Quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up Quick Start
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-ftd-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-ftd Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-mtd-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-mtd Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-sniffer-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-sniffer Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/topology-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Topology and Ping
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/OTA-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/frequency-band-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Frequency Bands
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Multi-Protocol
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            Multi-Protocol
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Zigbee/BLE Multi-Protocol
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee/BLE Multi-Protocol
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introduction
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      Table of Contents
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-system-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. System Architecture
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. System Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-multi-protocol-rf-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 Multi-Protocol RF Mode
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-task-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Task Architecture
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-concurrency-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Concurrency Rules
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-file-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 File Structure
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-build-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.5 Build Configuration
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-application-development" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Application Development
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Application Development">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-application-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Application Flow
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-initialization" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Initialization
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-zigbee-application-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Zigbee Application Loop
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-zigbee-stack-signal-handler" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Zigbee Stack Signal Handler
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-zcl-message-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 ZCL Message Handling
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-endpoint-and-cluster-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.6 Endpoint and Cluster Definition
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-ble-application-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.7 BLE Application Task
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-ble-host-callbacks-and-event-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.8 BLE Host Callbacks and Event Handling
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#29-ble-application-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.9 BLE Application Requests
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#210-ble-initialization-sequence-and-hci-pacing" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.10 BLE Initialization Sequence and HCI Pacing
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#211-persistence-recovery-and-watchdog" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.11 Persistence, Recovery and Watchdog
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ble-transparent-service-trsp" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. BLE Transparent Service (TRSP)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. BLE Transparent Service (TRSP)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-service-and-characteristic-uuids" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Service and Characteristic UUIDs
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-profile-composition" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Profile Composition
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-ble-to-uart-data-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 BLE to UART Data Path
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-uart-to-ble-data-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 UART to BLE Data Path
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-in-band-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 In-Band Commands
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-running-the-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Running the Demo
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Running the Demo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Prerequisites
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-build-and-flash" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Build and Flash
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-joining-a-zigbee-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Joining a Zigbee Network
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-controlling-the-light-over-zigbee" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 Controlling the Light over Zigbee
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-connecting-over-ble" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.5 Connecting over BLE
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-transparent-data-transfer" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.6 Transparent Data Transfer
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-factory-reset-over-ble" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.7 Factory Reset over BLE
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-firmware-update-ota" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Firmware Update (OTA)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Firmware Update (OTA)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 Overview
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-firmware-update-over-ble-fota" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 Firmware Update over BLE (FOTA)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-firmware-update-over-zigbee-ota-upgrade-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 Firmware Update over Zigbee (OTA Upgrade Cluster)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-notes-and-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 Notes and Limitations
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      References
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Bootloader 與安全
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            Bootloader 與安全
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Fota/RT58x_Bootloader_FOTA_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bootloader & FOTA (RT58x)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    參考
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            參考
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kconfig 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Development/SDK_CompilerFlow%28RafaelCMAKE%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CMake 編譯流程
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    指令手冊
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            指令手冊
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_Mesh_Gateway_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT584_ESL_AP_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ESL AP (RT584)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/RT58x_Zigbee_Gateway_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RELEASE_NOTES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    版本說明
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introduction
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      Table of Contents
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-system-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. System Architecture
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. System Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-multi-protocol-rf-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 Multi-Protocol RF Mode
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-task-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Task Architecture
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-concurrency-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Concurrency Rules
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-file-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 File Structure
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-build-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.5 Build Configuration
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-application-development" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Application Development
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Application Development">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-application-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Application Flow
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-initialization" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Initialization
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-zigbee-application-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Zigbee Application Loop
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-zigbee-stack-signal-handler" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Zigbee Stack Signal Handler
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-zcl-message-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 ZCL Message Handling
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-endpoint-and-cluster-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.6 Endpoint and Cluster Definition
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-ble-application-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.7 BLE Application Task
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-ble-host-callbacks-and-event-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.8 BLE Host Callbacks and Event Handling
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#29-ble-application-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.9 BLE Application Requests
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#210-ble-initialization-sequence-and-hci-pacing" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.10 BLE Initialization Sequence and HCI Pacing
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#211-persistence-recovery-and-watchdog" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.11 Persistence, Recovery and Watchdog
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ble-transparent-service-trsp" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. BLE Transparent Service (TRSP)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. BLE Transparent Service (TRSP)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-service-and-characteristic-uuids" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Service and Characteristic UUIDs
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-profile-composition" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Profile Composition
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-ble-to-uart-data-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 BLE to UART Data Path
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-uart-to-ble-data-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 UART to BLE Data Path
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-in-band-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 In-Band Commands
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-running-the-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Running the Demo
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Running the Demo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Prerequisites
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-build-and-flash" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Build and Flash
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-joining-a-zigbee-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Joining a Zigbee Network
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-controlling-the-light-over-zigbee" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 Controlling the Light over Zigbee
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-connecting-over-ble" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.5 Connecting over BLE
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-transparent-data-transfer" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.6 Transparent Data Transfer
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-factory-reset-over-ble" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.7 Factory Reset over BLE
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-firmware-update-ota" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Firmware Update (OTA)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Firmware Update (OTA)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 Overview
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-firmware-update-over-ble-fota" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 Firmware Update over BLE (FOTA)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-firmware-update-over-zigbee-ota-upgrade-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 Firmware Update over Zigbee (OTA Upgrade Cluster)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-notes-and-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 Notes and Limitations
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      References
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="rt58x-zigbeeble-multi-protocol-application-guide">RT58x Zigbee/BLE Multi-Protocol Application Guide<a class="headerlink" href="#rt58x-zigbeeble-multi-protocol-application-guide" title="Permanent link">&para;</a></h1>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<p>A multi-protocol application runs two protocol stacks concurrently on a single RT58x SoC: the
+Zigbee stack over IEEE 802.15.4 and the Bluetooth LE host over BLE, sharing one 2.4 GHz radio.
+This lets a product keep its Zigbee functionality while offering a BLE channel for provisioning,
+diagnostics, serial pass-through and firmware update.</p>
+<p>This guide describes the architecture and the application development flow using
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee-ble/zb-ble-lighting-app"><code>examples/zigbee-ble/zb-ble-lighting-app</code></a>, which
+combines:</p>
+<ul>
+<li>a <strong>Zigbee dimmable light</strong> (Basic, Identify, Groups, Scenes, On/Off, Level Control, plus an OTA
+  Upgrade client), and</li>
+<li>a <strong>BLE peripheral</strong> exposing the Transparent Service (TRSP) for serial pass-through and the FOTA
+  service for firmware update over BLE.</li>
+</ul>
+<p>Single-protocol development is covered by
+<a href="../../Zigbee/zigbee_application_note/">Zigbee Application Note</a> and
+<a href="../../BLE/RT58x_BLE_SDK_Application_Guide/">RT58x BLE SDK Application Guide</a>; this guide focuses on
+what is specific to running both at once.</p>
+<h2 id="table-of-contents">Table of Contents<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h2>
+<ol>
+<li><a href="#1-system-architecture">System Architecture</a></li>
+<li><a href="#2-application-development">Application Development</a></li>
+<li><a href="#3-ble-transparent-service-trsp">BLE Transparent Service (TRSP)</a></li>
+<li><a href="#4-running-the-demo">Running the Demo</a></li>
+<li><a href="#5-firmware-update-ota">Firmware Update (OTA)</a></li>
+<li><a href="#references">References</a></li>
+</ol>
+<hr />
+<h2 id="1-system-architecture">1. System Architecture<a class="headerlink" href="#1-system-architecture" title="Permanent link">&para;</a></h2>
+<h3 id="11-multi-protocol-rf-mode">1.1 Multi-Protocol RF Mode<a class="headerlink" href="#11-multi-protocol-rf-mode" title="Permanent link">&para;</a></h3>
+<p>Both stacks share one radio, so the RF subsystem must be started in multi-protocol mode and the
+multi-protocol RF firmware must be linked into the image. Three things have to agree:</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/main.c</code></td>
+<td><code>hosal_rf_init(HOSAL_RF_MODE_MULTI_PROTOCOL)</code></td>
+</tr>
+<tr>
+<td><code>default-*.config</code></td>
+<td><code>CONFIG_RF_FW_INCLUDE_MULTI_2P4G=y</code>, <code>CONFIG_RF_MCU_CONST_LOAD_SUPPORTED=y</code></td>
+</tr>
+<tr>
+<td><code>CMakeLists.txt</code></td>
+<td><code>sdk_add_compile_options(-DSET_SYS_CLK=1)</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>HOSAL_RF_MODE_MULTI_PROTOCOL</code> loads the 2.4 GHz multi-protocol RF firmware, which time-shares the
+radio between the BLE link layer and the 802.15.4 MAC. A single-protocol build (for example
+<code>CONFIG_RF_FW_INCLUDE_PCI=y</code> with <code>HOSAL_RF_MODE_RUCI_CMD</code>) cannot serve both stacks — the second
+stack to start will fail to transmit.</p>
+<p>The BLE host and its services also have to be enabled in the configuration:</p>
+<div class="highlight"><pre><span></span><code>CONFIG_BUILD_COMPONENT_BLUETOOTH=y
+CONFIG_BUILD_COMPONENT_BLUETOOTH_LE_HOST=y
+CONFIG_BLUETOOTH_LE_SERVICE_GAP=y
+CONFIG_BLUETOOTH_LE_SERVICE_GATT=y
+CONFIG_BLUETOOTH_LE_SERVICE_DIS=y
+CONFIG_BLUETOOTH_LE_SERVICE_TRSP=y
+CONFIG_BLUETOOTH_LE_SERVICE_FOTA=y
+CONFIG_BLE_SUPPORT_NUM_CONN_MAX=1
+CONFIG_BUILD_COMPONENT_ZIGBEE=y
+</code></pre></div>
+<h3 id="12-task-architecture">1.2 Task Architecture<a class="headerlink" href="#12-task-architecture" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>  +---------------------------- User Application ----------------------------+
+  |                                                                          |
+  |   app_main_loop()  "app-zigbee"          ble_trsp_task()  "app-ble"      |
+  |        ^                                       ^                         |
+  |        | task notification                     | g_app_msg_q (40 msgs)   |
+  |        | + g_zb_app_evt_var bitmask            |                         |
+  |        |                                       |                         |
+  |   zboss_signal_handler()                  ble_evt_handler()              |
+  |   zigbee_zcl_msg_handler()                ble_svcs_trsps_evt_handler()   |
+  |                                           ble_svcs_fotas_evt_handler()   |
+  +--------|-------------------------------------------|---------------------+
+           |                                           |
+  +--------v----------------------+     +--------------v---------------------+
+  |  zbStackTask  "zb-thread"     |     |  BLE host task                     |
+  |  Zigbee 3.0 &amp; network stack   |     |  HCI TX task                       |
+  |                               |     |  BLE host stack + GATT services    |
+  +--------|----------------------+     +--------------|---------------------+
+           |                                           |
+           |  802.15.4 frames                          |  HCI commands / ACL
+           |                                           |
+  +--------v-------------------------------------------v---------------------+
+  |  __rf_proc  "hoasl-rf"                                                   |
+  |  Multi-protocol 2.4 GHz RF firmware  (802.15.4 MAC + BLE link layer)     |
+  +--------|-----------------------------------------------------------------+
+           |
+  +--------v-----------------------------------------------------------------+
+  |  HOSAL peripheral drivers (GPIO, UART, PWM, Flash, WDT, LPM)             |
+  +--------|-----------------------------------------------------------------+
+           |
+  +--------v-----------------------------------------------------------------+
+  |  RT58x hardware platform                                                 |
+  +--------------------------------------------------------------------------+
+</code></pre></div>
+<p>Each block is a separate FreeRTOS task. The tasks are created by <code>zigbee_app_init()</code>
+(<code>app-zigbee</code>), <code>zbStart()</code> (<code>zb-thread</code>), <code>ble_trsp_app_init()</code> (<code>app-ble</code>, plus the BLE host and
+HCI TX tasks through <code>ble_host_stack_init()</code>) and <code>hosal_rf_init()</code> (<code>hoasl-rf</code>); the task
+parameters live in those calls and in
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee-ble/zb-ble-lighting-app/rtos/config/rt582/FreeRTOSConfig.h"><code>rtos/config/rt582/FreeRTOSConfig.h</code></a>.</p>
+<p>The two application tasks are deliberately independent: neither blocks on the other, so a slow
+Zigbee operation (network steering, flash write) cannot stall the BLE connection and vice versa.
+Both stacks run at a higher priority than either application task, so protocol timing is preserved
+even when the application is busy.</p>
+<h3 id="13-concurrency-rules">1.3 Concurrency Rules<a class="headerlink" href="#13-concurrency-rules" title="Permanent link">&para;</a></h3>
+<p>Because two application tasks now exist alongside two stacks, three rules must be followed.</p>
+<p><strong>1. Wrap every ZBOSS call in <code>ZB_THREAD_SAFE()</code>.</strong> The Zigbee stack runs in <code>zbStackTask</code>, so any
+ZBOSS API invoked from <code>app-zigbee</code>, from <code>app-ble</code> or from a timer callback must take the stack
+lock (<code>zbLock()</code> / <code>zbUnlock()</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="cm">/* From the BLE task: a TRSP command triggers a Zigbee factory reset. */</span>
+<span class="n">ZB_THREAD_SAFE</span><span class="p">(</span><span class="n">zigbee_do_factory_reset</span><span class="p">();)</span>
+
+<span class="cm">/* From the application task: read network parameters after joining. */</span>
+<span class="n">ZB_THREAD_SAFE</span><span class="p">(</span><span class="n">g_panid</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="n">zb_get_pan_id</span><span class="p">();</span>
+<span class="w">               </span><span class="n">g_short_addr</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">zb_get_short_address</span><span class="p">();</span>
+<span class="w">               </span><span class="n">g_joined_channel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">zb_get_current_channel</span><span class="p">();)</span>
+</code></pre></div>
+<p>Use <code>ZB_THREAD_SAFE_RET(ret, ...)</code> when the call returns a value. Code already running in stack
+context — <code>zigbee_zcl_msg_handler()</code> and <code>zboss_signal_handler()</code> — holds the lock and must not
+take it again. Both macros are defined in
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/zigbee/zboss_port/include/zigbee_platform.h"><code>components/network/zigbee/zboss_port/include/zigbee_platform.h</code></a>.</p>
+<p><strong>2. Keep the two event mechanisms separate.</strong> The Zigbee side uses a task notification plus an
+event bitmask; the BLE side uses a FreeRTOS queue guarded by counting semaphores. They are not
+interchangeable:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Zigbee application task</th>
+<th>BLE application task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Signal</td>
+<td><code>ZIGBEE_APP_NOTIFY(ebit)</code> / <code>ZIGBEE_APP_NOTIFY_ISR(ebit)</code></td>
+<td><code>ble_app_request_set(host_id, request, from_isr)</code></td>
+</tr>
+<tr>
+<td>Carrier</td>
+<td><code>g_zb_app_evt_var</code> bitmask + <code>xTaskNotifyGive()</code></td>
+<td><code>g_app_msg_q</code> queue of <code>app_queue_t</code></td>
+</tr>
+<tr>
+<td>Consume</td>
+<td><code>ZIGBEE_APP_GET_NOTIFY(sevent)</code></td>
+<td><code>xQueueReceive(g_app_msg_q, ...)</code></td>
+</tr>
+<tr>
+<td>Events</td>
+<td><code>ZB_APP_EVENT_INIT</code>, <code>ZB_APP_EVENT_NOT_JOINED</code>, <code>ZB_APP_EVENT_JOINED</code></td>
+<td><code>APP_REQUEST_ADV_START</code>, <code>APP_REQUEST_TRSPS_DATA_SEND</code>, <code>APP_REQUEST_FOTA_TIMER_EXPIRY</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>3. Respect interrupt context.</strong> <code>ZIGBEE_APP_NOTIFY_ISR()</code> and
+<code>ble_app_request_set(..., from_isr = true)</code> are the ISR-safe variants; the UART RX callback and the
+WDT ISR use them (or only raise a flag) and never call a blocking API. The WDT ISR in <code>main.c</code> is a
+worked example: it sets <code>g_wdt_timeout_warn</code> and lets <code>app_main_loop()</code> print the message, because
+<code>log_error()</code> takes a UART semaphore that cannot be taken from an ISR.</p>
+<h3 id="14-file-structure">1.4 File Structure<a class="headerlink" href="#14-file-structure" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>examples/zigbee-ble/zb-ble-lighting-app/
+├── CMakeLists.txt
+├── Kconfig
+├── default-RT582-EVB.config
+├── default-RT583-EVB.config
+├── default-RT584H-EVB.config
+├── default-RT584HA4-EVB.config
+├── default-RT584L-EVB.config
+├── include
+│   ├── ble_app.h                 BLE application queue / request / link-state types
+│   ├── ble_profile.h             Service-info structure per link, MAX_NUM_CONN_* limits
+│   ├── ble_trsp_app.h            ble_trsp_app_init() — the BLE subsystem entry point
+│   ├── device_api.h              PWM light control interface
+│   ├── zigbee_api.h              Zigbee events, scene/startup databases, attribute accessors
+│   └── zigbee_zcl_msg_handler.h  ZCL message handler prototype
+├── rtos
+│   ├── CMakeLists.txt
+│   └── config
+│       ├── rt582/FreeRTOSConfig.h
+│       └── rt584/FreeRTOSConfig.h
+└── src
+    ├── main.c                    Entry point, start-up sequence, Zigbee app loop, WDT
+    ├── ble_trsp_app.c            BLE task, host callbacks, TRSP + FOTA handling, TRSP UART
+    ├── ble_profile_app.c         Per-link profile data instance
+    ├── ble_profile_def.c         Service combination and attribute-database mapping
+    ├── zigbee_api.c              Network start-up, ZBOSS signal handler, persistence
+    ├── zcl_construction.c        Attributes, clusters, endpoints, OTA client attributes
+    ├── zigbee_zcl_msg_handler.c  ZCL command handling (On/Off, Level, Scenes, Groups, …)
+    └── device_api.c              PWM light output
+</code></pre></div>
+<p>The Zigbee-side files play the same roles as in a single-protocol Zigbee example; the four
+<code>ble_*</code> files and the BLE portion of <code>main.c</code> are what the dual-protocol integration adds.</p>
+<h3 id="15-build-configuration">1.5 Build Configuration<a class="headerlink" href="#15-build-configuration" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>CMakeLists.txt</code></strong> — lists the sources (including the three <code>ble_*.c</code> files), enables the BLE
+  compile options, sets the EnhancedFlashDataset region per chip, selects the Zigbee role macros,
+  and ends with <code>sdk_set_main_file()</code> + <code>setup_project(zb-ble-lighting-app)</code>:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="nb">sdk_add_compile_options</span><span class="p">(</span><span class="s">-DBLE_SUPPORT_NUM_CONN_MAX=</span><span class="o">${</span><span class="nv">CONFIG_BLE_SUPPORT_NUM_CONN_MAX</span><span class="o">}</span>
+<span class="w">                        </span><span class="s">-DBLE_PAWR_SELECT=</span><span class="o">${</span><span class="nv">CONFIG_SUPPORT_PAWR</span><span class="o">}</span><span class="p">)</span>
+<span class="nb">sdk_add_compile_options</span><span class="p">(</span><span class="s">-DSET_SYS_CLK=1</span><span class="p">)</span>
+
+<span class="nb">if</span><span class="w"> </span><span class="p">(</span><span class="s">CONFIG_HOSAL_SOC_IDLE_SLEEP</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">add_definitions</span><span class="p">(</span><span class="s">-DZB_ED_ROLE</span><span class="w"> </span><span class="s">-DZB_USE_SLEEP</span><span class="p">)</span>
+<span class="nb">endif</span><span class="p">()</span>
+</code></pre></div>
+<p><code>CONFIG_HOSAL_SOC_IDLE_SLEEP</code> therefore decides at compile time whether the build is a mains-powered
+  router or a sleepy end device; it changes the Zigbee role, the low-power configuration and the
+  watchdog strategy together. The shipped configurations leave it unset, i.e. <strong>router</strong>.</p>
+<ul>
+<li><strong>EnhancedFlashDataset region</strong> — set per chip in <code>CMakeLists.txt</code>:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Chip</th>
+<th><code>EFD_START_ADDR</code></th>
+<th><code>ENV_AREA_SIZE</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RT581 / RT582</td>
+<td><code>0xF0000</code></td>
+<td><code>0x4000</code></td>
+</tr>
+<tr>
+<td>RT583</td>
+<td><code>0x1E0000</code></td>
+<td><code>0x10000</code></td>
+</tr>
+<tr>
+<td>RT584H / RT584L</td>
+<td><code>0x101E0000</code></td>
+<td><code>0x10000</code></td>
+</tr>
+<tr>
+<td>RT584HA4</td>
+<td><code>0x103E0000</code></td>
+<td><code>0x10000</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>Kconfig</code></strong> — the application's own menu. This example exposes the TRSP operation UART:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CONFIG_APP_TRSP_OPERATION_UART_PORT</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>CONFIG_APP_TRSP_OPERATION_UART_TX_PIN</code></td>
+<td>28</td>
+</tr>
+<tr>
+<td><code>CONFIG_APP_TRSP_OPERATION_UART_RX_PIN</code></td>
+<td>29</td>
+</tr>
+<tr>
+<td><code>CONFIG_APP_TRSP_OPERATION_UART_BAUDRATE</code></td>
+<td>115200</td>
+</tr>
+</tbody>
+</table>
+<p>Supported baud rates are 115200, 38400, 57600, 500000, 1000000 and 2000000; any other value stops
+  the build with an <code>#error</code>.</p>
+<ul>
+<li><strong><code>default-&lt;CHIP&gt;-EVB.config</code></strong> — one pre-generated configuration per supported chip (RT582,
+  RT583, RT584H, RT584HA4, RT584L). This file is the only input the CMake tree reads. Beyond the
+  multi-protocol settings in §1.1 it also selects <code>CONFIG_ZIGBEE_BLE_EXAMPLE=y</code>,
+  <code>CONFIG_ZIGBEE_BLE_LIGHTING_APP=y</code>, <code>CONFIG_APP_WDT_ENABLE=y</code>,
+  <code>CONFIG_BUILD_COMPONENT_ENHANCED_FLASH_DATASET=y</code> and the stdio UART
+  (<code>CONFIG_UART_STDIO_PORT=0</code>, TX GPIO17, RX GPIO16, 115200).</li>
+</ul>
+<hr />
+<h2 id="2-application-development">2. Application Development<a class="headerlink" href="#2-application-development" title="Permanent link">&para;</a></h2>
+<h3 id="21-application-flow">2.1 Application Flow<a class="headerlink" href="#21-application-flow" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>main()
+ ├─ uart_stdio_init() / vHeapRegionsInt() / hosal_flash_init()
+ ├─ enhanced_flash_dataset_init() ──► check_reboot_count()
+ ├─ hosal_rf_init(HOSAL_RF_MODE_MULTI_PROTOCOL)      ─► starts "hoasl-rf"
+ ├─ hosal_lpm_init()
+ ├─ zigbee_app_init()   ─► creates "app-zigbee", pwm_ctl_init()
+ ├─ zbStart()           ─► creates "zb-thread"
+ ├─ ble_trsp_app_init() ─► queues/semaphores, ble_host_stack_init(), TRSP UART,
+ │                         FOTA timer, creates "app-ble"
+ └─ vTaskStartScheduler()
+
+ "app-zigbee"                              "app-ble"
+   register device context                   ble_init()
+   install endpoint handlers                   host callbacks, PHY, address, MTU,
+   ZIGBEE_APP_NOTIFY(ZB_APP_EVENT_INIT)        profile init, ble_fota_init()
+        │                                    APP_REQUEST_ADV_START
+        v                                         │
+   wait for notification  &lt;── zboss_signal_handler v
+        │                     zigbee_zcl_msg_handler   wait on g_app_msg_q
+        v                                              │
+   INIT      → zigbee_app_nwk_start()                   ├─ QUEUE_TYPE_APP_REQ  → ble_app_main()
+   NOT_JOINED→ bdb_start_top_level_commissioning()      └─ QUEUE_TYPE_OTHERS   → ble_evt_handler()
+   JOINED    → restore scene/startup state,                                      service handlers
+               start the Zigbee OTA client
+</code></pre></div>
+<h3 id="22-initialization">2.2 Initialization<a class="headerlink" href="#22-initialization" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">uart_stdio_init</span><span class="p">();</span>
+<span class="w">    </span><span class="n">vHeapRegionsInt</span><span class="p">();</span>
+<span class="w">    </span><span class="n">hosal_flash_init</span><span class="p">();</span>
+<span class="w">    </span><span class="n">log_info</span><span class="p">(</span><span class="s">"%s version : %s"</span><span class="p">,</span><span class="w"> </span><span class="n">CONFIG_BUILD_PROJECT</span><span class="p">,</span><span class="w"> </span><span class="n">CONFIG_PROJECT_VERSION</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">enhanced_flash_dataset_init</span><span class="p">();</span>
+<span class="w">    </span><span class="n">check_reboot_count</span><span class="p">();</span>
+<span class="w">    </span><span class="n">hosal_rf_init</span><span class="p">(</span><span class="n">HOSAL_RF_MODE_MULTI_PROTOCOL</span><span class="p">);</span>
+<span class="w">    </span><span class="n">hosal_lpm_init</span><span class="p">();</span>
+<span class="cp">#ifdef ZB_USE_SLEEP</span>
+<span class="w">    </span><span class="n">hosal_lpm_ioctrl</span><span class="p">(</span><span class="n">HOSAL_LPM_SET_POWER_LEVEL</span><span class="p">,</span><span class="w"> </span><span class="n">HOSAL_LPM_SLEEP</span><span class="p">);</span>
+<span class="w">    </span><span class="n">hosal_lpm_ioctrl</span><span class="p">(</span><span class="n">HOSAL_LPM_ENABLE_WAKE_UP_SOURCE</span><span class="p">,</span><span class="w"> </span><span class="n">HOSAL_LOW_POWER_WAKEUP_GPIO</span><span class="p">);</span>
+<span class="cp">#endif</span>
+
+<span class="w">    </span><span class="n">zigbee_app_init</span><span class="p">();</span>
+<span class="w">    </span><span class="n">zbStart</span><span class="p">();</span>
+<span class="w">    </span><span class="n">ble_trsp_app_init</span><span class="p">();</span>
+<span class="w">    </span><span class="n">vTaskStartScheduler</span><span class="p">();</span>
+<span class="w">    </span><span class="k">while</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{;}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The order matters:</p>
+<ol>
+<li><strong>stdio, heap and flash first</strong> — everything after this logs and uses the heap.</li>
+<li><strong><code>enhanced_flash_dataset_init()</code> then <code>check_reboot_count()</code></strong> — the persistent dataset must be
+   available before the reboot counter is read (see §2.10).</li>
+<li><strong><code>hosal_rf_init(HOSAL_RF_MODE_MULTI_PROTOCOL)</code> before either stack</strong> — both stacks attach to
+   the RF subsystem, so it has to exist first.</li>
+<li><strong><code>zigbee_app_init()</code> → <code>zbStart()</code></strong> — <code>zigbee_app_init()</code> performs the OTA bank check, creates
+   the <code>app-zigbee</code> task and initialises the PWM output; <code>zbStart()</code> creates the stack task and its
+   lock.</li>
+<li><strong><code>ble_trsp_app_init()</code> last</strong> — it creates the BLE queues and semaphores, starts the BLE host
+   stack, initialises the TRSP UART and the FOTA timer, and creates the <code>app-ble</code> task.</li>
+</ol>
+<p>Note that <code>vTaskStartScheduler()</code> is what actually starts all of these; nothing runs until then, so
+the two stacks come up in parallel rather than in sequence.</p>
+<h3 id="23-zigbee-application-loop">2.3 Zigbee Application Loop<a class="headerlink" href="#23-zigbee-application-loop" title="Permanent link">&para;</a></h3>
+<p><code>app_main_loop()</code> in <code>src/main.c</code> is the <code>app-zigbee</code> task. Before entering its loop it registers
+the endpoint definitions with the stack and installs the ZCL handler for every endpoint:</p>
+<div class="highlight"><pre><span></span><code><span class="n">ZB_THREAD_SAFE</span><span class="p">(</span>
+<span class="w">    </span><span class="n">ZB_AF_REGISTER_DEVICE_CTX</span><span class="p">(</span><span class="o">&amp;</span><span class="n">simple_desc_light_ctx</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">simple_desc_light_ctx</span><span class="p">.</span><span class="n">ep_count</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ZB_AF_SET_ENDPOINT_HANDLER</span><span class="p">(</span>
+<span class="w">            </span><span class="n">simple_desc_light_ctx</span><span class="p">.</span><span class="n">ep_desc_list</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">ep_id</span><span class="p">,</span>
+<span class="w">            </span><span class="n">zigbee_zcl_msg_handler</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">)</span>
+<span class="n">ZIGBEE_APP_NOTIFY</span><span class="p">(</span><span class="n">ZB_APP_EVENT_INIT</span><span class="p">);</span>
+</code></pre></div>
+<p>The loop then waits for a task notification, collects the pending event bits and dispatches them:</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ZB_APP_EVENT_INIT</code></td>
+<td><code>zigbee_app_nwk_start(ZIGBEE_CHANNEL_ALL_MASK(), 32, 0)</code>; if the reboot counter asked for it, <code>zigbee_do_factory_reset()</code></td>
+</tr>
+<tr>
+<td><code>ZB_APP_EVENT_NOT_JOINED</code></td>
+<td><code>bdb_start_top_level_commissioning(ZB_BDB_NETWORK_STEERING)</code></td>
+</tr>
+<tr>
+<td><code>ZB_APP_EVENT_JOINED</code></td>
+<td><code>scene_db_check()</code>, <code>startup_db_check()</code>, <code>set_startup_status()</code>, store the protocol marker, read and log PAN ID / short address / channel</td>
+</tr>
+</tbody>
+</table>
+<p><code>zigbee_app_nwk_start()</code> also decides the device's role. For a router build it calls
+<code>zb_set_network_router_role(channel_mask)</code> and <code>zb_set_max_children(32)</code>; when <code>ZB_USE_SLEEP</code> is
+defined it instead configures a sleepy end device (<code>zb_set_network_ed_role()</code>,
+<code>ED_AGING_TIMEOUT_64MIN</code>, <code>zb_set_rx_on_when_idle(0)</code>, a 1000 ms keep-alive). The IEEE address comes
+from the OTP MAC address, falling back to the flash unique ID when the OTP field is blank.</p>
+<h3 id="24-zigbee-stack-signal-handler">2.4 Zigbee Stack Signal Handler<a class="headerlink" href="#24-zigbee-stack-signal-handler" title="Permanent link">&para;</a></h3>
+<p><code>zboss_signal_handler()</code> in <code>src/zigbee_api.c</code> runs in stack context and converts ZBOSS signals into
+application events:</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ZB_ZDO_SIGNAL_SKIP_STARTUP</code></td>
+<td><code>zboss_start_continue()</code></td>
+</tr>
+<tr>
+<td><code>ZB_BDB_SIGNAL_DEVICE_FIRST_START</code>, <code>ZB_BDB_SIGNAL_STEERING</code>, <code>ZB_BDB_SIGNAL_DEVICE_REBOOT</code></td>
+<td>on failure notify <code>ZB_APP_EVENT_NOT_JOINED</code>; on success notify <code>ZB_APP_EVENT_JOINED</code> and schedule the Zigbee OTA client 2 s later</td>
+</tr>
+<tr>
+<td><code>ZB_COMMON_SIGNAL_CAN_SLEEP</code></td>
+<td><code>zb_sleep_now()</code> (sleep builds only)</td>
+</tr>
+<tr>
+<td><code>ZB_ZDO_SIGNAL_LEAVE</code></td>
+<td>when <code>leave_type == ZB_NWK_LEAVE_TYPE_RESET</code>: reset the persistent dataset, erase the FOTA bank-information sector, then <code>sys_software_reset()</code></td>
+</tr>
+</tbody>
+</table>
+<p>The OTA client is started from the join path rather than at boot:</p>
+<div class="highlight"><pre><span></span><code><span class="n">ZIGBEE_APP_NOTIFY</span><span class="p">(</span><span class="n">ZB_APP_EVENT_JOINED</span><span class="p">);</span>
+<span class="n">ZB_SCHEDULE_APP_ALARM</span><span class="p">(</span><span class="n">zb_zcl_ota_upgrade_init_client</span><span class="p">,</span><span class="w"> </span><span class="n">param</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">ZB_MILLISECONDS_TO_BEACON_INTERVAL</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000</span><span class="p">));</span>
+</code></pre></div>
+<h3 id="25-zcl-message-handling">2.5 ZCL Message Handling<a class="headerlink" href="#25-zcl-message-handling" title="Permanent link">&para;</a></h3>
+<p><code>zigbee_zcl_msg_handler()</code> in <code>src/zigbee_zcl_msg_handler.c</code> receives every ZCL command addressed to
+the application endpoint and implements the light behaviour: attribute reads and writes, Basic
+reset, Identify, Groups (add / remove / remove-all, including add-if-identifying), the full Scenes
+command set (add, view, remove, remove-all, store, recall, get-membership, enhanced add/view, copy),
+On/Off (on, off, toggle, off-with-effect, on-with-recall-global-scene, on-with-timed-off) and Level
+Control (move, step, move-to-level, with and without On/Off). Dimming ramps and timed-off behaviour
+are driven by software timers, and the resulting brightness is applied through
+<code>pwm_ctl_set_level()</code>.</p>
+<p>Handler code runs in stack context, so it must <strong>not</strong> wrap its ZBOSS calls in <code>ZB_THREAD_SAFE()</code>.</p>
+<h3 id="26-endpoint-and-cluster-definition">2.6 Endpoint and Cluster Definition<a class="headerlink" href="#26-endpoint-and-cluster-definition" title="Permanent link">&para;</a></h3>
+<p><code>src/zcl_construction.c</code> declares the attributes, clusters and endpoints. Two endpoints are defined:</p>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Device ID</th>
+<th>Clusters</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 (<code>LIGHT_EP</code>)</td>
+<td><code>ZB_HA_DIMMABLE_LIGHT_DEVICE_ID</code> (0x0101)</td>
+<td>Basic, Identify, Groups, Scenes, On/Off, Level Control</td>
+<td>Server</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>ZB_HA_DIMMABLE_LIGHT_DEVICE_ID</code> (0x0101)</td>
+<td>OTA Upgrade</td>
+<td>Client</td>
+</tr>
+</tbody>
+</table>
+<p>Basic cluster identity is <code>RafaelMicro</code> / <code>Light0001</code>, with date code and software build ID
+<code>20220121</code>. The OTA Upgrade client attributes (<code>upgrade_server</code>, <code>file_offset</code>, <code>file_version</code>,
+<code>downloaded_file_ver</code>, <code>image_status</code>, <code>manufacturer</code>, <code>image_type</code>, …) are declared here and reached
+from the application through the accessors in <code>zigbee_api.h</code> (<code>z_get_file_version()</code>,
+<code>z_set_file_version()</code>, <code>z_set_OTA_status()</code>, …). The default <code>file_version</code> is <code>0x01010101</code>.</p>
+<h3 id="27-ble-application-task">2.7 BLE Application Task<a class="headerlink" href="#27-ble-application-task" title="Permanent link">&para;</a></h3>
+<p><code>ble_trsp_app_init()</code> builds the BLE side and creates the <code>app-ble</code> task:</p>
+<div class="highlight"><pre><span></span><code><span class="n">g_app_msg_q</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">xQueueCreate</span><span class="p">(</span><span class="n">APP_QUEUE_SIZE</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">app_queue_t</span><span class="p">));</span>
+<span class="n">semaphore_cb</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">xSemaphoreCreateCounting</span><span class="p">(</span><span class="n">BLE_APP_CB_QUEUE_SIZE</span><span class="p">,</span><span class="w"> </span><span class="n">BLE_APP_CB_QUEUE_SIZE</span><span class="p">);</span>
+<span class="n">semaphore_isr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xSemaphoreCreateCounting</span><span class="p">(</span><span class="n">APP_ISR_QUEUE_SIZE</span><span class="p">,</span><span class="w"> </span><span class="n">APP_ISR_QUEUE_SIZE</span><span class="p">);</span>
+<span class="n">semaphore_app</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xSemaphoreCreateCounting</span><span class="p">(</span><span class="n">APP_REQ_QUEUE_SIZE</span><span class="p">,</span><span class="w"> </span><span class="n">APP_REQ_QUEUE_SIZE</span><span class="p">);</span>
+<span class="p">...</span>
+<span class="n">ble_host_stack_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ble_task_level</span><span class="p">);</span>
+<span class="n">app_uart_init</span><span class="p">();</span>
+<span class="n">g_fota_timer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xTimerCreate</span><span class="p">(</span><span class="s">"fota-tmr"</span><span class="p">,</span><span class="w"> </span><span class="n">pdMS_TO_TICKS</span><span class="p">(</span><span class="mi">1000</span><span class="p">),</span><span class="w"> </span><span class="n">pdTRUE</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">fota_timer_handler</span><span class="p">);</span>
+<span class="n">xTaskCreate</span><span class="p">(</span><span class="n">ble_trsp_task</span><span class="p">,</span><span class="w"> </span><span class="s">"app-ble"</span><span class="p">,</span><span class="w"> </span><span class="n">BLE_TRSP_TASK_STACK_SIZE</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">BLE_TRSP_TASK_PRIORITY</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+</code></pre></div>
+<p><code>ble_task_level</code> is a <code>ble_task_priority_t</code> (declared in <code>ble_api.h</code>) carrying the priorities for
+the BLE host and HCI TX tasks, which <code>ble_host_stack_init()</code> creates.</p>
+<p>One queue carries every kind of BLE work item, and a counting semaphore per producer class reserves
+capacity so that no producer can starve the others:</p>
+<table>
+<thead>
+<tr>
+<th>Producer</th>
+<th>Semaphore</th>
+<th>Slots</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BLE host callbacks</td>
+<td><code>semaphore_cb</code></td>
+<td><code>BLE_APP_CB_QUEUE_SIZE</code> = 32</td>
+</tr>
+<tr>
+<td>ISR-generated requests (UART RX)</td>
+<td><code>semaphore_isr</code></td>
+<td><code>APP_ISR_QUEUE_SIZE</code> = 2</td>
+</tr>
+<tr>
+<td>Task-generated requests</td>
+<td><code>semaphore_app</code></td>
+<td><code>APP_REQ_QUEUE_SIZE</code> = 6</td>
+</tr>
+</tbody>
+</table>
+<p>The queue depth is the sum of the three (40). The task takes a semaphore before enqueuing and the
+consumer returns it after handling the item, so a burst of host events can never fill the queue and
+block an ISR from posting.</p>
+<p><code>ble_trsp_task()</code> runs <code>ble_init()</code> once, requests advertising, and then dispatches queue items:</p>
+<div class="highlight"><pre><span></span><code><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">p_app_q</span><span class="p">.</span><span class="n">param_type</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="k">case</span><span class="w"> </span><span class="no">QUEUE_TYPE_APP_REQ</span><span class="p">:</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p_app_q</span><span class="p">.</span><span class="n">from_isr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">xSemaphoreGive</span><span class="p">(</span><span class="n">semaphore_isr</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">else</span><span class="w">                  </span><span class="p">{</span><span class="w"> </span><span class="n">xSemaphoreGive</span><span class="p">(</span><span class="n">semaphore_app</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">ble_app_main</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p_app_q</span><span class="p">.</span><span class="n">param</span><span class="p">.</span><span class="n">app_req</span><span class="p">);</span>
+<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+
+<span class="k">case</span><span class="w"> </span><span class="no">QUEUE_TYPE_OTHERS</span><span class="p">:</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">p_app_q</span><span class="p">.</span><span class="n">param</span><span class="p">.</span><span class="n">pt_tlv</span><span class="o">-&gt;</span><span class="n">type</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">APP_GENERAL_EVENT</span><span class="p">:</span><span class="w">                          </span><span class="cm">/* GAP / ADV / connection events  */</span>
+<span class="w">        </span><span class="n">ble_evt_handler</span><span class="p">((</span><span class="n">ble_evt_param_t</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">p_app_q</span><span class="p">.</span><span class="n">param</span><span class="p">.</span><span class="n">pt_tlv</span><span class="o">-&gt;</span><span class="n">value</span><span class="p">);</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">APP_SERVICE_EVENT</span><span class="p">:</span><span class="w">                          </span><span class="cm">/* dispatched to the service      */</span>
+<span class="w">        </span><span class="p">...</span><span class="n">att_db_link</span><span class="p">[</span><span class="n">host_id</span><span class="p">].</span><span class="n">p_server_db</span><span class="p">[</span><span class="n">cb_index</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">att_handler</span><span class="p">(</span><span class="n">p_svcs_param</span><span class="p">);</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">APP_L2CAP_DATA_EVENT</span><span class="p">:</span>
+<span class="w">    </span><span class="k">default</span><span class="o">:</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">vPortFree</span><span class="p">(</span><span class="n">p_app_q</span><span class="p">.</span><span class="n">param</span><span class="p">.</span><span class="n">pt_tlv</span><span class="p">);</span>
+<span class="w">    </span><span class="n">xSemaphoreGive</span><span class="p">(</span><span class="n">semaphore_cb</span><span class="p">);</span>
+<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="28-ble-host-callbacks-and-event-handling">2.8 BLE Host Callbacks and Event Handling<a class="headerlink" href="#28-ble-host-callbacks-and-event-handling" title="Permanent link">&para;</a></h3>
+<p>Three callbacks move host events into the application queue; each allocates a <code>ble_tlv_t</code>, copies
+the event in and posts it, releasing the semaphore and freeing the buffer on failure:</p>
+<table>
+<thead>
+<tr>
+<th>Callback</th>
+<th>Registered for</th>
+<th>Payload</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ble_app_event_cb()</code></td>
+<td><code>APP_GENERAL_EVENT</code></td>
+<td><code>ble_evt_param_t</code></td>
+</tr>
+<tr>
+<td><code>ble_service_data_cb()</code></td>
+<td><code>APP_SERVICE_EVENT</code></td>
+<td><code>ble_evt_att_param_t</code></td>
+</tr>
+<tr>
+<td><code>ble_l2cap_data_cb()</code></td>
+<td><code>APP_L2CAP_DATA_EVENT</code></td>
+<td><code>ble_l2cap_evt_param_t</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="n">ble_host_callback_set</span><span class="p">(</span><span class="n">APP_GENERAL_EVENT</span><span class="p">,</span><span class="w">    </span><span class="n">ble_app_event_cb</span><span class="p">);</span>
+<span class="n">ble_host_callback_set</span><span class="p">(</span><span class="n">APP_SERVICE_EVENT</span><span class="p">,</span><span class="w">    </span><span class="n">ble_service_data_cb</span><span class="p">);</span>
+<span class="n">ble_host_callback_set</span><span class="p">(</span><span class="n">APP_L2CAP_DATA_EVENT</span><span class="p">,</span><span class="w"> </span><span class="n">ble_l2cap_data_cb</span><span class="p">);</span>
+</code></pre></div>
+<p><code>ble_evt_handler()</code> then processes the general events in task context:</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BLE_ADV_EVT_SET_ENABLE</code></td>
+<td>update the link state to <code>STATE_ADVERTISING</code> / <code>STATE_STANDBY</code></td>
+</tr>
+<tr>
+<td><code>BLE_GAP_EVT_CONN_COMPLETE</code></td>
+<td>set <code>STATE_CONNECTED</code>, log the host ID</td>
+</tr>
+<tr>
+<td><code>BLE_GAP_EVT_CONN_PARAM_UPDATE</code></td>
+<td>log the update</td>
+</tr>
+<tr>
+<td><code>BLE_GAP_EVT_PHY_READ</code>, <code>BLE_GAP_EVT_PHY_UPDATE</code></td>
+<td>log the TX/RX PHY</td>
+</tr>
+<tr>
+<td><code>BLE_ATT_GATT_EVT_MTU_EXCHANGE</code></td>
+<td>store the negotiated MTU in <code>g_trsp_mtu</code> (used for TRSP segmentation)</td>
+</tr>
+<tr>
+<td><code>BLE_ATT_GATT_EVT_WRITE_SUGGESTED_DEFAULT_DATA_LENGTH</code>, <code>BLE_ATT_GATT_EVT_DATA_LENGTH_CHANGE</code></td>
+<td>log the result</td>
+</tr>
+<tr>
+<td><code>BLE_GAP_EVT_DISCONN_COMPLETE</code></td>
+<td><code>ble_fota_disconnect()</code>, set <code>STATE_STANDBY</code>, restart advertising</td>
+</tr>
+</tbody>
+</table>
+<p>Restarting advertising on disconnection means the device is always reachable over BLE without any
+user action.</p>
+<h3 id="29-ble-application-requests">2.9 BLE Application Requests<a class="headerlink" href="#29-ble-application-requests" title="Permanent link">&para;</a></h3>
+<p><code>ble_app_request_set()</code> posts a request to the BLE task from either task or interrupt context, and
+<code>app_peripheral_handler()</code> executes it:</p>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>APP_REQUEST_ADV_START</code></td>
+<td>reset the GATT/TRSP/FOTA service data, <code>ble_cmd_default_mtu_size_set()</code>, <code>adv_init()</code>, <code>adv_enable()</code>, reset <code>g_trsp_mtu</code> to the minimum</td>
+</tr>
+<tr>
+<td><code>APP_REQUEST_TRSPS_DATA_SEND</code></td>
+<td>send the pending UART buffer as a notification (or indication, depending on the CCCD); on failure set <code>g_data_send_pending</code> and re-queue</td>
+</tr>
+<tr>
+<td><code>APP_REQUEST_FOTA_TIMER_EXPIRY</code></td>
+<td><code>ble_fota_timerexpiry_handler(host_id)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Advertising uses <code>ADV_TYPE_ADV_IND</code> with a 160-unit (100 ms) interval on all channels, an
+advertising payload carrying only the flags, and the device name <code>LIGHTING_TRSP</code> in the scan
+response.</p>
+<h3 id="210-ble-initialization-sequence-and-hci-pacing">2.10 BLE Initialization Sequence and HCI Pacing<a class="headerlink" href="#210-ble-initialization-sequence-and-hci-pacing" title="Permanent link">&para;</a></h3>
+<p><code>ble_init()</code> runs once at the start of <code>ble_trsp_task()</code>:</p>
+<ol>
+<li>register the three host callbacks,</li>
+<li><code>ble_cmd_phy_controller_init()</code>,</li>
+<li><code>ble_cmd_read_unique_code()</code> — on success set the device address and identity resolving key from
+   the MP sector; otherwise fall back to the static random address in <code>DEVICE_ADDR</code>,</li>
+<li><code>ble_cmd_resolvable_address_init()</code>,</li>
+<li><code>ble_cmd_suggest_data_len_set(BLE_GATT_DATA_LENGTH_MAX)</code>,</li>
+<li><code>server_profile_init(APP_TRSP_P_HOST_ID)</code> — GAP, GATT, DIS, TRSPS and FOTAS,</li>
+<li><code>ble_fota_fw_buffer_flash_check()</code> and <code>ble_fota_init()</code>.</li>
+</ol>
+<p>Each HCI-heavy step is separated by <code>ble_hci_cmd_step_delay()</code> (20 ms) and
+<code>ble_wait_hci_cmd_queue_ready()</code>, which waits until the HCI command and common queues have spare
+capacity:</p>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">ble_wait_hci_cmd_queue_ready</span><span class="p">(</span><span class="n">TickType_t</span><span class="w"> </span><span class="n">timeout_ticks</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">TickType_t</span><span class="w"> </span><span class="n">start_ticks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xTaskGetTickCount</span><span class="p">();</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(;;)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">g_hci_tx_cmd_handle</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">g_hci_common_handle</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">            </span><span class="p">(</span><span class="n">uxQueueSpacesAvailable</span><span class="p">(</span><span class="n">g_hci_tx_cmd_handle</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">4U</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">            </span><span class="p">(</span><span class="n">uxQueueSpacesAvailable</span><span class="p">(</span><span class="n">g_hci_common_handle</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">5U</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">xTaskGetTickCount</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start_ticks</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">timeout_ticks</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">vTaskDelay</span><span class="p">(</span><span class="n">pdMS_TO_TICKS</span><span class="p">(</span><span class="mi">10</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>This pacing matters specifically in a multi-protocol build: the radio is shared, so HCI commands
+drain more slowly than in a BLE-only application, and issuing initialization commands back to back
+can overflow the HCI queues. Keep this pacing when adding further initialization steps.</p>
+<h3 id="211-persistence-recovery-and-watchdog">2.11 Persistence, Recovery and Watchdog<a class="headerlink" href="#211-persistence-recovery-and-watchdog" title="Permanent link">&para;</a></h3>
+<p><strong>Persistent data.</strong> EnhancedFlashDataset stores four keys:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reboot</code></td>
+<td>reboot counter used by the recovery mechanism below</td>
+</tr>
+<tr>
+<td><code>scenedb</code></td>
+<td><code>scene_db_t</code> — global scene, 16-entry scene table, 16-entry group table</td>
+</tr>
+<tr>
+<td><code>startupdb</code></td>
+<td><code>startup_entry_t</code> — last On/Off state, last level, StartUpOnOff, StartUpCurrentLevel</td>
+</tr>
+<tr>
+<td><code>prot</code></td>
+<td>active protocol marker, written after joining</td>
+</tr>
+</tbody>
+</table>
+<p><code>scene_db_check()</code> and <code>startup_db_check()</code> create a blank record when a key is missing;
+<code>set_startup_status()</code> restores the configured power-on behaviour and drives the PWM accordingly.</p>
+<p><strong>Reboot-count recovery.</strong> <code>check_reboot_count()</code> increments the <code>reboot</code> key at boot, waits 500 ms
+and then clears it. A reboot that completes normally therefore leaves the counter at zero, while
+five power cycles in quick succession leave it at five and set <code>reset_to_default</code>, which triggers
+<code>zigbee_do_factory_reset()</code> when <code>ZB_APP_EVENT_INIT</code> is handled. This gives a user a way to factory
+reset a device that has no button.</p>
+<p><strong>Watchdog.</strong> With <code>CONFIG_APP_WDT_ENABLE=y</code> the application starts the WDT with an 8 s timeout and
+a 500 ms warning interrupt (prescale 32, i.e. 1 MHz). The kick strategy follows the build type:</p>
+<ul>
+<li><strong>Router (no <code>ZB_USE_SLEEP</code>)</strong> — the counter runs continuously, so <code>app_main_loop()</code> waits on its
+  notification with a 1 s timeout and kicks the WDT on every iteration.</li>
+<li><strong>Sleepy end device (<code>ZB_USE_SLEEP</code>)</strong> — the WDT is frozen while asleep and the task blocks
+  indefinitely, so the kick comes from <code>vApplicationIdleHook()</code>: reaching idle proves the system is
+  healthy, and this is independent of whether the application task was notified. A task that spins
+  without yielding never lets the idle task run, so a genuine hang still triggers a reset.</li>
+</ul>
+<p><code>WDT_TIMEOUT_MS</code> must exceed the longest contiguous <em>awake</em> processing burst — network steering,
+flash erase/write, OTA block handling — not the sleep period. <code>hosal_wdt_reset_event_get()</code> is
+checked at start-up so a previous watchdog reset is reported even if the hang prevented the warning
+from being printed.</p>
+<hr />
+<h2 id="3-ble-transparent-service-trsp">3. BLE Transparent Service (TRSP)<a class="headerlink" href="#3-ble-transparent-service-trsp" title="Permanent link">&para;</a></h2>
+<h3 id="31-service-and-characteristic-uuids">3.1 Service and Characteristic UUIDs<a class="headerlink" href="#31-service-and-characteristic-uuids" title="Permanent link">&para;</a></h3>
+<p>The Transparent Service is a Rafael proprietary service that emulates a serial port over BLE. See
+<a href="../../BLE/RT58x_BLE_SDK_Service_Profile_Guide/">RT58x BLE SDK Service &amp; Profile Guide</a> for how such
+a service is defined; the implementation is in
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/bluetooth/ble-host/ble-service/trsps"><code>components/network/bluetooth/ble-host/ble-service/trsps/</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>UUID</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TRSP Service</td>
+<td><code>00112233445566778899AABBCCDDEEFF</code></td>
+<td>Serial data transferred via BLE</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Characteristic</th>
+<th>UUID</th>
+<th>Properties</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UDATR01</code></td>
+<td><code>101112131415161718191A1B1C1D1E1F</code></td>
+<td>Read</td>
+<td>Static data the client can read</td>
+</tr>
+<tr>
+<td><code>UDATNI01</code></td>
+<td><code>303132333435363738393A3B3C3D3E3F</code></td>
+<td>Notify / Indicate</td>
+<td>Device-to-client data</td>
+</tr>
+<tr>
+<td><code>UDATRW01</code></td>
+<td><code>505152535455565758595A5B5C5D5E5F</code></td>
+<td>Read / Write / Write-without-response</td>
+<td>Client-to-device data</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-profile-composition">3.2 Profile Composition<a class="headerlink" href="#32-profile-composition" title="Permanent link">&para;</a></h3>
+<p><code>include/ble_profile.h</code> declares the per-link service information and the connection limits
+(<code>MAX_NUM_CONN_GAPS</code>, <code>_GATTS</code>, <code>_DIS</code>, <code>_TRSPS</code>, <code>_FOTAS</code>, all 1), and <code>src/ble_profile_def.c</code>
+combines the services into the attribute database for link 0:</p>
+<div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="n">ble_att_param_t</span><span class="w"> </span><span class="o">*</span><span class="k">const</span><span class="w"> </span><span class="n">att_service_comb00</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">ATT_NULL_INVALID</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ATT_GAPS_SERVICE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ATT_GATTS_SERVICE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ATT_DIS_SERVICE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ATT_TRSPS_SERVICE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ATT_FOTAS_SERVICE</span><span class="p">,</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>The example is a single-link peripheral (<code>CONFIG_BLE_SUPPORT_NUM_CONN_MAX=1</code>), and
+<code>src/ble_profile_app.c</code> provides the one profile-data instance with
+<code>gap_role = BLE_GAP_ROLE_PERIPHERAL</code>. <code>server_profile_init()</code> initialises each service in turn and
+registers the two application handlers — <code>ble_svcs_trsps_evt_handler</code> and
+<code>ble_svcs_fotas_evt_handler</code>.</p>
+<h3 id="33-ble-to-uart-data-path">3.3 BLE to UART Data Path<a class="headerlink" href="#33-ble-to-uart-data-path" title="Permanent link">&para;</a></h3>
+<p>Data written to <code>UDATRW01</code> is first offered to the in-band command parser (§3.5) and otherwise
+forwarded to the TRSP UART:</p>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">ble_svcs_trsps_evt_handler</span><span class="p">(</span><span class="n">ble_evt_att_param_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_param</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">gatt_role</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">BLE_GATT_ROLE_SERVER</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">event</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">BLESERVICE_TRSPS_UDATRW01_WRITE_EVENT</span><span class="p">:</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">BLESERVICE_TRSPS_UDATRW01_WRITE_WITHOUT_RSP_EVENT</span><span class="p">:</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">length</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0U</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">handle_trsp_command</span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">length</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">hosal_uart_send</span><span class="p">(</span><span class="o">&amp;</span><span class="n">trsp_uart_dev</span><span class="p">,</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">length</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">BLESERVICE_TRSPS_UDATRW01_READ_EVENT</span><span class="p">:</span>
+<span class="w">        </span><span class="cm">/* answer a read request with a fixed string */</span>
+<span class="w">        </span><span class="p">...</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="34-uart-to-ble-data-path">3.4 UART to BLE Data Path<a class="headerlink" href="#34-uart-to-ble-data-path" title="Permanent link">&para;</a></h3>
+<p>The TRSP UART runs in interrupt RX mode. <code>uart_data_handler()</code> accumulates characters and flushes a
+buffer when a line ends (<code>\n</code> or <code>\r</code>) or when the buffer reaches <code>g_trsp_mtu - 3</code> bytes — the
+largest payload that fits in one notification for the negotiated MTU:</p>
+<div class="highlight"><pre><span></span><code>UART1 RX ISR
+   uart0_rx_callback() ─► uart_data_handler(ch)
+        │  on '\n'/'\r' or (index &gt;= g_trsp_mtu - 3)
+        v
+   trsp_data_send_from_isr(buffer, length)
+        │  copy into g_rx_buffer[g_uart_index] (UART_BUFF_DEPTH = 2)
+        v
+   ble_app_request_set(APP_TRSP_P_HOST_ID, APP_REQUEST_TRSPS_DATA_SEND, true)
+        │
+        v
+   "app-ble": app_peripheral_handler()
+        │  ble_svcs_trsps_server_send(... hdl_udatni01 ...)
+        │  notification if the CCCD selects notify, indication if it selects indicate
+        v
+   BLE client
+</code></pre></div>
+<p>Two buffers are used in rotation, and <code>g_data_send_pending</code> provides back-pressure: while a send is
+outstanding, new ISR data is dropped rather than overwriting a buffer that has not been transmitted.
+If the send fails the request is re-queued.</p>
+<h3 id="35-in-band-commands">3.5 In-Band Commands<a class="headerlink" href="#35-in-band-commands" title="Permanent link">&para;</a></h3>
+<p><code>handle_trsp_command()</code> inspects the received TRSP payload before it is forwarded to the UART, which
+lets a BLE client control the Zigbee side without a separate GATT service. The example implements
+one command:</p>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">handle_trsp_command</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">length</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">leave_cmd</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Leave"</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">length</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">leave_cmd</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1U</span><span class="p">))</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">        </span><span class="p">(</span><span class="n">memcmp</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">leave_cmd</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">leave_cmd</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1U</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"TRSP command: Leave -&gt; factory reset</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">ZB_THREAD_SAFE</span><span class="p">(</span><span class="n">zigbee_do_factory_reset</span><span class="p">();)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Returning <code>true</code> consumes the payload so it is not echoed to the UART. To add a command, extend this
+function — and remember that it runs in the <code>app-ble</code> task, so every ZBOSS call needs
+<code>ZB_THREAD_SAFE()</code> (§1.3).</p>
+<hr />
+<h2 id="4-running-the-demo">4. Running the Demo<a class="headerlink" href="#4-running-the-demo" title="Permanent link">&para;</a></h2>
+<h3 id="41-prerequisites">4.1 Prerequisites<a class="headerlink" href="#41-prerequisites" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>One RT58x EVB</strong> flashed with this example. Supported targets: RT582, RT583, RT584H, RT584HA4 and
+  RT584L EVB.</li>
+<li><strong>A Zigbee network to join</strong> — any Zigbee 3.0 coordinator with permit-join enabled.</li>
+<li><strong>A BLE client</strong> — a phone app or PC tool that can browse GATT services and write to a
+  characteristic; the FOTA update additionally needs the Rafael mobile application.</li>
+<li><strong>Serial connections:</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>UART</th>
+<th>Pins</th>
+<th>Settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Debug console (log output)</td>
+<td>UART0</td>
+<td>TX GPIO17, RX GPIO16</td>
+<td>115200 8N1</td>
+</tr>
+<tr>
+<td>TRSP operation UART</td>
+<td>UART1</td>
+<td>TX GPIO28, RX GPIO29</td>
+<td>115200 8N1 (configurable, §1.5)</td>
+</tr>
+</tbody>
+</table>
+<p>The debug console is enough to follow the demo. Connect the TRSP UART to a second terminal only
+  when you want to exercise the pass-through in both directions.</p>
+<h3 id="42-build-and-flash">4.2 Build and Flash<a class="headerlink" href="#42-build-and-flash" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>cmake<span class="w"> </span>-DCUSTOM_CONFIG_DIR<span class="o">=</span><span class="s2">"examples/zigbee-ble/zb-ble-lighting-app/default-RT582-EVB.config"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build_zb_ble<span class="w"> </span>-G<span class="w"> </span>Ninja
+cmake<span class="w"> </span>--build<span class="w"> </span>build_zb_ble<span class="w"> </span>-j16
+</code></pre></div>
+<p>Make sure <code>arm-none-eabi-gcc</code>, <code>cmake</code>, and <code>ninja</code> are on the PATH. See the
+<a href="../../SDK_Setup/sdk_setup/">Setup guide</a>. CMake sets the generator when it first creates the
+build directory. To change the generator later, delete the build directory. Run the cmake command
+again.</p>
+<p>The build writes the image to the build directory, as <code>zb-ble-lighting-app_&lt;CHIP&gt;.elf/.bin/.hex</code>.
+See the <a href="../../SDK_Setup/sdk_setup/">Setup guide</a> for the toolchain setup and the Rafael extension.
+See <a href="../../SDK_Setup/sdk_build_examples/">Build Examples</a> for the flashing procedure.</p>
+<p>To change the configuration, run <code>python3 -m menuconfig</code> from the repository root and save the
+result over the example's <code>.config</code> file.</p>
+<h3 id="43-joining-a-zigbee-network">4.3 Joining a Zigbee Network<a class="headerlink" href="#43-joining-a-zigbee-network" title="Permanent link">&para;</a></h3>
+<p>After reset the device logs its version and MAC address, starts both stacks and begins network
+steering. On success the console reports the network parameters:</p>
+<div class="highlight"><pre><span></span><code>zb-ble-lighting-app version : &lt;version&gt;
+15p4 MAC Address : XX:XX:XX:XX:XX:XX:XX:XX
+ZigBee APP init
+BLE advertising
+ZigBee APP joined
+startup status: onoff = 0, level = 1
+Protocol: Zigbee
+PAN ID: 1213, Short Addr: 4E8D, Channel: 12
+</code></pre></div>
+<p>The two application tasks log independently, so the exact interleaving of the Zigbee and BLE lines
+varies from boot to boot.</p>
+<p>If no network accepts the device, <code>ZB_APP_EVENT_NOT_JOINED</code> is raised and
+<code>bdb_start_top_level_commissioning(ZB_BDB_NETWORK_STEERING)</code> retries. Enable permit-join on the
+coordinator and reset the device to retry immediately. Network parameters persist, so after a power
+cycle the device rejoins its previous network without commissioning.</p>
+<p>Note that the BLE peripheral is advertising throughout — it does not wait for the Zigbee side to
+join, and joining does not interrupt advertising.</p>
+<h3 id="44-controlling-the-light-over-zigbee">4.4 Controlling the Light over Zigbee<a class="headerlink" href="#44-controlling-the-light-over-zigbee" title="Permanent link">&para;</a></h3>
+<p>With the device joined, the light responds to standard ZCL commands on endpoint 1:</p>
+<table>
+<thead>
+<tr>
+<th>Cluster</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>On/Off</td>
+<td>On, Off and Toggle switch the PWM output between the current level and 0; off-with-effect and on-with-timed-off are supported</td>
+</tr>
+<tr>
+<td>Level Control</td>
+<td>Move, Step and Move-to-Level dim the PWM output, with and without the On/Off coupling; the ramp is timer-driven</td>
+</tr>
+<tr>
+<td>Identify</td>
+<td>Blinks the output at 50 % every 200 ms for the duration of <code>IdentifyTime</code>, then restores the previous state</td>
+</tr>
+<tr>
+<td>Groups</td>
+<td>Up to 16 group memberships, stored in <code>scenedb</code></td>
+</tr>
+<tr>
+<td>Scenes</td>
+<td>Up to 16 scenes storing On/Off state, level and transition time, stored in <code>scenedb</code></td>
+</tr>
+</tbody>
+</table>
+<p>Power-on behaviour follows the <code>StartUpOnOff</code> and <code>StartUpCurrentLevel</code> attributes, which are
+restored from <code>startupdb</code> when the device joins.</p>
+<h3 id="45-connecting-over-ble">4.5 Connecting over BLE<a class="headerlink" href="#45-connecting-over-ble" title="Permanent link">&para;</a></h3>
+<p>The device advertises as <strong><code>LIGHTING_TRSP</code></strong> with a 100 ms advertising interval; the complete local
+name is in the scan response. Connect with any BLE client and you should see the console report the
+connection and the negotiated MTU:</p>
+<div class="highlight"><pre><span></span><code>BLE advertising
+BLE connected, ID=0
+BLE MTU=247
+BLE conn updated, ID=0
+</code></pre></div>
+<p>The GATT database exposes GAP, GATT, Device Information, TRSP (§3.1) and FOTA. On disconnection the
+device logs the reason and restarts advertising automatically.</p>
+<h3 id="46-transparent-data-transfer">4.6 Transparent Data Transfer<a class="headerlink" href="#46-transparent-data-transfer" title="Permanent link">&para;</a></h3>
+<p><strong>BLE to UART:</strong> write a payload to the <code>UDATRW01</code> characteristic
+(<code>505152535455565758595A5B5C5D5E5F</code>), using either a write or a write-without-response. Unless it
+matches an in-band command, the bytes appear on the TRSP UART (UART1, 115200 8N1).</p>
+<p><strong>UART to BLE:</strong> enable notifications on <code>UDATNI01</code>
+(<code>303132333435363738393A3B3C3D3E3F</code>), then type a line into the TRSP UART terminal. The line is sent
+as a notification when you press Enter, or earlier if it reaches <code>MTU - 3</code> bytes. Without the CCCD
+enabled for notification or indication, nothing is sent.</p>
+<h3 id="47-factory-reset-over-ble">4.7 Factory Reset over BLE<a class="headerlink" href="#47-factory-reset-over-ble" title="Permanent link">&para;</a></h3>
+<p>Writing the string <code>Leave</code> to <code>UDATRW01</code> resets the Zigbee side to factory-new:</p>
+<div class="highlight"><pre><span></span><code>TRSP command: Leave -&gt; factory reset
+Device do factory reset
+</code></pre></div>
+<p>The sequence is <code>zigbee_do_factory_reset()</code> → <code>zb_bdb_reset_via_local_action()</code> →
+<code>ZB_ZDO_SIGNAL_LEAVE</code> with <code>leave_type == ZB_NWK_LEAVE_TYPE_RESET</code>, which resets the persistent
+dataset to defaults, erases the FOTA bank-information sector, waits 300 ms and calls
+<code>sys_software_reset()</code>. Because the device reboots, the BLE connection is terminated as well; after
+the reboot it advertises again and starts network steering from scratch.</p>
+<p>The same factory reset can be reached without a BLE client by power-cycling the device five times in
+quick succession (§2.11).</p>
+<hr />
+<h2 id="5-firmware-update-ota">5. Firmware Update (OTA)<a class="headerlink" href="#5-firmware-update-ota" title="Permanent link">&para;</a></h2>
+<h3 id="51-overview">5.1 Overview<a class="headerlink" href="#51-overview" title="Permanent link">&para;</a></h3>
+<p>This example carries two independent firmware-update paths:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>BLE FOTA</th>
+<th>Zigbee OTA Upgrade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transport</td>
+<td>BLE connection, FOTA GATT service</td>
+<td>Zigbee network, OTA Upgrade cluster</td>
+</tr>
+<tr>
+<td>Peer</td>
+<td>Phone app / PC tool</td>
+<td>Zigbee OTA server (coordinator or gateway)</td>
+</tr>
+<tr>
+<td>Application side</td>
+<td><code>ble_trsp_app.c</code> (<code>ble_fota_*</code>)</td>
+<td>Endpoint 10 OTA client, <code>zcl_construction.c</code></td>
+</tr>
+<tr>
+<td>Prerequisite</td>
+<td>BLE connection established</td>
+<td>Device joined to a Zigbee network</td>
+</tr>
+<tr>
+<td>Documentation</td>
+<td><a href="../../BLE/RT58x_BLE_SDK_OTA_Guide/">RT58x BLE SDK OTA Guide</a></td>
+<td>§5.3 below</td>
+</tr>
+</tbody>
+</table>
+<p>Both write the new image into the same dual-bank flash layout and are applied by the bootloader on
+the next reset, so <strong>only one update may be in progress at a time</strong>.</p>
+<h3 id="52-firmware-update-over-ble-fota">5.2 Firmware Update over BLE (FOTA)<a class="headerlink" href="#52-firmware-update-over-ble-fota" title="Permanent link">&para;</a></h3>
+<p>The complete BLE FOTA procedure — the dual-bank flash layout, building the BLE <code>.bin</code> with system
+information, producing the FOTA bin file with the PC tool, running the update from the mobile app,
+and the FOTA command/data protocol — is documented in
+<strong><a href="../../BLE/RT58x_BLE_SDK_OTA_Guide/">RT58x BLE SDK OTA Guide</a></strong>. That procedure applies to this
+example unchanged; this section only describes how the example wires the FOTA service up.</p>
+<p><strong>Service.</strong> <code>ATT_FOTAS_SERVICE</code> is part of the attribute database (§3.2) and is initialised at the
+end of <code>server_profile_init()</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">return</span><span class="w"> </span><span class="n">ble_svcs_fotas_init</span><span class="p">(</span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="n">BLE_GATT_ROLE_SERVER</span><span class="p">,</span>
+<span class="w">                           </span><span class="o">&amp;</span><span class="n">p_profile_info</span><span class="o">-&gt;</span><span class="n">svcs_info_fotas</span><span class="p">,</span>
+<span class="w">                           </span><span class="n">ble_svcs_fotas_evt_handler</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Initialization.</strong> <code>ble_init()</code> finishes with <code>ble_fota_fw_buffer_flash_check()</code> — which validates
+the update bank before any transfer starts — followed by <code>ble_fota_init()</code>.</p>
+<p><strong>Command and data handling.</strong> The service handler forwards both characteristics to the FOTA state
+machine and (re)starts the timer that drives it:</p>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">ble_svcs_fotas_evt_handler</span><span class="p">(</span><span class="n">ble_evt_att_param_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_param</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">gatt_role</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">BLE_GATT_ROLE_SERVER</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">event</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">BLESERVICE_FOTAS_DATA_WRITE_WITHOUT_RSP_EVENT</span><span class="p">:</span>
+<span class="w">        </span><span class="n">ble_fota_data</span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">);</span>
+<span class="w">        </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">fota_sw_timer_start</span><span class="p">();</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">BLESERVICE_FOTAS_COMMAND_WRITE_EVENT</span><span class="p">:</span>
+<span class="w">        </span><span class="n">ble_fota_cmd</span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">);</span>
+<span class="w">        </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">fota_sw_timer_start</span><span class="p">();</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Timer.</strong> <code>g_fota_timer</code> is a 1 s auto-reloading FreeRTOS timer created in <code>ble_trsp_app_init()</code>.
+Its callback runs only while the link is connected; when <code>ble_fota_timertick()</code> returns <code>EXPIRED</code> it
+posts <code>APP_REQUEST_FOTA_TIMER_EXPIRY</code> so that <code>ble_fota_timerexpiry_handler()</code> runs in task context
+rather than in the timer service task.</p>
+<p><strong>Disconnection.</strong> <code>ble_fota_disconnect()</code> is called from the disconnect handler so an interrupted
+transfer is abandoned cleanly and the next connection can start over.</p>
+<p><strong>Result reporting.</strong> After the bootloader has applied an image, <code>zb_app_ota_status_chk()</code> (called
+from <code>zigbee_app_init()</code> at start-up) reads the bank information, logs <code>OTA success</code> when
+<code>fotabank_ready == FOTA_IMAGE_READY</code> and <code>fota_result == FOTA_RESULT_SUCCESS</code>, and erases the sector
+so the result is reported once.</p>
+<h3 id="53-firmware-update-over-zigbee-ota-upgrade-cluster">5.3 Firmware Update over Zigbee (OTA Upgrade Cluster)<a class="headerlink" href="#53-firmware-update-over-zigbee-ota-upgrade-cluster" title="Permanent link">&para;</a></h3>
+<p>Endpoint 10 carries an OTA Upgrade <strong>client</strong>, so the device can also be updated by a Zigbee OTA
+server. The client is not started at boot but two seconds after the device joins a network, from
+<code>zboss_signal_handler()</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">ZB_SCHEDULE_APP_ALARM</span><span class="p">(</span><span class="n">zb_zcl_ota_upgrade_init_client</span><span class="p">,</span><span class="w"> </span><span class="n">param</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">ZB_MILLISECONDS_TO_BEACON_INTERVAL</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000</span><span class="p">));</span>
+</code></pre></div>
+<p>The client attributes are declared in <code>zcl_construction.c</code> and can be read or updated from the
+application through <code>zigbee_api.h</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Accessor</th>
+<th>Attribute</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>z_get_upgrade_server_addr()</code></td>
+<td><code>UpgradeServerID</code></td>
+</tr>
+<tr>
+<td><code>z_get_file_version()</code> / <code>z_set_file_version()</code></td>
+<td><code>CurrentFileVersion</code> (default <code>0x01010101</code>)</td>
+</tr>
+<tr>
+<td><code>z_set_OTA_status()</code></td>
+<td><code>ImageUpgradeStatus</code></td>
+</tr>
+<tr>
+<td><code>z_set_OTA_downloaded_file_version()</code></td>
+<td><code>DownloadedFileVersion</code></td>
+</tr>
+<tr>
+<td><code>z_set_OTA_downloaded_file_offset()</code></td>
+<td><code>FileOffset</code></td>
+</tr>
+</tbody>
+</table>
+<p>The current file version is logged at start-up by <code>zb_app_ota_status_chk()</code>, which also performs the
+bank-information check described in §5.2 — the same mechanism serves both update paths.</p>
+<h3 id="54-notes-and-limitations">5.4 Notes and Limitations<a class="headerlink" href="#54-notes-and-limitations" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>One update at a time.</strong> Both paths target the same update bank. Do not start a Zigbee OTA
+  download while a BLE FOTA transfer is in progress, or vice versa.</li>
+<li><strong>Avoid updating during commissioning.</strong> While the Zigbee stack is performing network steering or
+  rejoining, the radio is busy scanning and the shared-radio duty cycle available to BLE drops
+  sharply. Start a BLE FOTA transfer only once the device has joined (or has stopped retrying), and
+  expect a slower transfer if commissioning starts mid-update.</li>
+<li><strong>Watchdog headroom.</strong> The WDT timeout must exceed the longest single burst of image handling —
+  writing a block to flash while the stacks are active. If you shorten <code>WDT_TIMEOUT_MS</code> or add work
+  to the FOTA path, re-check this (§2.11).</li>
+<li><strong>The reboot counter is not update-aware.</strong> Five consecutive resets trigger a Zigbee factory
+  reset, which erases the network credentials but not the firmware. If a new image resets
+  repeatedly, expect the device to come back factory-new.</li>
+<li><strong>Bank addresses are chip-specific.</strong> <code>FOTA_UPDATE_BANK_INFO_ADDRESS</code>,
+  <code>FOTA_UPDATE_BUFFER_FW_ADDRESS</code>, <code>SIZE_OF_FOTA_BANK</code> and <code>APP_START_ADDRESS</code> are defined per chip
+  in
+  <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/common/fota/Include/fota_define.h"><code>components/common/fota/Include/fota_define.h</code></a>;
+  see also <a href="../../SDK_Overview/Flash_Layout_Overview/">Flash Layout Overview</a>.</li>
+</ul>
+<hr />
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../BLE/RT58x_BLE_SDK_OTA_Guide/">RT58x BLE SDK OTA Guide</a> — the complete BLE FOTA procedure</li>
+<li><a href="../../BLE/RT58x_BLE_SDK_Service_Profile_Guide/">RT58x BLE SDK Service &amp; Profile Guide</a> — creating and combining GATT services</li>
+<li><a href="../../BLE/RT58x_BLE_SDK_Application_Guide/">RT58x BLE SDK Application Guide</a> — the single-protocol BLE examples, including <code>periph-trsp-fota</code></li>
+<li><a href="../../Zigbee/zigbee_application_note/">Zigbee Application Note</a> — the single-protocol Zigbee examples and software flow</li>
+<li><a href="../../SDK_Setup/sdk_setup/">Setup guide</a>: toolchain, build, flash, UART and JLink debug</li>
+<li><a href="../../SDK_Setup/sdk_build_examples/">Build Examples</a> — building from the VS Code Rafael extension</li>
+<li><a href="../../SDK_Overview/Flash_Layout_Overview/">Flash Layout Overview</a> — flash regions and FOTA banks</li>
+<li><a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee-ble/zb-ble-lighting-app"><code>examples/zigbee-ble/zb-ble-lighting-app</code></a> — the example this guide describes</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="頁腳" >
+        
+          
+          <a href="../../SubG/mesh-it-up/frequency-band-reference/" class="md-footer__link md-footer__link--prev" aria-label="上一頁: Frequency Bands">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一頁
+              </span>
+              <div class="md-ellipsis">
+                Frequency Bands
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../Fota/RT58x_Bootloader_FOTA_Guide/" class="md-footer__link md-footer__link--next" aria-label="下一頁: Bootloader &amp; FOTA (RT58x)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一頁
+              </span>
+              <div class="md-ellipsis">
+                Bootloader & FOTA (RT58x)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Rafael Microelectronics
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>

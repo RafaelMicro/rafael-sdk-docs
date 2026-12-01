@@ -1,0 +1,5540 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Developer documentation for Rafael Micro RT58x, RT584 and RF1301 SoCs">
+      
+      
+      
+      
+        <link rel="prev" href="../sdk-wsl-setup/">
+      
+      
+        <link rel="next" href="../../../hardware/">
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>WSL Debugging - Rafael IoT SDK</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#wsl-openocd-vs-code-debugging-guide" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Rafael IoT SDK" class="md-header__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Rafael IoT SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              WSL Debugging
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../zh-TW/sdk/SDK_Setup/sdk-wsl-debug/" hreflang="zh-TW" class="md-select__link">
+              繁體中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../sdk_setup/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Get Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../hardware/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Hardware
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../SDK_Overview/SDK_Application_Overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Rafael IoT SDK" class="md-nav__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Rafael IoT SDK
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Get Started
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Get Started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sdk_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Set Up the SDK
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sdk_build_examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Build Your First Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sdk_extension_user_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    VS Code Extension
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sdk_extension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Extension Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sdk_debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Debugging
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sdk-setup-jlink/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    J-Link Setup
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sdk-wsl-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL Setup
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    WSL Debugging
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL Debugging
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      Quick Start
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      Table of Contents
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-system-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. System Architecture
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. System Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-overall-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 Overall Architecture
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Workflow
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-prerequisites-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Prerequisites Check
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Prerequisites Check">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-hardware-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Hardware Requirements
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-software-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Software Requirements
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 Software Requirements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      Windows Side
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wsl-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      WSL Side
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-permission-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Permission Requirements
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-windows-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Windows Configuration
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Windows Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-enable-wsl2" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Enable WSL2
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-install-usbipd-win" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Install usbipd-win
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2 Install usbipd-win">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#method-1-using-winget-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      Method 1: Using winget (Recommended)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#method-2-manual-download" class="md-nav__link">
+    <span class="md-ellipsis">
+      Method 2: Manual Download
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-configure-usb-device-sharing" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Configure USB Device Sharing
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.3 Configure USB Device Sharing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#331-list-usb-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3.1 List USB Devices
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#332-bind-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3.2 Bind Device
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#333-attach-device-to-wsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3.3 Attach Device to WSL
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-verify-device-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Verify Device Connection
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-wsl-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. WSL Configuration
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. WSL Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-update-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Update System
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-install-openocd-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Install OpenOCD Dependencies
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-verify-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Verify Installation
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-rafael-iot-sdk-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Rafael-IoT-SDK Setup
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Rafael-IoT-SDK Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-required-files-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 Required Files Checklist
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-test-openocd" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 Test OpenOCD
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-firmware-flashing" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Firmware Flashing
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Firmware Flashing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-flash-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 Flash Command
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-command-explanation" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 Command Explanation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-common-flash-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 Common Flash Addresses
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-flash-output-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4 Flash Output Example
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-openocd-startup" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. OpenOCD Startup
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. OpenOCD Startup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-set-execute-permission" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 Set Execute Permission
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-start-openocd" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 Start OpenOCD
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-verify-openocd-started-successfully" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 Verify OpenOCD Started Successfully
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-stop-openocd" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 Stop OpenOCD
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-openocd-configuration-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. OpenOCD Configuration Optimization
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. OpenOCD Configuration Optimization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-swd-clock-speed-adjustment-important" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.1 SWD Clock Speed Adjustment (Important)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-speed-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.2 Speed Recommendations
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-adjust-based-on-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.3 Adjust Based on Environment
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-other-possible-optimizations" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.5 Other Possible Optimizations
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-vs-code-debug-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. VS Code Debug Configuration
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. VS Code Debug Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-install-cortex-debug-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.1 Install Cortex-Debug Extension
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-configuration-explanation" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.2 Configuration Explanation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-start-debugging" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.3 Start Debugging
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-debug-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.4 Debug Operations
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#95-setting-breakpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.5 Setting Breakpoints
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-python-environment-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Python Environment Setup
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Python Environment Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-install-python-and-basic-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.1 Install Python and Basic Tools
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-install-required-python-packages-for-matter" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.2 Install Required Python Packages for Matter
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-verify-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.3 Verify Installation
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-debugging-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Debugging Workflow
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Debugging Workflow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-complete-debug-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      11.1 Complete Debug Flow
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-debug-session-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      11.2 Debug Session Management
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.2 Debug Session Management">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#start-new-debug-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      Start New Debug Session
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#end-debug-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      End Debug Session
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reconnect-debugger" class="md-nav__link">
+    <span class="md-ellipsis">
+      Reconnect Debugger
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-common-debug-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      11.3 Common Debug Tasks
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.3 Common Debug Tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#view-variable-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      View Variable Values
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      View Memory
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-registers" class="md-nav__link">
+    <span class="md-ellipsis">
+      View Registers
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-call-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      View Call Stack
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Troubleshooting
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-usb-device-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.1 USB Device Issues
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.1 USB Device Issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-cmsis-dap-not-visible-in-wsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      Issue: CMSIS-DAP Not Visible in WSL
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-openocd-connection-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.2 OpenOCD Connection Issues
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.2 OpenOCD Connection Issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-error-connecting-dp-cannot-read-idr" class="md-nav__link">
+    <span class="md-ellipsis">
+      Issue: Error connecting DP: cannot read IDR
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#issue-timed-out-while-waiting-for-target-halted" class="md-nav__link">
+    <span class="md-ellipsis">
+      Issue: timed out while waiting for target halted
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-gdb-connection-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.3 GDB Connection Issues
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.3 GDB Connection Issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-connection-refused-port-50000" class="md-nav__link">
+    <span class="md-ellipsis">
+      Issue: Connection refused (port 50000)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#issue-gdb-encodings-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      Issue: GDB encodings error
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#124-vs-code-debug-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.4 VS Code Debug Issues
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.4 VS Code Debug Issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-executable-file-not-found" class="md-nav__link">
+    <span class="md-ellipsis">
+      Issue: Executable File Not Found
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#issue-breakpoint-cannot-be-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      Issue: Breakpoint Cannot Be Set
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#125-rafael-iot-sdk-specific-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.5 Rafael-IoT SDK Specific Issues
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.5 Rafael-IoT SDK Specific Issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-python-dependencies-missing" class="md-nav__link">
+    <span class="md-ellipsis">
+      Issue: Python Dependencies Missing
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-common-errors-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Common Errors Quick Reference
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-appendix" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. Appendix
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Appendix">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#141-reference-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.1 Reference Resources
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.1 Reference Resources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#official-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Official Documentation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rafael-iot-sdk" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rafael IoT SDK
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vs-code-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      VS Code Extensions
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#142-port-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.2 Port Usage
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#143-file-path-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.3 File Path Quick Reference
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#144-common-commands-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.4 Common Commands Quick Reference
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.4 Common Commands Quick Reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows-powershell-administrator" class="md-nav__link">
+    <span class="md-ellipsis">
+      Windows (PowerShell, Administrator)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      WSL
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openocd-telnet-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      OpenOCD Telnet Commands
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#145-hardware-wiring-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.5 Hardware Wiring Reference
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.5 Hardware Wiring Reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cmsis-dap-to-rt58x-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      CMSIS-DAP to RT58x Board
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#146-version-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.6 Version Compatibility
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#147-performance-optimization-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.7 Performance Optimization Recommendations
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#148-security-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.8 Security Recommendations
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#149-license-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.9 License Information
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1410-contribution-and-feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.10 Contribution and Feedback
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Conclusion
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../hardware/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Hardware
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Hardware
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rt58x/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT58x (RT581 / RT582 / RT583)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rt584/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT584 (RT584H / RT584L / RT584HA4)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rf1301/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF1301
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/pin_out/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    GPIO Availability
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/Flash_Layout_Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Flash Layout
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Guides
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Guides
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/SDK_Application_Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SDK Architecture
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            BLE
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_User_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Application Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_Service_Profile_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Services & Profiles
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_OTA_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            BLE Mesh
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_Mesh_SDK_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Application Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Zigbee
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            Zigbee
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/zigbee_application_note/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Application Note
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/zigbee_ota_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Thread
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            Thread
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Thread/Thread_User_Guid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Thread User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../SubG/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Sub-GHz
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            Sub-GHz
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/RT58x_RF_SubG_User_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF Sub-G User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/Quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up Quick Start
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-ftd-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-ftd Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-mtd-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-mtd Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-sniffer-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-sniffer Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/topology-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Topology and Ping
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/OTA-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/frequency-band-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Frequency Bands
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Multi-Protocol
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            Multi-Protocol
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Multi_Protocol/RT58x_Multi_Protocol_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee/BLE Multi-Protocol
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Bootloader & Security
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            Bootloader & Security
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Fota/RT58x_Bootloader_FOTA_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bootloader & FOTA (RT58x)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Reference
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kconfig Configuration
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Development/SDK_CompilerFlow%28RafaelCMAKE%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CMake Build Flow
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Command Manuals
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            Command Manuals
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_Mesh_Gateway_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT584_ESL_AP_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ESL AP (RT584)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/RT58x_Zigbee_Gateway_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RELEASE_NOTES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Release Notes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      Quick Start
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      Table of Contents
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-system-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. System Architecture
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. System Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-overall-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 Overall Architecture
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Workflow
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-prerequisites-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Prerequisites Check
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Prerequisites Check">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-hardware-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Hardware Requirements
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-software-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Software Requirements
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 Software Requirements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      Windows Side
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wsl-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      WSL Side
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-permission-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Permission Requirements
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-windows-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Windows Configuration
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Windows Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-enable-wsl2" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Enable WSL2
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-install-usbipd-win" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Install usbipd-win
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2 Install usbipd-win">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#method-1-using-winget-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      Method 1: Using winget (Recommended)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#method-2-manual-download" class="md-nav__link">
+    <span class="md-ellipsis">
+      Method 2: Manual Download
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-configure-usb-device-sharing" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Configure USB Device Sharing
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.3 Configure USB Device Sharing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#331-list-usb-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3.1 List USB Devices
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#332-bind-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3.2 Bind Device
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#333-attach-device-to-wsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3.3 Attach Device to WSL
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-verify-device-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Verify Device Connection
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-wsl-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. WSL Configuration
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. WSL Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-update-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Update System
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-install-openocd-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Install OpenOCD Dependencies
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-verify-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Verify Installation
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-rafael-iot-sdk-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Rafael-IoT-SDK Setup
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Rafael-IoT-SDK Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-required-files-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 Required Files Checklist
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-test-openocd" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 Test OpenOCD
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-firmware-flashing" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Firmware Flashing
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Firmware Flashing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-flash-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 Flash Command
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-command-explanation" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 Command Explanation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-common-flash-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 Common Flash Addresses
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-flash-output-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4 Flash Output Example
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-openocd-startup" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. OpenOCD Startup
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. OpenOCD Startup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-set-execute-permission" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 Set Execute Permission
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-start-openocd" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 Start OpenOCD
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-verify-openocd-started-successfully" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 Verify OpenOCD Started Successfully
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-stop-openocd" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 Stop OpenOCD
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-openocd-configuration-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. OpenOCD Configuration Optimization
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. OpenOCD Configuration Optimization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-swd-clock-speed-adjustment-important" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.1 SWD Clock Speed Adjustment (Important)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-speed-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.2 Speed Recommendations
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-adjust-based-on-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.3 Adjust Based on Environment
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-other-possible-optimizations" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.5 Other Possible Optimizations
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-vs-code-debug-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. VS Code Debug Configuration
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. VS Code Debug Configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-install-cortex-debug-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.1 Install Cortex-Debug Extension
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-configuration-explanation" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.2 Configuration Explanation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-start-debugging" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.3 Start Debugging
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-debug-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.4 Debug Operations
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#95-setting-breakpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.5 Setting Breakpoints
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-python-environment-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Python Environment Setup
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Python Environment Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-install-python-and-basic-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.1 Install Python and Basic Tools
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-install-required-python-packages-for-matter" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.2 Install Required Python Packages for Matter
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-verify-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.3 Verify Installation
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-debugging-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Debugging Workflow
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Debugging Workflow">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-complete-debug-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      11.1 Complete Debug Flow
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-debug-session-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      11.2 Debug Session Management
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.2 Debug Session Management">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#start-new-debug-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      Start New Debug Session
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#end-debug-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      End Debug Session
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reconnect-debugger" class="md-nav__link">
+    <span class="md-ellipsis">
+      Reconnect Debugger
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-common-debug-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      11.3 Common Debug Tasks
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.3 Common Debug Tasks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#view-variable-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      View Variable Values
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      View Memory
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-registers" class="md-nav__link">
+    <span class="md-ellipsis">
+      View Registers
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-call-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      View Call Stack
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Troubleshooting
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-usb-device-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.1 USB Device Issues
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.1 USB Device Issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-cmsis-dap-not-visible-in-wsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      Issue: CMSIS-DAP Not Visible in WSL
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-openocd-connection-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.2 OpenOCD Connection Issues
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.2 OpenOCD Connection Issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-error-connecting-dp-cannot-read-idr" class="md-nav__link">
+    <span class="md-ellipsis">
+      Issue: Error connecting DP: cannot read IDR
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#issue-timed-out-while-waiting-for-target-halted" class="md-nav__link">
+    <span class="md-ellipsis">
+      Issue: timed out while waiting for target halted
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-gdb-connection-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.3 GDB Connection Issues
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.3 GDB Connection Issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-connection-refused-port-50000" class="md-nav__link">
+    <span class="md-ellipsis">
+      Issue: Connection refused (port 50000)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#issue-gdb-encodings-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      Issue: GDB encodings error
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#124-vs-code-debug-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.4 VS Code Debug Issues
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.4 VS Code Debug Issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-executable-file-not-found" class="md-nav__link">
+    <span class="md-ellipsis">
+      Issue: Executable File Not Found
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#issue-breakpoint-cannot-be-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      Issue: Breakpoint Cannot Be Set
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#125-rafael-iot-sdk-specific-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.5 Rafael-IoT SDK Specific Issues
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.5 Rafael-IoT SDK Specific Issues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-python-dependencies-missing" class="md-nav__link">
+    <span class="md-ellipsis">
+      Issue: Python Dependencies Missing
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-common-errors-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Common Errors Quick Reference
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-appendix" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. Appendix
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Appendix">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#141-reference-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.1 Reference Resources
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.1 Reference Resources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#official-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Official Documentation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rafael-iot-sdk" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rafael IoT SDK
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vs-code-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      VS Code Extensions
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#142-port-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.2 Port Usage
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#143-file-path-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.3 File Path Quick Reference
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#144-common-commands-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.4 Common Commands Quick Reference
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.4 Common Commands Quick Reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows-powershell-administrator" class="md-nav__link">
+    <span class="md-ellipsis">
+      Windows (PowerShell, Administrator)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      WSL
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openocd-telnet-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      OpenOCD Telnet Commands
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#145-hardware-wiring-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.5 Hardware Wiring Reference
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.5 Hardware Wiring Reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cmsis-dap-to-rt58x-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      CMSIS-DAP to RT58x Board
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#146-version-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.6 Version Compatibility
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#147-performance-optimization-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.7 Performance Optimization Recommendations
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#148-security-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.8 Security Recommendations
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#149-license-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.9 License Information
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1410-contribution-and-feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.10 Contribution and Feedback
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Conclusion
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="wsl-openocd-vs-code-debugging-guide">WSL + OpenOCD + VS Code Debugging Guide<a class="headerlink" href="#wsl-openocd-vs-code-debugging-guide" title="Permanent link">&para;</a></h1>
+<p><strong>For RT58x (RT58x/RT584x) Chips and Rafael-IOT-SDK Development</strong></p>
+<hr />
+<h2 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
+<p>If you are already familiar with the basic workflow, follow these steps to get started quickly:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 1. Windows: Attach debugger to WSL</span>
+usbipd<span class="w"> </span>attach<span class="w"> </span>--wsl<span class="w"> </span>--busid<span class="w"> </span>&lt;BUSID&gt;
+
+<span class="c1"># 2. WSL: Verify device</span>
+lsusb<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"0d28:0204"</span>
+
+<span class="c1"># 3. Start OpenOCD</span>
+<span class="nb">cd</span><span class="w"> </span>/path/to/Rafael-IoT-SDK/tools/Debugger/OpenOCD/script
+./openocd_rt58x.sh
+
+<span class="c1"># 4. VS Code: Press F5 to start debugging</span>
+</code></pre></div>
+<p>⚠️ <strong>First time user?</strong> Please read this document completely, especially sections 2-4.</p>
+<hr />
+<h2 id="table-of-contents">Table of Contents<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h2>
+<ol>
+<li><a href="#1-system-architecture">System Architecture</a></li>
+<li><a href="#2-prerequisites-check">Prerequisites Check</a></li>
+<li><a href="#3-windows-configuration">Windows Configuration</a></li>
+<li><a href="#4-wsl-configuration">WSL Configuration</a></li>
+<li><a href="#5-rafael-iot-sdk-setup">Rafael-IoT-SDK Setup</a></li>
+<li><a href="#6-firmware-flashing">Firmware Flashing</a></li>
+<li><a href="#7-openocd-startup">OpenOCD Startup</a></li>
+<li><a href="#8-openocd-configuration-optimization">OpenOCD Configuration Optimization</a></li>
+<li><a href="#9-vs-code-debug-configuration">VS Code Debug Configuration</a></li>
+<li><a href="#10-python-environment-setup">Python Environment Setup</a></li>
+<li><a href="#11-debugging-workflow">Debugging Workflow</a></li>
+<li><a href="#12-troubleshooting">Troubleshooting</a></li>
+<li><a href="#13-common-errors-quick-reference">Common Errors Quick Reference</a></li>
+<li><a href="#14-appendix">Appendix</a></li>
+</ol>
+<hr />
+<h2 id="1-system-architecture">1. System Architecture<a class="headerlink" href="#1-system-architecture" title="Permanent link">&para;</a></h2>
+<h3 id="11-overall-architecture">1.1 Overall Architecture<a class="headerlink" href="#11-overall-architecture" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>┌────────────────────────────────────────────────────────────┐
+│                        Windows Host                        │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────────┐  │
+│  │ CMSIS-DAP    │  │ usbipd-win   │  │ VS Code          │  │
+│  │ Debugger     │─▶│ USB Forward  │  │ (Frontend UI)    │  │
+│  └──────────────┘  └──────────────┘  └──────────────────┘  │
+└───────────────────────────┬────────────────────────────────┘
+                            │ USB-over-IP
+┌───────────────────────────▼─────────────────────────────────┐
+│                    WSL2 (Ubuntu 22.04)                      │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │ OpenOCD                                              │   │
+│  │ - CMSIS-DAP Driver                                   │   │
+│  │ - GDB Server (Port 50000)                            │   │
+│  └──────────────────────────────────────────────────────┘   │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │ ARM Toolchain                                        │   │
+│  │ - arm-none-eabi-gdb (Debugger)                       │   │
+│  │ - arm-none-eabi-objdump (Disassembler)               │   │
+│  └──────────────────────────────────────────────────────┘   │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │ Rafael-IoT-SDK                                       │   │
+│  │ - Source Code                                        │   │
+│  │ - Build Output (.elf, .bin)                          │   │
+│  └──────────────────────────────────────────────────────┘   │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │ VS Code cortex-debug Extension                       │   │
+│  │ - Connect to GDB                                     │   │
+│  │ - Source-level Debug Interface                       │   │
+│  └──────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────┘
+</code></pre></div>
+<h3 id="12-workflow">1.2 Workflow<a class="headerlink" href="#12-workflow" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>USB Forwarding</strong>: CMSIS-DAP on Windows is forwarded to WSL2 via usbipd</li>
+<li><strong>OpenOCD Connection</strong>: OpenOCD in WSL2 connects to CMSIS-DAP and establishes GDB Server</li>
+<li><strong>GDB Debugging</strong>: arm-none-eabi-gdb connects to GDB Server through port 50000</li>
+<li><strong>VS Code Frontend</strong>: cortex-debug extension provides graphical debugging interface</li>
+</ol>
+<hr />
+<h2 id="2-prerequisites-check">2. Prerequisites Check<a class="headerlink" href="#2-prerequisites-check" title="Permanent link">&para;</a></h2>
+<h3 id="21-hardware-requirements">2.1 Hardware Requirements<a class="headerlink" href="#21-hardware-requirements" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[ ] CMSIS-DAP compatible debugger (e.g., DAPLink)</li>
+<li>[ ] RT58x/RT584x development board</li>
+<li>[ ] USB cable (check that it is a data cable, not a charge-only cable)</li>
+<li>[ ] Proper SWD wiring:</li>
+<li>VTref (target reference voltage)</li>
+<li>SWDIO (data line)</li>
+<li>SWCLK (clock line)</li>
+<li>GND (ground)</li>
+</ul>
+<h3 id="22-software-requirements">2.2 Software Requirements<a class="headerlink" href="#22-software-requirements" title="Permanent link">&para;</a></h3>
+<h4 id="windows-side">Windows Side<a class="headerlink" href="#windows-side" title="Permanent link">&para;</a></h4>
+<ul>
+<li>[ ] Windows 10 (version 1903+) or Windows 11</li>
+<li>[ ] WSL2 enabled</li>
+<li>[ ] Ubuntu 22.04 LTS (recommended)</li>
+<li>[ ] usbipd-win installed</li>
+<li>[ ] VS Code installed</li>
+</ul>
+<h4 id="wsl-side">WSL Side<a class="headerlink" href="#wsl-side" title="Permanent link">&para;</a></h4>
+<ul>
+<li>[ ] OpenOCD (SDK/tools/Debugger/OpenOCD)</li>
+<li>[ ] ARM Toolchain (SDK/toolchain)</li>
+<li>[ ] libusb and related dependencies</li>
+<li>[ ] Python 3.8+</li>
+</ul>
+<h3 id="23-permission-requirements">2.3 Permission Requirements<a class="headerlink" href="#23-permission-requirements" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[ ] Windows: Administrator privileges (for usbipd)</li>
+<li>[ ] WSL: sudo privileges (for package installation)</li>
+</ul>
+<hr />
+<h2 id="3-windows-configuration">3. Windows Configuration<a class="headerlink" href="#3-windows-configuration" title="Permanent link">&para;</a></h2>
+<h3 id="31-enable-wsl2">3.1 Enable WSL2<a class="headerlink" href="#31-enable-wsl2" title="Permanent link">&para;</a></h3>
+<p>If WSL2 is not yet enabled, execute in PowerShell with administrator privileges:</p>
+<div class="highlight"><pre><span></span><code><span class="c"># Enable WSL</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-install</span>
+
+<span class="c"># Set WSL 2 as default version</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-set-default-version</span> <span class="n">2</span>
+
+<span class="c"># Install Ubuntu 22.04</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-install</span> <span class="n">-d</span> <span class="n">Ubuntu</span><span class="p">-</span><span class="n">22</span><span class="p">.</span><span class="n">04</span>
+</code></pre></div>
+<p>After restarting the computer, complete Ubuntu's initial setup (create username and password).</p>
+<h3 id="32-install-usbipd-win">3.2 Install usbipd-win<a class="headerlink" href="#32-install-usbipd-win" title="Permanent link">&para;</a></h3>
+<h4 id="method-1-using-winget-recommended">Method 1: Using winget (Recommended)<a class="headerlink" href="#method-1-using-winget-recommended" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="c"># Execute in PowerShell with administrator privileges</span>
+<span class="n">winget</span> <span class="n">install</span> <span class="n">usbipd</span>
+</code></pre></div>
+<h4 id="method-2-manual-download">Method 2: Manual Download<a class="headerlink" href="#method-2-manual-download" title="Permanent link">&para;</a></h4>
+<ol>
+<li>Visit official project: https://github.com/dorssel/usbipd-win/releases</li>
+<li>Download the latest <code>.msi</code> installer</li>
+<li>Run the installer as administrator</li>
+</ol>
+<p>After installation, <strong>restart PowerShell</strong> to make the command effective.</p>
+<h3 id="33-configure-usb-device-sharing">3.3 Configure USB Device Sharing<a class="headerlink" href="#33-configure-usb-device-sharing" title="Permanent link">&para;</a></h3>
+<h4 id="331-list-usb-devices">3.3.1 List USB Devices<a class="headerlink" href="#331-list-usb-devices" title="Permanent link">&para;</a></h4>
+<p>Execute in PowerShell with administrator privileges:</p>
+<div class="highlight"><pre><span></span><code><span class="n">usbipd</span> <span class="n">list</span>
+</code></pre></div>
+<p><strong>Expected output example:</strong></p>
+<div class="highlight"><pre><span></span><code>BUSID  VID:PID    DEVICE                                                        STATE
+1-1    17ef:608d  USB Input Device                                              Not shared
+1-2    0461:0010  USB Input Device                                              Not shared
+1-5    0bda:0153  Realtek USB 2.0 Card Reader                                   Not shared
+1-8    0403:6015  USB Serial Converter                                          Not shared
+1-9    0d28:0204  USB Mass Storage Device, USB Serial Device (COM5), USB Input Not shared
+</code></pre></div>
+<p>🔍 <strong>Find your CMSIS-DAP device</strong>:
+- Look for device with <code>VID:PID</code> of <code>0d28:0204</code>
+- Note the corresponding <code>BUSID</code> (e.g., <code>1-9</code> in the example)</p>
+<h4 id="332-bind-device">3.3.2 Bind Device<a class="headerlink" href="#332-bind-device" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="c"># Set device as shareable (only need to execute once)</span>
+<span class="n">usbipd</span> <span class="n">bind</span> <span class="p">-</span><span class="n">-busid</span> <span class="n">1</span><span class="p">-</span><span class="n">9</span>
+</code></pre></div>
+<p><strong>Expected output:</strong></p>
+<div class="highlight"><pre><span></span><code>usbipd: info: Device with busid '1-9' was already shared.
+</code></pre></div>
+<p>Or when executing for the first time:</p>
+<div class="highlight"><pre><span></span><code>usbipd: info: Device with busid '1-9' successfully shared.
+</code></pre></div>
+<h4 id="333-attach-device-to-wsl">3.3.3 Attach Device to WSL<a class="headerlink" href="#333-attach-device-to-wsl" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="c"># Attach device to WSL (need to execute after each unplug)</span>
+<span class="n">usbipd</span> <span class="n">attach</span> <span class="p">-</span><span class="n">-wsl</span> <span class="p">-</span><span class="n">-busid</span> <span class="n">1</span><span class="p">-</span><span class="n">9</span>
+</code></pre></div>
+<p><strong>Expected output:</strong></p>
+<div class="highlight"><pre><span></span><code>usbipd: info: Using WSL distribution 'Ubuntu-22.04' to attach; the device will be available in all WSL 2 distributions.
+usbipd: info: Detected networking mode 'nat'.
+usbipd: info: Using IP address 172.25.176.1 to reach the host.
+</code></pre></div>
+<p>⚠️ <strong>Important Reminders</strong>:
+- <strong>After each USB device unplug/plug</strong>, you must re-execute <code>usbipd attach</code>
+- Device power-off or restart also requires re-attach
+- If you see errors, try <code>usbipd detach --busid 1-9</code> first, then re-attach</p>
+<h3 id="34-verify-device-connection">3.4 Verify Device Connection<a class="headerlink" href="#34-verify-device-connection" title="Permanent link">&para;</a></h3>
+<p>Open WSL terminal and execute:</p>
+<div class="highlight"><pre><span></span><code>lsusb
+</code></pre></div>
+<p><strong>Expected output should include:</strong></p>
+<div class="highlight"><pre><span></span><code>Bus 001 Device 002: ID 0d28:0204 NXP ARM mbed
+</code></pre></div>
+<p>✅ If you see this line, the device has been successfully attached to WSL.</p>
+<p>❌ If not visible, check:
+1. Whether <code>usbipd attach</code> was executed on Windows
+2. Whether USB cable is properly connected
+3. Whether device has power</p>
+<hr />
+<h2 id="4-wsl-configuration">4. WSL Configuration<a class="headerlink" href="#4-wsl-configuration" title="Permanent link">&para;</a></h2>
+<h3 id="41-update-system">4.1 Update System<a class="headerlink" href="#41-update-system" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>upgrade<span class="w"> </span>-y
+</code></pre></div>
+<h3 id="42-install-openocd-dependencies">4.2 Install OpenOCD Dependencies<a class="headerlink" href="#42-install-openocd-dependencies" title="Permanent link">&para;</a></h3>
+<p>⚠️ <strong>This step is critical</strong>. Missing these libraries causes OpenOCD to fail, or to show errors that are hard to diagnose.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>libusb-1.0-0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>libusb-1.0-0-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>libhidapi-hidraw0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>libhidapi-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>libjaylink0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>libgpiod2<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>libftdi1-2<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>libcapstone4
+</code></pre></div>
+<h3 id="43-verify-installation">4.3 Verify Installation<a class="headerlink" href="#43-verify-installation" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Check if critical libraries are installed</span>
+dpkg<span class="w"> </span>-l<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"libusb|libhidapi|libjaylink"</span>
+</code></pre></div>
+<p><strong>Expected output should include:</strong></p>
+<div class="highlight"><pre><span></span><code>ii  libhidapi-hidraw0:amd64  0.11.0-1  amd64  ...
+ii  libjaylink0:amd64        0.2.0-1   amd64  ...
+ii  libusb-1.0-0:amd64       2:1.0.26  amd64  ...
+</code></pre></div>
+<hr />
+<h2 id="5-rafael-iot-sdk-setup">5. Rafael-IoT-SDK Setup<a class="headerlink" href="#5-rafael-iot-sdk-setup" title="Permanent link">&para;</a></h2>
+<h3 id="51-required-files-checklist">5.1 Required Files Checklist<a class="headerlink" href="#51-required-files-checklist" title="Permanent link">&para;</a></h3>
+<p>From <strong>Rafael-IoT-SDK</strong>, you need to copy the following directories:</p>
+<div class="highlight"><pre><span></span><code>Rafael-IoT-SDK/tools/
+├── Debugger/OpenOCD/
+│   ├── bin/
+│   │   └── linux/
+│   │       └── openocd          # OpenOCD executable
+│   └── script/
+│       ├── interface/
+│       │   └── cmsis-dap.cfg    # CMSIS-DAP interface config
+│       └── target/
+│           └── rt58x.cfg         # RT58x chip config
+└── toolchain/arm/
+    └── Linux/
+        └── bin/
+            ├── arm-none-eabi-gdb       # GDB debugger
+            ├── arm-none-eabi-objdump   # Disassembly tool
+            ├── arm-none-eabi-nm        # Symbol table tool
+            └── ... (other toolchain files)
+</code></pre></div>
+<h3 id="52-test-openocd">5.2 Test OpenOCD<a class="headerlink" href="#52-test-openocd" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Test if OpenOCD can execute normally</span>
+./tools/Debugger/OpenOCD/bin/linux/openocd<span class="w"> </span>--version
+</code></pre></div>
+<p><strong>Expected output:</strong></p>
+<div class="highlight"><pre><span></span><code>Open On-Chip Debugger 0.12.0
+Licensed under GNU GPL v2
+...
+</code></pre></div>
+<p>❌ <strong>If errors occur</strong>:
+- <code>cannot execute binary file</code>: Architecture mismatch, ensure using Linux version
+- <code>error while loading shared libraries</code>: Missing dependency libraries, return to section 4.2 to reinstall</p>
+<hr />
+<h2 id="6-firmware-flashing">6. Firmware Flashing<a class="headerlink" href="#6-firmware-flashing" title="Permanent link">&para;</a></h2>
+<h3 id="61-flash-command">6.1 Flash Command<a class="headerlink" href="#61-flash-command" title="Permanent link">&para;</a></h3>
+<p>Execute in Rafael-IoT-SDK directory:</p>
+<div class="highlight"><pre><span></span><code>./tools/Debugger/OpenOCD/bin/linux/openocd<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span>./tools/Debugger/OpenOCD/script/interface/cmsis-dap.cfg<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span>./tools/Debugger/OpenOCD/script/target/rt58x.cfg<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-s<span class="w"> </span>./tools/Debugger/OpenOCD/script<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-c<span class="w"> </span><span class="s2">"program ./build/helloworld_RT582.elf 0x8000"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-c<span class="w"> </span><span class="s2">"reset run"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-c<span class="w"> </span><span class="s2">"shutdown"</span>
+</code></pre></div>
+<h3 id="62-command-explanation">6.2 Command Explanation<a class="headerlink" href="#62-command-explanation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-f interface/cmsis-dap.cfg</code></td>
+<td>Specify debugger interface config</td>
+</tr>
+<tr>
+<td><code>-f target/rt58x.cfg</code></td>
+<td>Specify target chip config</td>
+</tr>
+<tr>
+<td><code>-s &lt;path&gt;</code></td>
+<td>Script search path</td>
+</tr>
+<tr>
+<td><code>-c "program &lt;file&gt; &lt;addr&gt;"</code></td>
+<td>Flash firmware to specified address</td>
+</tr>
+<tr>
+<td><code>-c "reset run"</code></td>
+<td>Reset and run</td>
+</tr>
+<tr>
+<td><code>-c "shutdown"</code></td>
+<td>Close OpenOCD after flashing</td>
+</tr>
+</tbody>
+</table>
+<h3 id="63-common-flash-addresses">6.3 Common Flash Addresses<a class="headerlink" href="#63-common-flash-addresses" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Chip Model</th>
+<th>Firmware Address</th>
+<th>Bootloader Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RT58x</td>
+<td>0x00008000</td>
+<td>0x00000000</td>
+</tr>
+<tr>
+<td>RT584x</td>
+<td>0x10010000</td>
+<td>0x10000000</td>
+</tr>
+</tbody>
+</table>
+<h3 id="64-flash-output-example">6.4 Flash Output Example<a class="headerlink" href="#64-flash-output-example" title="Permanent link">&para;</a></h3>
+<p><strong>Successful flash output:</strong></p>
+<div class="highlight"><pre><span></span><code>Open On-Chip Debugger 0.12.0
+...
+Info : CMSIS-DAP: Interface ready
+Info : clock speed 100 kHz
+Info : SWD DPIDR 0x0bc11477
+Info : [rt58x.cpu] Cortex-M0 r0p0 processor detected
+Info : [rt58x.cpu] target has 4 breakpoints, 2 watchpoints
+...
+** Programming Started **
+Info : Padding image section 0 at 0x00008000 with 256 bytes
+** Programming Finished **
+** Verify Started **
+** Verified OK **
+** Resetting Target **
+shutdown command invoked
+</code></pre></div>
+<p>✅ If you see <code>Verified OK</code>, the flash succeeded.</p>
+<p>❌ <strong>Common errors</strong>:
+- <code>Error: init mode failed</code>: See section 12 Troubleshooting
+- <code>Error: timed out while waiting for target halted</code>: Clock speed too fast, need to reduce</p>
+<hr />
+<h2 id="7-openocd-startup">7. OpenOCD Startup<a class="headerlink" href="#7-openocd-startup" title="Permanent link">&para;</a></h2>
+<h3 id="71-set-execute-permission">7.1 Set Execute Permission<a class="headerlink" href="#71-set-execute-permission" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>chmod<span class="w"> </span>+x<span class="w"> </span>./tools/Debugger/OpenOCD/bin/linux/oepnocd
+chmod<span class="w"> </span>+x<span class="w"> </span>./tools/Debugger/OpenOCD/script/openocd_rt58x.sh
+</code></pre></div>
+<h3 id="72-start-openocd">7.2 Start OpenOCD<a class="headerlink" href="#72-start-openocd" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Method 1: Execute script directly</span>
+/tools/Debugger/OpenOCD/script/openocd_rt58x.sh<span class="w"> </span><span class="o">(</span>rt581/rt582/rt583/rt584h/rt584l/rt584ha4/rf1301<span class="o">)</span>
+</code></pre></div>
+<h3 id="73-verify-openocd-started-successfully">7.3 Verify OpenOCD Started Successfully<a class="headerlink" href="#73-verify-openocd-started-successfully" title="Permanent link">&para;</a></h3>
+<p><strong>Successful output example:</strong></p>
+<div class="highlight"><pre><span></span><code>Open On-Chip Debugger 0.12.0
+Licensed under GNU GPL v2
+...
+Info : Listening on port 50001 for tcl connections
+Info : Listening on port 50002 for telnet connections
+Info : CMSIS-DAP: Interface ready
+Info : clock speed 100 kHz
+Info : SWD DPIDR 0x0bc11477
+Info : [rt58x.cpu] Cortex-M0 r0p0 processor detected
+Info : [rt58x.cpu] target has 4 breakpoints, 2 watchpoints
+Info : starting gdb server for rt58x.cpu on 50000
+Info : Listening on port 50000 for gdb connections
+</code></pre></div>
+<p>✅ If you see <code>Listening on port 50000 for gdb connections</code>, the GDB server is ready.</p>
+<p>⚠️ <strong>Keep this terminal open.</strong> OpenOCD must keep running for the debug session.</p>
+<h3 id="74-stop-openocd">7.4 Stop OpenOCD<a class="headerlink" href="#74-stop-openocd" title="Permanent link">&para;</a></h3>
+<p>Press <code>Ctrl + C</code> to stop OpenOCD.</p>
+<hr />
+<h2 id="8-openocd-configuration-optimization">8. OpenOCD Configuration Optimization<a class="headerlink" href="#8-openocd-configuration-optimization" title="Permanent link">&para;</a></h2>
+<h3 id="81-swd-clock-speed-adjustment-important">8.1 SWD Clock Speed Adjustment (Important)<a class="headerlink" href="#81-swd-clock-speed-adjustment-important" title="Permanent link">&para;</a></h3>
+<p><strong>Problem symptom:</strong></p>
+<div class="highlight"><pre><span></span><code>Error: Error connecting DP: cannot read IDR
+</code></pre></div>
+<p><strong>Root cause:</strong></p>
+<p>The RT58x chip's SWD interface is sensitive to clock speed. The default speed of 1000 kHz can be too fast. This can cause the communication to fail.</p>
+<h3 id="82-speed-recommendations">8.2 Speed Recommendations<a class="headerlink" href="#82-speed-recommendations" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Speed (kHz)</th>
+<th>Use Case</th>
+<th>Stability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1000</td>
+<td>Ideal conditions (short wires, good power)</td>
+<td>⚠️ Unstable</td>
+</tr>
+<tr>
+<td>500</td>
+<td>General conditions</td>
+<td>⚠️ May be unstable</td>
+</tr>
+<tr>
+<td>100</td>
+<td><strong>Recommended</strong> (works for most cases)</td>
+<td>✅ Stable</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Long wires, noisy environment</td>
+<td>✅ Very stable (but slower)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="83-adjust-based-on-environment">8.3 Adjust Based on Environment<a class="headerlink" href="#83-adjust-based-on-environment" title="Permanent link">&para;</a></h3>
+<p>If 100 kHz is still unstable, you can further reduce:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">adapter</span><span class="w"> </span>speed<span class="w"> </span><span class="mi">50</span>
+</code></pre></div>
+<h3 id="85-other-possible-optimizations">8.5 Other Possible Optimizations<a class="headerlink" href="#85-other-possible-optimizations" title="Permanent link">&para;</a></h3>
+<p>If problems persist, check the following factors:</p>
+<ol>
+<li>
+<p><strong>VTref voltage</strong>:
+   <div class="highlight"><pre><span></span><code><span class="c"># Add to rt58x.cfg (if supported)</span>
+<span class="nv">adapter_nsrst_delay</span><span class="w"> </span><span class="mi">100</span>
+<span class="nv">jtag_ntrst_delay</span><span class="w"> </span><span class="mi">100</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Reset configuration</strong>:
+   <div class="highlight"><pre><span></span><code><span class="c"># Ensure correct reset configuration</span>
+<span class="nv">reset_config</span><span class="w"> </span>srst_only<span class="w"> </span>srst_nogate
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Hardware check</strong>:</p>
+</li>
+<li>Dupont wire length &lt; 20cm</li>
+<li>Use shielded wires (if possible)</li>
+<li>Ensure good ground connection</li>
+</ol>
+<hr />
+<h2 id="9-vs-code-debug-configuration">9. VS Code Debug Configuration<a class="headerlink" href="#9-vs-code-debug-configuration" title="Permanent link">&para;</a></h2>
+<h3 id="91-install-cortex-debug-extension">9.1 Install Cortex-Debug Extension<a class="headerlink" href="#91-install-cortex-debug-extension" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Open VS Code</li>
+<li>Press <code>Ctrl + Shift + X</code> to open Extensions panel</li>
+<li>Search for <code>Cortex-Debug</code></li>
+<li>Install <strong>marus25.cortex-debug</strong></li>
+</ol>
+<h3 id="92-configuration-explanation">9.2 Configuration Explanation<a class="headerlink" href="#92-configuration-explanation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Config Item</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gdbTarget</code></td>
+<td>OpenOCD's GDB port (default 50000)</td>
+</tr>
+<tr>
+<td><code>gdbPath</code></td>
+<td>Full path to arm-none-eabi-gdb</td>
+</tr>
+<tr>
+<td><code>executable</code></td>
+<td>.out file containing debug symbols</td>
+</tr>
+<tr>
+<td><code>servertype: "external"</code></td>
+<td>Use external GDB Server (OpenOCD)</td>
+</tr>
+<tr>
+<td><code>postAttachCommands</code></td>
+<td>GDB commands to auto-execute after connection</td>
+</tr>
+</tbody>
+</table>
+<h3 id="93-start-debugging">9.3 Start Debugging<a class="headerlink" href="#93-start-debugging" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Ensure OpenOCD is running in another terminal</strong> (see section 7)</li>
+<li>In VS Code, press <code>F5</code> or click the start button in debug panel</li>
+<li>Select project and board</li>
+<li>Debugger will connect to target and halt at <code>main</code> function</li>
+</ol>
+<h3 id="94-debug-operations">9.4 Debug Operations<a class="headerlink" href="#94-debug-operations" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Shortcut</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Continue</td>
+<td><code>F5</code></td>
+<td>Continue program execution</td>
+</tr>
+<tr>
+<td>Step Over</td>
+<td><code>F10</code></td>
+<td>Run the next line. Do not step into the called function.</td>
+</tr>
+<tr>
+<td>Step Into</td>
+<td><code>F11</code></td>
+<td>Enter function</td>
+</tr>
+<tr>
+<td>Step Out</td>
+<td><code>Shift + F11</code></td>
+<td>Exit current function</td>
+</tr>
+<tr>
+<td>Restart</td>
+<td><code>Ctrl + Shift + F5</code></td>
+<td>Restart debugging</td>
+</tr>
+<tr>
+<td>Stop</td>
+<td><code>Shift + F5</code></td>
+<td>Stop debugging</td>
+</tr>
+</tbody>
+</table>
+<h3 id="95-setting-breakpoints">9.5 Setting Breakpoints<a class="headerlink" href="#95-setting-breakpoints" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Line breakpoint</strong>: Click on the left side of line number</li>
+<li><strong>Conditional breakpoint</strong>: Right-click breakpoint → Edit Breakpoint → Enter condition expression</li>
+<li><strong>Logpoint</strong>: Right-click breakpoint → Add Logpoint → Enter message</li>
+</ul>
+<hr />
+<h2 id="10-python-environment-setup">10. Python Environment Setup<a class="headerlink" href="#10-python-environment-setup" title="Permanent link">&para;</a></h2>
+<p>Some tools in Rafael-IoT-SDK need a Python environment.</p>
+<h3 id="101-install-python-and-basic-tools">10.1 Install Python and Basic Tools<a class="headerlink" href="#101-install-python-and-basic-tools" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-pip<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-venv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-setuptools<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-wheel
+</code></pre></div>
+<h3 id="102-install-required-python-packages-for-matter">10.2 Install Required Python Packages for Matter<a class="headerlink" href="#102-install-required-python-packages-for-matter" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Use --user flag to install to user directory</span>
+pip3<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>click<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>pyserial<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cryptography<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cbor2<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>coloredlogs<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>construct
+</code></pre></div>
+<h3 id="103-verify-installation">10.3 Verify Installation<a class="headerlink" href="#103-verify-installation" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Check Python version</span>
+python3<span class="w"> </span>--version
+
+<span class="c1"># Check installed packages</span>
+pip3<span class="w"> </span>list<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"click|pyserial|cryptography"</span>
+</code></pre></div>
+<p><strong>Expected output:</strong></p>
+<div class="highlight"><pre><span></span><code>Python 3.10.12
+click          8.1.7
+cryptography   41.0.5
+pyserial       3.5
+</code></pre></div>
+<hr />
+<h2 id="11-debugging-workflow">11. Debugging Workflow<a class="headerlink" href="#11-debugging-workflow" title="Permanent link">&para;</a></h2>
+<h3 id="111-complete-debug-flow">11.1 Complete Debug Flow<a class="headerlink" href="#111-complete-debug-flow" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>┌─────────────────────────────────────────────────────────┐
+│ 1. Connect Hardware                                     │
+│    - Connect CMSIS-DAP to PC                            │
+│    - Connect CMSIS-DAP to RT58x board (SWD interface)   │
+│    - Power on the board                                 │
+└────────────────────┬────────────────────────────────────┘
+                     │
+┌────────────────────▼────────────────────────────────────┐
+│ 2. Windows: Forward USB to WSL                          │
+│    PowerShell (Admin):                                  │
+│    &gt; usbipd list                                        │
+│    &gt; usbipd attach --wsl --busid 1-9                    │
+└────────────────────┬────────────────────────────────────┘
+                     │
+┌────────────────────▼────────────────────────────────────┐
+│ 3. WSL: Verify device                                   │
+│    $ lsusb                                              │
+│    Should see: ID 0d28:0204 NXP ARM mbed                │
+└────────────────────┬────────────────────────────────────┘
+                     │
+┌────────────────────▼────────────────────────────────────┐
+│ 4. Start OpenOCD                                        │
+│    $ cd ~/Rafael-IoT-SDK                                │
+│    $ ./openocd_rt58x.sh rt58x                           │
+│     **Keep this terminal open                           │
+└────────────────────┬────────────────────────────────────┘
+                     │
+┌────────────────────▼────────────────────────────────────┐
+│ 5. VS Code: Start debugging                             │
+│    - Open Rafael-IoT-SDK workspace                       │
+│    - Press F5 to start debugging                        │
+│    - Select project and board                           │
+│    - Debugger halts at main                             │
+└────────────────────┬────────────────────────────────────┘
+                     │
+┌────────────────────▼────────────────────────────────────┐
+│ 6. Debug                                                │
+│    - Set breakpoints                                    │
+│    - Step through code                                  │
+│    - Inspect variables                                  │
+│    - View call stack                                    │
+└─────────────────────────────────────────────────────────┘
+</code></pre></div>
+<h3 id="112-debug-session-management">11.2 Debug Session Management<a class="headerlink" href="#112-debug-session-management" title="Permanent link">&para;</a></h3>
+<h4 id="start-new-debug-session">Start New Debug Session<a class="headerlink" href="#start-new-debug-session" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="c1"># Terminal 1: Start OpenOCD (if not already running)</span>
+./openocd_rt58x.sh<span class="w"> </span>rt58x
+
+<span class="c1"># VS Code: Press F5 to start debugging</span>
+</code></pre></div>
+<h4 id="end-debug-session">End Debug Session<a class="headerlink" href="#end-debug-session" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="c1"># VS Code: Shift + F5 to stop debugging</span>
+<span class="c1"># Terminal 1: Ctrl + C to stop OpenOCD (if needed)</span>
+</code></pre></div>
+<h4 id="reconnect-debugger">Reconnect Debugger<a class="headerlink" href="#reconnect-debugger" title="Permanent link">&para;</a></h4>
+<p>If debugger disconnects:</p>
+<ol>
+<li>Stop VS Code debugging (<code>Shift + F5</code>)</li>
+<li>Stop OpenOCD (<code>Ctrl + C</code>)</li>
+<li>Restart OpenOCD (<code>./openocd_rt58x.sh</code>)</li>
+<li>Restart VS Code debugging (<code>F5</code>)</li>
+</ol>
+<h3 id="113-common-debug-tasks">11.3 Common Debug Tasks<a class="headerlink" href="#113-common-debug-tasks" title="Permanent link">&para;</a></h3>
+<h4 id="view-variable-values">View Variable Values<a class="headerlink" href="#view-variable-values" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code># In VS Code's Debug Console
+-exec print variable_name
+-exec p variable_name
+
+# View struct
+-exec p *struct_ptr
+
+# View array
+-exec p array[0]@10    # View first 10 elements
+</code></pre></div>
+<h4 id="view-memory">View Memory<a class="headerlink" href="#view-memory" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code>-exec x/10x 0x20000000    # View 10 words in hex
+-exec x/10c 0x20000000    # View 10 bytes as characters
+</code></pre></div>
+<h4 id="view-registers">View Registers<a class="headerlink" href="#view-registers" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code>-exec info registers      # View all registers
+-exec p $r0              # View specific register
+</code></pre></div>
+<h4 id="view-call-stack">View Call Stack<a class="headerlink" href="#view-call-stack" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code>-exec bt                 # Show backtrace
+-exec frame 2            # Switch to frame 2
+</code></pre></div>
+<hr />
+<h2 id="12-troubleshooting">12. Troubleshooting<a class="headerlink" href="#12-troubleshooting" title="Permanent link">&para;</a></h2>
+<h3 id="121-usb-device-issues">12.1 USB Device Issues<a class="headerlink" href="#121-usb-device-issues" title="Permanent link">&para;</a></h3>
+<h4 id="issue-cmsis-dap-not-visible-in-wsl">Issue: CMSIS-DAP Not Visible in WSL<a class="headerlink" href="#issue-cmsis-dap-not-visible-in-wsl" title="Permanent link">&para;</a></h4>
+<p><strong>Symptom:</strong></p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>lsusb
+<span class="c1"># Device 0d28:0204 is missing from the output</span>
+</code></pre></div>
+<p><strong>Solution:</strong></p>
+<ol>
+<li>
+<p><strong>Check if Windows has attached:</strong>
+   <div class="highlight"><pre><span></span><code><span class="c"># PowerShell (Admin)</span>
+<span class="n">usbipd</span> <span class="n">list</span>
+<span class="c"># Confirm device state is "Attached - Ubuntu-22.04"</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>If state is "Not shared" or "Not attached":</strong>
+   <div class="highlight"><pre><span></span><code><span class="n">usbipd</span> <span class="n">bind</span> <span class="p">-</span><span class="n">-busid</span> <span class="n">1</span><span class="p">-</span><span class="n">9</span>
+<span class="n">usbipd</span> <span class="n">attach</span> <span class="p">-</span><span class="n">-wsl</span> <span class="p">-</span><span class="n">-busid</span> <span class="n">1</span><span class="p">-</span><span class="n">9</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>If problem persists:</strong>
+   <div class="highlight"><pre><span></span><code><span class="c"># Try detach then attach</span>
+<span class="n">usbipd</span> <span class="n">detach</span> <span class="p">-</span><span class="n">-busid</span> <span class="n">1</span><span class="p">-</span><span class="n">9</span>
+<span class="n">usbipd</span> <span class="n">attach</span> <span class="p">-</span><span class="n">-wsl</span> <span class="p">-</span><span class="n">-busid</span> <span class="n">1</span><span class="p">-</span><span class="n">9</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Last resort: Re-plug USB device:</strong></p>
+</li>
+<li>Unplug CMSIS-DAP</li>
+<li>Wait 5 seconds</li>
+<li>Plug back in</li>
+<li>Execute <code>usbipd attach --wsl --busid 1-9</code></li>
+</ol>
+<h3 id="122-openocd-connection-issues">12.2 OpenOCD Connection Issues<a class="headerlink" href="#122-openocd-connection-issues" title="Permanent link">&para;</a></h3>
+<h4 id="issue-error-connecting-dp-cannot-read-idr">Issue: Error connecting DP: cannot read IDR<a class="headerlink" href="#issue-error-connecting-dp-cannot-read-idr" title="Permanent link">&para;</a></h4>
+<p><strong>Symptom:</strong></p>
+<div class="highlight"><pre><span></span><code>Error: Error connecting DP: cannot read IDR
+</code></pre></div>
+<p><strong>Root cause:</strong>
+- SWD clock speed too fast
+- VTref voltage insufficient
+- Wiring issues</p>
+<p><strong>Solution:</strong></p>
+<ol>
+<li>
+<p><strong>Reduce SWD clock speed (most common solution):</strong>
+   <div class="highlight"><pre><span></span><code><span class="c1"># Edit rt58x.cfg</span>
+nano<span class="w"> </span>tools/Debugger/OpenOCD/script/target/rt58x.cfg
+
+<span class="c1"># Change adapter speed to 100 or lower</span>
+adapter<span class="w"> </span>speed<span class="w"> </span><span class="m">100</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Check hardware connections:</strong></p>
+</li>
+<li>Confirm VTref pin is connected</li>
+<li>Use multimeter to measure VTref voltage (should be 3.3V)</li>
+<li>
+<p>Check SWDIO, SWCLK, GND connections</p>
+</li>
+<li>
+<p><strong>Check target board power:</strong></p>
+</li>
+<li>Confirm target board is powered on</li>
+<li>
+<p>Check if LED indicators are lit</p>
+</li>
+<li>
+<p><strong>Try reset:</strong>
+   <div class="highlight"><pre><span></span><code><span class="c1"># While OpenOCD is running, execute in another terminal</span>
+telnet<span class="w"> </span>localhost<span class="w"> </span><span class="m">50002</span>
+&gt;<span class="w"> </span>reset<span class="w"> </span>halt
+&gt;<span class="w"> </span><span class="nb">exit</span>
+</code></pre></div></p>
+</li>
+</ol>
+<h4 id="issue-timed-out-while-waiting-for-target-halted">Issue: timed out while waiting for target halted<a class="headerlink" href="#issue-timed-out-while-waiting-for-target-halted" title="Permanent link">&para;</a></h4>
+<p><strong>Symptom:</strong></p>
+<div class="highlight"><pre><span></span><code>Error: timed out while waiting for target halted
+</code></pre></div>
+<p><strong>Solution:</strong></p>
+<ol>
+<li>
+<p><strong>Reduce clock speed:</strong>
+   <div class="highlight"><pre><span></span><code><span class="nv">adapter</span><span class="w"> </span>speed<span class="w"> </span><span class="mi">50</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Increase timeout:</strong>
+   Add to <code>rt58x.cfg</code>:
+   <div class="highlight"><pre><span></span><code><span class="nv">adapter</span><span class="w"> </span>speed<span class="w"> </span><span class="mi">100</span>
+<span class="nv">jtag</span><span class="w"> </span>configure<span class="w"> </span>rt58x.cpu<span class="w"> </span><span class="o">-</span>event<span class="w"> </span>examine-end<span class="w"> </span><span class="k">{</span>
+<span class="w">    </span><span class="nv">targets</span><span class="w"> </span>rt58x.cpu
+<span class="w">    </span><span class="nv">halt</span>
+<span class="w">    </span><span class="nv">wait_halt</span><span class="w"> </span><span class="mi">2000</span>
+<span class="k">}</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Check target board state:</strong></p>
+</li>
+<li>Target board may be in low-power mode</li>
+<li>Try manually resetting target board</li>
+</ol>
+<h3 id="123-gdb-connection-issues">12.3 GDB Connection Issues<a class="headerlink" href="#123-gdb-connection-issues" title="Permanent link">&para;</a></h3>
+<h4 id="issue-connection-refused-port-50000">Issue: Connection refused (port 50000)<a class="headerlink" href="#issue-connection-refused-port-50000" title="Permanent link">&para;</a></h4>
+<p><strong>Symptom:</strong></p>
+<div class="highlight"><pre><span></span><code>Error: Unable to connect to GDB server at localhost:50000
+Connection refused
+</code></pre></div>
+<p><strong>Root cause:</strong>
+OpenOCD not running or GDB Server not started</p>
+<p><strong>Solution:</strong></p>
+<ol>
+<li>
+<p><strong>Check if OpenOCD is running:</strong>
+   <div class="highlight"><pre><span></span><code>ps<span class="w"> </span>aux<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>openocd
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Check if port is listening:</strong>
+   <div class="highlight"><pre><span></span><code>netstat<span class="w"> </span>-tuln<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="m">50000</span>
+<span class="c1"># or</span>
+ss<span class="w"> </span>-tuln<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="m">50000</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Restart OpenOCD:</strong>
+   <div class="highlight"><pre><span></span><code><span class="c1"># Stop existing OpenOCD</span>
+sudo<span class="w"> </span>killall<span class="w"> </span>openocd
+
+<span class="c1"># Restart</span>
+./openocd_rt58x.sh<span class="w"> </span>rt584h
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Check firewall settings:</strong>
+   <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span>status
+<span class="c1"># If enabled, allow port 50000</span>
+sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">50000</span>/tcp
+</code></pre></div></p>
+</li>
+</ol>
+<h4 id="issue-gdb-encodings-error">Issue: GDB encodings error<a class="headerlink" href="#issue-gdb-encodings-error" title="Permanent link">&para;</a></h4>
+<p><strong>Symptom:</strong></p>
+<div class="highlight"><pre><span></span><code>Python Exception &lt;class 'LookupError'&gt; unknown encoding: ANSI_X3.4-1968
+</code></pre></div>
+<p><strong>Root cause:</strong>
+Python environment encoding settings issue</p>
+<p><strong>Solution:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Add to ~/.bashrc</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s1">'export LC_ALL=C.UTF-8'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+<span class="nb">echo</span><span class="w"> </span><span class="s1">'export LANG=C.UTF-8'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+
+<span class="c1"># Reload configuration</span>
+<span class="nb">source</span><span class="w"> </span>~/.bashrc
+
+<span class="c1"># Restart VS Code and WSL</span>
+</code></pre></div>
+<h3 id="124-vs-code-debug-issues">12.4 VS Code Debug Issues<a class="headerlink" href="#124-vs-code-debug-issues" title="Permanent link">&para;</a></h3>
+<h4 id="issue-executable-file-not-found">Issue: Executable File Not Found<a class="headerlink" href="#issue-executable-file-not-found" title="Permanent link">&para;</a></h4>
+<p><strong>Symptom:</strong></p>
+<div class="highlight"><pre><span></span><code>Error: Unable to find executable file at ./build/&lt;project name&gt;_&lt;chip&gt;.elf
+</code></pre></div>
+<p><strong>Solution:</strong></p>
+<ol>
+<li><strong>Confirm file path is correct:</strong>
+   <div class="highlight"><pre><span></span><code>ls<span class="w"> </span>-lh<span class="w"> </span>./build/&lt;project<span class="w"> </span>name&gt;_&lt;chip&gt;.elf
+</code></pre></div></li>
+</ol>
+<h4 id="issue-breakpoint-cannot-be-set">Issue: Breakpoint Cannot Be Set<a class="headerlink" href="#issue-breakpoint-cannot-be-set" title="Permanent link">&para;</a></h4>
+<p><strong>Symptom:</strong>
+Breakpoint shows as gray circle or warning symbol</p>
+<p><strong>Solution:</strong></p>
+<ol>
+<li>
+<p><strong>Confirm compilation includes debug symbols:</strong>
+   <div class="highlight"><pre><span></span><code><span class="c1"># Check if compilation options include -g</span>
+<span class="c1"># Ensure using debug mode when recompiling</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Check if source file path matches:</strong></p>
+</li>
+<li>
+<p>The file path open in VS Code must match the path used during compilation</p>
+</li>
+<li>
+<p><strong>Use <code>set breakpoint pending on</code>:</strong>
+   This command is already included in <code>postAttachCommands</code> in <code>launch.json</code></p>
+</li>
+</ol>
+<h3 id="125-rafael-iot-sdk-specific-issues">12.5 Rafael-IoT SDK Specific Issues<a class="headerlink" href="#125-rafael-iot-sdk-specific-issues" title="Permanent link">&para;</a></h3>
+<h4 id="issue-python-dependencies-missing">Issue: Python Dependencies Missing<a class="headerlink" href="#issue-python-dependencies-missing" title="Permanent link">&para;</a></h4>
+<p><strong>Symptom:</strong></p>
+<div class="highlight"><pre><span></span><code>ModuleNotFoundError: No module named 'click'
+</code></pre></div>
+<p><strong>Solution:</strong></p>
+<p>Reinstall Python dependencies (see section 10):</p>
+<div class="highlight"><pre><span></span><code>pip3<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span>click<span class="w"> </span>pyserial<span class="w"> </span>cryptography<span class="w"> </span>cbor2<span class="w"> </span>coloredlogs
+</code></pre></div>
+<hr />
+<h2 id="13-common-errors-quick-reference">13. Common Errors Quick Reference<a class="headerlink" href="#13-common-errors-quick-reference" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Error Message</th>
+<th>Possible Cause</th>
+<th>Solution</th>
+<th>Section Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cannot read IDR</code></td>
+<td>SWD clock too fast / VTref issue / wiring error</td>
+<td>Reduce adapter speed to 100 or 50</td>
+<td>8.2, 12.2</td>
+</tr>
+<tr>
+<td><code>timed out while waiting</code></td>
+<td>Target not ready / clock too fast</td>
+<td>Reduce clock speed / increase timeout</td>
+<td>12.2</td>
+</tr>
+<tr>
+<td><code>CMSIS-DAP not found</code></td>
+<td>Not executed usbipd attach</td>
+<td>Re-execute attach command</td>
+<td>3.3.3, 12.1</td>
+</tr>
+<tr>
+<td><code>Connection refused (50000)</code></td>
+<td>OpenOCD not running</td>
+<td>Start OpenOCD</td>
+<td>7.3, 12.3</td>
+</tr>
+<tr>
+<td><code>GDB encodings error</code></td>
+<td>Python encoding settings issue</td>
+<td>Set LC_ALL and LANG environment variables</td>
+<td>12.3</td>
+</tr>
+<tr>
+<td><code>No such file openocd</code></td>
+<td>OpenOCD not copied or insufficient permissions</td>
+<td>Recopy and set execute permission</td>
+<td>5.3, 12.5</td>
+</tr>
+<tr>
+<td><code>error while loading shared libraries</code></td>
+<td>Missing dependency libraries</td>
+<td>Install OpenOCD dependencies</td>
+<td>4.2</td>
+</tr>
+<tr>
+<td><code>Unable to find executable file</code></td>
+<td>File path error / not compiled</td>
+<td>Check path or recompile</td>
+<td>12.4</td>
+</tr>
+<tr>
+<td><code>Breakpoint cannot be set</code></td>
+<td>Missing debug symbols / path mismatch</td>
+<td>Compile in debug mode / check path</td>
+<td>12.4</td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError</code></td>
+<td>Python dependencies missing</td>
+<td>Install required Python packages</td>
+<td>10.2, 12.5</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="14-appendix">14. Appendix<a class="headerlink" href="#14-appendix" title="Permanent link">&para;</a></h2>
+<h3 id="141-reference-resources">14.1 Reference Resources<a class="headerlink" href="#141-reference-resources" title="Permanent link">&para;</a></h3>
+<h4 id="official-documentation">Official Documentation<a class="headerlink" href="#official-documentation" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>usbipd-win project</strong>: https://github.com/dorssel/usbipd-win</li>
+<li><strong>OpenOCD official documentation</strong>: http://openocd.org/documentation/</li>
+<li><strong>ARM Cortex-M development guide</strong>: https://developer.arm.com/documentation/</li>
+</ul>
+<h4 id="rafael-iot-sdk">Rafael IoT SDK<a class="headerlink" href="#rafael-iot-sdk" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Repository</strong>: https://github.com/RafaelMicro/Rafael-IoT-SDK</li>
+</ul>
+<h4 id="vs-code-extensions">VS Code Extensions<a class="headerlink" href="#vs-code-extensions" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Cortex-Debug</strong>: https://marketplace.visualstudio.com/items?itemName=marus25.cortex-debug</li>
+</ul>
+<h3 id="142-port-usage">14.2 Port Usage<a class="headerlink" href="#142-port-usage" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Protocol</th>
+<th>Purpose</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50000</td>
+<td>TCP</td>
+<td>GDB Server</td>
+<td>GDB connection port</td>
+</tr>
+<tr>
+<td>50001</td>
+<td>TCP</td>
+<td>TCL Server</td>
+<td>OpenOCD script interface</td>
+</tr>
+<tr>
+<td>50002</td>
+<td>TCP</td>
+<td>Telnet Server</td>
+<td>Interactive command interface</td>
+</tr>
+</tbody>
+</table>
+<h3 id="143-file-path-quick-reference">14.3 File Path Quick Reference<a class="headerlink" href="#143-file-path-quick-reference" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>Rafael-IoT-SDK/
+├── .vscode/
+│   └── launch.json                    # VS Code debug configuration
+├── tools/
+│   ├── Debugger/
+│   │   └── OpenOCD/
+│   │       ├── bin/linux/openocd      # OpenOCD executable
+│   │       └── script/
+│   │           ├── interface/
+│   │           │   └── cmsis-dap.cfg  # CMSIS-DAP configuration
+│   │           │── target/
+│   │           │   └── rt58x.cfg      # RT58x chip configuration
+│   │           └── openocd_rt58x.sh   # OpenOCD startup script
+│   └── toolchain/
+│       └── arm/Linux/bin/
+│           └── arm-none-eabi-gdb      # GDB debugger
+├── build/
+│   └── &lt;project&gt;-&lt;chip&gt;.elf  # Debug symbols file
+│       
+└── 
+</code></pre></div>
+<h3 id="144-common-commands-quick-reference">14.4 Common Commands Quick Reference<a class="headerlink" href="#144-common-commands-quick-reference" title="Permanent link">&para;</a></h3>
+<h4 id="windows-powershell-administrator">Windows (PowerShell, Administrator)<a class="headerlink" href="#windows-powershell-administrator" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="c"># List USB devices</span>
+<span class="n">usbipd</span> <span class="n">list</span>
+
+<span class="c"># Bind device</span>
+<span class="n">usbipd</span> <span class="n">bind</span> <span class="p">-</span><span class="n">-busid</span> <span class="n">1</span><span class="p">-</span><span class="n">9</span>
+
+<span class="c"># Attach to WSL</span>
+<span class="n">usbipd</span> <span class="n">attach</span> <span class="p">-</span><span class="n">-wsl</span> <span class="p">-</span><span class="n">-busid</span> <span class="n">1</span><span class="p">-</span><span class="n">9</span>
+
+<span class="c"># Detach</span>
+<span class="n">usbipd</span> <span class="n">detach</span> <span class="p">-</span><span class="n">-busid</span> <span class="n">1</span><span class="p">-</span><span class="n">9</span>
+</code></pre></div>
+<h4 id="wsl">WSL<a class="headerlink" href="#wsl" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="c1"># Verify USB device</span>
+lsusb<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"0d28:0204"</span>
+
+<span class="c1"># Start OpenOCD</span>
+./openocd_rt58x.sh
+
+<span class="c1"># Stop all OpenOCD processes</span>
+sudo<span class="w"> </span>killall<span class="w"> </span>openocd
+
+<span class="c1"># Check if OpenOCD is running</span>
+ps<span class="w"> </span>aux<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>openocd
+
+<span class="c1"># Check port listening</span>
+netstat<span class="w"> </span>-tuln<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="m">5000</span>
+</code></pre></div>
+<h4 id="openocd-telnet-commands">OpenOCD Telnet Commands<a class="headerlink" href="#openocd-telnet-commands" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="c1"># Connect to OpenOCD</span>
+telnet<span class="w"> </span>localhost<span class="w"> </span><span class="m">50002</span>
+
+<span class="c1"># Common commands</span>
+&gt;<span class="w"> </span>halt<span class="w">                 </span><span class="c1"># Halt target</span>
+&gt;<span class="w"> </span>resume<span class="w">               </span><span class="c1"># Resume execution</span>
+&gt;<span class="w"> </span>reset<span class="w"> </span>halt<span class="w">           </span><span class="c1"># Reset and halt</span>
+&gt;<span class="w"> </span>reset<span class="w"> </span>run<span class="w">            </span><span class="c1"># Reset and run</span>
+&gt;<span class="w"> </span>reg<span class="w">                  </span><span class="c1"># View registers</span>
+&gt;<span class="w"> </span>mdw<span class="w"> </span>0x20000000<span class="w"> </span><span class="m">10</span><span class="w">    </span><span class="c1"># View memory (10 words)</span>
+&gt;<span class="w"> </span><span class="nb">exit</span><span class="w">                 </span><span class="c1"># Exit telnet</span>
+</code></pre></div>
+<h3 id="145-hardware-wiring-reference">14.5 Hardware Wiring Reference<a class="headerlink" href="#145-hardware-wiring-reference" title="Permanent link">&para;</a></h3>
+<h4 id="cmsis-dap-to-rt58x-board">CMSIS-DAP to RT58x Board<a class="headerlink" href="#cmsis-dap-to-rt58x-board" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>CMSIS-DAP Pin</th>
+<th>RT58x Pin</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VTref</td>
+<td>VDD / 3V3</td>
+<td>Target reference voltage (detection only, not power)</td>
+</tr>
+<tr>
+<td>SWDIO</td>
+<td>SWDIO</td>
+<td>Data line</td>
+</tr>
+<tr>
+<td>SWCLK</td>
+<td>SWCLK</td>
+<td>Clock line</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>GND</td>
+<td>Ground (must connect)</td>
+</tr>
+<tr>
+<td>RESET (optional)</td>
+<td>RESET / nRST</td>
+<td>Hardware reset (recommended)</td>
+</tr>
+</tbody>
+</table>
+<p>⚠️ <strong>Important Notes:</strong>
+- VTref is for voltage detection only. Do not use it to power the board.
+- Check the GND connection. A bad GND connection is a common cause of problems.
+- Keep Dupont wires shorter than 20 cm. Longer wires cause interference.
+- The RESET wire is optional, but it makes debugging more stable.</p>
+<h3 id="146-version-compatibility">14.6 Version Compatibility<a class="headerlink" href="#146-version-compatibility" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Recommended</th>
+<th>Minimum</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>11</td>
+<td>10 (1903+)</td>
+<td>Must support WSL2</td>
+</tr>
+<tr>
+<td>WSL</td>
+<td>2</td>
+<td>2</td>
+<td>WSL1 does not support USB forwarding</td>
+</tr>
+<tr>
+<td>Ubuntu</td>
+<td>22.04 LTS</td>
+<td>20.04 LTS</td>
+<td>Recommend using LTS versions</td>
+</tr>
+<tr>
+<td>OpenOCD</td>
+<td>0.12.0</td>
+<td>0.11.0</td>
+<td>From RT58x SDK</td>
+</tr>
+<tr>
+<td>VS Code</td>
+<td>Latest</td>
+<td>1.70.0</td>
+<td>Must support cortex-debug extension</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>3.10+</td>
+<td>3.8+</td>
+<td>Needed for the Kconfig editor</td>
+</tr>
+</tbody>
+</table>
+<h3 id="147-performance-optimization-recommendations">14.7 Performance Optimization Recommendations<a class="headerlink" href="#147-performance-optimization-recommendations" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>SWD clock speed</strong>:</li>
+<li>Development debugging: 100 kHz (recommended)</li>
+<li>After stable: Can try increasing to 500 kHz</li>
+<li>
+<p>Mass production flashing: 1000 kHz (ensure stability)</p>
+</li>
+<li>
+<p><strong>GDB optimization</strong>:
+   Add to <code>preLaunchCommands</code> in <code>launch.json</code>:
+   <div class="highlight"><pre><span></span><code>"preLaunchCommands": [
+  "set mem inaccessible-by-default off",
+  "set remotetimeout 60",
+  "set print pretty on"
+]
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>OpenOCD log level</strong>:
+   <div class="highlight"><pre><span></span><code><span class="c1"># Reduce log output to improve performance</span>
+sudo<span class="w"> </span>./tools/Debugger/OpenOCD/bin/linux/openocd<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-s<span class="w"> </span>./tools/Debugger/OpenOCD/script<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span>interface/cmsis-dap.cfg<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span>target/rt58x.cfg<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-c<span class="w"> </span><span class="s2">"gdb_port 50000; tcl_port 50001; telnet_port 50002"</span><span class="w"> </span><span class="se">\</span>
+</code></pre></div></p>
+</li>
+</ol>
+<h3 id="148-security-recommendations">14.8 Security Recommendations<a class="headerlink" href="#148-security-recommendations" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Permission management</strong>:</li>
+<li>Use sudo only when necessary</li>
+<li>
+<p>Consider using udev rules to avoid sudo (see below)</p>
+</li>
+<li>
+<p><strong>USB access without sudo (optional configuration)</strong>:</p>
+</li>
+</ol>
+<p>Create udev rules:
+   <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/udev/rules.d/99-cmsis-dap.rules
+</code></pre></div></p>
+<p>Add content:
+   <div class="highlight"><pre><span></span><code># CMSIS-DAP debugger
+SUBSYSTEM=="usb", ATTR{idVendor}=="0d28", ATTR{idProduct}=="0204", MODE="0666", GROUP="plugdev"
+</code></pre></div></p>
+<p>Reload rules:
+   <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>udevadm<span class="w"> </span>control<span class="w"> </span>--reload-rules
+sudo<span class="w"> </span>udevadm<span class="w"> </span>trigger
+
+<span class="c1"># Add current user to plugdev group</span>
+sudo<span class="w"> </span>usermod<span class="w"> </span>-a<span class="w"> </span>-G<span class="w"> </span>plugdev<span class="w"> </span><span class="nv">$USER</span>
+
+<span class="c1"># Logout and login to apply group changes</span>
+</code></pre></div></p>
+<ol>
+<li><strong>Network security</strong>:</li>
+<li>GDB Server only listens on 127.0.0.1 (localhost)</li>
+<li>Do not expose ports 50000-50002 to external networks</li>
+</ol>
+<h3 id="149-license-information">14.9 License Information<a class="headerlink" href="#149-license-information" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>OpenOCD</strong>: GPL v2</li>
+<li><strong>ARM Toolchain</strong>: According to ARM license</li>
+<li><strong>usbipd-win</strong>: GPL v3</li>
+<li><strong>cortex-debug</strong>: MIT License</li>
+</ul>
+<h3 id="1410-contribution-and-feedback">14.10 Contribution and Feedback<a class="headerlink" href="#1410-contribution-and-feedback" title="Permanent link">&para;</a></h3>
+<p>If you find any errors in this document or have improvement suggestions, please provide feedback through:</p>
+<ol>
+<li>Submit Issue to project repository</li>
+<li>Send email to technical support team</li>
+<li>Raise in team meetings</li>
+</ol>
+<hr />
+<h2 id="conclusion">Conclusion<a class="headerlink" href="#conclusion" title="Permanent link">&para;</a></h2>
+<p>This guide covers the complete workflow for debugging RT58x chips with OpenOCD in a WSL environment. After you complete the steps in this document, you can:</p>
+<p>✅ Successfully configure Windows + WSL2 development environment<br />
+✅ Use CMSIS-DAP debugger to connect to RT58x<br />
+✅ Perform source-level debugging through VS Code<br />
+✅ Resolve common connection and configuration issues  </p>
+<hr />
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../sdk-wsl-setup/" class="md-footer__link md-footer__link--prev" aria-label="Previous: WSL Setup">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                WSL Setup
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../../hardware/" class="md-footer__link md-footer__link--next" aria-label="Next: Chip Overview">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Chip Overview
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Rafael Microelectronics
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>

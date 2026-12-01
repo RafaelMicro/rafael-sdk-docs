@@ -1,0 +1,3105 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Developer documentation for Rafael Micro RT58x, RT584 and RF1301 SoCs">
+      
+      
+      
+      
+        <link rel="prev" href="../../Multi_Protocol/RT58x_Multi_Protocol_Application_Guide/">
+      
+      
+        <link rel="next" href="../../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/">
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Bootloader & FOTA (RT58x) - Rafael IoT SDK</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rt58x-bootloader-fota-guide" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Rafael IoT SDK" class="md-header__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Rafael IoT SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Bootloader & FOTA (RT58x)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../zh-TW/sdk/Fota/RT58x_Bootloader_FOTA_Guide/" hreflang="zh-TW" class="md-select__link">
+              繁體中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../SDK_Setup/sdk_setup/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Get Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../hardware/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Hardware
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../SDK_Overview/SDK_Application_Overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Rafael IoT SDK" class="md-nav__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Rafael IoT SDK
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Get Started
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Get Started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Set Up the SDK
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_build_examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Build Your First Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_extension_user_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    VS Code Extension
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_extension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Extension Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Debugging
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-setup-jlink/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    J-Link Setup
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-wsl-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL Setup
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-wsl-debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL Debugging
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../hardware/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Hardware
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Hardware
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rt58x/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT58x (RT581 / RT582 / RT583)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rt584/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT584 (RT584H / RT584L / RT584HA4)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rf1301/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF1301
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/pin_out/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    GPIO Availability
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/Flash_Layout_Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Flash Layout
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Guides
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Guides
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/SDK_Application_Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SDK Architecture
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            BLE
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_User_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Application Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_Service_Profile_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Services & Profiles
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_OTA_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            BLE Mesh
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_Mesh_SDK_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Application Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Zigbee
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            Zigbee
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/zigbee_application_note/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Application Note
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/zigbee_ota_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Thread
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            Thread
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Thread/Thread_User_Guid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Thread User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../SubG/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Sub-GHz
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_6" id="__nav_4_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            Sub-GHz
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/RT58x_RF_SubG_User_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF Sub-G User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/Quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up Quick Start
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-ftd-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-ftd Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-mtd-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-mtd Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-sniffer-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-sniffer Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/topology-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Topology and Ping
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/OTA-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/frequency-band-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Frequency Bands
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Multi-Protocol
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            Multi-Protocol
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Multi_Protocol/RT58x_Multi_Protocol_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee/BLE Multi-Protocol
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Bootloader & Security
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            Bootloader & Security
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Bootloader & FOTA (RT58x)
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bootloader & FOTA (RT58x)
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introduction
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-memory-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Memory map
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-fota_information_t-upgrade-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. fota_information_t (Upgrade Information)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. fota_information_t (Upgrade Information)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-example-values-by-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Example values by mode
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-boot-sequence-mainc" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Boot sequence (main.c)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Boot sequence (main.c)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-isp-loop-then-boot-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 ISP loop, then boot decision
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-fota-image-pre-verification-secure-boot-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 FOTA image pre-verification (secure boot only)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-fota-update-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 FOTA update execution
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-application-verification-and-handoff" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Application verification and handoff
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-fota_result-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. fota_result codes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-isp-in-system-programming-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. ISP (in-system programming) protocol
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-source-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Source files
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Reference
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kconfig Configuration
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Development/SDK_CompilerFlow%28RafaelCMAKE%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CMake Build Flow
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Command Manuals
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            Command Manuals
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_Mesh_Gateway_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT584_ESL_AP_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ESL AP (RT584)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/RT58x_Zigbee_Gateway_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RELEASE_NOTES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Release Notes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introduction
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-memory-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Memory map
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-fota_information_t-upgrade-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. fota_information_t (Upgrade Information)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. fota_information_t (Upgrade Information)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-example-values-by-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Example values by mode
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-boot-sequence-mainc" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Boot sequence (main.c)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Boot sequence (main.c)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-isp-loop-then-boot-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 ISP loop, then boot decision
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-fota-image-pre-verification-secure-boot-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 FOTA image pre-verification (secure boot only)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-fota-update-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 FOTA update execution
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-application-verification-and-handoff" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Application verification and handoff
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-fota_result-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. fota_result codes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-isp-in-system-programming-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. ISP (in-system programming) protocol
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-source-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Source files
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="rt58x-bootloader-fota-guide">RT58x Bootloader FOTA Guide<a class="headerlink" href="#rt58x-bootloader-fota-guide" title="Permanent link">&para;</a></h1>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<p>This document describes the RT58x/RT584 bootloader's FOTA (firmware
+over-the-air) update flow: the memory layout it depends on, the shared
+<code>fota_information_t</code> "Upgrade Information" struct a host uses to stage an
+update, the bootloader's own boot/verify/update decision sequence, and the
+UART ISP protocol it exposes for initial programming.</p>
+<p>It is derived directly from the current source of
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bootloader-app/bootloader-app"><code>examples/bootloader-app/bootloader-app/</code></a>
+(<code>main.c</code>, <code>bootloader.c</code>, <code>isp.c</code>, <code>slip.c</code>, and their headers), plus the shared
+<code>fota_information_t</code> definition in
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/common/fota/Include/fota_define.h"><code>components/common/fota/Include/fota_define.h</code></a>.
+It supersedes the flow-chart-only description previously derived from the PDF
+guides, which did not match this implementation.</p>
+<p><code>bootloader-app</code> builds for six targets sharing one <code>main.c</code> (guarded by
+<code>#ifdef CONFIG_&lt;CHIP&gt;_NONE_OS</code>): <strong>RT582, RT583</strong> (Cortex-M3) and <strong>RT584H,
+RT584HA4, RT584L, RF1301</strong> (Cortex-M33). The two groups differ in memory layout
+and in whether a legacy (pre-secure-boot) silicon revision exists.</p>
+<h2 id="1-memory-map">1. Memory map<a class="headerlink" href="#1-memory-map" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>RT582 / RT583</th>
+<th>RF1301 / RT584H / RT584HA4 / RT584L</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BOOTLOADER_START_ADDRESS</code></td>
+<td><code>0x00000000</code></td>
+<td><code>0x10000000</code></td>
+</tr>
+<tr>
+<td><code>BOOTLOADER_SIZE</code></td>
+<td><code>0x8000</code> (32 KB)</td>
+<td><code>0x10000</code> (64 KB)</td>
+</tr>
+<tr>
+<td><code>FOTA_UPDATE_BANK_INFO_ADDRESS</code> (Upgrade Information Address)</td>
+<td><code>0x00007000</code></td>
+<td><code>0x1000F000</code></td>
+</tr>
+<tr>
+<td><code>APP_START_ADDRESS</code></td>
+<td><code>0x00008000</code></td>
+<td><code>0x10010000</code></td>
+</tr>
+<tr>
+<td>Secure-boot OTP/info page (<code>SECURE_BOOT_INFO_PAGE</code>)</td>
+<td><code>0x1000</code></td>
+<td><code>0x1200</code></td>
+</tr>
+</tbody>
+</table>
+<p>The staged-FOTA-image buffer address/size additionally depends on flash size,
+since the buffer sits above the application partition:</p>
+<table>
+<thead>
+<tr>
+<th>Chip</th>
+<th>Flash</th>
+<th>Compressed buffer</th>
+<th>Size</th>
+<th>Uncompressed buffer</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RT581 / RT582</td>
+<td>1 MB</td>
+<td><code>0x00099000</code></td>
+<td><code>0x57000</code></td>
+<td><code>0x0007C000</code></td>
+<td><code>0x74000</code></td>
+</tr>
+<tr>
+<td>RF1301</td>
+<td>1 MB</td>
+<td><code>0x1009C000</code></td>
+<td><code>0x54000</code></td>
+<td><code>0x10080000</code></td>
+<td><code>0x70000</code></td>
+</tr>
+<tr>
+<td>RT583</td>
+<td>2 MB</td>
+<td><code>0x0012F000</code></td>
+<td><code>0xB1000</code></td>
+<td><code>0x000F4000</code></td>
+<td><code>0xEC000</code></td>
+</tr>
+<tr>
+<td>RT584H / RT584L</td>
+<td>2 MB</td>
+<td><code>0x10132000</code></td>
+<td><code>0xAE000</code></td>
+<td><code>0x100F8000</code></td>
+<td><code>0xE8000</code></td>
+</tr>
+<tr>
+<td>RT584HA4</td>
+<td>4 MB</td>
+<td><code>0x10200000</code></td>
+<td><code>0x1D0000</code></td>
+<td><code>0x10200000</code></td>
+<td><code>0x1D0000</code></td>
+</tr>
+<tr>
+<td>(default/other)</td>
+<td>512 KB</td>
+<td><code>0x0004F000</code></td>
+<td><code>0x2B000</code></td>
+<td><code>0x00041000</code></td>
+<td><code>0x39000</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-fota_information_t-upgrade-information">2. <code>fota_information_t</code> (Upgrade Information)<a class="headerlink" href="#2-fota_information_t-upgrade-information" title="Permanent link">&para;</a></h2>
+<p>The structure at <code>FOTA_UPDATE_BANK_INFO_ADDRESS</code> is defined once in
+<code>fota_define.h</code> and shared by the host-side FOTA writer and the bootloader.
+Offsets below are the actual compiled layout (4-byte fields aligned to 4
+bytes; no <code>packed</code> attribute is used):</p>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x00</code></td>
+<td><code>status</code></td>
+<td><code>uint32_t</code></td>
+<td>Bank programming status (<code>0</code> = programming, <code>1</code> = erase failed); not read by the bootloader</td>
+</tr>
+<tr>
+<td><code>0x04</code></td>
+<td><code>fotabank_ready</code></td>
+<td><code>uint32_t</code></td>
+<td>Set to <code>0xA55A6543</code> (<code>FOTA_IMAGE_READY</code>) by the host once the staged image is fully written</td>
+</tr>
+<tr>
+<td><code>0x08</code></td>
+<td><code>fotabank_crc</code></td>
+<td><code>uint32_t</code></td>
+<td>CRC32 of the staged image (<code>fotabank_startaddr</code>, <code>fotabank_datalen</code>)</td>
+</tr>
+<tr>
+<td><code>0x0C</code></td>
+<td><code>fotabank_datalen</code></td>
+<td><code>uint32_t</code></td>
+<td>Length of the staged image, in bytes</td>
+</tr>
+<tr>
+<td><code>0x10</code></td>
+<td><code>fotabank_startaddr</code></td>
+<td><code>uint32_t</code></td>
+<td>Flash address where the staged image was written</td>
+</tr>
+<tr>
+<td><code>0x14</code></td>
+<td><code>target_startaddr</code></td>
+<td><code>uint32_t</code></td>
+<td>Destination address for the final image; must be <code>&gt;= APP_START_ADDRESS</code></td>
+</tr>
+<tr>
+<td><code>0x18</code></td>
+<td><code>fota_result</code></td>
+<td><code>uint8_t</code></td>
+<td>Written by the bootloader after an update attempt. <code>0xFF</code> (erased flash) = not yet attempted, <code>0x00</code> = success, any other value = a <code>FOTA_RESULT_ERR_*</code> code (§4)</td>
+</tr>
+<tr>
+<td><code>0x19</code></td>
+<td><code>fota_image_info</code></td>
+<td><code>uint8_t</code> (bit field)</td>
+<td>bit0 (<code>0x01</code>) = image is LZMA-compressed, bit1 (<code>0x02</code>) = image is signed</td>
+</tr>
+<tr>
+<td><code>0x1C</code></td>
+<td><code>signature_len</code></td>
+<td><code>uint32_t</code></td>
+<td>Only consulted when the image is compressed — see §3.2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="21-example-values-by-mode">2.1 Example values by mode<a class="headerlink" href="#21-example-values-by-mode" title="Permanent link">&para;</a></h3>
+<p>What a host is expected to write before setting <code>fotabank_ready</code>, for each
+combination of the <code>fota_image_info</code> bits (<code>0x8000</code>/<code>APP_START_ADDRESS</code> below
+stand for whatever this chip's <code>FOTA_UPDATE_BANK_INFO_ADDRESS</code>/
+<code>APP_START_ADDRESS</code> actually are — §1):</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th><code>fota_image_info</code></th>
+<th><code>fotabank_crc</code></th>
+<th><code>fotabank_datalen</code></th>
+<th><code>fotabank_startaddr</code></th>
+<th><code>target_startaddr</code></th>
+<th><code>signature_len</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal (uncompressed, unsigned)</td>
+<td><code>0x00</code></td>
+<td>CRC32 of the staged image</td>
+<td>staged image length</td>
+<td>staged image address</td>
+<td><code>APP_START_ADDRESS</code></td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>Compressed</td>
+<td><code>0x01</code></td>
+<td>CRC32 of the staged (compressed) image</td>
+<td>staged image length</td>
+<td>staged image address</td>
+<td><code>APP_START_ADDRESS</code></td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>Signed (uncompressed)</td>
+<td><code>0x02</code></td>
+<td>CRC32 of the staged image</td>
+<td>staged image length</td>
+<td>staged image address</td>
+<td><code>APP_START_ADDRESS</code></td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>Compressed and signed</td>
+<td><code>0x03</code></td>
+<td>CRC32 of the staged image</td>
+<td>staged image length</td>
+<td>staged image address</td>
+<td><code>APP_START_ADDRESS</code></td>
+<td>compressed payload length alone (excludes the 0xFF pad and the 256-byte signature page, so it is always smaller than <code>fotabank_datalen</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><code>fotabank_ready</code> is always <code>0xA55A6543</code> in every mode — that's the value that
+tells the bootloader an image is staged at all. <code>signature_len</code> is only ever
+read by the bootloader in the "Compressed" and "Compressed and signed" modes
+(see §3.2's <code>check_verify_size</code> derivation) — in the two uncompressed modes,
+the equivalent size is instead read straight out of the plain image at
+<code>fotabank_startaddr + 0x28</code>. In practice "Signed" and "Compressed and signed"
+only apply to a build with secure boot enabled (§3.1) — that verification
+path runs unconditionally whenever <code>fotabank_ready</code> is set on such a build,
+so an unsigned image (<code>0x00</code>/<code>0x01</code>) staged there would simply fail ECDSA
+verification rather than being treated as unsigned-and-fine.</p>
+<h2 id="3-boot-sequence-mainc">3. Boot sequence (<code>main.c</code>)<a class="headerlink" href="#3-boot-sequence-mainc" title="Permanent link">&para;</a></h2>
+<p>This is a state machine, so it's drawn as a Mermaid state diagram rather than a
+flowchart: each <code>&lt;&lt;choice&gt;&gt;</code> pseudostate is a branch point, and the
+<code>Reboot -&gt; ISPLoop</code> restart is just an ordinary back-transition — a real
+<code>NVIC_SystemReset()</code> really does restart the MCU from its reset vector,
+re-running the ISP loop and the whole sequence below it.</p>
+<p>Note: in the actual code, <code>Update</code> is entered unconditionally and no-ops
+internally when there's no valid pending image (it re-checks <code>fotabank_ready</code>
+itself — see §3.3), and the app-signature recheck after <code>Update</code> always runs
+when secure boot is supported regardless of what happened above. The diagram
+keeps "secure boot supported?" and "is the image valid?" as separate,
+visible decisions.</p>
+<div class="highlight"><pre><span></span><code>stateDiagram-v2
+    direction TB
+    [*] --&gt; ISPLoop
+
+    ISPLoop --&gt; secure_choice : ISP idle timeout
+    state secure_choice &lt;&lt;choice&gt;&gt;
+
+    secure_choice --&gt; secure_image_choice : secure boot supported
+
+    state secure_image_choice &lt;&lt;choice&gt;&gt;
+    secure_image_choice --&gt; secure_boot_supported_choice : not pending / invalid
+    secure_image_choice --&gt; Update : image pending and valid
+
+    secure_choice --&gt; Update : secure boot not supported
+    Update --&gt; secure_boot_supported_choice
+
+    state secure_boot_supported_choice &lt;&lt;choice&gt;&gt;
+    secure_boot_supported_choice --&gt; Jump : secure boot not supported
+    secure_boot_supported_choice --&gt; app_image_choice : secure boot supported
+
+    state app_image_choice &lt;&lt;choice&gt;&gt;
+    app_image_choice --&gt; fota_image_choice : app image invalid
+    app_image_choice --&gt; Jump : app image valid
+
+    state fota_image_choice &lt;&lt;choice&gt;&gt;
+    fota_image_choice --&gt; Hang : otherwise
+    fota_image_choice --&gt; Reboot : FOTA image just verified
+
+    Reboot --&gt; ISPLoop : NVIC_SystemReset()
+    Jump --&gt; [*]
+
+    ISPLoop : UART ISP mode loop
+    ISPLoop : until watchdog idle timeout
+    Update : FOTA update execution
+    Update : CRC + address check,
+    Update : decompress or copy,
+    Update : write fota_result
+    Jump : jump_to_application()
+    Hang : while (1) {}
+</code></pre></div>
+<p>The <code>&lt;&lt;choice&gt;&gt;</code> boxes only carry a short edge label rather than the fuller
+condition detail (exact field names, magic values, etc.) — that detail is in
+§3.1–§3.4 below.</p>
+<h3 id="31-isp-loop-then-boot-decision">3.1 ISP loop, then boot decision<a class="headerlink" href="#31-isp-loop-then-boot-decision" title="Permanent link">&para;</a></h3>
+<p><code>bootloader_uart_init()</code> + <code>bootloader_run_loop()</code> run first and implement a
+UART-based In-System-Programming mode (§5) driven by a watchdog
+(<code>keep_alive_set(&amp;g_keep_alive_init_cfg, 50)</code> in <code>bootloader.c</code>); once the
+watchdog fires with no valid ISP traffic, the loop returns and the normal boot
+logic below executes.</p>
+<p>Only <strong>RT582/RT583</strong> builds gate secure boot on the silicon revision
+(<code>IC_CHIP_REVISION_MASK &lt; IC_CHIP_REVISION_MPB</code>): older revisions never attempt
+secure boot at all. All builds then read the secure-info page and check for
+<code>PK_MAGIC_PATTERN</code> (<code>0x72A34B50</code>); its absence also disables secure boot for
+that boot. In both "no secure boot" cases <code>fota_check</code> is set true
+unconditionally — an unsigned, unverified FOTA image will be applied.</p>
+<h3 id="32-fota-image-pre-verification-secure-boot-only">3.2 FOTA image pre-verification (secure boot only)<a class="headerlink" href="#32-fota-image-pre-verification-secure-boot-only" title="Permanent link">&para;</a></h3>
+<p>When secure boot is enabled and <code>fotabank_ready</code> indicates a pending image, the
+bootloader validates the <strong>staged FOTA image itself</strong> before flagging it
+eligible for the update step:</p>
+<ul>
+<li><code>check_verify_size</code> (how many bytes to hash/verify) comes from
+  <code>signature_len</code> in the upgrade-information struct (offset <code>0x1C</code>) <strong>if the
+  image is compressed</strong> — the size can't be read out of the image itself
+  since it is still compressed at this point; otherwise it is read as a raw
+  4-byte little-endian value at <code>fotabank_startaddr + 0x28</code> — the size field
+  baked into the plain image by the signing tool.</li>
+<li>That size must be non-zero and below <code>fota_max_size</code> (derived from the
+  detected flash size minus bootloader/MP-sector/page reservations), else
+  <code>fota_result</code> records <code>VERIFY_SIZE_NOT_FOUND</code> / <code>IMAGE_SIZE</code>.</li>
+<li>A signature block is read from the next flash page boundary after the
+  image. It must start with <code>SIG_MAGIC_PATTERN</code> (<code>0x58BF4E53</code>) and encode the
+  same size, else <code>fota_result</code> records a mismatch error.</li>
+<li>The bootloader computes SHA-256 over the image and verifies an ECDSA-P256
+  signature (<code>r</code>, <code>s</code> from the signature block) against the public key stored
+  in the secure-info page. Only on success is the image marked eligible
+  (<code>fota_check = true</code>); any failure writes the corresponding
+  <code>FOTA_RESULT_ERR_*</code> code and the update step is skipped this boot.</li>
+</ul>
+<h3 id="33-fota-update-execution">3.3 FOTA update execution<a class="headerlink" href="#33-fota-update-execution" title="Permanent link">&para;</a></h3>
+<p>This step runs whenever <code>fota_check</code> is true — whether because secure boot is
+disabled (image applied without any signature check) or because §3.2 already
+verified the image. It re-checks <code>fotabank_ready</code>, that <code>fota_result</code> is still
+<code>0xFF</code> (so a completed/failed attempt is never repeated), the CRC32 of the
+staged image, and that <code>target_startaddr</code> is not below <code>APP_START_ADDRESS</code>. If
+<code>fota_image_info</code> bit0 is set, the image is LZMA-decompressed (64 KB
+dictionary) directly into <code>target_startaddr</code>; otherwise it is erased and
+copied byte-for-byte. The outcome is written back to <code>fota_result</code>.</p>
+<h3 id="34-application-verification-and-handoff">3.4 Application verification and handoff<a class="headerlink" href="#34-application-verification-and-handoff" title="Permanent link">&para;</a></h3>
+<p>If secure boot is not supported, the bootloader jumps straight to
+<code>APP_START_ADDRESS</code>. If it is supported, the bootloader re-runs the same
+size/magic/ECDSA checks against the application image now sitting at
+<code>APP_START_ADDRESS</code> (not the FOTA bank). Success (or secure boot being off)
+leads to <code>jump_to_application()</code>. Failure triggers <code>NVIC_SystemReset()</code> — so a
+freshly-applied-but-broken update gets one automatic retry pass — if a FOTA
+image had just been verified this boot; otherwise the bootloader hangs in an
+infinite loop rather than boot an unverified image.</p>
+<h2 id="4-fota_result-codes">4. <code>fota_result</code> codes<a class="headerlink" href="#4-fota_result-codes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Macro</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x00</code></td>
+<td><code>FOTA_RESULT_SUCCESS</code></td>
+<td>Update applied successfully</td>
+</tr>
+<tr>
+<td><code>0x01</code></td>
+<td><code>FOTA_RESULT_ERR_VERIFY_SIZE_NOT_FOUND</code></td>
+<td>Could not determine the image's verify size</td>
+</tr>
+<tr>
+<td><code>0x02</code></td>
+<td><code>FOTA_RESULT_ERR_IMAGE_SIZE</code></td>
+<td>Verify size is at/over the flash's maximum FOTA size</td>
+</tr>
+<tr>
+<td><code>0x03</code></td>
+<td><code>FOTA_RESULT_ERR_SECURE_MAGIC_PATTERN_MISMATCH</code></td>
+<td>Signature block missing/wrong magic (<code>0x58BF4E53</code>)</td>
+</tr>
+<tr>
+<td><code>0x04</code></td>
+<td><code>FOTA_RESULT_ERR_SECURE_VERIFY_SIZE_MISMATCH</code></td>
+<td>Signature block's recorded size disagrees with the computed verify size</td>
+</tr>
+<tr>
+<td><code>0x05</code></td>
+<td><code>FOTA_RESULT_ERR_IMAGE_ECDSA_VERIFY_FAIL</code></td>
+<td>ECDSA-P256 signature check failed</td>
+</tr>
+<tr>
+<td><code>0x06</code></td>
+<td><code>FOTA_RESULT_ERR_CHECK_IMAGE_CRC_FAIL</code></td>
+<td><code>fotabank_crc</code> does not match the staged image</td>
+</tr>
+<tr>
+<td><code>0x07</code></td>
+<td><code>FOTA_RESULT_ERR_TARGET_ADDR_IS_ILLEGAL</code></td>
+<td><code>target_startaddr</code> is below <code>APP_START_ADDRESS</code></td>
+</tr>
+<tr>
+<td><code>0x08</code></td>
+<td><code>FOTA_RESULT_ERR_COMPRESS_DECODE_FAIL</code></td>
+<td>LZMA decode (or raw copy) failed</td>
+</tr>
+<tr>
+<td><code>0xFF</code></td>
+<td><em>(erased flash default)</em></td>
+<td>No update has been attempted yet</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-isp-in-system-programming-protocol">5. ISP (in-system programming) protocol<a class="headerlink" href="#5-isp-in-system-programming-protocol" title="Permanent link">&para;</a></h2>
+<p>Before the boot logic in §3 runs, <code>bootloader_run_loop()</code> polls UART1/UART2
+(2 Mbaud, interrupt-driven RX into a ring buffer) for a host programmer:</p>
+<ol>
+<li><strong>Sync handshake</strong> (<code>bootloader_isp_proc</code>, byte-at-a-time):</li>
+<li>Host sends <code>0xAA</code> → bootloader replies four bytes of <code>0x55</code> (a "wake" probe).</li>
+<li>Host sends <code>0x69</code> → bootloader kicks the watchdog and replies four bytes of <code>0x6A</code>.</li>
+<li>Host sends <code>0xC0</code> → sync established, the watchdog is stopped (no further
+     idle timeout), and the bootloader switches into the SLIP command loop.</li>
+<li><strong>SLIP framing</strong> (<code>slip.c</code>): packets are delimited by <code>0xC0</code>
+   (<code>SLIP_DELIMITER</code>) and escape <code>0xC0</code>/<code>0xDB</code> bytes with <code>0xDB</code> + <code>0xDC</code>/<code>0xDD</code>
+   (<code>SLIP_ESC</code> + <code>SLIP_ESC_DELIM</code>/<code>SLIP_ESC_ESC</code>), standard SLIP encoding.</li>
+<li><strong>Command packet layout</strong> (after SLIP decoding), all fields little-endian
+   unless noted:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Bytes</th>
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[0]</code></td>
+<td><code>0x52</code></td>
+<td>Fixed sync byte ('R')</td>
+</tr>
+<tr>
+<td><code>[1]</code></td>
+<td><code>seq</code></td>
+<td>Sequence number, echoed back in the response</td>
+</tr>
+<tr>
+<td><code>[2..3]</code></td>
+<td><code>length</code></td>
+<td>Big-endian; length of <code>command + option + payload</code></td>
+</tr>
+<tr>
+<td><code>[4]</code></td>
+<td><code>checksum</code></td>
+<td><code>~(byte1 + byte2 + byte3) &amp; 0xFF</code></td>
+</tr>
+<tr>
+<td><code>[5]</code></td>
+<td><code>command</code></td>
+<td>Opcode, see table below</td>
+</tr>
+<tr>
+<td><code>[6]</code></td>
+<td><code>option</code></td>
+<td>Command-specific</td>
+</tr>
+<tr>
+<td><code>[7..]</code></td>
+<td>payload</td>
+<td><code>length - 2</code> bytes</td>
+</tr>
+<tr>
+<td>last 2 bytes</td>
+<td>CRC16-CCITT</td>
+<td>Big-endian, over the whole packet up to here</td>
+</tr>
+</tbody>
+</table>
+<p>Flash-modifying commands (erase/write) are not executed inline: they are
+   queued (<code>bootloader_flash_op_event_trigger</code>, a 64-entry pool of 256-byte
+   buffers) and drained by <code>bootloader_check_flash_op_command()</code>, which is
+   polled from inside the SLIP byte-receive loop so the flash operation
+   overlaps with receiving the next packet.</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Name</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x02</code></td>
+<td><code>ISP_WRITE_REG_CMD</code></td>
+<td>Implemented — direct 32-bit register write</td>
+</tr>
+<tr>
+<td><code>0x04</code></td>
+<td><code>ISP_READ_ID_CMD</code></td>
+<td>Implemented — returns <code>flash_get_deviceinfo()</code></td>
+</tr>
+<tr>
+<td><code>0x05</code></td>
+<td><code>ISP_READ_STATUS_CMD</code></td>
+<td>Implemented — returns flash status register 1 or 2</td>
+</tr>
+<tr>
+<td><code>0x06</code></td>
+<td><code>ISP_WRITE_STATUS_CMD</code></td>
+<td>Implemented (ack-only; shares handling with <code>0x0B</code>)</td>
+</tr>
+<tr>
+<td><code>0x07</code></td>
+<td><code>ISP_WRITE_BYTE_CMD</code></td>
+<td>Declared in the enum but <strong>not handled</strong> (falls to <code>default: break</code>)</td>
+</tr>
+<tr>
+<td><code>0x08</code></td>
+<td><code>ISP_ERASE_FLASH_CMD</code></td>
+<td>Implemented — queued as a flash op</td>
+</tr>
+<tr>
+<td><code>0x09</code></td>
+<td><code>ISP_WRITE_MEMORY_VERIFY_CMD</code></td>
+<td>Implemented — queued as a flash op (256-byte page write)</td>
+</tr>
+<tr>
+<td><code>0x0A</code></td>
+<td><code>ISP_WRITE_JUMP_FLASH_CMD</code></td>
+<td>Acks, but the actual jump/remap code is commented out — currently a no-op</td>
+</tr>
+<tr>
+<td><code>0x0B</code></td>
+<td><code>ISP_WRITE_SRAM_CMD</code></td>
+<td>Implemented (ack-only; shares handling with <code>0x06</code>)</td>
+</tr>
+<tr>
+<td><code>0x0C</code></td>
+<td><code>ISP_CHECK_CHIP_ID_CMD</code></td>
+<td>Implemented — returns a fixed 4-byte chip ID</td>
+</tr>
+<tr>
+<td><code>0x0E</code></td>
+<td><code>ISP_VERIFY_FLASH_CMD</code></td>
+<td>Declared in the enum but <strong>not handled</strong></td>
+</tr>
+<tr>
+<td><code>0x1A</code></td>
+<td><em>(undocumented)</em></td>
+<td>Implemented — replies with 16 bytes of <code>0xFF</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-source-files">6. Source files<a class="headerlink" href="#6-source-files" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main.c</code></td>
+<td>Entry point; secure-boot detection, FOTA verification/update, application handoff</td>
+</tr>
+<tr>
+<td><code>bootloader.c</code> / <code>bootloader.h</code></td>
+<td>UART driver glue, event queue, watchdog-gated ISP main loop</td>
+</tr>
+<tr>
+<td><code>isp.c</code> / <code>isp.h</code></td>
+<td>ISP command parsing/dispatch and response packet generation</td>
+</tr>
+<tr>
+<td><code>slip.c</code> / <code>slip.h</code></td>
+<td>SLIP encode/decode</td>
+</tr>
+<tr>
+<td><code>include/crc.h</code></td>
+<td>CRC16-CCITT table and helper (ISP packet integrity)</td>
+</tr>
+<tr>
+<td><code>include/project_config.h</code></td>
+<td>Board/peripheral feature switches for this example</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../Multi_Protocol/RT58x_Multi_Protocol_Application_Guide/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Zigbee/BLE Multi-Protocol">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Zigbee/BLE Multi-Protocol
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/" class="md-footer__link md-footer__link--next" aria-label="Next: Kconfig Configuration">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Kconfig Configuration
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Rafael Microelectronics
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>

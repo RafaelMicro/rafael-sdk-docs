@@ -1,0 +1,3165 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Developer documentation for Rafael Micro RT58x, RT584 and RF1301 SoCs">
+      
+      
+      
+      
+        <link rel="prev" href="../RT58x_BLE_SDK_Application_Guide/">
+      
+      
+        <link rel="next" href="../RT58x_BLE_SDK_OTA_Guide/">
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Services & Profiles - Rafael IoT SDK</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rt58x-ble-sdk-service-profile-guide" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Rafael IoT SDK" class="md-header__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Rafael IoT SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Services & Profiles
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../zh-TW/sdk/BLE/RT58x_BLE_SDK_Service_Profile_Guide/" hreflang="zh-TW" class="md-select__link">
+              繁體中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../SDK_Setup/sdk_setup/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Get Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../hardware/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Hardware
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../SDK_Overview/SDK_Application_Overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Rafael IoT SDK" class="md-nav__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Rafael IoT SDK
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Get Started
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Get Started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Set Up the SDK
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_build_examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Build Your First Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_extension_user_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    VS Code Extension
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_extension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Extension Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Debugging
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-setup-jlink/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    J-Link Setup
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-wsl-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL Setup
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-wsl-debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL Debugging
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../hardware/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Hardware
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Hardware
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rt58x/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT58x (RT581 / RT582 / RT583)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rt584/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT584 (RT584H / RT584L / RT584HA4)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rf1301/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF1301
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/pin_out/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    GPIO Availability
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/Flash_Layout_Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Flash Layout
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Guides
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Guides
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/SDK_Application_Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SDK Architecture
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            BLE
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_BLE_SDK_User_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_BLE_SDK_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Application Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Services & Profiles
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Services & Profiles
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introduction
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-att-and-gatt-introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. ATT and GATT Introduction
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. ATT and GATT Introduction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-generic-attribute-profile-gatt" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 Generic Attribute Profile (GATT)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-attribute-protocol-att" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Attribute Protocol (ATT)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-create-a-customized-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Create a Customized Service
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Create a Customized Service">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-design-the-service-hierarchy" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Design the Service Hierarchy
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-the-ble_att_param_t-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 The ble_att_param_t Structure
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-worked-example-the-trsps-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Worked Example: the TRSPS Service
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-combine-into-a-service-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Combine into a Service Table
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-implement-the-services-definitions-and-callback" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 Implement the Service's Definitions and Callback
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-create-a-customized-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Create a Customized Profile
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Create a Customized Profile">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-combine-services-into-a-profile-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Combine Services into a Profile Table
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-ble-link-definition-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 BLE Link Definition Table
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-ble-link-mapping-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 BLE Link Mapping Table
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-ble-link-mapping-size-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 BLE Link Mapping Size Table
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-maximum-number-of-connections" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 Maximum Number of Connections
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-ble-host-connection-link-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.6 BLE Host Connection Link Information
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-define-the-number-of-connection-links-for-each-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.7 Define the Number of Connection Links for Each Service
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-implement-the-profiles-application-data-and-callback" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.8 Implement the Profile's Application Data and Callback
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_BLE_SDK_OTA_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            BLE Mesh
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_BLE_Mesh_SDK_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Application Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Zigbee
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            Zigbee
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/zigbee_application_note/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Application Note
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/zigbee_ota_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Thread
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            Thread
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Thread/Thread_User_Guid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Thread User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../SubG/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Sub-GHz
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_6" id="__nav_4_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            Sub-GHz
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/RT58x_RF_SubG_User_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF Sub-G User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/Quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up Quick Start
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-ftd-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-ftd Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-mtd-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-mtd Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-sniffer-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-sniffer Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/topology-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Topology and Ping
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/OTA-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/frequency-band-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Frequency Bands
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Multi-Protocol
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            Multi-Protocol
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Multi_Protocol/RT58x_Multi_Protocol_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee/BLE Multi-Protocol
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Bootloader & Security
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            Bootloader & Security
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Fota/RT58x_Bootloader_FOTA_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bootloader & FOTA (RT58x)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Reference
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kconfig Configuration
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Development/SDK_CompilerFlow%28RafaelCMAKE%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CMake Build Flow
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Command Manuals
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            Command Manuals
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_BLE_Mesh_Gateway_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT584_ESL_AP_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ESL AP (RT584)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/RT58x_Zigbee_Gateway_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RELEASE_NOTES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Release Notes
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introduction
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-att-and-gatt-introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. ATT and GATT Introduction
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. ATT and GATT Introduction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-generic-attribute-profile-gatt" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 Generic Attribute Profile (GATT)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-attribute-protocol-att" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Attribute Protocol (ATT)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-create-a-customized-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Create a Customized Service
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Create a Customized Service">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-design-the-service-hierarchy" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Design the Service Hierarchy
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-the-ble_att_param_t-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 The ble_att_param_t Structure
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-worked-example-the-trsps-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Worked Example: the TRSPS Service
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-combine-into-a-service-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Combine into a Service Table
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-implement-the-services-definitions-and-callback" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 Implement the Service's Definitions and Callback
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-create-a-customized-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Create a Customized Profile
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Create a Customized Profile">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-combine-services-into-a-profile-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Combine Services into a Profile Table
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-ble-link-definition-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 BLE Link Definition Table
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-ble-link-mapping-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 BLE Link Mapping Table
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-ble-link-mapping-size-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 BLE Link Mapping Size Table
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-maximum-number-of-connections" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 Maximum Number of Connections
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-ble-host-connection-link-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.6 BLE Host Connection Link Information
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-define-the-number-of-connection-links-for-each-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.7 Define the Number of Connection Links for Each Service
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-implement-the-profiles-application-data-and-callback" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.8 Implement the Profile's Application Data and Callback
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="rt58x-ble-sdk-service-profile-guide">RT58x BLE SDK Service &amp; Profile Guide<a class="headerlink" href="#rt58x-ble-sdk-service-profile-guide" title="Permanent link">&para;</a></h1>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<p>This is a reference for creating a custom BLE GATT service and combining services into a BLE
+profile with the Rafael RT58x BLE SDK. It covers how the SDK represents ATT/GATT attributes in
+code (<code>ble_att_param_t</code>), how to build a service table, and how services are combined into the
+per-link profile a demo actually registers.</p>
+<p>The worked examples below use the real, current
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/bluetooth/ble-host/ble-service/trsps"><code>trsps</code> (Transparent Service)</a>
+service and the
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/peripheral/periph-trsp"><code>periph-trsp</code></a> demo's profile wiring — the
+same service used as the reference example in the original guide.</p>
+<h2 id="1-att-and-gatt-introduction">1. ATT and GATT Introduction<a class="headerlink" href="#1-att-and-gatt-introduction" title="Permanent link">&para;</a></h2>
+<p>The Generic Attribute Profile (GATT) defines a service framework built on the Attribute Protocol
+(ATT). GATT defines the procedures and formats for discovering, reading, writing, notifying, and
+indicating characteristics, and for configuring characteristic broadcasts.</p>
+<h3 id="11-generic-attribute-profile-gatt">1.1 Generic Attribute Profile (GATT)<a class="headerlink" href="#11-generic-attribute-profile-gatt" title="Permanent link">&para;</a></h3>
+<p>A <strong>profile</strong> is composed of one or more <strong>services</strong> needed to fulfill a use case. A <strong>service</strong>
+is composed of <strong>characteristics</strong>, or references to other services. Each characteristic
+contains a value and optional descriptors. Services, characteristics, and their components are
+all represented as <strong>Attributes</strong> on the GATT server (Bluetooth Core Specification, Vol 3, Part
+G).</p>
+<h3 id="12-attribute-protocol-att">1.2 Attribute Protocol (ATT)<a class="headerlink" href="#12-attribute-protocol-att" title="Permanent link">&para;</a></h3>
+<p>An Attribute has four parts:</p>
+<ul>
+<li><strong>Attribute Handle</strong> — an index identifying a specific attribute.</li>
+<li><strong>Attribute Type</strong> — a UUID describing the attribute's meaning.</li>
+<li><strong>Attribute Value</strong> — the data described by the Attribute Type.</li>
+<li><strong>Attribute Permissions</strong> — whether read/write access is permitted.</li>
+</ul>
+<p><strong>Service definition</strong> — a service declaration, plus optional Include and Characteristic
+definitions.</p>
+<p><strong>Characteristic definition</strong> — a characteristic declaration (which itself carries the
+characteristic's properties), a Characteristic Value declaration, and optional descriptor
+declarations (e.g. Client Characteristic Configuration for notify/indicate).</p>
+<p>Other declaration types not covered here (Include, Server Characteristic Configuration,
+Characteristic Presentation Format, etc.) are in the Bluetooth Core Specification, Vol 3, Part G.</p>
+<h2 id="2-create-a-customized-service">2. Create a Customized Service<a class="headerlink" href="#2-create-a-customized-service" title="Permanent link">&para;</a></h2>
+<p>A profile is composed of one or more services, so services are built first.</p>
+<h3 id="21-design-the-service-hierarchy">2.1 Design the Service Hierarchy<a class="headerlink" href="#21-design-the-service-hierarchy" title="Permanent link">&para;</a></h3>
+<p>For each characteristic, decide its <strong>Properties</strong> — which determine how the characteristic
+value can be used:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Bit value (<code>ble_att_gatt.h</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GATT_DECLARATIONS_PROPERTIES_BROADCAST</code></td>
+<td><code>0x01</code></td>
+</tr>
+<tr>
+<td><code>GATT_DECLARATIONS_PROPERTIES_READ</code></td>
+<td><code>0x02</code></td>
+</tr>
+<tr>
+<td><code>GATT_DECLARATIONS_PROPERTIES_WRITE_WITHOUT_RESPONSE</code></td>
+<td><code>0x04</code></td>
+</tr>
+<tr>
+<td><code>GATT_DECLARATIONS_PROPERTIES_WRITE</code></td>
+<td><code>0x08</code></td>
+</tr>
+<tr>
+<td><code>GATT_DECLARATIONS_PROPERTIES_NOTIFY</code></td>
+<td><code>0x10</code></td>
+</tr>
+<tr>
+<td><code>GATT_DECLARATIONS_PROPERTIES_INDICATE</code></td>
+<td><code>0x20</code></td>
+</tr>
+<tr>
+<td><code>GATT_DECLARATIONS_PROPERTIES_AUTHENTICATED_SIGNED_WRITES</code></td>
+<td><code>0x40</code></td>
+</tr>
+<tr>
+<td><code>GATT_DECLARATIONS_PROPERTIES_EXTENDED_PROPERTIES</code></td>
+<td><code>0x80</code></td>
+</tr>
+</tbody>
+</table>
+<p>A characteristic with <code>NOTIFY</code> or <code>INDICATE</code> needs a Client Characteristic Configuration
+Descriptor (CCCD) so the client can enable/disable it.</p>
+<p>Worked example — a service with three characteristics (read-only, notify+indicate, read+write):</p>
+<div class="highlight"><pre><span></span><code>Service
+├── Characteristic 1 (Properties: Read)
+│   └── Value
+├── Characteristic 2 (Properties: Notify, Indicate)
+│   ├── Value
+│   └── Descriptor: Client Characteristic Configuration
+└── Characteristic 3 (Properties: Read, Write)
+    └── Value
+</code></pre></div>
+<p>This is exactly the shape of the real <code>trsps</code> service below: <code>UDATR01</code> (read), <code>UDATNI01</code>
+(notify/indicate + CCCD), <code>UDATRW01</code> (read/write).</p>
+<p>Turning the hierarchy into a table of declarations:</p>
+<table>
+<thead>
+<tr>
+<th>Declaration</th>
+<th>Value</th>
+<th>Permission</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Service</td>
+<td>service UUID</td>
+<td>Read only</td>
+</tr>
+<tr>
+<td>Characteristic 1</td>
+<td>characteristic 1 UUID</td>
+<td>Read only</td>
+</tr>
+<tr>
+<td>Characteristic 1 Value</td>
+<td>Properties: Read + characteristic 1 value</td>
+<td>(Properties) + no auth</td>
+</tr>
+<tr>
+<td>Characteristic 2</td>
+<td>characteristic 2 UUID</td>
+<td>Read only</td>
+</tr>
+<tr>
+<td>Characteristic 2 Value</td>
+<td>Properties: Notify, Indicate</td>
+<td>(Properties) + no auth</td>
+</tr>
+<tr>
+<td>Characteristic 2 CCCD</td>
+<td>client configuration bits</td>
+<td>Read, Write</td>
+</tr>
+<tr>
+<td>Characteristic 3</td>
+<td>characteristic 3 UUID</td>
+<td>Read only</td>
+</tr>
+<tr>
+<td>Characteristic 3 Value</td>
+<td>Properties: Read, Write + characteristic 3 value</td>
+<td>(Properties) + no auth</td>
+</tr>
+</tbody>
+</table>
+<p>Service and Characteristic declarations are always Read-only (no authentication/authorization).
+A Characteristic Value declaration's value is only ever set to a fixed value when its Properties
+include Read <strong>and</strong> the device is Peripheral — in that case the fixed value is returned directly
+on a Read Request. Otherwise (and in every service shipped in this SDK) the value is left at
+zero and the actual data is produced in the service's callback function.</p>
+<h3 id="22-the-ble_att_param_t-structure">2.2 The <code>ble_att_param_t</code> Structure<a class="headerlink" href="#22-the-ble_att_param_t-structure" title="Permanent link">&para;</a></h3>
+<p>The SDK represents every Attribute — service declaration, characteristic declaration,
+characteristic value, or descriptor — as one <code>ble_att_param_t</code>
+(<code>components/network/bluetooth/ble-host/ble-cmd-api/include/ble_att_gatt.h</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">ble_att_param_s</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">void</span><span class="w">            </span><span class="o">*</span><span class="n">p_uuid_type</span><span class="p">;</span><span class="w">                                 </span><span class="cm">/**&lt; Attribute type which defined by a UUID, an UUID is used to identify every attribute type. */</span>
+<span class="w">    </span><span class="kt">void</span><span class="w">            </span><span class="o">*</span><span class="n">p_uuid_value</span><span class="p">;</span><span class="w">                                </span><span class="cm">/**&lt; Attribute Value shall be the 16-bit Bluetooth UUID or 128-bit UUID for the service/ characteristic, known as the service/ characteristic UUID.*/</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w">        </span><span class="n">att_len</span><span class="p">;</span><span class="w">                                      </span><span class="cm">/**&lt; The length of attribute value.*/</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">         </span><span class="n">property_value</span><span class="p">;</span><span class="w">                               </span><span class="cm">/**&lt; Characteristic properties.*/</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">         </span><span class="n">db_permission_format</span><span class="p">;</span><span class="w">                         </span><span class="cm">/**&lt; UUID format and characteristic permission.*/</span>
+<span class="w">    </span><span class="kt">void</span><span class="w">            </span><span class="p">(</span><span class="o">*</span><span class="n">att_handler</span><span class="p">)(</span><span class="n">ble_evt_att_param_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_param</span><span class="p">);</span><span class="w"> </span><span class="cm">/**&lt; Register callback function. */</span>
+<span class="p">}</span><span class="w"> </span><span class="n">ble_att_param_t</span><span class="p">;</span>
+</code></pre></div>
+<ul>
+<li><strong><code>p_uuid_type</code></strong> — the Attribute Type. For Service/Characteristic/CCCD declarations this is
+  one of the SDK's predefined type-UUID arrays (<code>attr_uuid_type_primary_service</code>,
+  <code>attr_uuid_type_characteristic</code>, <code>attr_uuid_type_client_charc_configuration</code>, etc., defined in
+  <code>ble-service/common/src/ble_service_common.c</code>). For a Characteristic Value declaration, it's
+  the characteristic's own UUID array.</li>
+<li><strong><code>p_uuid_value</code></strong> — the Attribute Value. For Service/Characteristic declarations, this is the
+  service/characteristic UUID. For a Characteristic Value declaration it's either a fixed value
+  (only valid when Properties include Read and the role is Peripheral) or <code>0</code> — every
+  Characteristic Value declaration in this SDK uses <code>0</code> and produces its data from the callback.</li>
+<li><strong><code>att_len</code></strong> — length of the attribute value.</li>
+<li><strong><code>property_value</code></strong> — for a Characteristic Value declaration, the Characteristic Properties
+  bitmask (§2.1 table above). For every other declaration, it instead encodes the attribute's
+  read/write permission directly, using the same <code>GATT_DECLARATIONS_PROPERTIES_READ</code> /
+  <code>_WRITE</code> bits.</li>
+<li><strong><code>db_permission_format</code></strong> — UUID format plus encryption/authentication/authorization
+  requirements:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Macro</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ATT_TYPE_FORMAT_128UUID</code></td>
+<td><code>0x00</code></td>
+<td>128-bit UUID</td>
+</tr>
+<tr>
+<td><code>ATT_TYPE_FORMAT_16UUID</code></td>
+<td><code>0x01</code></td>
+<td>16-bit UUID</td>
+</tr>
+<tr>
+<td><code>ATT_VALUE_BOND_ENABLE</code></td>
+<td><code>0x02</code></td>
+<td>Bond the value when writing</td>
+</tr>
+<tr>
+<td><code>ATT_PERMISSION_ENC_READ</code></td>
+<td><code>0x04</code></td>
+<td>Encryption required to read</td>
+</tr>
+<tr>
+<td><code>ATT_PERMISSION_ENC_WRITE</code></td>
+<td><code>0x08</code></td>
+<td>Encryption required to write</td>
+</tr>
+<tr>
+<td><code>ATT_PERMISSION_AUTHE_READ</code></td>
+<td><code>0x10</code></td>
+<td>Authentication required to read</td>
+</tr>
+<tr>
+<td><code>ATT_PERMISSION_AUTHE_WRITE</code></td>
+<td><code>0x20</code></td>
+<td>Authentication required to write</td>
+</tr>
+<tr>
+<td><code>ATT_PERMISSION_AUTHO_READ</code></td>
+<td><code>0x40</code></td>
+<td>Authorization required to read</td>
+</tr>
+<tr>
+<td><code>ATT_PERMISSION_AUTHO_WRITE</code></td>
+<td><code>0x80</code></td>
+<td>Authorization required to write</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>att_handler</code></strong> — the callback invoked on read/write/notify/indicate for a Characteristic
+  Value declaration. Every other declaration sets this to <code>attr_null_access</code> (a no-op defined in
+  <code>ble_service_common.c</code>), since it needs no callback.</li>
+</ul>
+<h3 id="23-worked-example-the-trsps-service">2.3 Worked Example: the TRSPS Service<a class="headerlink" href="#23-worked-example-the-trsps-service" title="Permanent link">&para;</a></h3>
+<p>The real UUIDs and declarations from
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/bluetooth/ble-host/ble-service/trsps/src/ble_service_trsps.c"><code>ble_service_trsps.c</code></a>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">attr_uuid_trsps_primary_service</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w">        </span><span class="c1">// 128-bit UUID: 00112233445566778899AABBCCDDEEFF</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="mh">0xEEFF</span><span class="p">,</span><span class="w"> </span><span class="mh">0xCCDD</span><span class="p">,</span><span class="w"> </span><span class="mh">0xAABB</span><span class="p">,</span><span class="w"> </span><span class="mh">0x8899</span><span class="p">,</span><span class="w"> </span><span class="mh">0x6677</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4455</span><span class="p">,</span><span class="w"> </span><span class="mh">0x2233</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0011</span><span class="p">,</span>
+<span class="p">};</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">attr_uuid_trsps_charc_udatr01</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w">           </span><span class="c1">// 101112131415161718191A1B1C1D1E1F</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="mh">0x1E1F</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1C1D</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1A1B</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1819</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1617</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1415</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1213</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1011</span><span class="p">,</span>
+<span class="p">};</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">attr_uuid_trsps_charc_udatni01</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w">          </span><span class="c1">// 303132333435363738393A3B3C3D3E3F</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="mh">0x3E3F</span><span class="p">,</span><span class="w"> </span><span class="mh">0x3C3D</span><span class="p">,</span><span class="w"> </span><span class="mh">0x3A3B</span><span class="p">,</span><span class="w"> </span><span class="mh">0x3839</span><span class="p">,</span><span class="w"> </span><span class="mh">0x3637</span><span class="p">,</span><span class="w"> </span><span class="mh">0x3435</span><span class="p">,</span><span class="w"> </span><span class="mh">0x3233</span><span class="p">,</span><span class="w"> </span><span class="mh">0x3031</span><span class="p">,</span>
+<span class="p">};</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">attr_uuid_trsps_charc_udatrw01</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w">          </span><span class="c1">// 505152535455565758595A5B5C5D5E5F</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="mh">0x5E5F</span><span class="p">,</span><span class="w"> </span><span class="mh">0x5C5D</span><span class="p">,</span><span class="w"> </span><span class="mh">0x5A5B</span><span class="p">,</span><span class="w"> </span><span class="mh">0x5859</span><span class="p">,</span><span class="w"> </span><span class="mh">0x5657</span><span class="p">,</span><span class="w"> </span><span class="mh">0x5455</span><span class="p">,</span><span class="w"> </span><span class="mh">0x5253</span><span class="p">,</span><span class="w"> </span><span class="mh">0x5051</span><span class="p">,</span>
+<span class="p">};</span>
+</code></pre></div>
+<p><strong>Service declaration:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="n">ble_att_param_t</span><span class="w"> </span><span class="n">att_trsps_primary_service</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">attr_uuid_type_primary_service</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">attr_uuid_trsps_primary_service</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sizeof</span><span class="p">(</span><span class="n">attr_uuid_trsps_primary_service</span><span class="p">),</span>
+<span class="w">    </span><span class="p">(</span><span class="w"> </span><span class="n">GATT_DECLARATIONS_PROPERTIES_READ</span><span class="w"> </span><span class="p">),</span>
+<span class="w">    </span><span class="p">(</span><span class="w"> </span><span class="n">ATT_TYPE_FORMAT_16UUID</span><span class="w"> </span><span class="p">),</span>
+<span class="w">    </span><span class="n">attr_null_access</span><span class="p">,</span>
+<span class="p">};</span>
+</code></pre></div>
+<p><strong>Characteristic 1 (<code>UDATR01</code>, read-only) — declaration + value:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="n">ble_att_param_t</span><span class="w"> </span><span class="n">att_trsps_characteristic_udatr01</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">attr_uuid_type_characteristic</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">attr_uuid_trsps_charc_udatr01</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sizeof</span><span class="p">(</span><span class="n">attr_uuid_trsps_charc_udatr01</span><span class="p">),</span>
+<span class="w">    </span><span class="p">(</span><span class="w"> </span><span class="n">GATT_DECLARATIONS_PROPERTIES_READ</span><span class="w"> </span><span class="p">),</span>
+<span class="w">    </span><span class="p">(</span><span class="w"> </span><span class="n">ATT_TYPE_FORMAT_16UUID</span><span class="w"> </span><span class="p">),</span>
+<span class="w">    </span><span class="n">attr_null_access</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="k">const</span><span class="w"> </span><span class="n">ble_att_param_t</span><span class="w"> </span><span class="n">att_trsps_udatr01</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">attr_uuid_trsps_charc_udatr01</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="w"> </span><span class="n">GATT_DECLARATIONS_PROPERTIES_READ</span><span class="w"> </span><span class="p">),</span>
+<span class="w">    </span><span class="p">(</span><span class="w"> </span><span class="mh">0x00</span><span class="w"> </span><span class="p">),</span><span class="w">                              </span><span class="c1">// 128-bit UUID, no extra permission bits</span>
+<span class="w">    </span><span class="n">ble_svcs_trsps_handler</span><span class="p">,</span><span class="w">                </span><span class="c1">// registered callback function</span>
+<span class="p">};</span>
+</code></pre></div>
+<p><strong>Characteristic 2 (<code>UDATNI01</code>, notify + indicate) — declaration, value, and CCCD:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="n">ble_att_param_t</span><span class="w"> </span><span class="n">att_trsps_characteristic_udatni01</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">attr_uuid_type_characteristic</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">attr_uuid_trsps_charc_udatni01</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sizeof</span><span class="p">(</span><span class="n">attr_uuid_trsps_charc_udatni01</span><span class="p">),</span>
+<span class="w">    </span><span class="p">(</span><span class="w"> </span><span class="n">GATT_DECLARATIONS_PROPERTIES_READ</span><span class="w"> </span><span class="p">),</span>
+<span class="w">    </span><span class="p">(</span><span class="w"> </span><span class="n">ATT_TYPE_FORMAT_16UUID</span><span class="w"> </span><span class="p">),</span>
+<span class="w">    </span><span class="n">attr_null_access</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="k">const</span><span class="w"> </span><span class="n">ble_att_param_t</span><span class="w"> </span><span class="n">att_trsps_udatni01</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">attr_uuid_trsps_charc_udatni01</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="w"> </span><span class="n">GATT_DECLARATIONS_PROPERTIES_NOTIFY</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">GATT_DECLARATIONS_PROPERTIES_INDICATE</span><span class="w"> </span><span class="p">),</span>
+<span class="w">    </span><span class="p">(</span><span class="w"> </span><span class="mh">0x00</span><span class="w"> </span><span class="p">),</span>
+<span class="w">    </span><span class="n">ble_svcs_trsps_handler</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="k">const</span><span class="w"> </span><span class="n">ble_att_param_t</span><span class="w"> </span><span class="n">att_trsps_udatni01_client_charc_configuration</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">attr_uuid_type_client_charc_configuration</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="w"> </span><span class="n">GATT_DECLARATIONS_PROPERTIES_READ</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">GATT_DECLARATIONS_PROPERTIES_WRITE</span><span class="w"> </span><span class="p">),</span>
+<span class="w">    </span><span class="p">(</span><span class="w"> </span><span class="n">ATT_TYPE_FORMAT_16UUID</span><span class="w"> </span><span class="p">),</span>
+<span class="w">    </span><span class="n">ble_svcs_trsps_handler</span><span class="p">,</span>
+<span class="p">};</span>
+</code></pre></div>
+<p><strong>Characteristic 3 (<code>UDATRW01</code>, read + write) — declaration + value:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="n">ble_att_param_t</span><span class="w"> </span><span class="n">att_trsps_characteristic_udatrw01</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">attr_uuid_type_characteristic</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">attr_uuid_trsps_charc_udatrw01</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sizeof</span><span class="p">(</span><span class="n">attr_uuid_trsps_charc_udatrw01</span><span class="p">),</span>
+<span class="w">    </span><span class="p">(</span><span class="w"> </span><span class="n">GATT_DECLARATIONS_PROPERTIES_READ</span><span class="w"> </span><span class="p">),</span>
+<span class="w">    </span><span class="p">(</span><span class="w"> </span><span class="n">ATT_TYPE_FORMAT_16UUID</span><span class="w"> </span><span class="p">),</span>
+<span class="w">    </span><span class="n">attr_null_access</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="k">const</span><span class="w"> </span><span class="n">ble_att_param_t</span><span class="w"> </span><span class="n">att_trsps_udatrw01</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">attr_uuid_trsps_charc_udatrw01</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="p">(</span><span class="w"> </span><span class="n">GATT_DECLARATIONS_PROPERTIES_READ</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">GATT_DECLARATIONS_PROPERTIES_WRITE_WITHOUT_RESPONSE</span>
+<span class="w">      </span><span class="o">|</span><span class="w"> </span><span class="n">GATT_DECLARATIONS_PROPERTIES_WRITE</span><span class="w"> </span><span class="p">),</span>
+<span class="w">    </span><span class="p">(</span><span class="w"> </span><span class="mh">0x00</span><span class="w"> </span><span class="p">),</span>
+<span class="w">    </span><span class="n">ble_svcs_trsps_handler</span><span class="p">,</span>
+<span class="p">};</span>
+</code></pre></div>
+<h3 id="24-combine-into-a-service-table">2.4 Combine into a Service Table<a class="headerlink" href="#24-combine-into-a-service-table" title="Permanent link">&para;</a></h3>
+<p>The declarations above are combined, in ATT database order, into one macro
+(<code>ble_service_trsps.h</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#define ATT_TRSPS_SERVICE                                    \</span>
+<span class="cp">    &amp;att_trsps_primary_service,                              \</span>
+<span class="cp">    &amp;att_trsps_characteristic_udatr01,                       \</span>
+<span class="cp">    &amp;att_trsps_udatr01,                                      \</span>
+<span class="cp">    &amp;att_trsps_characteristic_udatni01,                      \</span>
+<span class="cp">    &amp;att_trsps_udatni01,                                     \</span>
+<span class="cp">    &amp;att_trsps_udatni01_client_charc_configuration,          \</span>
+<span class="cp">    &amp;att_trsps_characteristic_udatrw01,                      \</span>
+<span class="cp">    &amp;att_trsps_udatrw01</span>
+</code></pre></div>
+<h3 id="25-implement-the-services-definitions-and-callback">2.5 Implement the Service's Definitions and Callback<a class="headerlink" href="#25-implement-the-services-definitions-and-callback" title="Permanent link">&para;</a></h3>
+<p><strong>Event codes</strong> the service posts to the application (<code>ble_service_trsps.h</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#define BLESERVICE_TRSPS_UDATR01_READ_EVENT                   0x01</span>
+<span class="cp">#define BLESERVICE_TRSPS_UDATR01_READ_RSP_EVENT               0x02</span>
+<span class="cp">#define BLESERVICE_TRSPS_UDATNI01_NOTIFY_EVENT                0x03</span>
+<span class="cp">#define BLESERVICE_TRSPS_UDATNI01_INDICATE_CONFIRM_EVENT      0x04</span>
+<span class="cp">#define BLESERVICE_TRSPS_UDATNI01_INDICATE_EVENT              0x05</span>
+<span class="cp">#define BLESERVICE_TRSPS_UDATNI01_CCCD_READ_EVENT             0x06</span>
+<span class="cp">#define BLESERVICE_TRSPS_UDATNI01_CCCD_READ_RSP_EVENT         0x07</span>
+<span class="cp">#define BLESERVICE_TRSPS_UDATNI01_CCCD_WRITE_EVENT            0x08</span>
+<span class="cp">#define BLESERVICE_TRSPS_UDATNI01_CCCD_WRITE_RSP_EVENT        0x09</span>
+<span class="cp">#define BLESERVICE_TRSPS_UDATRW01_READ_EVENT                  0x0a</span>
+<span class="cp">#define BLESERVICE_TRSPS_UDATRW01_READ_RSP_EVENT              0x0b</span>
+<span class="cp">#define BLESERVICE_TRSPS_UDATRW01_WRITE_EVENT                 0x0c</span>
+<span class="cp">#define BLESERVICE_TRSPS_UDATRW01_WRITE_RSP_EVENT             0x0d</span>
+<span class="cp">#define BLESERVICE_TRSPS_UDATRW01_WRITE_WITHOUT_RSP_EVENT     0x0e</span>
+</code></pre></div>
+<p>Every Characteristic Value/CCCD declaration above points its <code>att_handler</code> at one shared
+callback, <code>ble_svcs_trsps_handler()</code>. Internally it looks up which registered link the event
+belongs to, then dispatches by GATT role:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">ble_svcs_trsps_handler</span><span class="p">(</span><span class="n">ble_evt_att_param_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_param</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">index</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ble_svcs_common_info_index_query</span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">gatt_role</span><span class="p">,</span><span class="w"> </span><span class="n">MAX_NUM_CONN_TRSPS</span><span class="p">,</span><span class="w"> </span><span class="n">trsps_basic_info</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">index</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">BLE_ERR_OK</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span><span class="w">   </span><span class="c1">// host id not registered -&gt; nothing to do</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">gatt_role</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">BLE_GATT_ROLE_CLIENT</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">handle_trsps_client</span><span class="p">(</span><span class="n">index</span><span class="p">,</span><span class="w"> </span><span class="n">p_param</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">gatt_role</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">BLE_GATT_ROLE_SERVER</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">handle_trsps_server</span><span class="p">(</span><span class="n">index</span><span class="p">,</span><span class="w"> </span><span class="n">p_param</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>handle_trsps_server()</code> matches the incoming ATT opcode and handle number against the service's
+own handle table, then either answers automatically (e.g. <code>UDATR01</code> reads are served directly
+from a fixed buffer via <code>ble_svcs_auto_handle_read_req()</code>, and CCCD reads/writes are handled by
+<code>ble_svcs_auto_handle_cccd_read_req()</code>/<code>ble_svcs_handle_cccd_write_req()</code>) or posts an app-facing
+event — e.g. a write to <code>UDATRW01</code> sets <code>p_param-&gt;event = BLESERVICE_TRSPS_UDATRW01_WRITE_EVENT</code>
+and forwards it to the application's own registered callback. <code>handle_trsps_client()</code> does the
+mirror image for the Client role (read responses, write responses, notifications,
+indications).</p>
+<h2 id="3-create-a-customized-profile">3. Create a Customized Profile<a class="headerlink" href="#3-create-a-customized-profile" title="Permanent link">&para;</a></h2>
+<p>A profile combines one or more services into the attribute database for a link. The tables below
+are from <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/peripheral/periph-trsp"><code>periph-trsp</code></a>'s
+<code>ble-app-profile/src/ble_profile_def.c</code> and <code>include/ble_profile.h</code>.</p>
+<h3 id="31-combine-services-into-a-profile-table">3.1 Combine Services into a Profile Table<a class="headerlink" href="#31-combine-services-into-a-profile-table" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="cm">/** Service Combination #00</span>
+<span class="cm"> * @note included ATT_GAPS_SERVICE, ATT_GATTS_SERVICE, ATT_DIS_SERVICE, ATT_TRSPS_SERVICE</span>
+<span class="cm">*/</span>
+<span class="k">const</span><span class="w"> </span><span class="n">ble_att_param_t</span><span class="w"> </span><span class="o">*</span><span class="k">const</span><span class="w"> </span><span class="n">att_service_comb00</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">ATT_NULL_INVALID</span><span class="p">,</span><span class="w">       </span><span class="c1">//mandatory, don't remove it.</span>
+<span class="w">    </span><span class="n">ATT_GAPS_SERVICE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ATT_GATTS_SERVICE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ATT_DIS_SERVICE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ATT_TRSPS_SERVICE</span>
+<span class="p">};</span>
+</code></pre></div>
+<p><code>ATT_NULL_INVALID</code> is a mandatory placeholder at index 0 (attribute handle 0 is reserved/invalid
+per the ATT spec); every other entry is one service's <code>ATT_..._SERVICE</code> combination macro (§2.4).</p>
+<h3 id="32-ble-link-definition-table">3.2 BLE Link Definition Table<a class="headerlink" href="#32-ble-link-definition-table" title="Permanent link">&para;</a></h3>
+<p>Each link gets a Client profile pointer and a Server profile pointer (either may be <code>0</code>/NULL if
+that role isn't used on that link):</p>
+<div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="n">ble_att_role_by_id_t</span><span class="w"> </span><span class="n">att_db_link</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// Link 0</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="p">((</span><span class="k">const</span><span class="w"> </span><span class="n">ble_att_param_t</span><span class="w"> </span><span class="o">**</span><span class="p">)</span><span class="mi">0</span><span class="p">),</span><span class="w">     </span><span class="c1">// Client Profile</span>
+<span class="w">        </span><span class="n">att_service_comb00</span><span class="p">,</span><span class="w">                </span><span class="c1">// Server Profile</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="p">};</span>
+</code></pre></div>
+<h3 id="33-ble-link-mapping-table">3.3 BLE Link Mapping Table<a class="headerlink" href="#33-ble-link-mapping-table" title="Permanent link">&para;</a></h3>
+<p>At runtime, each attribute in <code>att_service_comb00[]</code> gets a corresponding runtime handle/data
+slot (<code>ble_att_handle_param_t</code>) — the array is sized to match the profile table it mirrors:</p>
+<div class="highlight"><pre><span></span><code><span class="n">ble_att_handle_param_t</span><span class="w"> </span><span class="n">att_hdl_para_links00</span><span class="p">[</span><span class="n">SIZE_ARRAY_ROW</span><span class="p">(</span><span class="n">att_service_comb00</span><span class="p">)];</span><span class="w"> </span><span class="c1">// Link 0 Server</span>
+
+<span class="k">const</span><span class="w"> </span><span class="n">ble_att_db_mapping_by_id_t</span><span class="w"> </span><span class="n">att_db_mapping</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// Link 0</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="p">((</span><span class="n">ble_att_handle_param_t</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="mi">0</span><span class="p">),</span><span class="w">     </span><span class="c1">// Client Link Parameter</span>
+<span class="w">        </span><span class="n">att_hdl_para_links00</span><span class="p">,</span><span class="w">              </span><span class="c1">// Server Link Parameter</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="p">};</span>
+</code></pre></div>
+<h3 id="34-ble-link-mapping-size-table">3.4 BLE Link Mapping Size Table<a class="headerlink" href="#34-ble-link-mapping-size-table" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="n">ble_att_db_mapping_by_id_size_t</span><span class="w"> </span><span class="n">att_db_mapping_size</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// Link 0</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="mi">0</span><span class="p">,</span><span class="w">                                      </span><span class="c1">// Client Link Mapping Size</span>
+<span class="w">        </span><span class="n">SIZE_ARRAY_ROW</span><span class="p">(</span><span class="n">att_service_comb00</span><span class="p">),</span><span class="w">     </span><span class="c1">// Server Link Mapping Size</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="p">};</span>
+</code></pre></div>
+<h3 id="35-maximum-number-of-connections">3.5 Maximum Number of Connections<a class="headerlink" href="#35-maximum-number-of-connections" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">max_num_conn_host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">SIZE_ARRAY_ROW</span><span class="p">(</span><span class="n">att_db_mapping_size</span><span class="p">));</span>
+</code></pre></div>
+<p>The number of links is driven by how many rows exist in <code>att_db_mapping_size[]</code> — one row per
+link, matching <code>att_db_link[]</code>/<code>att_db_mapping[]</code>. <code>periph-trsp</code> defines one link
+(<code>CONFIG_BLE_SUPPORT_NUM_CONN_MAX=1</code>, wired to <code>BLE_SUPPORT_NUM_CONN_MAX</code> at build time).</p>
+<h3 id="36-ble-host-connection-link-information">3.6 BLE Host Connection Link Information<a class="headerlink" href="#36-ble-host-connection-link-information" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">param_rsv_host</span><span class="p">[</span><span class="n">SIZE_ARRAY_ROW</span><span class="p">(</span><span class="n">att_db_mapping_size</span><span class="p">)][(</span><span class="n">REF_SIZE_LE_HOST_PARA</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)];</span>
+</code></pre></div>
+<p>Reserved working memory for the host layer, sized per link. The application's own per-link
+state is separate from this — see <code>ble_info_link0_t</code>/<code>ble_app_link_info[]</code> below.</p>
+<h3 id="37-define-the-number-of-connection-links-for-each-service">3.7 Define the Number of Connection Links for Each Service<a class="headerlink" href="#37-define-the-number-of-connection-links-for-each-service" title="Permanent link">&para;</a></h3>
+<p>Each service that supports more than one simultaneous instance needs its own connection-count
+define, referenced by that service's internal per-link bookkeeping arrays
+(<code>ble_profile.h</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#define MAX_NUM_CONN_GAPS      1</span>
+<span class="cp">#define MAX_NUM_CONN_GATTS     1</span>
+<span class="cp">#define MAX_NUM_CONN_DIS       1</span>
+<span class="cp">#define MAX_NUM_CONN_TRSPS     1</span>
+</code></pre></div>
+<h3 id="38-implement-the-profiles-application-data-and-callback">3.8 Implement the Profile's Application Data and Callback<a class="headerlink" href="#38-implement-the-profiles-application-data-and-callback" title="Permanent link">&para;</a></h3>
+<p>The application's own per-link attribute-information struct groups every service's info struct
+for that link:</p>
+<div class="highlight"><pre><span></span><code><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">ble_info_link0_s</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">ble_svcs_gaps_info_t</span><span class="w">      </span><span class="n">svcs_info_gaps</span><span class="p">;</span><span class="w">      </span><span class="cm">/**&lt; GAPS information (server). */</span>
+<span class="w">    </span><span class="n">ble_svcs_gatts_info_t</span><span class="w">     </span><span class="n">svcs_info_gatts</span><span class="p">;</span><span class="w">     </span><span class="cm">/**&lt; GATTS information (server). */</span>
+<span class="w">    </span><span class="n">ble_svcs_dis_info_t</span><span class="w">       </span><span class="n">svcs_info_dis</span><span class="p">;</span><span class="w">       </span><span class="cm">/**&lt; DIS information (server). */</span>
+<span class="w">    </span><span class="n">ble_svcs_trsps_info_t</span><span class="w">     </span><span class="n">svcs_info_trsps</span><span class="p">;</span><span class="w">     </span><span class="cm">/**&lt; TRSPS information (server). */</span>
+<span class="p">}</span><span class="w"> </span><span class="n">ble_info_link0_t</span><span class="p">;</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">ble_app_link_info_s</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">ble_gap_role_t</span><span class="w">     </span><span class="n">gap_role</span><span class="p">;</span><span class="w">          </span><span class="cm">/**&lt; GAP role. */</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w">            </span><span class="n">state</span><span class="p">;</span><span class="w">             </span><span class="cm">/**&lt; Current state. */</span>
+<span class="w">    </span><span class="kt">void</span><span class="w">               </span><span class="o">*</span><span class="n">profile_info</span><span class="p">;</span><span class="w">     </span><span class="cm">/**&lt; Link profile information. */</span>
+<span class="p">}</span><span class="w"> </span><span class="n">ble_app_link_info_t</span><span class="p">;</span>
+</code></pre></div>
+<p><code>ble_profile_app.c</code> instantiates this per link and registers each service against it during
+initialization:</p>
+<div class="highlight"><pre><span></span><code><span class="n">ble_info_link0_t</span><span class="w">   </span><span class="n">ble_info_link0</span><span class="p">;</span>
+
+<span class="n">ble_app_link_info_t</span><span class="w"> </span><span class="n">ble_app_link_info</span><span class="p">[</span><span class="n">BLE_SUPPORT_NUM_CONN_MAX</span><span class="p">]</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// Link 0, host id = 0</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="p">.</span><span class="n">gap_role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BLE_GAP_ROLE_PERIPHERAL</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">profile_info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ble_info_link0</span><span class="p">,</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>The demo's own event handler (<code>periph-trsp/src/main.c</code>) then calls each service's <code>_init()</code>
+(e.g. <code>ble_svcs_trsps_init(host_id, BLE_GATT_ROLE_SERVER, &amp;p_profile_info-&gt;svcs_info_trsps,
+ble_svcs_trsps_evt_handler)</code>) and implements <code>ble_svcs_trsps_evt_handler()</code> to react to the
+event codes from §2.5 — this is the "customized function" a new service/profile ultimately
+needs on top of everything above.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../RT58x_BLE_SDK_Application_Guide/" class="md-footer__link md-footer__link--prev" aria-label="Previous: BLE Application Guide">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                BLE Application Guide
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../RT58x_BLE_SDK_OTA_Guide/" class="md-footer__link md-footer__link--next" aria-label="Next: BLE OTA">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                BLE OTA
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Rafael Microelectronics
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>

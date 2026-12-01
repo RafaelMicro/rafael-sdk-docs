@@ -1,0 +1,2870 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Rafael Micro RT58x、RT584 與 RF1301 開發文件">
+      
+      
+      
+      
+        <link rel="prev" href="../RT58x_BLE_SDK_OTA_Guide/">
+      
+      
+        <link rel="next" href="../../Zigbee/zigbee_application_note/">
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>BLE Mesh Application Guide - Rafael IoT SDK</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rt58x-ble-mesh-sdk-application-guide" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../../../" title="Rafael IoT SDK" class="md-header__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Rafael IoT SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              BLE Mesh Application Guide
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="選擇語言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../sdk/BLE/RT58x_BLE_Mesh_SDK_Application_Guide/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="zh-TW" class="md-select__link">
+              繁體中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="標籤" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  首頁
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../SDK_Setup/sdk_setup/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  快速開始
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../hardware/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  硬體
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../SDK_Overview/SDK_Application_Overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  開發指南
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  參考
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../" title="Rafael IoT SDK" class="md-nav__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Rafael IoT SDK
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    首頁
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    快速開始
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            快速開始
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    安裝 SDK
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_build_examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    編譯第一個範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_extension_user_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    VS Code 擴充套件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_extension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    擴充套件總覽
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    除錯
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-setup-jlink/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    J-Link 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-wsl-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-wsl-debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 除錯
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../hardware/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    硬體
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            硬體
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rt58x/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT58x (RT581 / RT582 / RT583)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rt584/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT584 (RT584H / RT584L / RT584HA4)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rf1301/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF1301
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/pin_out/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    GPIO 可用腳位
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/Flash_Layout_Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Flash 配置
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    開發指南
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            開發指南
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/SDK_Application_Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SDK 架構
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            BLE
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_BLE_SDK_User_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_BLE_SDK_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Application Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_BLE_SDK_Service_Profile_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Services & Profiles
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_BLE_SDK_OTA_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            BLE Mesh
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Application Guide
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Application Guide
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introduction
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-lightness-trsp-mesh-server-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. lightness-trsp — Mesh Server Demo
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. lightness-trsp — Mesh Server Demo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-lightness-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 Lightness Model
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-vendor-model-rafael-trsp" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Vendor Model ("Rafael TRSP")
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-handling-lightnessonoff-data-received-over-ble-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Handling Lightness/OnOff Data Received Over BLE Mesh
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-handling-vendor-data-received-over-ble-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 Handling Vendor Data Received Over BLE Mesh
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-running-the-lightness-trsp-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.5 Running the "lightness-trsp" Demo
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-gateway-mesh-provisionernetwork-manager-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. gateway — Mesh Provisioner/Network Manager Demo
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. gateway — Mesh Provisioner/Network Manager Demo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-running-the-demo-with-cli-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Running the Demo with CLI Commands
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-running-the-demo-with-uart-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Running the Demo with UART Command
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Zigbee
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            Zigbee
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/zigbee_application_note/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Application Note
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/zigbee_ota_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Thread
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            Thread
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Thread/Thread_User_Guid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Thread User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../SubG/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Sub-GHz
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_6" id="__nav_4_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            Sub-GHz
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/RT58x_RF_SubG_User_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF Sub-G User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/Quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up Quick Start
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-ftd-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-ftd Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-mtd-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-mtd Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-sniffer-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-sniffer Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/topology-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Topology and Ping
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/OTA-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/frequency-band-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Frequency Bands
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Multi-Protocol
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            Multi-Protocol
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Multi_Protocol/RT58x_Multi_Protocol_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee/BLE Multi-Protocol
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Bootloader 與安全
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            Bootloader 與安全
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Fota/RT58x_Bootloader_FOTA_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bootloader & FOTA (RT58x)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    參考
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            參考
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kconfig 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Development/SDK_CompilerFlow%28RafaelCMAKE%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CMake 編譯流程
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    指令手冊
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            指令手冊
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_BLE_Mesh_Gateway_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT584_ESL_AP_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ESL AP (RT584)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/RT58x_Zigbee_Gateway_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RELEASE_NOTES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    版本說明
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      Introduction
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-lightness-trsp-mesh-server-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. lightness-trsp — Mesh Server Demo
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. lightness-trsp — Mesh Server Demo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-lightness-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 Lightness Model
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-vendor-model-rafael-trsp" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Vendor Model ("Rafael TRSP")
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-handling-lightnessonoff-data-received-over-ble-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Handling Lightness/OnOff Data Received Over BLE Mesh
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-handling-vendor-data-received-over-ble-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 Handling Vendor Data Received Over BLE Mesh
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-running-the-lightness-trsp-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.5 Running the "lightness-trsp" Demo
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-gateway-mesh-provisionernetwork-manager-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. gateway — Mesh Provisioner/Network Manager Demo
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. gateway — Mesh Provisioner/Network Manager Demo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-running-the-demo-with-cli-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Running the Demo with CLI Commands
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-running-the-demo-with-uart-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Running the Demo with UART Command
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="rt58x-ble-mesh-sdk-application-guide">RT58x BLE Mesh SDK Application Guide<a class="headerlink" href="#rt58x-ble-mesh-sdk-application-guide" title="Permanent link">&para;</a></h1>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<p>The RT58x family is built around an ARM Cortex-M CPU capable of running multiple wireless
+protocols concurrently, including Bluetooth LE, Bluetooth Mesh, Zigbee, 802.15.4, and 2.4GHz
+proprietary links.</p>
+<p>This document covers the BLE Mesh example demos under
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/mesh"><code>examples/bluetooth-le/mesh/</code></a>: the <code>lightness-trsp</code> server
+demo (a mesh node with a lightness element and a vendor transparent-data model) and the
+<code>gateway</code> demo (a provisioner/network manager driven either by a debug-console CLI or by a
+binary UART command set). The gateway's UART wire protocol is documented separately in
+<a href="../RT58x_BLE_Mesh_Gateway_Command_Manual/"><code>RT58x_BLE_Mesh_Gateway_Command_Manual.md</code></a>.</p>
+<h2 id="1-lightness-trsp-mesh-server-demo">1. lightness-trsp — Mesh Server Demo<a class="headerlink" href="#1-lightness-trsp-mesh-server-demo" title="Permanent link">&para;</a></h2>
+<p>Path: <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/mesh/lightness-trsp"><code>examples/bluetooth-le/mesh/lightness-trsp/</code></a>.
+Advertised device name: <code>BLE_MESH</code> (<code>lightness-trsp/src/main.c</code>, <code>DEVICE_NAME</code>).</p>
+<p>The demo node exposes <strong>two elements</strong> — confirmed via
+<code>ble-mesh-element/src/ble_mesh_element_def.c</code>:</p>
+<ul>
+<li><strong>Element 0</strong> — 8 models:</li>
+<li>Light Lightness Server</li>
+<li>Light Lightness Setup Server</li>
+<li>Generic Level Server (<code>is_extended = TRUE</code>, extends the Light Lightness model, sharing state
+    through <code>mmdl_light_lightness_ex_cb</code>)</li>
+<li>Generic OnOff Server (<code>is_extended = TRUE</code>, same extension mechanism)</li>
+<li>Scene Server</li>
+<li>Scene Setup Server</li>
+<li>Vendor "Rafael TRSP" Server</li>
+<li>Vendor "Rafael TRSP" Client</li>
+<li><strong>Element 1</strong> — 3 models: a standalone Generic OnOff Server (not extended), Scene Server, and
+  Scene Setup Server, controlling a second, independent on/off output.</li>
+</ul>
+<h3 id="11-lightness-model">1.1 Lightness Model<a class="headerlink" href="#11-lightness-model" title="Permanent link">&para;</a></h3>
+<p>Element 0's Light Lightness server is extended by Generic OnOff and Generic Level servers —
+setting either extended model's state invokes the lightness model's extension callback
+(<code>mmdl_light_lightness_ex_cb</code>, <code>ble_mesh_element_def.c:75,96</code>) so the three models share one
+underlying state.</p>
+<h3 id="12-vendor-model-rafael-trsp">1.2 Vendor Model ("Rafael TRSP")<a class="headerlink" href="#12-vendor-model-rafael-trsp" title="Permanent link">&para;</a></h3>
+<p>Defined in <code>components/network/bluetooth/ble-mesh/model/vendor/include/mmdl_trsp_common.h</code>.
+Company ID is <code>0x0864</code>. The model ID macro packs the model number into the high 16 bits and the
+company ID into the low 16 bits:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#define BLE_COMPANY_ID                      0x0864</span>
+<span class="cp">#define MMDL_RAFAEL_TRSP_MDL_ID_DEF(id_2B)   ((id_2B)*0x00010000 | (BLE_COMPANY_ID))</span>
+
+<span class="cp">#define MMDL_RAFAEL_TRSP_SR_MDL_ID   MMDL_RAFAEL_TRSP_MDL_ID_DEF(0x0831)   </span><span class="c1">// 0x08310864</span>
+<span class="cp">#define MMDL_RAFAEL_TRSP_CL_MDL_ID   MMDL_RAFAEL_TRSP_MDL_ID_DEF(0x0832)   </span><span class="c1">// 0x08320864</span>
+</code></pre></div>
+<ul>
+<li>"Rafael TRSP Server" model ID: <strong><code>0x08310864</code></strong></li>
+<li>"Rafael TRSP Client" model ID: <strong><code>0x08320864</code></strong></li>
+</ul>
+<p>Three vendor opcodes, transmitted as 3 wire octets (opcode byte, then company ID low byte, then
+company ID high byte — standard SIG vendor-opcode encoding):</p>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Wire opcode</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rafael TRSP Status</td>
+<td><code>C0 64 08</code></td>
+<td>Sent automatically by the server in reply to a Set</td>
+</tr>
+<tr>
+<td>Rafael TRSP Set</td>
+<td><code>C1 64 08</code></td>
+<td>Acknowledged — triggers an automatic Status loopback</td>
+</tr>
+<tr>
+<td>Rafael TRSP Set Unacknowledged</td>
+<td><code>C2 64 08</code></td>
+<td>No automatic reply</td>
+</tr>
+</tbody>
+</table>
+<p>Confirmed in <code>model/vendor/src/mmdl_trsp_sr_main.c:52,56,89-92</code>: the server only sends the
+auto-loopback Status for the acknowledged Set opcode, not for Set Unacknowledged.</p>
+<p><strong>Maximum payload and timing.</strong> The maximum vendor-model payload the demo will transmit in one
+call is <code>MAX_TRSP_DATA_LEN = 377</code> bytes (<code>lightness-trsp/src/main.c:54</code>). Large payloads are
+split into Lower Transport segments and retried until acknowledged; the actual delay formula,
+confirmed in <code>lib-ble-mesh/profile/transport/src/transport.c</code> (<code>tx_retry_timer_delay_get()</code>), is:</p>
+<div class="highlight"><pre><span></span><code>delay = base_timeout + (per_hop_addition × TTL × segment_count × network_transmit_count)
+</code></pre></div>
+<p>with <code>base_timeout = 200ms</code> and <code>per_hop_addition = 50ms</code>
+(<code>lib-ble-mesh/profile/transport/include/transport.h</code>). The base timeout is a flat addend, <strong>not</strong>
+multiplied by the transmit count.</p>
+<p>The TRSP client/server hardcode <code>TTL = 4</code> for their own traffic
+(<code>model/vendor/src/mmdl_trsp_cl_main.c:36</code>, <code>mmdl_trsp_sr_main.c:35</code>). <code>network_transmit_count</code>
+is the mesh stack's global default, currently <code>5</code>
+(<code>lib-ble-mesh/profile/config-model/src/cfg_mdl_mib.c:171</code> — the source comment on this line
+reads <code>//Nat need to check</code>, so treat <code>5</code> as this build's provisional default rather than a fixed
+spec value).</p>
+<p>With <code>TTL = 4</code> and <code>network_transmit_count = 5</code>:</p>
+<ul>
+<li>A 1-segment message: <code>200 + (50 × 4 × 1 × 5)</code> = <strong>1200 ms</strong></li>
+<li>A 32-segment message (the largest a 377-byte payload needs): <code>200 + (50 × 4 × 32 × 5)</code> =
+  <strong>32200 ms</strong></li>
+</ul>
+<h3 id="13-handling-lightnessonoff-data-received-over-ble-mesh">1.3 Handling Lightness/OnOff Data Received Over BLE Mesh<a class="headerlink" href="#13-handling-lightnessonoff-data-received-over-ble-mesh" title="Permanent link">&para;</a></h3>
+<p>Callback registration lives in
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/mesh/lightness-trsp/ble-mesh-element/src/ble_mesh_element_def.c"><code>ble-mesh-element/src/ble_mesh_element_def.c</code></a>;
+the callbacks themselves are defined in
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/mesh/lightness-trsp/lightness-trsp/src/mesh_mdl_handler.c"><code>lightness-trsp/src/mesh_mdl_handler.c</code></a>.</p>
+<p>Element 0's lightness state (driven by the Lightness/Level/OnOff extension group) is handled by:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">app_process_element_lightness_model_state</span><span class="p">(</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">element_address</span><span class="p">,</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">state</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">element_idx</span><span class="p">,</span><span class="w"> </span><span class="n">duty</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">element_idx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">element_address</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">pib_primary_address_get</span><span class="p">();</span>
+
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Set element[%d] act level %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">element_idx</span><span class="p">,</span><span class="w"> </span><span class="n">state</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">element_idx</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">duty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="o">-</span><span class="p">((</span><span class="n">state</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">/</span><span class="mi">655</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">state</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">duty</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">duty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">            </span><span class="n">duty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">hosal_pwm_fmt0_duty</span><span class="p">(</span><span class="n">ELEMENT0_PWN_ID</span><span class="p">,</span><span class="w"> </span><span class="n">duty</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Element 1's standalone Generic OnOff state is handled by a separate callback:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">app_process_element_onoff_model_state</span><span class="p">(</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">element_address</span><span class="p">,</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">state</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">element_idx</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">element_idx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">element_address</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">pib_primary_address_get</span><span class="p">();</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">element_idx</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">state</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">hosal_pwm_fmt0_duty</span><span class="p">(</span><span class="n">ELEMENT1_PWN_ID</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"Set element[%d] on</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">element_idx</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">else</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">hosal_pwm_fmt0_duty</span><span class="p">(</span><span class="n">ELEMENT1_PWN_ID</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"Set element[%d] off</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">element_idx</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The element/model tables that wire these callbacks up (<code>ble_mesh_element_def.c</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="cm">/* Declare the model list for element 0 */</span>
+<span class="n">ble_mesh_model_param_t</span><span class="w"> </span><span class="o">*</span><span class="n">el0_light_lightness_element_model_list</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">el0_light_lightness_model</span><span class="p">,</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">el0_light_lightness_setup_model</span><span class="p">,</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">el0_gen_level_model</span><span class="p">,</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">el0_gen_on_off_model</span><span class="p">,</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">el0_scene_model</span><span class="p">,</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">el0_scene_setup_model</span><span class="p">,</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">el0_raf_trsp_sr_model</span><span class="p">,</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">el0_raf_trsp_cl_model</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="cm">/* Declare the model list for element 1 */</span>
+<span class="n">ble_mesh_model_param_t</span><span class="w"> </span><span class="o">*</span><span class="n">el1_gen_on_off_element_model_list</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">el1_gen_on_off_model</span><span class="p">,</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">el1_scene_model</span><span class="p">,</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">el1_scene_setup_model</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">el0_models_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">el0_light_lightness_element_model_list</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">el0_light_lightness_element_model_list</span><span class="p">[</span><span class="mi">0</span><span class="p">]));</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">el1_models_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">el1_gen_on_off_element_model_list</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">el1_gen_on_off_element_model_list</span><span class="p">[</span><span class="mi">0</span><span class="p">]));</span>
+
+<span class="n">ble_mesh_element_param_t</span><span class="w"> </span><span class="n">g_element_info</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// element 0, lightness element</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="n">el0_light_lightness_element_model_list</span><span class="p">,</span><span class="w"> </span><span class="n">el0_models_count</span><span class="p">,</span><span class="w"> </span><span class="mh">0xFFFF</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="c1">// element 1, onoff element</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="n">el1_gen_on_off_element_model_list</span><span class="p">,</span><span class="w"> </span><span class="n">el1_models_count</span><span class="p">,</span><span class="w"> </span><span class="mh">0xFFFF</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">},</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>Each element's model count is computed at compile time as <code>sizeof(list)/sizeof(list[0])</code>, so it
+always matches its model list's length — it isn't a hand-maintained literal that can drift out of
+sync with the array above it.</p>
+<h3 id="14-handling-vendor-data-received-over-ble-mesh">1.4 Handling Vendor Data Received Over BLE Mesh<a class="headerlink" href="#14-handling-vendor-data-received-over-ble-mesh" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">app_process_element_raf_trsp_sr_model_state</span><span class="p">(</span><span class="n">raf_trsp_cb_params_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_raf_trsp_cb_params</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Get Rafael TRSP data from address 0x%04x</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">p_raf_trsp_cb_params</span><span class="o">-&gt;</span><span class="n">src_addr</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">p_raf_trsp_cb_params</span><span class="o">-&gt;</span><span class="n">data_len</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%02x "</span><span class="p">,</span><span class="w"> </span><span class="n">p_raf_trsp_cb_params</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>p_raf_trsp_cb_params</code> fields: <code>src_addr</code>/<code>dst_addr</code> (source/destination of the received TRSP
+data), <code>appkey_index</code>, <code>is_group</code> (group vs. unicast delivery), <code>data_len</code>, <code>data</code>.</p>
+<p><strong>The vendor Client model has no state-change callback in current source</strong> —
+<code>el0_raf_trsp_cl_model</code>'s callback field is <code>NULL</code> (<code>ble_mesh_element_def.c:166</code>); there is no
+<code>app_process_element_raf_trsp_cl_model_state()</code> function anywhere in the codebase. The Client
+role only originates Set/Set-Unacknowledged requests (<code>model/vendor/src/mmdl_trsp_cl_main.c</code>);
+it does not need an app callback to receive the Server's automatic Status loopback.</p>
+<h3 id="15-running-the-lightness-trsp-demo">1.5 Running the "lightness-trsp" Demo<a class="headerlink" href="#15-running-the-lightness-trsp-demo" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Connect the EVK board's USB port and start a serial terminal (PuTTY or Tera Term) at 115200
+   baud.</li>
+<li>Reset the device to factory-new and start provisioning, via the board buttons
+   (<code>app_button_handler()</code>, <code>lightness-trsp/src/main.c</code>):</li>
+<li><strong>Button 1</strong> — factory reset + start BLE Mesh provisioning (<code>APP_MESH_PROVISION_EVT</code>).</li>
+<li><strong>Button 2</strong> — factory reset + start BLE GATT provisioning (<code>APP_GATT_PROVISION_EVT</code>).</li>
+</ol>
+<p><strong>Testing with a smartphone.</strong> See
+<code>[Tool_05]Android_APP_BLE_Mesh_user_guide_V1.3</code>, section 5, for provisioning a device into the
+mesh network from the Android app. Once provisioned, the app can drive the lightness element's
+LED and send data through the vendor model.</p>
+<p><strong>Testing with another device.</strong> After multiple boards are provisioned, each board's log prints
+its primary address. Use one board's UART console to target another board's vendor model
+directly, via the <code>DstAddr0x&lt;addr&gt;</code> / <code>TxAckEnable&lt;0|1&gt;</code> console commands
+(<code>lightness-trsp/src/main.c</code>, <code>g_user_cmd_list[]</code>):</p>
+<p>Set the destination address to <code>0x0003</code>:</p>
+<div class="highlight"><pre><span></span><code>sysinfo: sys ver 0001
+Device provisioned ... primary address 0x0004
+
+destination address invalid, uart data ignore
+command example:
+DstAddr0x001c
+TxAckEnable0
+DstAddr0x0003
+destination address for uart data: 0x0003
+</code></pre></div>
+<p>Any subsequent UART input is now sent as a TRSP Set to <code>0x0003</code>:</p>
+<div class="highlight"><pre><span></span><code>TxAckEnable0
+DstAddr0x0003
+destination address for uart data: 0x0003
+123456
+Send Rafael TRSP set, dst addr 0x0003
+31 32 33 34 35 36
+... result 0
+</code></pre></div>
+<p>The receiving board (primary address <code>0x0003</code>) logs the incoming vendor data:</p>
+<div class="highlight"><pre><span></span><code>Device provisioned ... primary address 0x0003
+Get Rafael TRSP set from address 0x0004
+31 32 33 34 35 36
+</code></pre></div>
+<p>Enable <code>TxAckEnable1</code> to request that the destination loop the data back to the sender — the
+sender then also logs the returned "Rafael TRSP status":</p>
+<div class="highlight"><pre><span></span><code>TxAckEnable1
+uart data tx with ack 1
+12345
+Send Rafael TRSP set, dst addr 0x0003
+31 32 33 34 35
+... result 0
+Get Rafael TRSP status from address 0x0003
+31 32 33 34 35
+</code></pre></div>
+<h2 id="2-gateway-mesh-provisionernetwork-manager-demo">2. gateway — Mesh Provisioner/Network Manager Demo<a class="headerlink" href="#2-gateway-mesh-provisionernetwork-manager-demo" title="Permanent link">&para;</a></h2>
+<p>Path: <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/mesh/gateway"><code>examples/bluetooth-le/mesh/gateway/</code></a>. The
+gateway demo exposes two independent control surfaces: a debug-console CLI (UART0) and a binary
+UART command set (UART1) for a host MCU — see
+<a href="../RT58x_BLE_Mesh_Gateway_Command_Manual/"><code>RT58x_BLE_Mesh_Gateway_Command_Manual.md</code></a> for the
+full UART wire protocol.</p>
+<h3 id="21-running-the-demo-with-cli-commands">2.1 Running the Demo with CLI Commands<a class="headerlink" href="#21-running-the-demo-with-cli-commands" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Connect the EVK board's USB port.</li>
+<li>Start a serial terminal (PuTTY or Tera Term).</li>
+<li>Configure the baud rate to 115200, no parity, 1 stop bit.</li>
+</ol>
+<p>CLI commands, from <code>examples/bluetooth-le/mesh/gateway/cli/src/cli_cmd_gateway.c</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Usage</th>
+<th>Example</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>help</code></td>
+<td><code>help</code></td>
+<td><code>help</code></td>
+<td>List commands</td>
+</tr>
+<tr>
+<td><code>provisionall</code></td>
+<td><code>provisionall [start]</code></td>
+<td><code>provisionall 1</code></td>
+<td>Start/stop provisioning all unprovisioned devices</td>
+</tr>
+<tr>
+<td><code>compget</code></td>
+<td><code>compget [address] [page num]</code></td>
+<td><code>compget 0x0123 0</code></td>
+<td>Get a device's Composition Data</td>
+</tr>
+<tr>
+<td><code>appkeyadd</code></td>
+<td><code>appkeyadd [address]</code></td>
+<td><code>appkeyadd 0x0123</code></td>
+<td>Add the App key to a device (index 0)</td>
+</tr>
+<tr>
+<td><code>modelappbind</code></td>
+<td><code>modelappbind [address] [model id]</code></td>
+<td><code>modelappbind 0x0123 0x1000</code></td>
+<td>Bind App key index 0 to a specific model</td>
+</tr>
+<tr>
+<td><code>onoff</code></td>
+<td><code>onoff [address] [onoffstatus]</code></td>
+<td><code>onoff 0x0123 0</code></td>
+<td>Set a device's Generic OnOff state</td>
+</tr>
+<tr>
+<td><code>level</code></td>
+<td><code>level [address] [levelstatus]</code></td>
+<td><code>level 0x0123 0x8000</code></td>
+<td>Set a device's Generic Level state</td>
+</tr>
+<tr>
+<td><code>nodereset</code></td>
+<td><code>nodereset [address]</code></td>
+<td><code>nodereset 0x0123</code></td>
+<td>Reset a device to factory-new</td>
+</tr>
+<tr>
+<td><code>devkeyset</code></td>
+<td><code>devkeyset [address] [key] [key] [key] [key]</code></td>
+<td>—</td>
+<td>Manually inject a device key into the gateway</td>
+</tr>
+<tr>
+<td><code>subadd</code></td>
+<td><code>subadd [dst address] [element address] [address] [model ID]</code></td>
+<td>—</td>
+<td>Add a model subscription</td>
+</tr>
+<tr>
+<td><code>subdel</code></td>
+<td><code>subdel [dst address] [element address] [address] [model ID]</code></td>
+<td>—</td>
+<td>Delete a model subscription</td>
+</tr>
+</tbody>
+</table>
+<p>Provisioned-device storage note: device keys of provisioned devices are kept in
+<code>prov_device_list[MAX_PROV_DEVICE_NUM]</code> with <code>MAX_PROV_DEVICE_NUM = 50</code>
+(<code>cli_cmd_gateway.c</code>) — an in-RAM array, not persisted to flash, so it resets to empty on every
+gateway reboot (previously-provisioned devices then need to be reconfigured, though they remain
+provisioned in the mesh network itself).</p>
+<p><strong>Provision a new device.</strong> After resetting a <code>lightness-trsp</code> device to factory-new (which
+starts it advertising for provisioning), run <code>provisionall 1</code> to scan for and provision every
+unprovisioned device in range:</p>
+<div class="highlight"><pre><span></span><code>~# RT58x SDK for BLE Mesh ...
+BLE Mesh Client Stack initial ...
+timer_low_running_handler(0)
+MAC address: 0xce 0x00 0xfc 0xf3 0x44 0xa0
+sysinfo: sys ver 0001
+~# provisionall 1
+auto provision device start
+~# start provision device: 0x0309030303080300060f030e040e0403
+Send link open to 03 09 03 03 03 08 03 00 06 0f 03 0e 04 0e 04 03
+Send link open to 03 09 03 03 03 08 03 00 06 0f 03 0e 04 0e 04 03
+Send Provisioning Invite PDU.
+Send Provisioning PDU
+Get MESH_PRV_PDU_CAPABILITIES
+Send Start PDU.
+</code></pre></div>
+<p><strong>Configure the device.</strong> Once provisioning completes, use <code>appkeyadd</code> and <code>modelappbind</code> to add
+the App key and bind it to the target model:</p>
+<div class="highlight"><pre><span></span><code>Get MESH_PRV_PDU_COMPLETE
+Provision success
+device uuid: 0x0309030303080300060f030e040e0403
+element address 0x0100
+element count 1
+
+~# appkeyadd 0x0100
+add app key to node 0x0100
+~# config appkey status [src address: 0x0100]
+status 0x00, index: 0
+modelappbind 0x0100 0x1000
+bind device 0x0100's app key to model 0x1000
+~# config model app status [src address: 0x0100]
+status 0x00, element_address: 0x0100, appkey index: 0 sig model ID 0x1000
+</code></pre></div>
+<p><strong>Control the device.</strong> After binding the App key, control the model directly from the CLI:</p>
+<div class="highlight"><pre><span></span><code>~#
+~# onoff 0x0100 0
+set onoff status 0 to node 0x0100
+~# generic onoff status [src address: 0x0100]
+App key index: 0
+present onoff: 0
+onoff 0x0100 1
+set onoff status 1 to node 0x0100
+~# generic onoff status [src address: 0x0100]
+App key index: 0
+present onoff: 1
+</code></pre></div>
+<h3 id="22-running-the-demo-with-uart-command">2.2 Running the Demo with UART Command<a class="headerlink" href="#22-running-the-demo-with-uart-command" title="Permanent link">&para;</a></h3>
+<p>Connect a UART-to-USB dongle to the EVK board's UART1 port and send the binary command frames
+from a host application. See
+<a href="../RT58x_BLE_Mesh_Gateway_Command_Manual/"><code>RT58x_BLE_Mesh_Gateway_Command_Manual.md</code></a> for the
+full command/event reference.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="頁腳" >
+        
+          
+          <a href="../RT58x_BLE_SDK_OTA_Guide/" class="md-footer__link md-footer__link--prev" aria-label="上一頁: BLE OTA">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一頁
+              </span>
+              <div class="md-ellipsis">
+                BLE OTA
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../Zigbee/zigbee_application_note/" class="md-footer__link md-footer__link--next" aria-label="下一頁: Zigbee Application Note">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一頁
+              </span>
+              <div class="md-ellipsis">
+                Zigbee Application Note
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Rafael Microelectronics
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>

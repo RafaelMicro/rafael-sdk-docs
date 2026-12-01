@@ -1,0 +1,3011 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Rafael Micro RT58x、RT584 與 RF1301 開發文件">
+      
+      
+      
+      
+        <link rel="prev" href="../sdk_build_examples/">
+      
+      
+        <link rel="next" href="../sdk_extension/">
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>VS Code 擴充套件 - Rafael IoT SDK</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rafael-iot-sdk-extension-user-guide" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../../../" title="Rafael IoT SDK" class="md-header__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Rafael IoT SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              VS Code 擴充套件
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="選擇語言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../sdk/SDK_Setup/sdk_extension_user_guide/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="zh-TW" class="md-select__link">
+              繁體中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="標籤" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  首頁
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../sdk_setup/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  快速開始
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../hardware/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  硬體
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../SDK_Overview/SDK_Application_Overview/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  開發指南
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  參考
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../" title="Rafael IoT SDK" class="md-nav__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Rafael IoT SDK
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    首頁
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    快速開始
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            快速開始
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sdk_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    安裝 SDK
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sdk_build_examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    編譯第一個範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    VS Code 擴充套件
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    VS Code 擴充套件
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      Contents
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-key-words" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Key words
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-build-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Build configuration
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-building" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Building
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-kconfig-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. The Kconfig editor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-creating-new-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Creating new projects
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-firmware-stamping-sha256" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Firmware stamping (SHA256)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-downloading-programming-the-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Downloading (programming the board)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-debugging" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Debugging
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-serial-monitor" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Serial monitor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-sdk-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. SDK manager
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-documentation-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Documentation browser
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-tools-toolchain-manager-and-settings-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Tools, toolchain manager, and Settings panel
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-settings-reference-rafael" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Settings reference (rafael.*)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. Troubleshooting
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sdk_extension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    擴充套件總覽
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sdk_debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    除錯
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sdk-setup-jlink/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    J-Link 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sdk-wsl-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sdk-wsl-debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 除錯
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../hardware/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    硬體
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            硬體
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rt58x/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT58x (RT581 / RT582 / RT583)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rt584/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT584 (RT584H / RT584L / RT584HA4)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rf1301/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF1301
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/pin_out/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    GPIO 可用腳位
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/Flash_Layout_Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Flash 配置
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    開發指南
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            開發指南
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/SDK_Application_Overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SDK 架構
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            BLE
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_User_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Application Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_Service_Profile_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Services & Profiles
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_OTA_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            BLE Mesh
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_Mesh_SDK_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Application Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Zigbee
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            Zigbee
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/zigbee_application_note/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Application Note
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/zigbee_ota_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Thread
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            Thread
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Thread/Thread_User_Guid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Thread User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../SubG/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Sub-GHz
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            Sub-GHz
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/RT58x_RF_SubG_User_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF Sub-G User Guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up Overview
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/Quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up Quick Start
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-ftd-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-ftd Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-mtd-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-mtd Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/example/miu-sniffer-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-sniffer Example
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/topology-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Topology and Ping
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/OTA-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SubG/mesh-it-up/frequency-band-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Frequency Bands
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Multi-Protocol
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            Multi-Protocol
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Multi_Protocol/RT58x_Multi_Protocol_Application_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee/BLE Multi-Protocol
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Bootloader 與安全
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            Bootloader 與安全
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Fota/RT58x_Bootloader_FOTA_Guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bootloader & FOTA (RT58x)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    參考
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            參考
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kconfig 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Development/SDK_CompilerFlow%28RafaelCMAKE%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CMake 編譯流程
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    指令手冊
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            指令手冊
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_Mesh_Gateway_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT584_ESL_AP_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ESL AP (RT584)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/RT58x_Zigbee_Gateway_Command_Manual/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RELEASE_NOTES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    版本說明
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      Contents
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-key-words" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Key words
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-build-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Build configuration
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-building" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Building
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-kconfig-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. The Kconfig editor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-creating-new-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Creating new projects
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-firmware-stamping-sha256" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Firmware stamping (SHA256)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-downloading-programming-the-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Downloading (programming the board)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-debugging" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Debugging
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-serial-monitor" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Serial monitor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-sdk-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. SDK manager
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-documentation-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Documentation browser
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-tools-toolchain-manager-and-settings-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Tools, toolchain manager, and Settings panel
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-settings-reference-rafael" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Settings reference (rafael.*)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. Troubleshooting
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="rafael-iot-sdk-extension-user-guide">Rafael IoT SDK Extension — User Guide<a class="headerlink" href="#rafael-iot-sdk-extension-user-guide" title="Permanent link">&para;</a></h1>
+<p>The Rafael IoT SDK Extension is a tool. It runs inside VS Code.</p>
+<p>The tool helps you do four things:</p>
+<ol>
+<li>Build firmware for a Rafael chip.</li>
+<li>Send the firmware to a board.</li>
+<li>Debug the firmware on the board.</li>
+<li>Watch messages from the board.</li>
+</ol>
+<p>You do not need to type build commands. You click buttons in VS Code.</p>
+<h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
+<ol>
+<li><a href="#1-key-words">Key words</a></li>
+<li><a href="#2-build-configuration">Build configuration</a></li>
+<li><a href="#3-building">Building</a></li>
+<li><a href="#4-the-kconfig-editor">The Kconfig editor</a></li>
+<li><a href="#5-creating-new-projects">Creating new projects</a></li>
+<li><a href="#6-firmware-stamping-sha256">Firmware stamping (SHA256)</a></li>
+<li><a href="#7-downloading-programming-the-board">Downloading (programming the board)</a></li>
+<li><a href="#8-debugging">Debugging</a></li>
+<li><a href="#9-serial-monitor">Serial monitor</a></li>
+<li><a href="#10-sdk-manager">SDK manager</a></li>
+<li><a href="#11-documentation-browser">Documentation browser</a></li>
+<li><a href="#12-tools-toolchain-manager-and-settings-panel">Tools, toolchain manager, and Settings panel</a></li>
+<li><a href="#13-settings-reference-rafael">Settings reference</a></li>
+<li><a href="#14-troubleshooting">Troubleshooting</a></li>
+</ol>
+<hr />
+<h2 id="1-key-words">1. Key words<a class="headerlink" href="#1-key-words" title="Permanent link">&para;</a></h2>
+<p>This table explains words used in this guide. Read this table first.</p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Simple meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SDK root</strong></td>
+<td>The main folder of your <code>Rafael-IoT-SDK</code> copy. You open this folder in VS Code.</td>
+</tr>
+<tr>
+<td><strong><code>.config</code></strong></td>
+<td>One file, at the SDK root. It stores your current build settings: the example, the chip, every option. The SDK builds firmware from this one file only.</td>
+</tr>
+<tr>
+<td><strong>defconfig</strong></td>
+<td>A ready-made settings file for one chip and board. Example: <code>default-RT582-EVB.config</code>. When you pick a chip, the extension copies its defconfig into <code>.config</code>.</td>
+</tr>
+<tr>
+<td><strong>Build configuration</strong></td>
+<td>Three choices, together: a project, a chip/board, and a build type (Debug or Release). You always see these three choices in the status bar.</td>
+</tr>
+<tr>
+<td><strong>Kconfig</strong></td>
+<td>The SDK's settings system. Linux and Zephyr use the same system. Use the Kconfig editor (Section 4) to view and change settings. Do not edit <code>.config</code> by hand.</td>
+</tr>
+<tr>
+<td><strong>Debug probe</strong></td>
+<td>A small USB adapter. It connects your PC to the board. There are two kinds: <strong>CMSIS-DAP</strong> (works with the tool already inside the SDK) and <strong>SEGGER J-Link</strong> (works with SEGGER's own tool).</td>
+</tr>
+<tr>
+<td><strong>ELF file</strong></td>
+<td>Your compiled firmware, with debug information inside.</td>
+</tr>
+<tr>
+<td><strong>SVD file</strong></td>
+<td>A map of the chip's registers. The debugger uses this file to show register names, not just numbers.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-build-configuration">2. Build configuration<a class="headerlink" href="#2-build-configuration" title="Permanent link">&para;</a></h2>
+<p>A <strong>build configuration</strong> is three choices: project, chip/board, and build
+type. You see these three choices at the bottom of the window, in the status
+bar:</p>
+<div class="highlight"><pre><span></span><code>[icon] helloworld | RT582-EVB | Release     Build     Download     Serial
+</code></pre></div>
+<ul>
+<li>Click this status bar item. Or run <strong>Rafael: Select Project / Chip / Build
+  Type</strong>. A picker opens. Choose a project. Then choose a chip/board. Then
+  choose a build type.</li>
+<li>The extension finds projects for you. Any folder under <code>examples/</code> or
+  <code>user_project/</code> with a <code>default-&lt;chip&gt;-&lt;board&gt;.config</code> file is a project.</li>
+<li>When you pick a chip, the extension copies that chip's defconfig over
+  <code>.config</code>.</li>
+<li>Your Kconfig edits stay, if you keep the <strong>same</strong> project.</li>
+<li>If you switch to a <strong>different</strong> project, the extension asks you first.
+    The switch will replace <code>.config</code> with the new project's own defconfig.</li>
+</ul>
+<h2 id="3-building">3. Building<a class="headerlink" href="#3-building" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Click <strong>Build</strong>. You find this button in the status bar, and in the
+  sidebar. Or run <strong>Rafael: Build</strong>. This step runs CMake, then Ninja.</li>
+<li>Errors and warnings show in the <strong>Problems panel</strong>. Click an error to jump
+  to that line of code. The status bar shows build progress as a percentage.</li>
+<li>The build creates these files: <code>&lt;project&gt;/build/&lt;name&gt;_&lt;CHIP&gt;.elf</code>,
+  <code>.bin</code>, <code>.hex</code>, and <code>.map</code>. After each build, the sidebar's <strong>Output</strong> row
+  shows how much Flash and RAM the firmware uses.</li>
+<li><strong>Rebuild</strong> deletes old build files first, then builds again from
+  scratch.</li>
+<li><strong>Clean</strong> only deletes the build output folder.</li>
+<li>Expand the <strong>Sources</strong> row under your project. This row lists every source
+  file the current build uses. Click a file to open it. This row appears
+  after your first build.</li>
+<li>Only one build can run at a time. The whole SDK shares one <code>.config</code> file.</li>
+<li>The build output panel prints the exact <code>cmake</code> and <code>ninja</code> commands it
+  used. Copy these commands to run the same build in a plain terminal, or in
+  a CI system. Two extra steps are needed there: copy the project's defconfig
+  onto <code>&lt;sdk&gt;/.config</code> first, and add the SDK's <code>toolchain/</code> <code>bin</code> folders to
+  <code>PATH</code>.</li>
+<li>You can also save one build configuration as a VS Code task, in
+  <code>tasks.json</code>:
+  <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rafael-build"</span><span class="p">,</span><span class="w"> </span><span class="nt">"project"</span><span class="p">:</span><span class="w"> </span><span class="s2">"examples/helloworld"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"defconfig"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RT582-EVB"</span><span class="p">,</span><span class="w"> </span><span class="nt">"buildType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Release"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"problemMatcher"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$rafael-gcc"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div></li>
+</ul>
+<hr />
+<h2 id="4-the-kconfig-editor">4. The Kconfig editor<a class="headerlink" href="#4-the-kconfig-editor" title="Permanent link">&para;</a></h2>
+<p>Run <strong>Rafael: Open Kconfig Editor</strong>. You can also open it from the sidebar's
+<strong>Project</strong> group.</p>
+<p>The editor has three parts: a category list on the left, that category's
+options on the right, and a details panel at the bottom. The details panel
+shows help text, the option's type, its current value, and why an option is
+on or off.</p>
+<p><strong>The files the editor changes:</strong></p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;sdk&gt;/.config</code></td>
+<td>Your working settings file. <strong>Save</strong> writes to this file. The SDK builds from this file only.</td>
+</tr>
+<tr>
+<td><code>&lt;project&gt;/default-&lt;chip&gt;-&lt;board&gt;.config</code></td>
+<td>A <strong>read-only</strong> template file. The extension copies this file over <code>.config</code> when you switch project or chip. The editor does not write to this file, unless you ask it to.</td>
+</tr>
+</tbody>
+</table>
+<p>A plain <strong>Save</strong> does not last forever. If you switch project or chip, the
+extension copies the template over <code>.config</code> again. Your edit is gone.</p>
+<p><strong>To make an edit permanent</strong>, use <strong>Save ▾ → "Save as this example's
+default"</strong>. This command copies <code>.config</code> back onto the example's own
+<code>default-*.config</code> file. The editor asks you to confirm first. This file is
+tracked by the SDK's git history.</p>
+<p>If a build changes the defconfig while the editor is open, the editor
+reloads automatically. If you have unsaved edits, the editor warns you instead.
+It does not discard your work.</p>
+<p><strong>Two modes.</strong> A badge in the toolbar always shows the current mode.</p>
+<ul>
+<li><strong><code>menuconfig</code></strong>. This is the full editor. It checks option dependencies
+  live. It greys out options you cannot use. It shows help text. This mode
+  needs <code>python</code> and <code>pip install kconfiglib</code>.</li>
+<li><strong><code>text mode (limited)</code></strong>. This is a simple fallback mode. The editor uses
+  this mode when it cannot find Python or <code>kconfiglib</code>. This mode only shows
+  options already in <code>.config</code>. It does not check dependencies. It has no
+  help text.
+  If Python is installed but not found, set <code>rafael.kconfig.pythonPath</code> to
+  its full path, then click <strong>Reload</strong>.</li>
+</ul>
+<h2 id="5-creating-new-projects">5. Creating new projects<a class="headerlink" href="#5-creating-new-projects" title="Permanent link">&para;</a></h2>
+<p>Run <strong>Rafael: Create / Copy Project (template or example)</strong>. A wizard opens
+with three steps:</p>
+<ol>
+<li>Type a name for your project.</li>
+<li>Pick a starting point: an empty template
+   (<code>examples/template/application</code>), or a copy of any existing example.</li>
+<li>Pick a chip.</li>
+</ol>
+<p>The extension creates your project under <code>user_project/&lt;name&gt;</code>. This is the
+only folder the build system supports for your own projects. The extension
+sets up the defconfig for you. Your new project becomes the active build
+configuration right away.</p>
+<h2 id="6-firmware-stamping-sha256">6. Firmware stamping (SHA256)<a class="headerlink" href="#6-firmware-stamping-sha256" title="Permanent link">&para;</a></h2>
+<p>After every successful build, the extension writes two values into the
+firmware image: the image size, and a SHA256 checksum of the whole image.
+Both the <code>.bin</code> file and the <code>.hex</code> file get these values. This step is
+automatic. You do not need to turn it on.</p>
+<p>This step is safe. It only writes to an image that already has an empty
+<code>BUILD_INFO</code> space ready for these two values. A project without
+<code>Version_Information</code> is left alone. An image that is already stamped is
+left alone too.</p>
+<p>Check the Output panel for the line <code>SHA256 stamped: &lt;digest&gt;</code>. This line
+confirms the step ran. You see a warning if only the <code>.bin</code> file could be
+stamped, or if you try to download a <code>.hex</code> file that was never stamped
+(Download uses the <code>.hex</code> file by default).</p>
+<hr />
+<h2 id="7-downloading-programming-the-board">7. Downloading (programming the board)<a class="headerlink" href="#7-downloading-programming-the-board" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Click <strong>Download</strong>. This step sends firmware to the board. It shows three
+  stages, one after another: erase, program, verify.</li>
+<li><strong>Set Download Target Binary</strong> lets you pick a different file to send.</li>
+<li>Download and Erase run inside a <strong>Rafael Download</strong> task. This task reuses
+  one terminal tab. Build uses its own <strong>Rafael Build</strong> tab.</li>
+</ul>
+<p><strong>Which probe the extension uses.</strong> The sidebar's <strong>Debug Probe</strong> row
+always names the probe the extension will use. This is either the probe you
+picked, or the first probe the extension finds (for example,
+<code>COM106 (auto)</code>). Run <strong>Rafael: Select Debug Probe</strong>, or click this row, to
+pick a probe yourself. This choice lasts only for the current VS Code
+window. VS Code forgets the choice when you close it. The picker always
+offers an <strong>Auto</strong> option, so you can always clear your choice.</p>
+<p>A picked probe only matters when two or more probes are connected. If you
+unplug the picked probe, and only one probe is left, the extension uses that
+one probe. The row tells you this happened (for example,
+<code>COM9 (pinned ABC123 not attached)</code>). There is no second board to send
+firmware to by mistake. If two or more probes are still connected, the
+extension cannot guess which one you meant. Download and Debug stop. The row
+turns into a warning. Click the row to choose again.</p>
+<p>If you want a probe choice that survives a VS Code restart, set
+<code>rafael.debug.probeSerial</code> in Settings by hand. A choice you make in one
+window overrides this setting, until you reload the window.</p>
+<p><strong>CMSIS-DAP and SEGGER J-Link.</strong> CMSIS-DAP works with the tool already inside
+the SDK (OpenOCD). You do not need to install anything extra. For a J-Link
+probe, install SEGGER's J-Link Software Pack. If the extension cannot find
+it, set <code>rafael.tools.jlinkPath</code> to the <strong>installation folder</strong>. On Windows,
+you must install the J-Link pack. Without it, SEGGER's own driver blocks
+another tool from reaching the probe. On Linux, the J-Link pack is optional.
+Without it, the SDK's bundled OpenOCD drives the J-Link probe instead. If
+the extension finds no probe, run <strong>Rafael: Probe Diagnostics</strong> to check
+what your computer can see.</p>
+<p><strong>If you have no debug probe, use ISP Lite.</strong> ISP Lite sends firmware over
+the board's USB-to-serial (UART) connection. You do not need an extra tool.
+Run <strong>Rafael: Download via UART (ISP Lite)</strong>. This has two steps:</p>
+<ol>
+<li>Pick the port. Click <strong>Connect</strong>. Then power-cycle the board: turn it
+   off, then on again. ISP mode is only open for about 50 milliseconds after
+   the board resets. The status dot turns green. The panel shows the flash
+   size, chip ID, and chip series.</li>
+<li>Click <strong>Download</strong>. Do not reset the board while this runs. One
+   <strong>Connect</strong> step lets you click <strong>Download</strong> many times.</li>
+</ol>
+<p>The <strong>Download</strong> and <strong>Erase Chip…</strong> buttons stay off until you connect. The
+connection ends if you click <strong>Disconnect</strong>, close the panel, or an
+operation fails. To connect again, power-cycle the board again. The
+<strong>Application image</strong> row uses your current build by default. The
+<strong>Bootloader image</strong> row is optional and empty by default. Writing a new
+bootloader replaces the one thing that lets the board start up. The
+extension never fills in this row for you. A <code>.bin</code> file needs an address (a
+<code>.hex</code> file already has one built in). The extension guesses this address
+from your build configuration or the connected chip. You can change it.</p>
+<p>If the connected board's chip does not match your build configuration, the
+panel shows a warning and <code>⚠ Connected</code>. It still lets you continue. Your
+firmware was built for the configured chip. Treat this warning as a check on
+which board is plugged in.</p>
+<p><strong>Erase whole area</strong> (a checkbox):</p>
+<table>
+<thead>
+<tr>
+<th>Checkbox</th>
+<th>What gets erased</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Off (default)</td>
+<td>Only the flash sectors your image actually uses</td>
+</tr>
+<tr>
+<td>On</td>
+<td>The whole application area</td>
+</tr>
+<tr>
+<td>On, with a bootloader image</td>
+<td>The bootloader area, and the application area</td>
+</tr>
+</tbody>
+</table>
+<p>None of these ever erase the MP calibration sector. <strong>Erase Chip…</strong> is a
+separate action. It only erases. It does not write anything.</p>
+<hr />
+<h2 id="8-debugging">8. Debugging<a class="headerlink" href="#8-debugging" title="Permanent link">&para;</a></h2>
+<p>Click <strong>Debug</strong> in the sidebar. Or run <strong>Rafael: Start Debug</strong>.</p>
+<ol>
+<li>The extension finds your connected probe automatically. It checks again every
+   3 seconds while the <strong>Debug</strong> group is open.</li>
+<li>OpenOCD starts (or SEGGER's J-Link GDB Server, for a J-Link probe). This
+   program acts as a GDB server. The <code>cortex-debug</code> extension connects to
+   it, using your build's ELF file and the chip's SVD file. This is why you
+   see register names, not just numbers.</li>
+<li><code>cortex-debug</code> is required. It installs automatically together with this
+   extension. If you removed it, <strong>Start Debug</strong> tells you, and offers a
+   button to install it again.</li>
+</ol>
+<p>The <code>F5</code> key also starts a debug session. It uses a template file the SDK
+writes automatically, <code>.vscode/launch.json</code>. But <code>F5</code> does not pick a
+specific probe. <strong>If more than one probe is connected, use Start Debug from
+the sidebar</strong>, not <code>F5</code>.</p>
+<h2 id="9-serial-monitor">9. Serial monitor<a class="headerlink" href="#9-serial-monitor" title="Permanent link">&para;</a></h2>
+<p>Click <strong>Serial</strong> in the status bar. Or run <strong>Rafael: Open Serial Monitor</strong>.
+Pick a port, then a baud rate. A terminal tab opens. You can split this tab,
+or open more than one port at the same time.</p>
+<ul>
+<li>The Enter key sends a line ending. The setting <code>rafael.serial.lineEnding</code>
+  controls which one. The default is CR.</li>
+<li>Turn on <code>rafael.serial.localEcho</code> to see your own typed characters on
+  screen. Use this setting if your device does not echo them back to you.</li>
+<li><strong>Disconnect</strong> closes the port. The panel stays open. <strong>Reconnect</strong> opens
+  the port again. Use <strong>Reconnect</strong> after you unplug and replug the board
+  too.</li>
+<li><strong>Break</strong> sends a serial break signal.</li>
+<li><strong>Clear</strong> only clears the screen. The connection and any file logging
+  keep running.</li>
+<li>Click <strong>Log</strong> (or run <strong>Rafael: Serial Monitor: Start/Stop Logging</strong>) to
+  write everything the board sends to a file with a timestamp in its name.
+  You can open this file to read it while it records. Do not <strong>save</strong> the
+  file from an editor while it is recording. Saving replaces everything the
+  file already holds.</li>
+</ul>
+<h2 id="10-sdk-manager">10. SDK manager<a class="headerlink" href="#10-sdk-manager" title="Permanent link">&para;</a></h2>
+<p>The <strong>SDK Manager</strong> sidebar view lists SDK versions from GitHub. From here
+you can install a version, update its submodules, open it as a workspace, or
+remove it. The install location comes from <em>SDK Install Path</em>, in
+<strong>Rafael Settings</strong>.</p>
+<p>To switch versions, open a <strong>different folder</strong>. There is no switch button
+that changes the current folder in place. Right-click a version, then choose
+<strong>Open as Workspace</strong> (opens a new window) or <strong>Open SDK Folder in
+Explorer</strong>. Each window remembers its own build configuration.</p>
+<p><code>user_project/</code> folders do <strong>not</strong> move to a new SDK version by themselves.
+Copy them by hand if you want the same custom project on a newer SDK
+version.</p>
+<h2 id="11-documentation-browser">11. Documentation browser<a class="headerlink" href="#11-documentation-browser" title="Permanent link">&para;</a></h2>
+<p>The <strong>Documentation</strong> sidebar view shows the SDK's own <code>docs/</code> folder as a
+two-level list. This folder holds setup guides, and guides for BLE, Zigbee,
+and peripheral drivers. Click a file to open it in VS Code's Markdown
+preview. This view is empty until you open an SDK folder. It updates by
+itself when <code>docs/</code> changes.</p>
+<h2 id="12-tools-toolchain-manager-and-settings-panel">12. Tools, toolchain manager, and Settings panel<a class="headerlink" href="#12-tools-toolchain-manager-and-settings-panel" title="Permanent link">&para;</a></h2>
+<p><strong>Tools</strong> (inside <strong>Tools &amp; SDK</strong>) lists every tool in use: ARM GCC, CMake,
+Ninja, OpenOCD, and SEGGER J-Link. Each row shows a version and a source
+(<strong>SDK bundled</strong>, <strong>from settings</strong>, or <strong>from PATH</strong>). Right-click a row:</p>
+<ul>
+<li><strong>Change path…</strong> sets one specific install. This choice always wins over
+  the SDK's own bundled toolchain.</li>
+<li><strong>Reset to auto</strong> removes your choice. The extension goes back to finding
+  the tool automatically.</li>
+</ul>
+<p>If a row shows no version, the extension cannot find that tool. Install
+ARM GCC, CMake, and Ninja yourself, and add each one to the PATH. See the
+<a href="../sdk_setup/#3-install-the-arm-toolchain-and-add-it-to-the-path">Setup guide, "Install the ARM toolchain"</a>.
+This is the most reliable fix, on every platform.</p>
+<p>As an alternative for CMake and Ninja only, run
+<strong>Rafael: Install / Manage Toolchain</strong>. This installs them through your
+computer's own package manager (winget, Homebrew, apt, dnf, pacman, or
+zypper). This command does not install ARM GCC. <strong>CMake must be version
+3.24 through 3.31.</strong> CMake 4.x breaks the SDK's built-in mbedTLS. The
+toolchain manager only offers supported versions. If you already have a
+too-new CMake installed, the manager warns you. Use <strong>Set CMake Path…</strong> to
+fix it.</p>
+<p>The <strong>Settings panel</strong> edits every setting from Section 13 on one page. Open
+it from the gear icon in the <strong>Rafael SDK</strong> sidebar group, or run
+<strong>Rafael: Open Settings Panel</strong>.</p>
+<hr />
+<h2 id="13-settings-reference-rafael">13. Settings reference (<code>rafael.*</code>)<a class="headerlink" href="#13-settings-reference-rafael" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sdk.path</code></td>
+<td>The SDK root folder, set by hand. Leave empty to let the extension find it.</td>
+</tr>
+<tr>
+<td><code>kconfig.pythonPath</code></td>
+<td>The Python program the Kconfig editor's menuconfig mode uses (needs <code>kconfiglib</code>). Leave empty to use <code>python3</code> or <code>python</code> from <code>PATH</code>.</td>
+</tr>
+<tr>
+<td><code>tools.gccPath</code> / <code>cmakePath</code> / <code>ninjaPath</code> / <code>openocdPath</code></td>
+<td>A tool's path, set by hand. The extension checks in this order: this setting, then the SDK's bundled copy, then <code>PATH</code>.</td>
+</tr>
+<tr>
+<td><code>tools.jlinkPath</code></td>
+<td>The SEGGER J-Link install <strong>folder</strong> (not the program file itself). Only needed for a J-Link probe. CMSIS-DAP needs nothing installed. Leave empty to auto-detect the newest install found.</td>
+</tr>
+<tr>
+<td><code>build.configureOnSelect</code></td>
+<td>After you pick a project, chip, or build type, run a quick CMake configure step (about 1 second). This fills in the <strong>Sources</strong> list right away. Turn this off if you edit <code>.vscode/launch.json</code> by hand. A configure step rewrites that file.</td>
+</tr>
+<tr>
+<td><code>flash.openocdArgs</code></td>
+<td>Extra arguments added before the Download or Erase command.</td>
+</tr>
+<tr>
+<td><code>serial.baudRate</code></td>
+<td>The default baud rate for the <strong>Serial Monitor only</strong>. ISP Lite ignores this setting. Its bootloader always uses a fixed rate. Valid range: 1200 to 4000000.</td>
+</tr>
+<tr>
+<td><code>serial.lineEnding</code> / <code>localEcho</code></td>
+<td>Serial Monitor behavior, described in Section 9.</td>
+</tr>
+<tr>
+<td><code>debug.gdbPath</code></td>
+<td>The default value is <code>arm-none-eabi-gdb</code>, meaning: use the <code>gdb</code> program next to the resolved ARM GCC, or <code>PATH</code> if none is found. Any other value is used exactly as typed.</td>
+</tr>
+<tr>
+<td><code>debug.svdPath</code></td>
+<td>Overrides the SVD file the extension picks automatically.</td>
+</tr>
+<tr>
+<td><code>debug.openocdArgs</code></td>
+<td>Extra arguments for the debug session's OpenOCD (separate from <code>flash.openocdArgs</code>).</td>
+</tr>
+<tr>
+<td><code>debug.interfaceCfg</code> / <code>gdbPort</code> / <code>adapterSpeed</code></td>
+<td>OpenOCD debug session options. <code>adapterSpeed</code> sets the SWD clock speed. This also applies to J-Link. Set it to <code>0</code> to let the target script decide. <code>gdbPort</code> accepts values from 1024 to 65535.</td>
+</tr>
+<tr>
+<td><code>debug.probeSerial</code></td>
+<td>A probe choice, by serial number, that survives a restart. Useful for a bench that always uses the same probes. Leave empty to use the first probe found. <strong>Rafael: Select Debug Probe</strong> does <strong>not</strong> change this setting. That command's choice lasts for one window only. It overrides this setting while that window is open.</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Settings panel</strong> (Section 12) edits all of these settings on one page.
+The extension still reads old settings under the <code>mcuBuild.*</code> name, from
+before the extension's rename. Old settings keep working.</p>
+<hr />
+<h2 id="14-troubleshooting">14. Troubleshooting<a class="headerlink" href="#14-troubleshooting" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Board does not respond after firmware that sleeps (<code>Error connecting DP: cannot read IDR</code>)</td>
+<td>Deep sleep turns off the debug port too. Only a reset brings it back. Download, Erase, and Debug retry automatically with a reset-and-connect step. Look for <code>woke the target on attempt 1</code> in the Output panel. In most cases you do not need to do anything. If the problem stays, click (do not hold) the board's <strong>RESET</strong> button, then retry right away. As another option, use <strong>ISP Lite</strong>, which never uses the debug port. Erase still needs the debug port, so ISP Lite cannot replace it for that action. <strong>This problem does not affect J-Link users.</strong> SEGGER's own tools can reach a sleeping board without this workaround.</td>
+</tr>
+<tr>
+<td>"No Rafael IoT SDK detected"</td>
+<td>Your workspace folder needs a <code>cmake/entry.cmake</code> file inside it. Or set <code>rafael.sdk.path</code> by hand.</td>
+</tr>
+<tr>
+<td>Build fails because a tool is missing, or the <strong>Tools</strong> section (Section 12) shows no version for ARM GCC, CMake, or Ninja</td>
+<td>Install that tool yourself and add it to the PATH. See the <a href="../sdk_setup/#3-install-the-arm-toolchain-and-add-it-to-the-path">Setup guide, "Install the ARM toolchain"</a>. For CMake and Ninja only, you can also run <strong>Rafael: Install / Manage Toolchain</strong> instead.</td>
+</tr>
+<tr>
+<td>Wrong tool version, or you want a different compiler</td>
+<td>Open the <strong>Tools</strong> section (Section 12). It shows each tool's version and source. Right-click a tool, then choose <strong>Change path…</strong> or <strong>Reset to auto</strong>.</td>
+</tr>
+<tr>
+<td>"The .config does not select any example"</td>
+<td>No specific example is selected yet. In the Kconfig editor, under <strong>Select Application</strong>, pick one specific example. Picking only a category (Bluetooth, Zigbee, and so on) is not enough.</td>
+</tr>
+<tr>
+<td>Build errors do not show in the Problems panel</td>
+<td>Check that the build ran through the extension, or through a <code>rafael-build</code> task, not through a plain terminal.</td>
+</tr>
+<tr>
+<td>A "Select a Configure Preset" or "Select a Kit" popup appears when you open the folder</td>
+<td>This popup comes from a different extension, <strong>CMake Tools</strong>. It reacts to the SDK's <code>CMakeLists.txt</code> file. Add <code>"cmake.configureOnOpen": false</code> to the SDK folder's workspace settings to stop it.</td>
+</tr>
+<tr>
+<td>The Kconfig editor badge says "text mode (limited)"</td>
+<td>The extension cannot find a working Python, or cannot find <code>kconfiglib</code>. Install Python 3, then run <code>pip install kconfiglib</code>. Or set <code>rafael.kconfig.pythonPath</code> by hand, then click <strong>Reload</strong>.</td>
+</tr>
+<tr>
+<td>"I saved my change, but it disappeared"</td>
+<td><strong>Save</strong> writes to <code>.config</code>. The next time you switch project or chip, the example's own <code>default-*.config</code> file overwrites <code>.config</code> again. Use <strong>Save ▾ → "Save as this example's default"</strong> to keep your change (see Section 4).</td>
+</tr>
+<tr>
+<td>Download shows "No OpenOCD target script known"</td>
+<td>The defconfig's <code>CONFIG_CHIP</code> value is not one the extension knows. The extension expects RT58x, RT584, or RF1301.</td>
+</tr>
+<tr>
+<td>The extension cannot find a J-Link, or Download/Debug fails with a J-Link</td>
+<td>Check that the J-Link Software Pack is installed. If it is not in the usual place, set <code>rafael.tools.jlinkPath</code> to point at its install <strong>folder</strong>. Run <strong>Rafael: Probe Diagnostics</strong> to check what your computer can see.</td>
+</tr>
+<tr>
+<td>A company firewall or proxy blocks SDK downloads</td>
+<td>The version list falls back to the <code>git ls-remote</code> command, which uses git's own proxy and certificate settings. Set <code>git config --global http.proxy</code> (and <code>http.sslCAInfo</code>, if your company's proxy intercepts HTTPS). If this still fails, install the SDK by hand, then use <strong>Open Folder</strong>.</td>
+</tr>
+<tr>
+<td>"SDK is incomplete: its components/ submodule failed to download"</td>
+<td>Click <strong>Retry Submodules</strong> on the message. Or right-click the version in <strong>SDK Manager</strong>, then choose <strong>Update Submodules</strong>.</td>
+</tr>
+<tr>
+<td>The serial port is busy</td>
+<td>Only one program can use a COM port at a time. If this extension's Serial Monitor is using it, click <strong>Disconnect</strong> first.</td>
+</tr>
+<tr>
+<td>On Linux: "Permission denied" when you open a port, or OpenOCD cannot see the probe</td>
+<td>Your <code>udev</code> rule or <code>dialout</code> group is not set up yet. See the SDK's Linux setup guide. Or ask a colleague who has already set this up.</td>
+</tr>
+<tr>
+<td>Multi-root workspaces</td>
+<td>The SDK folder does not need to be the first folder in your workspace. The extension always writes <code>.vscode/launch.json</code> and <code>c_cpp_properties.json</code> into the folder that actually holds the SDK.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="頁腳" >
+        
+          
+          <a href="../sdk_build_examples/" class="md-footer__link md-footer__link--prev" aria-label="上一頁: 編譯第一個範例">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一頁
+              </span>
+              <div class="md-ellipsis">
+                編譯第一個範例
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../sdk_extension/" class="md-footer__link md-footer__link--next" aria-label="下一頁: 擴充套件總覽">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一頁
+              </span>
+              <div class="md-ellipsis">
+                擴充套件總覽
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Rafael Microelectronics
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>
