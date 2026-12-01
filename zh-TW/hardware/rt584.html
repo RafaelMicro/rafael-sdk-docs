@@ -2459,7 +2459,7 @@
 </tr>
 <tr>
 <td>系統時脈</td>
-<td>32 / 48 / 64 MHz，預設 32 MHz</td>
+<td>32 / 48 / 64 MHz，預設 48 MHz</td>
 <td>同左</td>
 <td>同左</td>
 </tr>
@@ -2491,7 +2491,6 @@
 <ul>
 <li>RT584HA4 的封裝與 GPIO 可用腳位。</li>
 <li>RT584HA4 額外 RAM：linker script 在 RAM 頂端保留了 16 KB 給 communication subsystem — 請確認 RAM 總量。</li>
-<li>預設系統時脈：<code>system_mcu.c</code> 預設 32 MHz，請確認開機流程是否會切到 48 MHz。</li>
 <li>工作電壓、電流、RF 發射功率與接收靈敏度（datasheet）。</li>
 <li>Datasheet 下載連結。</li>
 </ul>
