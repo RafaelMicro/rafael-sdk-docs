@@ -1,0 +1,4265 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Rafael Micro RT58x、RT584 與 RF1301 開發文件">
+      
+      
+      
+      
+        <link rel="prev" href="RT58x_BLE_SDK_User_Guide.html">
+      
+      
+        <link rel="next" href="RT58x_BLE_SDK_Service_Profile_Guide.html">
+      
+      
+      <link rel="icon" href="../../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>BLE 應用開發指南 - Rafael IoT SDK</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rt58x-ble-sdk-application-guide" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../../index.html" title="Rafael IoT SDK" class="md-header__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  <img src="../../../assets/logo-w.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Rafael IoT SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              BLE 應用開發指南
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="選擇語言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../sdk/BLE/RT58x_BLE_SDK_Application_Guide.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="RT58x_BLE_SDK_Application_Guide.html" hreflang="zh-TW" class="md-select__link">
+              繁體中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK" title="前往倉庫" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Rafael-IoT-SDK
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="標籤" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  首頁
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../SDK_Setup/sdk_setup.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  開始使用
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../SDK_Setup/sdk_extension.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  VS Code 擴充套件
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../hardware/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  硬體
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../SDK_Overview/SDK_Application_Overview.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  開發指南
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Fota/RT58x_Bootloader_FOTA_Guide.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  OTA 與安全
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="RT58x_BLE_Mesh_Gateway_Command_Manual.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  參考
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Rafael IoT SDK" class="md-nav__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  <img src="../../../assets/logo-w.png" alt="logo">
+
+    </a>
+    Rafael IoT SDK
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK" title="前往倉庫" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Rafael-IoT-SDK
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    首頁
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    開始使用
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            開始使用
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk_setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    安裝 SDK
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk_build_examples.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    編譯第一個範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk_debug.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    燒錄與除錯
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk-setup-jlink.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    J-Link 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    在 WSL 上開發
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            在 WSL 上開發
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk-wsl-setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk-wsl-debug.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 除錯
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    VS Code 擴充套件
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            VS Code 擴充套件
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk_extension.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    總覽
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk_extension_user_guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    使用手冊
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../hardware/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    硬體
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            硬體
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/rt58x.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT58x (RT581 / RT582 / RT583)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/rt584.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT584 (RT584H / RT584L / RT584HA4)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/rf1301.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF1301
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Overview/pin_out.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    GPIO 可用腳位
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Overview/Flash_Layout_Overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Flash 配置
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    開發指南
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            開發指南
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Overview/SDK_Application_Overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SDK 架構
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    建置系統
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            建置系統
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kconfig 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Development/SDK_CompilerFlow%28RafaelCMAKE%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CMake 編譯流程
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            BLE
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RT58x_BLE_SDK_User_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE 使用手冊
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    BLE 應用開發指南
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="RT58x_BLE_SDK_Application_Guide.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE 應用開發指南
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      簡介
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      目錄
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-building-and-running-a-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 建置與執行示範
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-ble-peripheral-demo-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. BLE Peripheral 示範應用程式
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. BLE Peripheral 示範應用程式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-periph-hrs-heart-rate-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 periph-hrs — Heart Rate Service
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-periph-trsp-transparent-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 periph-trsp — Transparent Service
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-periph-hogp-hid-over-gatt" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 periph-hogp — HID over GATT
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-periph-data-rate-throughput-test-peripheral" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 periph-data-rate — 傳輸量測試（Peripheral）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-periph-esl-electronic-shelf-label" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 periph-esl — Electronic Shelf Label
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ble-central-demo-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. BLE Central 示範應用程式
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. BLE Central 示範應用程式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-central-trsp-transparent-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 central-trsp — Transparent Service
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-central-data-rate-throughput-test-central" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 central-data-rate — 傳輸量測試（Central）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-central-esl-ap-esl-access-point" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 central-esl-ap — ESL Access Point
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-ble-central-peripheral-demo-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. BLE Central + Peripheral 示範應用程式
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. BLE Central + Peripheral 示範應用程式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-multi-1c1p" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 multi-1c1p
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-other-demo-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. 其他示範應用程式
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 其他示範應用程式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-ibeacon" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 ibeacon
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-at-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 at-command
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RT58x_BLE_SDK_Service_Profile_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Service 與 Profile
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RT58x_BLE_Mesh_SDK_Application_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh 應用開發指南
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Zigbee
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            Zigbee
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Zigbee/zigbee_application_note.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee 應用說明
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Thread
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            Thread
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Thread/Thread_User_Guid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Thread 使用手冊
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../SubG/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Sub-GHz
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_6" id="__nav_5_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            Sub-GHz
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/RT58x_RF_SubG_User_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF Sub-GHz 使用手冊
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../SubG/mesh-it-up/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_7" id="__nav_5_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_7">
+            <span class="md-nav__icon md-icon"></span>
+            Mesh It Up
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/Quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    快速開始
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/example/miu-ftd-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-ftd 範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/example/miu-mtd-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-mtd 範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/example/miu-sniffer-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-sniffer 範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/topology-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    拓撲與 Ping
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/frequency-band-reference.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    頻段
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_8" id="__nav_5_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    多協定
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_8">
+            <span class="md-nav__icon md-icon"></span>
+            多協定
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Multi_Protocol/RT58x_Multi_Protocol_Application_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee + BLE
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    OTA 與安全
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            OTA 與安全
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Fota/RT58x_Bootloader_FOTA_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bootloader 與 FOTA（RT58x）
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RT58x_BLE_SDK_OTA_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Zigbee/zigbee_ota_guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/OTA-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    參考
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            參考
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    指令手冊
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            指令手冊
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RT58x_BLE_Mesh_Gateway_Command_Manual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RT584_ESL_AP_Command_Manual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ESL AP（RT584）
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Zigbee/RT58x_Zigbee_Gateway_Command_Manual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RELEASE_NOTES.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    版本說明
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      簡介
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      目錄
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-building-and-running-a-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 建置與執行示範
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-ble-peripheral-demo-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. BLE Peripheral 示範應用程式
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. BLE Peripheral 示範應用程式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-periph-hrs-heart-rate-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 periph-hrs — Heart Rate Service
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-periph-trsp-transparent-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 periph-trsp — Transparent Service
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-periph-hogp-hid-over-gatt" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 periph-hogp — HID over GATT
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-periph-data-rate-throughput-test-peripheral" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 periph-data-rate — 傳輸量測試（Peripheral）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-periph-esl-electronic-shelf-label" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 periph-esl — Electronic Shelf Label
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ble-central-demo-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. BLE Central 示範應用程式
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. BLE Central 示範應用程式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-central-trsp-transparent-service" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 central-trsp — Transparent Service
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-central-data-rate-throughput-test-central" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 central-data-rate — 傳輸量測試（Central）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-central-esl-ap-esl-access-point" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 central-esl-ap — ESL Access Point
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-ble-central-peripheral-demo-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. BLE Central + Peripheral 示範應用程式
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. BLE Central + Peripheral 示範應用程式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-multi-1c1p" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 multi-1c1p
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-other-demo-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. 其他示範應用程式
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 其他示範應用程式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-ibeacon" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 ibeacon
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-at-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 at-command
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="rt58x-ble-sdk-application-guide">RT58x BLE SDK 應用指南<a class="headerlink" href="#rt58x-ble-sdk-application-guide" title="Permanent link">&para;</a></h1>
+<h2 id="introduction">簡介<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<p>RT58x 系列（RT581、RT582、RT583、RT584L、RT584H、RF1301）以 ARM
+Cortex-M CPU 為核心，能夠同時執行多種無線協定，包括 Bluetooth
+LE、Bluetooth Mesh、Zigbee、802.15.4，以及 2.4GHz 專有連線。</p>
+<p>本文件涵蓋 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le"><code>examples/bluetooth-le/</code></a> 下的 Bluetooth LE 範例應用程式：peripheral 角色的示範、central 角色的
+示範、central+peripheral 合併示範、iBeacon 廣播器，以及 AT 命令主控台
+示範。關於這些示範所建置依據的 BLE stack 架構、應用程式流程與命令 API 參考，請參閱 <code>RT58x_BLE_SDK_User_Guide.md</code>。</p>
+<hr />
+<h2 id="table-of-contents">目錄<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h2>
+<ol>
+<li><a href="#1-building-and-running-a-demo">建置與執行示範</a></li>
+<li><a href="#2-ble-peripheral-demo-applications">BLE Peripheral 示範應用程式</a></li>
+<li><a href="#21-periph-hrs--heart-rate-service">periph-hrs — Heart Rate Service</a></li>
+<li><a href="#22-periph-trsp--transparent-service">periph-trsp — Transparent Service</a></li>
+<li><a href="#23-periph-hogp--hid-over-gatt">periph-hogp — HID over GATT</a></li>
+<li><a href="#24-periph-data-rate--throughput-test-peripheral">periph-data-rate — 傳輸量測試（Peripheral）</a></li>
+<li><a href="#25-periph-esl--electronic-shelf-label">periph-esl — Electronic Shelf Label</a></li>
+<li><a href="#3-ble-central-demo-applications">BLE Central 示範應用程式</a></li>
+<li><a href="#31-central-trsp--transparent-service">central-trsp — Transparent Service</a></li>
+<li><a href="#32-central-data-rate--throughput-test-central">central-data-rate — 傳輸量測試（Central）</a></li>
+<li><a href="#33-central-esl-ap--esl-access-point">central-esl-ap — ESL Access Point</a></li>
+<li><a href="#4-ble-central--peripheral-demo-application">BLE Central + Peripheral 示範應用程式</a></li>
+<li><a href="#41-multi-1c1p">multi-1c1p</a></li>
+<li><a href="#5-other-demo-applications">其他示範應用程式</a></li>
+<li><a href="#51-ibeacon">ibeacon</a></li>
+<li><a href="#52-at-command">at-command</a></li>
+</ol>
+<hr />
+<h2 id="1-building-and-running-a-demo">1. 建置與執行示範<a class="headerlink" href="#1-building-and-running-a-demo" title="Permanent link">&para;</a></h2>
+<p><code>examples/bluetooth-le/</code> 下的每個示範都共用相同的專案骨架：</p>
+<div class="highlight"><pre><span></span><code>&lt;demo-name&gt;/
+├── CMakeLists.txt, Kconfig
+├── default-&lt;CHIP&gt;-EVB.config     # one per supported chip/EVB (RT581/RT582/RT583/RT584H/RT584HA4/RT584L/RF1301)
+├── ble-app-profile/
+│   ├── include/ble_profile.h
+│   └── src/ble_profile_app.c, ble_profile_def.c
+├── &lt;demo-name&gt;/
+│   ├── include/ble_app.h
+│   └── src/main.c
+└── rtos/                          # FreeRTOS config/CMakeLists for this project
+</code></pre></div>
+<p>部分示範會在此基礎上增加額外的資料夾（<code>control-cmd/</code> UART 命令主控台、<code>cli/</code>
+互動式命令列模組等）——將在下方各示範中個別說明。並非每個晶片型號都
+受到每個示範支援；請檢查您想使用的示範實際存在哪些 <code>default-&lt;CHIP&gt;-EVB.config</code> 檔案
+（例如以 PAwR 為基礎的示範只提供 RF1301/RT584H/RT584HA4/RT584L 的設定檔，因為
+RT581/RT582/RT583 不支援 Periodic Advertising with Responses）。</p>
+<p>若要編譯並燒錄示範，請使用 Rafael VS Code 擴充功能：選擇範例專案、挑選
+相符的晶片／開發板類型、編譯，然後透過 SWD（CMSIS-DAP 或
+J-Link）將映像檔下載至開發板。完整步驟請見
+<a href="../SDK_Setup/sdk_build_examples.html"><code>docs/SDK_Setup/sdk_build_examples.md</code></a>。</p>
+<p><strong>省電注意事項：</strong>大多數示範都保持啟用 <code>CONFIG_HOSAL_SOC_IDLE_SLEEP</code>，因此開發板在閒置時會進入睡眠。
+若示範對 UART 命令沒有回應，請先送出短暫的 "Break" 訊號（約 2ms）將其喚醒，
+再送出命令——
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/tools/Uart_Break_Tool/Uart_Break_Tool.7z"><code>tools/Uart_Break_Tool/Uart_Break_Tool.7z</code></a>
+內含 <code>UART_BREAK_TOOL.exe</code>，它會在每次透過
+UART0 送出命令之前自動執行此動作（COM 連接埠與鮑率於其 <code>config.ini</code> 中設定）。<code>periph-data-rate</code> 是例外——
+它會明確停用閒置睡眠，使傳輸量量測不會受到喚醒延遲影響。</p>
+<hr />
+<h2 id="2-ble-peripheral-demo-applications">2. BLE Peripheral 示範應用程式<a class="headerlink" href="#2-ble-peripheral-demo-applications" title="Permanent link">&para;</a></h2>
+<p>路徑：<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/peripheral"><code>examples/bluetooth-le/peripheral/</code></a>。此處的每個示範
+都是單一連線的 peripheral（<code>BLE_SUPPORT_NUM_CONN_MAX=1</code>，host id 0）。</p>
+<h3 id="21-periph-hrs-heart-rate-service">2.1 periph-hrs — Heart Rate Service<a class="headerlink" href="#21-periph-hrs-heart-rate-service" title="Permanent link">&para;</a></h3>
+<p>路徑：<code>examples/bluetooth-le/peripheral/periph-hrs/</code>。示範如何透過標準 BLE Heart Rate Service 傳送心率感測器
+資料。</p>
+<p><strong>BLE Services：</strong>GAP、GATT、DIS（Device Information Service）、HRS（Heart Rate Service）——
+<code>ble_profile_def.c</code> 中的 <code>att_service_comb00[]</code> = <code>ATT_GAPS_SERVICE, ATT_GATTS_SERVICE,
+ATT_DIS_SERVICE, ATT_HRS_SERVICE</code>。<code>server_profile_init()</code> 依此順序初始化它們，最後以
+<code>ble_svcs_hrs_init(host_id, BLE_GATT_ROLE_SERVER, &amp;svcs_info_hrs, ble_svcs_hrs_evt_handler)</code> 結束。</p>
+<p><strong>傳送心率通知：</strong><code>app_init()</code> 中會建立一個 1 秒自動重載的 FreeRTOS 計時器（<code>g_hrs_timer</code>）。當 client
+寫入 Heart Rate Measurement CCCD 時，<code>ble_svcs_hrs_evt_handler()</code> 會啟動／停止此計時器。每個 tick，若連線已建立，<code>hrs_timer_handler()</code>
+會送出 <code>APP_REQUEST_HRS_NTF</code>；處理常式會切換 "Sensor Contact Status" bit 並傳送
+量測值：</p>
+<div class="highlight"><pre><span></span><code><span class="k">case</span><span class="w"> </span><span class="no">APP_REQUEST_HRS_NTF</span><span class="p">:</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">ble_gatt_data_param_t</span><span class="w"> </span><span class="n">gatt_param</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">data</span><span class="p">.</span><span class="n">heart_rate_measurement</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">BIT1</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">        </span><span class="n">data</span><span class="p">.</span><span class="n">heart_rate_measurement</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="n">BIT1</span><span class="p">;</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">        </span><span class="n">data</span><span class="p">.</span><span class="n">heart_rate_measurement</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">&amp;=</span><span class="w"> </span><span class="o">~</span><span class="n">BIT1</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">gatt_param</span><span class="p">.</span><span class="n">host_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">host_id</span><span class="p">;</span>
+<span class="w">    </span><span class="n">gatt_param</span><span class="p">.</span><span class="n">handle_num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">handles</span><span class="p">.</span><span class="n">hdl_heart_rate_measurement</span><span class="p">;</span>
+<span class="w">    </span><span class="n">gatt_param</span><span class="p">.</span><span class="n">length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">data</span><span class="p">.</span><span class="n">heart_rate_measurement</span><span class="p">);</span>
+<span class="w">    </span><span class="n">gatt_param</span><span class="p">.</span><span class="n">p_data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">data</span><span class="p">.</span><span class="n">heart_rate_measurement</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ble_svcs_data_send</span><span class="p">(</span><span class="n">TYPE_BLE_GATT_NOTIFICATION</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">gatt_param</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">BLE_ERR_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">data</span><span class="p">.</span><span class="n">heart_rate_measurement</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">++</span><span class="p">;</span><span class="w">  </span><span class="c1">// simulated +1 bpm each tick</span>
+<span class="w">        </span><span class="n">data</span><span class="p">.</span><span class="n">heart_rate_measurement</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">++</span><span class="p">;</span><span class="w">  </span><span class="c1">// simulated RR-interval</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="k">break</span><span class="p">;</span>
+</code></pre></div>
+<p>同時也實作了 Body Sensor Location 的 GATT 讀取。</p>
+<p><strong>測試：</strong>使用一般的 BLE 掃描 App（例如 "BLE Scanner"）連線；掃描並選擇以
+<strong><code>HRS_DEMO</code></strong>（<code>main.c</code> 中的 <code>DEVICE_NAME</code>）廣播的裝置進行連線，然後開啟 Heart
+Rate service，啟用量測 characteristic 的通知，並觀察數值
+大約每秒遞增一次。</p>
+<h3 id="22-periph-trsp-transparent-service">2.2 periph-trsp — Transparent Service<a class="headerlink" href="#22-periph-trsp-transparent-service" title="Permanent link">&para;</a></h3>
+<p>路徑：<code>examples/bluetooth-le/peripheral/periph-trsp/</code>。使用專有的 Transparent Service（TRSPS）將 UART 序列連線橋接至
+BLE 對端——可作為串流或
+AT 命令類型應用程式的參考起點。</p>
+<p><strong>BLE Services：</strong>GAP、GATT、DIS、TRSPS（<code>ATT_GAPS_SERVICE, ATT_GATTS_SERVICE, ATT_DIS_SERVICE,
+ATT_TRSPS_SERVICE</code>）。</p>
+<table>
+<thead>
+<tr>
+<th>TRSP Service / Characteristic</th>
+<th>UUID</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Service</td>
+<td><code>0x00112233445566778899AABBCCDDEEFF</code></td>
+<td>透過 BLE 傳輸的序列資料。</td>
+</tr>
+<tr>
+<td>Read (UDATR01)</td>
+<td><code>0x101112131415161718191A1B1C1D1E1F</code></td>
+<td>Client 從此 characteristic 讀取靜態資料。</td>
+</tr>
+<tr>
+<td>Notify (UDATNI01)</td>
+<td><code>0x303132333435363738393A3B3C3D3E3F</code></td>
+<td>對端透過 notify/indicate 將資料傳送給 client。</td>
+</tr>
+<tr>
+<td>Read/Write (UDATRW01)</td>
+<td><code>0x505152535455565758595A5B5C5D5E5F</code></td>
+<td>對端將資料傳送給 client，或從 client 接收資料。</td>
+</tr>
+</tbody>
+</table>
+<p>（已對照 <code>components/network/bluetooth/ble-host/ble-service/trsps/src/ble_service_trsps.c</code> 驗證——未變更。）</p>
+<p><strong>UART → BLE：</strong>UART0 被重新設定為以行為單位緩衝的輸入。<code>uart_data_handler()</code> 會累積
+位元組，直到達到 MTU 上限或遇到 <code>\n</code>/<code>\r</code>，然後 <code>trsp_data_send_from_isr()</code> 將
+<code>APP_REQUEST_TRSPS_DATA_SEND</code> 放入佇列：</p>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">uart_data_handler</span><span class="p">(</span><span class="kt">char</span><span class="w"> </span><span class="n">ch</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">rx_buffer</span><span class="p">[</span><span class="n">DEFAULT_MTU</span><span class="p">];</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">rx_buffer</span><span class="p">[</span><span class="n">index</span><span class="o">++</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ch</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">index</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="p">(</span><span class="n">g_trsp_mtu</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span><span class="w"> </span><span class="c1">// 3 bytes header</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// send data via TRSP service</span>
+<span class="w">        </span><span class="n">trsp_data_send_from_isr</span><span class="p">(</span><span class="n">rx_buffer</span><span class="p">,</span><span class="w"> </span><span class="n">index</span><span class="p">);</span>
+
+<span class="w">        </span><span class="c1">// reset index</span>
+<span class="w">        </span><span class="n">index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ch</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="n">ch</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'\r'</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// send data via TRSP service</span>
+<span class="w">        </span><span class="n">trsp_data_send_from_isr</span><span class="p">(</span><span class="n">rx_buffer</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">index</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span><span class="w"> </span><span class="c1">// (-1) removed '\n' or '\r'</span>
+
+<span class="w">        </span><span class="c1">// reset index</span>
+<span class="w">        </span><span class="n">index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">        </span><span class="c1">// set status to true indicates the system can enable sleep mode</span>
+<span class="w">        </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">status</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">trsp_data_send_from_isr</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_data</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">length</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// if there is data pending, still send old data and skip new data</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">g_data_send_pending</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">false</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">g_rx_buffer_length</span><span class="p">[</span><span class="n">g_uart_index</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">length</span><span class="p">;</span>
+<span class="w">        </span><span class="n">memcpy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">g_rx_buffer</span><span class="p">[</span><span class="n">g_uart_index</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">p_data</span><span class="p">,</span><span class="w"> </span><span class="n">length</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">g_uart_index</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">g_uart_index</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">UART_BUFF_DEPTH</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">g_uart_index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="c1">// send queue to task_bla_app</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ble_app_request_set</span><span class="p">(</span><span class="n">APP_TRSP_P_HOST_ID</span><span class="p">,</span><span class="w"> </span><span class="n">APP_REQUEST_TRSPS_DATA_SEND</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">false</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// No Application queue buffer. Error.</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>trsp_data_send_from_isr()</code> 在 UART RX ISR 中執行（<code>from_isr = true</code>），僅將
+資料放入緩衝區並送出請求；實際的傳送稍後在應用程式 task 中、於
+<code>APP_REQUEST_TRSPS_DATA_SEND</code> 處理常式內進行，並依 client 啟用的是哪個 CCCD，
+以 notification 或 indication 傳送：</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">data</span><span class="p">.</span><span class="n">udatni01_cccd</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">BLEGATT_CCCD_NOTIFICATION</span><span class="p">)</span>
+<span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ble_svcs_trsps_server_send</span><span class="p">(</span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="n">BLEGATT_CCCD_NOTIFICATION</span><span class="p">,</span><span class="w"> </span><span class="n">hdl_udatni01</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">len</span><span class="p">);</span>
+<span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">data</span><span class="p">.</span><span class="n">udatni01_cccd</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">BLEGATT_CCCD_INDICATION</span><span class="p">)</span>
+<span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ble_svcs_trsps_server_send</span><span class="p">(</span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="n">BLEGATT_CCCD_INDICATION</span><span class="p">,</span><span class="w"> </span><span class="n">hdl_udatni01</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">len</span><span class="p">);</span>
+</code></pre></div>
+<p>若失敗（例如 host 忙碌），它會重新將 <code>APP_REQUEST_TRSPS_DATA_SEND</code> 放入佇列以重試。</p>
+<p><strong>BLE → UART：</strong><code>ble_svcs_trsps_evt_handler()</code> 被註冊為 TRSPS
+service callback，同時處理 client 對 <code>UDATRW01</code> 的寫入與讀取：</p>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">ble_svcs_trsps_evt_handler</span><span class="p">(</span><span class="n">ble_evt_att_param_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_param</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">gatt_role</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">BLE_GATT_ROLE_SERVER</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="cm">/* ----------------- Handle event from client ----------------- */</span>
+<span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">event</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">BLESERVICE_TRSPS_UDATRW01_WRITE_EVENT</span><span class="p">:</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">BLESERVICE_TRSPS_UDATRW01_WRITE_WITHOUT_RSP_EVENT</span><span class="p">:</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_data</span><span class="p">;</span>
+
+<span class="w">            </span><span class="n">p_data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pvPortMalloc</span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">length</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p_data</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">memcpy</span><span class="p">(</span><span class="n">p_data</span><span class="p">,</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">length</span><span class="p">);</span>
+<span class="w">                </span><span class="o">*</span><span class="p">(</span><span class="n">p_data</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">length</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'\0'</span><span class="p">;</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">p_data</span><span class="p">);</span>
+<span class="w">                </span><span class="n">vPortFree</span><span class="p">(</span><span class="n">p_data</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">BLESERVICE_TRSPS_UDATRW01_READ_EVENT</span><span class="p">:</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">ble_err_t</span><span class="w"> </span><span class="n">status</span><span class="p">;</span>
+<span class="w">            </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">readData</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"UDATRW01 data"</span><span class="p">;</span>
+<span class="w">            </span><span class="n">ble_gatt_data_param_t</span><span class="w"> </span><span class="n">gatt_data_param</span><span class="p">;</span>
+
+<span class="w">            </span><span class="n">gatt_data_param</span><span class="p">.</span><span class="n">host_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">host_id</span><span class="p">;</span>
+<span class="w">            </span><span class="n">gatt_data_param</span><span class="p">.</span><span class="n">handle_num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">handle_num</span><span class="p">;</span>
+<span class="w">            </span><span class="n">gatt_data_param</span><span class="p">.</span><span class="n">length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SIZE_STRING</span><span class="p">(</span><span class="n">readData</span><span class="p">);</span>
+<span class="w">            </span><span class="n">gatt_data_param</span><span class="p">.</span><span class="n">p_data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">readData</span><span class="p">;</span>
+
+<span class="w">            </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ble_svcs_data_send</span><span class="p">(</span><span class="n">TYPE_BLE_GATT_READ_RSP</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">gatt_data_param</span><span class="p">);</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">BLE_ERR_OK</span><span class="p">)</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"ble_gatt_read_rsp status: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+
+<span class="w">        </span><span class="k">default</span><span class="o">:</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>寫入時會將 payload 複製到以 malloc 配置的緩衝區、加上 NUL 結尾，並印到主控台
+（UART0 被應用程式改作他用，因此 <code>printf</code> 輸出會從同一條線路送出），然後釋放
+緩衝區。讀取時一律以固定字串 <code>"UDATRW01 data"</code> 透過
+<code>ble_svcs_data_send(TYPE_BLE_GATT_READ_RSP, ...)</code> 回應。</p>
+<p><strong>測試：</strong>使用 BLE 掃描 App 連線；掃描並選擇以
+<strong><code>TRSP_DEMO</code></strong>（<code>main.c</code> 中的 <code>DEVICE_NAME</code>）廣播的裝置進行連線，在 TRSP service 上啟用 notify，然後
+在開發板的 UART 輸入內容，並觀察資料出現在 App 中；反之，從 App 寫入，
+並觀察其印在 UART 上。</p>
+<p>若要從 PC 驅動開發板的 UART0，請使用 <code>UART_BREAK_TOOL.exe</code>（請見
+<a href="#1-building-and-running-a-demo">1</a>）；將其 <code>config.ini</code> 的 <code>[COM Port]</code> 指向開發板的序列
+連接埠，並將 <code>[Baud Rate]</code> 設定為與 <code>CONFIG_UART_STDIO_BAUDRATE</code> 一致（預設為 115200）。</p>
+<h3 id="23-periph-hogp-hid-over-gatt">2.3 periph-hogp — HID over GATT<a class="headerlink" href="#23-periph-hogp-hid-over-gatt" title="Permanent link">&para;</a></h3>
+<p>路徑：<code>examples/bluetooth-le/peripheral/periph-hogp/</code>。實作一個 HID-over-GATT peripheral，
+示範滑鼠、鍵盤與 consumer-control（音量）輸入 report。</p>
+<p><strong>BLE Services：</strong>GAP、GATT、DIS、HIDS——<code>att_service_comb00[]</code> = <code>ATT_GAPS_SERVICE,
+ATT_GATTS_SERVICE, ATT_DIS_SERVICE, ATT_HIDS_SERVICE</code>（此版本沒有另外的 Battery Service）。</p>
+<p><strong>IO capability / 配對：</strong>配對方式是在編譯時於
+<code>periph-hogp/include/ble_app.h</code> 中選擇：</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#define IO_CAPABILITY_SETTING NOINPUT_NOOUTPUT</span>
+<span class="c1">// options: DISPLAY_ONLY / DISPLAY_YESNO / KEYBOARD_ONLY / NOINPUT_NOOUTPUT / KEYBOARD_DISPLAY</span>
+</code></pre></div>
+<p>並於 <code>ble_init()</code> 結尾透過 <code>ble_cmd_io_capability_set()</code> 套用。依設定不同，
+<code>ble_evt_handler()</code> 會處理 <code>BLE_SM_EVT_STK_GENERATION_METHOD</code> / <code>BLE_SM_EVT_PASSKEY_CONFIRM</code> /
+<code>BLE_SM_EVT_NUMERIC_COMPARISON</code> / <code>BLE_SM_EVT_AUTH_STATUS</code>。對於具顯示能力的設定，會印出固定的
+示範 passkey（<code>DEMO_HID_DISPLAY_PASSKEY = 654321</code>），並以
+<code>ble_cmd_passkey_set()</code> 提交；對於具鍵盤能力的設定，使用者須透過 UART 輸入對端上顯示的 passkey。驗證成功後，<code>ble_cmd_cccd_restore()</code> 會還原已綁定（bonded）的 CCCD 狀態。</p>
+<blockquote>
+<p>變更配對方式需要編輯 <code>IO_CAPABILITY_SETTING</code> 並重新編譯——它不是
+Kconfig 選項。此示範沒有另外的 "privacy" 變體：LE Secure Connections
+初始化（<code>ble_cmd_lesc_init()</code>）與 resolvable private address 初始化
+（<code>ble_cmd_resolvable_address_init()</code>）在 <code>ble_init()</code> 中是無條件呼叫的，因此該
+行為始終存在，而不是另一個獨立的建置。</p>
+</blockquote>
+<p><strong>傳送 HID report：</strong>一旦 client
+訂閱任一 HID input-report CCCD，就會啟動一個 50ms 自動重載計時器（<code>g_hids_timer</code>）。<code>APP_REQUEST_HIDS_NTF</code> 處理常式是一個由計數器驅動的
+狀態機：大多數 tick 會讓滑鼠游標以方形路徑移動
+（<code>hdl_mouse_input_report</code>），每個週期有一個 tick 會按下／放開示範用的鍵盤按鍵
+（<code>hdl_keyboard_input_report</code>），另有一個 tick 會按下／放開 consumer-control 按鍵，例如
+音量／靜音（<code>hdl_consumer_input_report</code>）。Boot-protocol 與 report-protocol 的 characteristic
+皆已實作（protocol-mode 切換本身由 HIDS service 模組內部處理）。</p>
+<div class="highlight"><pre><span></span><code><span class="k">case</span><span class="w"> </span><span class="no">APP_REQUEST_HIDS_NTF</span><span class="p">:</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">ble_gatt_data_param_t</span><span class="w"> </span><span class="n">gatt_param</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">hid_report_count</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x3F</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mh">0x3F</span><span class="p">)</span><span class="w">    </span><span class="c1">// counter != 0x3F/0x7F/0xBF/0xFF -&gt; move the mouse</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hid_report_count</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mh">0x80</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">p_profile_info</span><span class="o">-&gt;</span><span class="n">svcs_info_hids</span><span class="p">.</span><span class="n">server_info</span><span class="p">.</span><span class="n">data</span><span class="p">.</span><span class="n">mouse_input_report_cccd</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hid_report_count</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mh">0x1F</span><span class="p">)</span><span class="w">          </span><span class="c1">// 0x00~0x1F: right-down</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">data</span><span class="p">.</span><span class="n">mouse_input_report</span><span class="p">[</span><span class="n">HDL_HIDS_REPORT_TAB_DIR_L_R_L</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x05</span><span class="p">;</span><span class="w">    </span><span class="c1">// right</span>
+<span class="w">                </span><span class="n">data</span><span class="p">.</span><span class="n">mouse_input_report</span><span class="p">[</span><span class="n">HDL_HIDS_REPORT_TAB_DIR_U_D_L</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x05</span><span class="p">;</span><span class="w">    </span><span class="c1">// down</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="c1">// ... else if (hid_report_count &lt;= 0x3F) left-down / &lt;= 0x5F left-up / &lt;= 0x7F right-up ...</span>
+
+<span class="w">            </span><span class="n">gatt_param</span><span class="p">.</span><span class="n">host_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">host_id</span><span class="p">;</span>
+<span class="w">            </span><span class="n">gatt_param</span><span class="p">.</span><span class="n">handle_num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">handles</span><span class="p">.</span><span class="n">hdl_mouse_input_report</span><span class="p">;</span>
+<span class="w">            </span><span class="n">gatt_param</span><span class="p">.</span><span class="n">length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">data</span><span class="p">.</span><span class="n">mouse_input_report</span><span class="p">);</span>
+<span class="w">            </span><span class="n">gatt_param</span><span class="p">.</span><span class="n">p_data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">data</span><span class="p">.</span><span class="n">mouse_input_report</span><span class="p">;</span>
+
+<span class="w">            </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ble_svcs_data_send</span><span class="p">(</span><span class="n">TYPE_BLE_GATT_NOTIFICATION</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">gatt_param</span><span class="p">);</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">BLE_ERR_OK</span><span class="p">)</span><span class="w"> </span><span class="n">hid_report_count</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">else</span><span class="w">    </span><span class="c1">// counter == 0x3F/0x7F/0xBF/0xFF -&gt; press or release keyboard/consumer key</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">hid_report_count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x3F</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="n">hid_report_count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0xBF</span><span class="p">))</span><span class="w">    </span><span class="c1">// keyboard event</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">hid_keyboard_report_state</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">STATE_HID_REPORT_KB_DATA_UPD</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">data</span><span class="p">.</span><span class="n">keyboard_intput_report</span><span class="p">[</span><span class="n">HDL_HIDS_REPORT_TAB_KEY_DATA0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hid_keyboard_report_count</span><span class="p">;</span><span class="w">    </span><span class="c1">// 'a'..'z'..'1'..'9'</span>
+<span class="w">                </span><span class="c1">// send notification (hdl_keyboard_input_report) -&gt; on success, mark key "pressed"</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">else</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">data</span><span class="p">.</span><span class="n">keyboard_intput_report</span><span class="p">[</span><span class="n">HDL_HIDS_REPORT_TAB_KEY_DATA0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span><span class="w">    </span><span class="c1">// release key</span>
+<span class="w">                </span><span class="c1">// send notification -&gt; on success, mark key "released", hid_report_count++</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">hid_report_count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x7F</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="n">hid_report_count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0xFF</span><span class="p">))</span><span class="w">    </span><span class="c1">// consumer-control (volume) event</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">hid_consumer_report_state</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">STATE_HID_REPORT_CS_DATA_UPD</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="c1">// hids_consumer_report_keycode_demo[0] = vol+, [2] = mute, alternating by hid_consumer_report_count</span>
+<span class="w">                </span><span class="c1">// send notification (hdl_consumer_input_report) -&gt; on success, mark key "pressed"</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">else</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="c1">// release key (zero the report) -&gt; send notification -&gt; on success, hid_report_count++</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="k">break</span><span class="p">;</span>
+</code></pre></div>
+<p>每個成功送出 notification 的分支都會讓 <code>hid_report_count</code>（0x00-0xFF，
+會回繞）遞增，這就是讓狀態機依序走完其週期的機制：先是許多 tick 的滑鼠移動，
+然後一組鍵盤按下／放開，接著再是更多滑鼠移動，然後一組 consumer-control
+按下／放開，之後重複。</p>
+<p><strong>測試：</strong></p>
+<ol>
+<li>在手機的藍牙設定中，掃描並選擇以 <strong><code>HOGP_DEMO</code></strong> 廣播的裝置
+   （<code>main.c</code> 中的 <code>DEVICE_NAME</code>）。</li>
+</ol>
+<p><img src="../../../sdk/BLE/picture/hogp_peripheral_testing/ble_scan_hogp_demo.png" width="260"></p>
+<ol>
+<li>配對提示依 <code>IO_CAPABILITY_SETTING</code> 而定：</li>
+<li><strong><code>DISPLAY_ONLY</code></strong> — 手機會顯示一組固定的 passkey 供確認（<code>654321</code>，
+     <code>DEMO_HID_DISPLAY_PASSKEY</code>）。</li>
+<li><strong><code>KEYBOARD_ONLY</code></strong> — 手機會顯示隨機 passkey；在提示時（<code>Please enter passkey...</code>）將同一個數值輸入
+     開發板的 UART 主控台以完成配對。</li>
+</ol>
+<p><img src="../../../sdk/BLE/picture/hogp_peripheral_testing/pairing_display_only.png" width="220"> <img src="../../../sdk/BLE/picture/hogp_peripheral_testing/pairing_keyboard_only.png" width="220"> <img src="../../../sdk/BLE/picture/hogp_peripheral_testing/uart_passkey_console.png" width="260"></p>
+<p>配對完成後，手機會在其已連線裝置下列出 <code>HOGP_DEMO</code>。</p>
+<p><img src="../../../sdk/BLE/picture/hogp_peripheral_testing/paired_devices_list.png" width="300">
+3. 滑鼠游標應會以緩慢的菱形路徑移動，每次到達頂端時會啟動音量控制；開啟文字輸入欄位（例如搜尋框）時，會看到 <code>HOGP_keyboard</code>
+   重複輸入按鍵 <code>a</code>–<code>z</code>、<code>1</code>–<code>9</code>。</p>
+<p><img src="../../../sdk/BLE/picture/hogp_peripheral_testing/mouse_pointer_diamond.png" width="220"> <img src="../../../sdk/BLE/picture/hogp_peripheral_testing/keyboard_repeat_keys.png" width="260"></p>
+<ol>
+<li>將手機的藍牙關閉再開啟後會自動重新連線——已啟用綁定（bonding），因此
+   安全金鑰儲存於 MCU 的 flash 中。</li>
+</ol>
+<h3 id="24-periph-data-rate-throughput-test-peripheral">2.4 periph-data-rate — 傳輸量測試（Peripheral）<a class="headerlink" href="#24-periph-data-rate-throughput-test-peripheral" title="Permanent link">&para;</a></h3>
+<p>路徑：<code>examples/bluetooth-le/peripheral/periph-data-rate/</code>。以 TRSP
+service 作為傳輸通道量測 BLE 傳輸量，對象可為 <code>central-data-rate</code> 示範，或相容的行動
+App。</p>
+<p><strong>BLE Services：</strong>GAP、GATT、DIS、TRSPS（與 <code>periph-trsp</code> 相同的組合）。</p>
+<p><strong>命令協定</strong>——寫入 TRSPS <code>UDATRW01</code>
+characteristic 的純文字識別字串可選擇測試模式：</p>
+<table>
+<thead>
+<tr>
+<th>識別字串</th>
+<th>方向</th>
+<th>意義</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set_param=&lt;phy&gt;,&lt;packet_len&gt;,&lt;conn_int_min&gt;,&lt;conn_int_max&gt;</code></td>
+<td>central → device</td>
+<td>設定偏好的 PHY、封包資料長度與連線間隔（connection interval）範圍。</td>
+</tr>
+<tr>
+<td><code>get_param</code></td>
+<td>central → device</td>
+<td>請求目前的參數；裝置以 CSV 字串（read response）回覆：<code>phy,packet_data_len,mtu_size,conn_interval,conn_latency,conn_supervision_timeout</code>。</td>
+</tr>
+<tr>
+<td><code>pRxtest&lt;total_length&gt;</code></td>
+<td>central → device</td>
+<td>啟動 peripheral-RX 測試：裝置量測接收 <code>total_length</code> 位元組的速度。</td>
+</tr>
+<tr>
+<td><code>pTxtest&lt;total_length&gt;</code></td>
+<td>central → device</td>
+<td>啟動 peripheral-TX 測試：裝置向 central 串流傳送 <code>total_length</code> 位元組。</td>
+</tr>
+<tr>
+<td><code>canceltest</code></td>
+<td>central → device</td>
+<td>取消目前的測試。</td>
+</tr>
+<tr>
+<td><code>connLatencytest0</code></td>
+<td>central → device</td>
+<td>在測試期間強制將連線 latency 設為 0。</td>
+</tr>
+</tbody>
+</table>
+<p>每個識別字串都會寫入 <code>UDATRW01</code>，並由 <code>ble_svcs_trsps_evt_handler()</code> 轉送至
+<code>trsps_write_cmd_handler()</code>，後者依該連線目前的測試狀態進行分派：</p>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">trsps_write_cmd_handler</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">dataLen</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">CHECK_STR</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">CANCEL_TEST_STR</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// cancel the test</span>
+<span class="w">        </span><span class="n">ble_app_link_info</span><span class="p">[</span><span class="n">host_id</span><span class="p">].</span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">STATE_TEST_STANDBY</span><span class="p">;</span>
+<span class="w">        </span><span class="n">hosal_timer_stop</span><span class="p">(</span><span class="n">APP_HW_TIMER_ID</span><span class="p">);</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"Cancel Test.</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ble_app_link_info</span><span class="p">[</span><span class="n">host_id</span><span class="p">].</span><span class="n">state</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">STATE_TEST_STANDBY</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">CHECK_STR</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">PRX_TEST_STR</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">hosal_timer_tick_config_t</span><span class="w"> </span><span class="n">tick_cfg</span><span class="p">;</span>
+
+<span class="w">            </span><span class="c1">// start device RX test</span>
+<span class="w">            </span><span class="n">ble_app_link_info</span><span class="p">[</span><span class="n">host_id</span><span class="p">].</span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">STATE_TEST_RXING</span><span class="p">;</span>
+<span class="w">            </span><span class="n">g_time_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="n">g_curr_rx_length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">            </span><span class="n">tick_cfg</span><span class="p">.</span><span class="n">timeload_ticks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">APP_TIMER_MS_TO_TICK</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">            </span><span class="n">tick_cfg</span><span class="p">.</span><span class="n">timeout_ticks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="n">hosal_timer_start</span><span class="p">(</span><span class="n">APP_HW_TIMER_ID</span><span class="p">,</span><span class="w"> </span><span class="n">tick_cfg</span><span class="p">);</span>
+
+<span class="w">            </span><span class="c1">// total test length follows the test string, e.g. "pRxtest1024"</span>
+<span class="w">            </span><span class="n">data</span><span class="p">[</span><span class="n">length</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="n">sscanf</span><span class="p">((</span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="n">data</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">strlen</span><span class="p">(</span><span class="n">PRX_TEST_STR</span><span class="p">)),</span><span class="w"> </span><span class="s">"%d"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dataLen</span><span class="p">);</span>
+<span class="w">            </span><span class="n">g_test_length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataLen</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">CHECK_STR</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">PTX_TEST_STR</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// start device TX test</span>
+<span class="w">            </span><span class="n">ble_app_link_info</span><span class="p">[</span><span class="n">host_id</span><span class="p">].</span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">STATE_TEST_TXING</span><span class="p">;</span>
+<span class="w">            </span><span class="n">g_curr_tx_lenght</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">            </span><span class="n">data</span><span class="p">[</span><span class="n">length</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="n">sscanf</span><span class="p">((</span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="n">data</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">strlen</span><span class="p">(</span><span class="n">PTX_TEST_STR</span><span class="p">)),</span><span class="w"> </span><span class="s">"%d"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dataLen</span><span class="p">);</span>
+<span class="w">            </span><span class="n">g_test_length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dataLen</span><span class="p">;</span>
+
+<span class="w">            </span><span class="n">ble_app_request_set</span><span class="p">(</span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="n">APP_REQUEST_TX_TEST</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">CHECK_STR</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">SET_PARAM_STR</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// "set_param=&lt;phy&gt;,&lt;packet_len&gt;,&lt;conn_int_min&gt;,&lt;conn_int_max&gt;"</span>
+<span class="w">            </span><span class="n">data</span><span class="p">[</span><span class="n">length</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="n">sscanf</span><span class="p">((</span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="s">"set_param=%u,%u,%u,%u"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">g_temp_test_param</span><span class="p">.</span><span class="n">phy</span><span class="p">,</span>
+<span class="w">                   </span><span class="o">&amp;</span><span class="n">g_temp_test_param</span><span class="p">.</span><span class="n">packet_data_len</span><span class="p">,</span>
+<span class="w">                   </span><span class="o">&amp;</span><span class="n">g_temp_test_param</span><span class="p">.</span><span class="n">conn_interval_min</span><span class="p">,</span>
+<span class="w">                   </span><span class="o">&amp;</span><span class="n">g_temp_test_param</span><span class="p">.</span><span class="n">conn_interval_max</span><span class="p">);</span>
+<span class="w">            </span><span class="n">ble_app_request_set</span><span class="p">(</span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="n">APP_REQUEST_TEST_PARAM_SET</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">CHECK_STR</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">GET_PARAM_STR</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">ble_app_request_set</span><span class="p">(</span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="n">APP_REQUEST_TEST_PARAM_GET</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">CHECK_STR</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">SET_LATENCY_STR</span><span class="p">))</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">g_curr_test_param</span><span class="p">.</span><span class="n">conn_latency</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">                </span><span class="n">ble_app_request_set</span><span class="p">(</span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="n">APP_REQUEST_LATENCY_0_SET</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ble_app_link_info</span><span class="p">[</span><span class="n">host_id</span><span class="p">].</span><span class="n">state</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">STATE_TEST_RXING</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">g_curr_rx_length</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">length</span><span class="p">;</span><span class="w">    </span><span class="c1">// every subsequent write while RXing is just test payload</span>
+
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">g_curr_rx_length</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">g_test_length</span><span class="p">)</span><span class="w">    </span><span class="c1">// RX test done</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">double</span><span class="w"> </span><span class="n">throughput</span><span class="p">;</span>
+
+<span class="w">            </span><span class="n">hosal_timer_stop</span><span class="p">(</span><span class="n">APP_HW_TIMER_ID</span><span class="p">);</span>
+<span class="w">            </span><span class="n">ble_app_link_info</span><span class="p">[</span><span class="n">host_id</span><span class="p">].</span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">STATE_TEST_STANDBY</span><span class="p">;</span>
+<span class="w">            </span><span class="n">throughput</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="p">)(</span><span class="n">g_test_length</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="p">)</span><span class="n">g_time_ms</span><span class="p">;</span>
+
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"Stop RX</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"Total Rx Received Time: %d ms</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">g_time_ms</span><span class="p">);</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"Total Rx Received %d Bytes</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">g_test_length</span><span class="p">);</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"Rx Through: %.3f bps</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">throughput</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>在 <code>STATE_TEST_STANDBY</code> 期間，收到的寫入會與上述識別字串比對。
+一旦進入 RXing，之後的每次寫入都會被視為原始測試 payload 而只做計數——
+一個 1ms 的硬體計時器（<code>APP_HW_TIMER_ID</code>）追蹤經過時間（<code>g_time_ms</code>），直到 <code>g_curr_rx_length</code>
+達到 <code>g_test_length</code>，此時傳輸量以 <code>(bytes &lt;&lt; 3) / ms</code>（每毫秒的位元數）計算，
+並以 bps 印出。TX 端則從
+<code>APP_REQUEST_TX_TEST</code> 處理常式持續傳送大小為 <code>packet_data_len</code> 的 notification，直到送出 <code>g_test_length</code> 位元組。</p>
+<p><strong>測試：</strong>裝置以 <strong><code>DATA_RATE</code></strong>（<code>main.c</code> 中的 <code>DEVICE_NAME</code>）廣播。可將此
+示範與 <code>central-data-rate</code> 範例搭配使用（請見
+<a href="#32-central-data-rate--throughput-test-central">3.2</a>），並從其 UART 命令
+主控台驅動測試，或使用 "Rafael BLE" 行動 App 的 Throughput 測試頁面：</p>
+<ol>
+<li>開啟 App，點選 <strong>START SCANNING</strong>，找到以 <code>DATA_RATE</code> 廣播的裝置並連線，然後
+   進入其應用程式清單並選擇 <strong>RAFAEL TRSPX</strong>。</li>
+</ol>
+<p><img src="../../../sdk/BLE/picture/data_rate_peripheral_rafael_app/rafael_ble_scan.jpeg" width="260"> <img src="../../../sdk/BLE/picture/data_rate_peripheral_rafael_app/rafael_ble_app_list.jpeg" width="260"></p>
+<ol>
+<li><strong>一般設定</strong>——點選 Throughput 頁面右上角的「⋮」選單，然後選 <strong>Set
+   initial preferred PHY</strong>（TX PHY 必須等於 RX PHY）與 <strong>Set connection interval</strong>
+   （<code>CONNECTION_BALANCED</code> 30–50ms、<code>CONNECTION_HIGH</code> 11.25–15ms、<code>CONNECTION_LOW_POWER</code>
+   100–125ms，或 <code>Fastest</code> 7.5ms）。</li>
+</ol>
+<p><img src="../../../sdk/BLE/picture/data_rate_peripheral_rafael_app/rafael_ble_menu.jpeg" width="220"> <img src="../../../sdk/BLE/picture/data_rate_peripheral_rafael_app/rafael_ble_select_phy.png" width="220"> <img src="../../../sdk/BLE/picture/data_rate_peripheral_rafael_app/rafael_ble_select_conn_interval.png" width="220"></p>
+<ol>
+<li><strong>示範設定</strong>——設定 <strong>Packet length</strong>（測試期間要傳輸的總位元組數，預設
+   1048712）與 <strong>MTU Data length (Byte)</strong>（每個封包的 payload，20–244，預設 244；ATT MTU 會
+   設為此值再加上 3 位元組的 header），然後以 <strong>pls sel</strong> 選擇方向：<code>aT-dR</code>
+   （App → Device）或 <code>aR-dT</code>（Device → App）。</li>
+</ol>
+<p><img src="../../../sdk/BLE/picture/data_rate_peripheral_rafael_app/rafael_ble_packet_length.jpeg" width="260"> <img src="../../../sdk/BLE/picture/data_rate_peripheral_rafael_app/rafael_ble_pls_sel.png" width="260"></p>
+<p>點選 <strong>RUN</strong> 開始測試並觀察傳輸量記錄。</p>
+<h3 id="25-periph-esl-electronic-shelf-label">2.5 periph-esl — Electronic Shelf Label<a class="headerlink" href="#25-periph-esl-electronic-shelf-label" title="Permanent link">&para;</a></h3>
+<p>路徑：<code>examples/bluetooth-le/peripheral/periph-esl/</code>。可用的晶片型號：僅 RF1301、RT584H、
+RT584HA4、RT584L（不含 RT581/RT582/RT583，它們缺少此示範所需的 PAwR／加密廣播
+支援）。驅動黑／白／紅（BWR）電子紙顯示器；面板驅動程式位於
+<code>periph-esl/periph-esl/src/epd_driver.c</code>。</p>
+<p><strong>BLE Services：</strong>GAP、GATT、DIS、ESLS（Electronic Shelf Label Service）、OTS（Object Transfer
+Service，用於影像 blob 下載）、FOTAS（專有的韌體無線更新 service）——
+<code>ATT_GAPS_SERVICE, ATT_GATTS_SERVICE, ATT_DIS_SERVICE, ATT_ESLS_SERVICE, ATT_OTS_SERVICE,
+ATT_FOTAS_SERVICE</code>。</p>
+<p><strong>ESL 命令如何抵達——這不是單純的 GATT 寫入。</strong>在由
+ESL Access Point 完成初始 provisioning 之後（請見 <a href="#33-central-esl-ap--esl-access-point">3.3</a>），標籤會透過連線接收其週期性
+廣播（periodic advertising）同步資訊（<code>BLE_PADV_EVT_PADV_SYNC_TRANSFER_RECEIVED_V2</code>），選擇
+其 subevent（<code>ble_cmd_periodic_sync_subevent_set()</code>），啟用 periodic-adv 接收
+（<code>ble_cmd_periodic_adv_receive_enable()</code>），並<strong>終止 GATT 連線</strong>——此後它
+只會監聽 periodic advertising 廣播。每個 <code>BLE_PADV_EVT_PADV_REPORT_V2</code> 都會被掃描
+是否含有 <code>GAP_AD_TYPE_ENCRYPTED_ADVERTISING_DATA</code> AD 結構，以已 provisioning 的同步金鑰進行 AES-CCM 解密，
+並傳給 <code>app_esl_cmd_parsing()</code>，後者依命令 opcode 進行切換
+（來自 <code>components/network/bluetooth/ble-host/ble-service/esls/include/ble_service_esls.h</code>）：</p>
+<div class="highlight"><pre><span></span><code><span class="n">ESL_CMD_PING</span><span class="p">,</span><span class="w"> </span><span class="n">ESL_CMD_UNASSOCIATE_FROM_AP</span><span class="p">,</span><span class="w"> </span><span class="n">ESL_CMD_SERVICE_RESET</span><span class="p">,</span><span class="w"> </span><span class="n">ESL_CMD_FACTORY_RESET</span><span class="p">,</span>
+<span class="n">ESL_CMD_UPDATE_COMPLETE</span><span class="p">,</span><span class="w"> </span><span class="n">ESL_CMD_READ_SENSOR_DATA</span><span class="p">,</span><span class="w"> </span><span class="n">ESL_CMD_REFRESH_DISPLAY</span><span class="p">,</span>
+<span class="n">ESL_CMD_DISPLAY_IMAGE</span><span class="p">,</span><span class="w"> </span><span class="n">ESL_CMD_DISPLAY_TIMED_IMAGE</span><span class="p">,</span><span class="w"> </span><span class="n">ESL_CMD_LED_CONTROL</span><span class="p">,</span><span class="w"> </span><span class="n">ESL_CMD_LED_TIMED_CONTROL</span>
+</code></pre></div>
+<p>LED 命令直接驅動 GPIO；顯示命令會針對暫存於 flash 的影像資料（另外透過 OTS 接收）觸發 <code>esl_epd_image_process()</code>；
+讀取感測器會回傳範例感測器
+資料；原廠重設（factory reset）會觸發軟體重設。任何回應都會重新以 AES-CCM 加密，並透過 <code>ble_cmd_periodic_adv_rsp_data_set()</code> 排入
+下一個 periodic-adv 回應時槽——回應是透過
+加密的 periodic advertising 送出，而不是 GATT notification。</p>
+<p>韌體更新透過 FOTAS characteristic（<code>ble_fota_data()</code>/<code>ble_fota_cmd()</code>）進行，由
+週期性的 FOTA 計時器驅動。</p>
+<p><strong>測試：</strong>此示範必須與 <code>central-esl-ap</code> 一起測試——完整的 provisioning／測試流程請見
+<a href="#33-central-esl-ap--esl-access-point">3.3</a>。在完成 provisioning 之前，標籤會以可連線方式廣播為 <strong><code>ESL_DEMO</code></strong>（<code>main.c</code> 中的 <code>DEVICE_NAME</code>），
+這正是 <code>central-esl-ap</code> 在將未關聯的標籤設定加入網路時所掃描的對象。</p>
+<hr />
+<h2 id="3-ble-central-demo-applications">3. BLE Central 示範應用程式<a class="headerlink" href="#3-ble-central-demo-applications" title="Permanent link">&para;</a></h2>
+<p>路徑：<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/central"><code>examples/bluetooth-le/central/</code></a>。</p>
+<h3 id="31-central-trsp-transparent-service">3.1 central-trsp — Transparent Service<a class="headerlink" href="#31-central-trsp-transparent-service" title="Permanent link">&para;</a></h3>
+<p>路徑：<code>examples/bluetooth-le/central/central-trsp/</code>。這是 <code>periph-trsp</code> 的 central 角色對應版本，
+透過 BLE 將 UART 連線橋接至 TRSP peripheral。</p>
+<p><strong>GATT client services：</strong>GAPS、GATTS、DIS、TRSPS（與 peripheral 端相同的組合）。
+<code>link0_svcs_handles_get()</code> 會在 <code>BLE_ATT_GATT_EVT_DB_PARSE_COMPLETE</code> 時取得這四個 service 的 client handle。</p>
+<p><strong>掃描與連線：</strong>掃描時會過濾廣播報告中的本地名稱 <code>"TRSP_DEMO"</code>；符合時
+會停止掃描並呼叫 <code>ble_cmd_conn_create()</code>。GATT 資料庫解析完成後，
+<code>svcs_trspc_multi_cmd_handler()</code> 會執行固定的連線後序列：MTU 交換 → data-length
+更新 → 啟用 TRSPS notify CCCD → 啟用 GATT "service changed" indicate CCCD → 讀取 DIS
+製造商名稱 → 讀取 DIS 韌體版本。</p>
+<p><strong>UART → BLE：</strong>UART RX 由 <code>uart_data_handler()</code> 緩衝，與 <code>periph-trsp</code> 完全相同——位元組
+會累積到 MTU 上限或 <code>\n</code>/<code>\r</code>，然後 <code>trsp_data_send_from_isr()</code> 將
+<code>APP_REQUEST_TRSPC_DATA_SEND</code> 放入佇列：</p>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">uart_data_handler</span><span class="p">(</span><span class="kt">char</span><span class="w"> </span><span class="n">ch</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">rx_buffer</span><span class="p">[</span><span class="n">DEFAULT_MTU</span><span class="p">];</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">rx_buffer</span><span class="p">[</span><span class="n">index</span><span class="o">++</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ch</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">index</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="p">(</span><span class="n">g_trsp_mtu</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span><span class="w"> </span><span class="c1">// 3 bytes header</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">trsp_data_send_from_isr</span><span class="p">(</span><span class="n">rx_buffer</span><span class="p">,</span><span class="w"> </span><span class="n">index</span><span class="p">);</span>
+<span class="w">        </span><span class="n">index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">ch</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="n">ch</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'\r'</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">trsp_data_send_from_isr</span><span class="p">(</span><span class="n">rx_buffer</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">index</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span><span class="w"> </span><span class="c1">// (-1) removed '\n' or '\r'</span>
+<span class="w">        </span><span class="n">index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span><span class="w">    </span><span class="c1">// indicates the system can enable sleep mode</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">status</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">trsp_data_send_from_isr</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_data</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">length</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// if there is data pending, still send old data and skip new data</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">g_data_send_pending</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">false</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">g_rx_buffer_length</span><span class="p">[</span><span class="n">g_uart_index</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">length</span><span class="p">;</span>
+<span class="w">        </span><span class="n">memcpy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">g_rx_buffer</span><span class="p">[</span><span class="n">g_uart_index</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">p_data</span><span class="p">,</span><span class="w"> </span><span class="n">length</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">g_uart_index</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">g_uart_index</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">UART_BUFF_DEPTH</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">g_uart_index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="c1">// send queue to task_bla_app</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">app_request_set</span><span class="p">(</span><span class="n">APP_TRSP_C_HOST_ID</span><span class="p">,</span><span class="w"> </span><span class="n">APP_REQUEST_TRSPC_DATA_SEND</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">false</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// No application queue buffer. Error.</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>實際的 GATT 寫入稍後在應用程式 task 中、於 <code>APP_REQUEST_TRSPC_DATA_SEND</code>
+處理常式內進行：</p>
+<div class="highlight"><pre><span></span><code><span class="k">case</span><span class="w"> </span><span class="no">APP_REQUEST_TRSPC_DATA_SEND</span><span class="p">:</span>
+<span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ble_svcs_trsps_client_send</span><span class="p">(</span><span class="n">host_id</span><span class="p">,</span>
+<span class="w">                                        </span><span class="n">BLE_TRSP_WRITE_TYPE</span><span class="p">,</span><span class="w">    </span><span class="c1">// BLEGATT_WRITE_WITHOUT_RSP by default</span>
+<span class="w">                                        </span><span class="n">handles</span><span class="p">.</span><span class="n">hdl_udatrw01</span><span class="p">,</span>
+<span class="w">                                        </span><span class="o">&amp;</span><span class="n">g_rx_buffer</span><span class="p">[</span><span class="n">g_uart_transmit_index</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">                                        </span><span class="n">g_rx_buffer_length</span><span class="p">[</span><span class="n">g_uart_transmit_index</span><span class="p">]);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">BLE_ERR_OK</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">g_data_send_pending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">        </span><span class="n">g_uart_transmit_index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">g_uart_transmit_index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">UART_BUFF_DEPTH</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">g_data_send_pending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">        </span><span class="n">app_request_set</span><span class="p">(</span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="n">APP_REQUEST_TRSPC_DATA_SEND</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span><span class="w">    </span><span class="c1">// re-send</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+</code></pre></div>
+<p><strong>BLE → UART：</strong><code>ble_svcs_trsps_evt_handler()</code> 處理來自
+server 的 TRSPS notify/indicate 事件，並將 payload 直接印到主控台：</p>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">ble_svcs_trsps_evt_handler</span><span class="p">(</span><span class="n">ble_evt_att_param_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_param</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">gatt_role</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">BLE_GATT_ROLE_CLIENT</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">event</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">BLESERVICE_TRSPS_UDATNI01_NOTIFY_EVENT</span><span class="p">:</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">BLESERVICE_TRSPS_UDATNI01_INDICATE_EVENT</span><span class="p">:</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_data</span><span class="p">;</span>
+
+<span class="w">            </span><span class="n">p_data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pvPortMalloc</span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">length</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p_data</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">memcpy</span><span class="p">(</span><span class="n">p_data</span><span class="p">,</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">length</span><span class="p">);</span>
+<span class="w">                </span><span class="o">*</span><span class="p">(</span><span class="n">p_data</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">length</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'\0'</span><span class="p">;</span>
+<span class="w">                </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">p_data</span><span class="p">);</span>
+<span class="w">                </span><span class="n">vPortFree</span><span class="p">(</span><span class="n">p_data</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+
+<span class="w">        </span><span class="k">default</span><span class="o">:</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>測試：</strong>此示範沒有可供選擇的廣播——它是 central，因此會掃描並
+自動連線至以 <code>"TRSP_DEMO"</code> 廣播的對端（例如 <code>periph-trsp</code> 開發板）。燒錄一塊
+<code>periph-trsp</code> 開發板與一塊 <code>central-trsp</code> 開發板並將兩者上電；central 一看到
+peripheral 的廣播就會連線。在兩塊開發板的 UART0（115200 鮑率）上使用 <code>UART_BREAK_TOOL.exe</code>（請見
+<a href="#1-building-and-running-a-demo">1</a>）——在任一塊開發板上輸入內容，
+並觀察資料出現在另一塊上。</p>
+<h3 id="32-central-data-rate-throughput-test-central">3.2 central-data-rate — 傳輸量測試（Central）<a class="headerlink" href="#32-central-data-rate-throughput-test-central" title="Permanent link">&para;</a></h3>
+<p>路徑：<code>examples/bluetooth-le/central/central-data-rate/</code>。在共用骨架之上增加 <code>control-cmd/</code> UART 文字主控台
+模組。</p>
+<p><strong>GATT client services：</strong>與 <code>central-trsp</code> 相同的 GAPS/GATTS/DIS/TRSPS 組合，且連線後序列
+<code>svcs_trspc_multi_cmd_handler()</code> 也相同。連線目標位址預設為
+固定值，可透過下方的 <code>tAddr</code> 命令覆寫。</p>
+<p><strong>UART 命令主控台</strong>（以資料表驅動，位於 <code>control-cmd/include/ctrl_cmd.h</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>help</code></td>
+<td>列出所有支援的命令。</td>
+</tr>
+<tr>
+<td><code>param</code></td>
+<td>取得目前的 data-rate 測試參數（MAC 位址、目的 MAC 位址、連線間隔、PHY、封包大小、測試長度、測試模式）。</td>
+</tr>
+<tr>
+<td><code>lAddr</code></td>
+<td>列出裝置本身的 MAC 位址。</td>
+</tr>
+<tr>
+<td><code>tAddr</code></td>
+<td>列出／設定目標 MAC 位址。</td>
+</tr>
+<tr>
+<td><code>createCon</code></td>
+<td>嘗試與 data-rate peripheral 建立連線。</td>
+</tr>
+<tr>
+<td><code>cancelCon</code></td>
+<td>取消進行中的建立連線。</td>
+</tr>
+<tr>
+<td><code>disconnect</code></td>
+<td>中斷目前的連線。</td>
+</tr>
+<tr>
+<td><code>conEnc</code></td>
+<td>為測試連線啟用 BLE 加密。</td>
+</tr>
+<tr>
+<td><code>conInt</code></td>
+<td>設定連線間隔。</td>
+</tr>
+<tr>
+<td><code>phy</code></td>
+<td>設定 PHY。</td>
+</tr>
+<tr>
+<td><code>dataLen</code></td>
+<td>設定測試的最大封包資料長度。</td>
+</tr>
+<tr>
+<td><code>testTxLen</code></td>
+<td>設定測試要傳輸的資料總量。</td>
+</tr>
+<tr>
+<td><code>testMode</code></td>
+<td>設定測試模式：傳送或接收。</td>
+</tr>
+<tr>
+<td><code>testStart</code></td>
+<td>開始 data-rate 測試。</td>
+</tr>
+<tr>
+<td><code>testStop</code></td>
+<td>停止 data-rate 測試。</td>
+</tr>
+<tr>
+<td><code>channelmapSet</code></td>
+<td>設定 BLE 通道分類。</td>
+</tr>
+<tr>
+<td><code>channelmapRead</code></td>
+<td>讀取 BLE 通道對應表（channel map）。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>測試協定：</strong>在 TX 模式下，central 會先向對端送出 <code>pRxtest&lt;len&gt;</code> 識別字串，等待
+對端的 write-response ack，然後以 write-without-response 串流傳送固定大小的區塊，直到
+送出 <code>len</code> 位元組，並每 5% 印出進度。在 RX 模式下，central 會送出 <code>pTxtest&lt;len&gt;</code> 加上
+<code>set_param=...</code> 字串以同步 PHY/data-length/interval，然後以硬體計時器為基礎的時鐘
+計算收到的 notification；一旦收到目標長度，就會印出經過時間、總
+位元組數，以及計算出的傳輸量（bps）。</p>
+<p><strong>測試：</strong>將一塊 <code>periph-data-rate</code> 開發板與一塊 <code>central-data-rate</code> 開發板上電，並使用 <code>UART_BREAK_TOOL.exe</code>
+（請見 <a href="#1-building-and-running-a-demo">1</a>）連接 central 的 UART0（115200 鮑率）。開機時，central 會印出其角色、本機／目標位址，
+以及上表的完整命令清單：</p>
+<p><img src="../../../sdk/BLE/picture/data_rate_central_testing/boot_log_command_list.png" width="500"></p>
+<ol>
+<li><strong>建立連線：</strong>確認目標的 MAC 位址（可用 <code>tAddr</code> 變更），然後執行
+   <code>createCon</code>。central 會執行 MTU 交換、CCCD 設定，並讀取 DIS
+   製造商名稱／韌體版本：</li>
+</ol>
+<p><img src="../../../sdk/BLE/picture/data_rate_central_testing/connect_log.png" width="420"></p>
+<ol>
+<li><strong>設定測試條件：</strong>使用參數命令（<code>conInt</code>、<code>phy</code>、<code>dataLen</code>、<code>testTxLen</code>、
+   <code>testMode</code> 等）設定測試。</li>
+<li><strong>開始測試：</strong><code>testStart</code>。完成後，傳輸速率會印在 RX
+   端：</li>
+</ol>
+<p><img src="../../../sdk/BLE/picture/data_rate_central_testing/test_result_log.png" width="420"></p>
+<h3 id="33-central-esl-ap-esl-access-point">3.3 central-esl-ap — ESL Access Point<a class="headerlink" href="#33-central-esl-ap-esl-access-point" title="Permanent link">&para;</a></h3>
+<p>路徑：<code>examples/bluetooth-le/central/central-esl-ap/</code>。晶片型號：僅 RF1301、RT584H、RT584HA4、
+RT584L。作為 ESL 網路的 Access Point：provisioning ESL 標籤、傳輸顯示影像，
+並透過 Periodic Advertising with Responses（PAwR）發出 LED／感測器命令。</p>
+<p><strong>GATT client services：</strong>GAPS、GATTS、DIS、ESLS、OTS、FOTAS。</p>
+<p><strong>兩種控制介面</strong>，兩者都驅動 <code>main.c</code> 中相同的底層輔助函式：
+1. 二進位 UART "gateway" 協定（<code>ble_esl_ap_cmd_handle.c</code> + <code>uart_handler.c</code>），封包格式為
+   <code>Header(FF FC FC FF) | Length(2) | CommandID(1) | Parameters(N) | Checksum(1)</code>——供
+   外部主機／閘道器工具使用。
+2. 互動式文字 CLI（<code>cli/src/cli_cmd_ap.c</code>），在建置時定義
+   <code>SUPPORT_DEBUG_CONSOLE_CLI=1</code> 時啟用。</p>
+<p><strong>Provisioning 新標籤：</strong>未 provisioning 的標籤會以 ESL service UUID 進行可連線廣播。
+AP 掃描後以一般方式連線（CLI <code>connect</code>），並在 GATT discovery 之後執行 15 個步驟的序列：
+MTU 交換、data-length 更新、ESLS/OTS/FOTAS CCCD 訂閱、讀取顯示／影像／
+感測器／LED 能力 handle，然後開啟一個 <strong>L2CAP connection-oriented channel</strong>
+（<code>ble_cmd_l2cap_chan_connect()</code>，SPSM <code>0x0025</code>），之後用於大量影像傳輸。接著 CLI
+<code>config [address]</code> 命令（或 UART 命令 <code>0x21</code>）會寫入標籤的 ESL 位址、AP
+同步金鑰 + nonce、ESL 回應金鑰 + nonce，以及目前的絕對時間——之後
+標籤即為「已同步」，開始在其指派的 PAwR subevent 上監聽，並且通常會停止
+可連線廣播（請見 <a href="#25-periph-esl--electronic-shelf-label">2.5</a>）。</p>
+<p><strong>影像儲存指派：</strong>CLI <code>updatei [idx] [bw/red]</code> 命令（或 UART <code>0x22</code>/<code>0x23</code>）
+透過 <strong>OTS</strong> 選擇目標影像物件（<code>OLCP_OPCODE_GO_TO</code>，然後以 <code>OACP_OPCODE_WRITE</code> 保留物件長度），
+再透過 provisioning 期間開啟的 L2CAP channel 串流傳送實際的影像位元組，
+並採用 credit-based 流量控制。</p>
+<p><strong>Enhanced create connection：</strong>標籤一旦同步（通常不再可連線），
+AP 就會透過<em>第二種</em>連線機制連到它——CLI <code>padvconnect [addr] [esl_addr]</code>（或
+UART <code>0x03</code>）會以標籤被指派的 PAwR <code>adv_handle</code> 與
+<code>subevent</code>（設為標籤的 group id）呼叫 <code>ble_cmd_extend_conn_create_v2()</code>。這會讓 AP 透過標籤的 PAwR subevent
+而非一般可掃描廣播連線到標籤；以此方式連線後，會重複使用 provisioning 時相同的 GATT/OTS/L2CAP
+機制進行後續的影像更新或 FOTA。</p>
+<p><strong>PAwR — LED 控制與感測器讀取：</strong>啟動 PAwR train（CLI <code>sync 1</code>）會依序串接
+<code>ble_cmd_extended_adv_parameter_set()</code> → <code>ble_cmd_adv_set_random_addr_set()</code> →
+<code>ble_cmd_periodic_adv_parameter_set()</code>（間隔、subevent 數量／間隔、回應時槽時序）
+→ <code>ble_cmd_periodic_adv_enable_set()</code> → <code>ble_cmd_extended_adv_enable_set()</code>。LED 控制
+（CLI <code>led [esl_addr] [on/off]</code>）與感測器資料讀取會建立 ESL Control Point 命令、以 AES-CCM
+加密，並透過
+<code>ble_cmd_periodic_adv_subevent_data_set()</code> 排入正確的 subevent。回應以 PAwR 回應時槽報告
+（<code>BLE_PADV_EVT_PADV_RESPONSE_REPORT</code>）形式抵達，經解密後，由與以連線為基礎的回應相同的
+<code>app_esl_rsp_data_parsing()</code> opcode switch 分派（<code>ESL_RSP_ERROR</code>、
+<code>ESL_RSP_LED_STATE</code>、<code>ESL_RSP_BASIC_STATE</code>、<code>ESL_RSP_DISPLAY_STATE</code>、<code>ESL_RSP_SENSOR_VALUE</code> 等）。
+CLI 的 group 表可讓您以單一 LED 或感測器讀取命令指定一個或多個標籤。</p>
+<p><strong>FOTA：</strong>僅透過 UART gateway 協定提供（沒有 CLI 命令）。OTA 控制
+子命令（query/start/erase/apply/...）會寫入 FOTAS 命令 characteristic；影像
+資料則串流寫入 FOTAS 資料 characteristic。由於已同步的標籤通常只能
+透過 PAwR-subevent 連線到達，FOTA 實際上是透過 enhanced connection 執行。</p>
+<p><strong>測試：</strong>將 <code>periph-esl</code> 燒錄到一個或多個標籤，並將 <code>central-esl-ap</code> 燒錄到 AP 開發板。下方的
+截圖使用 "ESL Tool"（一個 Windows GUI，驅動 AP 的 UART 二進位 gateway
+協定，連接至 AP 的 UART1），而不是 CLI，但兩種方式的流程相同。</p>
+<p><strong>準備：</strong>將 ESL Tool 連接至 AP 的 UART1，然後按下 <strong>Start Ap</strong> 以啟用 PAwR。</p>
+<p><img src="../../../sdk/BLE/picture/esl_ap_central_testing/esl_tool_connect.png" width="480"></p>
+<p>PAwR 成功啟動後，AP 的 UART0 除錯記錄（115200 鮑率）會顯示 periodic-adv
+subevent 正在送出：</p>
+<p><img src="../../../sdk/BLE/picture/esl_ap_central_testing/pawr_start_uart_log.png" width="360"></p>
+<ol>
+<li><strong>設定裝置：</strong>掃描以找出未同步的標籤，並連線將其設定加入
+   網路。加入後，標籤會移至已加入清單，並被指派 Group/ESL ID：</li>
+</ol>
+<p><img src="../../../sdk/BLE/picture/esl_ap_central_testing/configure_device_joined.png" width="480"></p>
+<ol>
+<li><strong>透過 enhanced create connection 變更影像儲存：</strong>選擇一個已加入的裝置並按下
+   <strong>Enhance Crate Connect</strong>；連線後按鈕會變綠，接著即可
+   傳輸所選影像。傳輸完成後，ESL Tool 會自動送出 "update complete" 以中斷連線。</li>
+</ol>
+<p><img src="../../../sdk/BLE/picture/esl_ap_central_testing/enhance_create_connect.png" width="480">
+   <img src="../../../sdk/BLE/picture/esl_ap_central_testing/image_transfer_progress.png" width="480"></p>
+<p>在 Group 表下，選擇一個或多個裝置，並使用 <strong>Display Image</strong> 搭配
+   <strong>Image Index</strong> 變更標籤所顯示的已儲存影像：</p>
+<p><img src="../../../sdk/BLE/picture/esl_ap_central_testing/display_image_by_index.jpeg" width="480"></p>
+<ol>
+<li><strong>透過 PAwR 進行 LED 控制：</strong>在 Group 表下，選擇一個或多個標籤，並使用 <strong>ON</strong>／
+   <strong>OFF</strong> 控制其 LED。</li>
+</ol>
+<p><img src="../../../sdk/BLE/picture/esl_ap_central_testing/led_control.jpeg" width="480"></p>
+<ol>
+<li><strong>透過 PAwR 讀取感測器資料：</strong>選定感測器索引後，<strong>Read</strong> 會在 <strong>Received Sensor Data</strong> 欄位
+   傳回每個已勾選標籤的值。</li>
+</ol>
+<p><img src="../../../sdk/BLE/picture/esl_ap_central_testing/read_sensor_data.jpeg" width="480"></p>
+<ol>
+<li><strong>韌體 OTA：</strong>必須再次建立 enhanced connection（如步驟 2），之後
+   OTA 面板的 5 步驟序列——Select Bin File、Check Version、Check Bank1 State、Download
+   FW、CRC Check And Reboot——才能執行。</li>
+</ol>
+<p><img src="../../../sdk/BLE/picture/esl_ap_central_testing/ota_panel.png" width="480"></p>
+<hr />
+<h2 id="4-ble-central-peripheral-demo-application">4. BLE Central + Peripheral 示範應用程式<a class="headerlink" href="#4-ble-central-peripheral-demo-application" title="Permanent link">&para;</a></h2>
+<h3 id="41-multi-1c1p">4.1 multi-1c1p<a class="headerlink" href="#41-multi-1c1p" title="Permanent link">&para;</a></h3>
+<p>路徑：<code>examples/bluetooth-le/multi-link/multi-1c1p/</code>。在單一裝置上同時執行 central 角色與 peripheral
+角色，兩者都使用 TRSP——它可以連出至 TRSP peripheral，
+同時也接受來自其他 TRSP central 的連線：</p>
+<div class="highlight"><pre><span></span><code>[periph-trsp]  &lt;-- host id 0 --&gt;  [multi-1c1p]  &lt;-- host id 1 --&gt;  [central-trsp]
+                TRSPS(server) &lt;-&gt; TRSPS-C(client)      TRSPS-P(server) &lt;-&gt; TRSPS(client)
+</code></pre></div>
+<p><strong>Service 與連線角色：</strong>兩條連線重複使用同一組 TRSP+GAPS+GATTS+DIS service 組合。
+<code>ble_profile_def.c</code> 將 Link 0 定義為僅 client，Link 1 定義為僅 server；
+<code>ble_profile_app.c</code> 的 <code>ble_app_link_info[]</code> 將 host id 0 設為 <code>.gap_role = BLE_GAP_ROLE_CENTRAL</code>，
+host id 1 設為 <code>.gap_role = BLE_GAP_ROLE_PERIPHERAL</code>。它自己的 peripheral 連線以
+<code>"TRSP1C1P"</code> 廣播；其 central 連線則尋找以 <code>"TRSP_DEMO"</code> 廣播的對端（即
+<code>periph-trsp</code> 類型的 peripheral）。</p>
+<p><strong>UART 命令主控台</strong>（<code>control-cmd/</code>，以資料表驅動）：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Help</code></td>
+<td>列出所有支援的命令。</td>
+</tr>
+<tr>
+<td><code>Send=&lt;host_id&gt;,&lt;len&gt;,&lt;data&gt;</code></td>
+<td>在指定連線上傳送資料，例如 <code>Send=0,5,12345</code>。</td>
+</tr>
+<tr>
+<td><code>EnAdv</code></td>
+<td>啟用廣播（針對 peripheral 連線，host id 1）。</td>
+</tr>
+<tr>
+<td><code>DisAdv</code></td>
+<td>停用廣播。</td>
+</tr>
+<tr>
+<td><code>EnScan</code></td>
+<td>啟用掃描（針對 central 連線，host id 0）。</td>
+</tr>
+<tr>
+<td><code>DisScan</code></td>
+<td>停用掃描。</td>
+</tr>
+<tr>
+<td><code>Disconnect=&lt;host_id&gt;</code></td>
+<td>中斷指定的連線。</td>
+</tr>
+</tbody>
+</table>
+<p>沒有明確的 "connect" 命令：<code>EnScan</code> 會開始掃描，且裝置一看到
+本地名稱符合 <code>"TRSP_DEMO"</code> 的廣播者就會自動連線。</p>
+<p><strong>測試：</strong>將 <code>multi-1c1p</code> 與一塊 <code>periph-trsp</code> 開發板（用於 central 連線）一起燒錄，並為了
+測試 peripheral 連線，連接一支手機或一塊 <code>central-trsp</code> 開發板。
+1. <strong>掃描與連線：</strong><code>EnScan</code> 會找到並自動連線至 <code>periph-trsp</code> 對端；client 會執行
+   與 <code>central-trsp</code> 相同的 MTU/CCCD/DIS 交握。
+2. <strong>Central 連線的資料傳輸：</strong>使用 <code>Send=0,...</code> 傳送；來自
+   對端的 notification 會印到 UART。
+3. <strong>Peripheral 連線的資料傳輸：</strong>使用 <code>EnAdv</code> 以 <code>"TRSP1C1P"</code> 廣播，從手機的
+   BLE 掃描 App 連線，在 TRSP service 上啟用 notify，然後使用 <code>Send=1,...</code> 將資料傳送給
+   手機，並從手機寫入以觀察其印在 UART 上。</p>
+<hr />
+<h2 id="5-other-demo-applications">5. 其他示範應用程式<a class="headerlink" href="#5-other-demo-applications" title="Permanent link">&para;</a></h2>
+<p>路徑：<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/others"><code>examples/bluetooth-le/others/</code></a>。</p>
+<h3 id="51-ibeacon">5.1 ibeacon<a class="headerlink" href="#51-ibeacon" title="Permanent link">&para;</a></h3>
+<p>路徑：<code>examples/bluetooth-le/others/ibeacon/</code>。一個最精簡的不可連線 beacon 發射器，
+遵循 Apple 的 iBeacon 廣播格式。沒有 UART 命令介面，也沒有用於 beacon 內容的 Kconfig
+選項——所有內容都是 <code>adv_init()</code>
+（<code>ibeacon/src/main.c</code>）中寫死的位元組陣列：</p>
+<div class="highlight"><pre><span></span><code><span class="kt">uint8_t</span><span class="w"> </span><span class="n">adv_data</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="n">GAP_AD_TYPE_FLAGS</span><span class="p">,</span><span class="w"> </span><span class="mh">0x06</span><span class="p">,</span><span class="w">                  </span><span class="c1">// LE General Discoverable Mode</span>
+<span class="w">    </span><span class="mh">0x1A</span><span class="p">,</span><span class="w"> </span><span class="n">GAP_AD_TYPE_MANUFACTURER_SPECIFIC_DATA</span><span class="p">,</span><span class="w">   </span><span class="c1">// Manufacturer data length, Type</span>
+<span class="w">    </span><span class="mh">0x4C</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w">                                     </span><span class="c1">// 0x004C: Apple, Inc.</span>
+<span class="w">    </span><span class="mh">0x02</span><span class="p">,</span><span class="w">                                           </span><span class="c1">// iBeacon advertisement indicator</span>
+<span class="w">    </span><span class="mh">0x15</span><span class="p">,</span><span class="w">                                           </span><span class="c1">// Data length</span>
+<span class="w">    </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="mh">0x03</span><span class="p">,</span><span class="w"> </span><span class="mh">0x04</span><span class="p">,</span><span class="w"> </span><span class="mh">0x05</span><span class="p">,</span><span class="w"> </span><span class="mh">0x06</span><span class="p">,</span><span class="w"> </span><span class="mh">0x07</span><span class="p">,</span><span class="w"> </span><span class="mh">0x08</span><span class="p">,</span><span class="w"> </span><span class="c1">// Proximity UUID part 1</span>
+<span class="w">    </span><span class="mh">0x09</span><span class="p">,</span><span class="w"> </span><span class="mh">0x10</span><span class="p">,</span><span class="w"> </span><span class="mh">0x11</span><span class="p">,</span><span class="w"> </span><span class="mh">0x12</span><span class="p">,</span><span class="w"> </span><span class="mh">0x13</span><span class="p">,</span><span class="w"> </span><span class="mh">0x14</span><span class="p">,</span><span class="w"> </span><span class="mh">0x15</span><span class="p">,</span><span class="w"> </span><span class="mh">0x16</span><span class="p">,</span><span class="w"> </span><span class="c1">// Proximity UUID part 2</span>
+<span class="w">    </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x11</span><span class="p">,</span><span class="w">                                     </span><span class="c1">// Major ID</span>
+<span class="w">    </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x22</span><span class="p">,</span><span class="w">                                     </span><span class="c1">// Minor ID</span>
+<span class="w">    </span><span class="mh">0xD8</span><span class="p">,</span><span class="w">                                           </span><span class="c1">// Measured TX Power (-40dBm: 256-40=0xD8)</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>廣播類型為 <code>ADV_TYPE_ADV_NONCONN_IND</code>（不可連線），間隔 100ms——沒有任何裝置能
+連線至此裝置；它在開機後會持續廣播。若要自訂 UUID／major／minor／TX
+power，請直接編輯此陣列並重新編譯。</p>
+<p><strong>測試：</strong>燒錄開發板，並使用任何支援 iBeacon 的掃描 App（例如一般的 BLE 掃描器或
+專用的 beacon 定位 App）觀察所廣播的 UUID／major／minor 以及估算距離。</p>
+<h3 id="52-at-command">5.2 at-command<a class="headerlink" href="#52-at-command" title="Permanent link">&para;</a></h3>
+<p>路徑：<code>examples/bluetooth-le/others/at-command/</code>。將大部分 BLE 命令 API 以 UART
+AT 命令主控台的形式提供，既可作為互動式測試工具，也可作為如何呼叫
+底層 <code>ble_cmd_*</code> API 的參考。</p>
+<blockquote>
+<p>另一個相關的示範 <code>examples/bluetooth-le/others/script-test/</code> 包含一個類似但
+<strong>不完全相同</strong>的 AT 命令引擎（有更多偏測試／診斷的命令，在共用命令如 <code>+CRCON</code> 上，部分
+參數數量也不同）。它是獨立的命令介面，本文不予涵蓋。</p>
+</blockquote>
+<p><strong>傳輸方式：</strong>UART，115200 鮑率，TX/RX 為 GPIO17/GPIO16，透過以前綴 <code>"AT+"</code> 註冊的共用 CLI shell
+以行為單位處理。可在同一行中以 <code>;</code> 分隔串接多個命令。</p>
+<p><strong>語法：</strong>
+- <code>AT+CMD</code> — 執行／不帶參數的設定
+- <code>AT+CMD?</code> — 讀取目前的值
+- <code>AT+CMD=&lt;params&gt;</code> — 帶參數的設定（以逗號分隔）
+- <code>AT+CMD=?</code> — 印出該命令的用法／說明文字</p>
+<p><strong>回應：</strong>成功時回應 <code>OK</code>；失敗時回應 <code>ERROR &lt;REASON&gt;</code>（例如 <code>ERROR BUSY</code>、<code>ERROR
+INVALID_PARAM</code>、<code>ERROR INVALID_STATE</code>、<code>ERROR INVALID_HOST_ID</code>、<code>ERROR INVALID_HANDLE</code>、<code>ERROR
+CMD_NOT_SUPPORTED</code>）。非同步的 BLE stack 事件（連線、中斷連線、廣播報告、RSSI、MTU
+交換、PHY 更新等）會由應用程式的
+事件處理常式以自由格式、人類可讀的行印出——沒有正式的 <code>+EVENT:</code> 前綴機制。</p>
+<p><code>AT+HELP</code> 會印出每個支援的命令及其單行說明，內容是即時從
+命令表（<code>ble-atcmd/src/atcmd_command_list.c</code>）讀取——它永遠與實際
+韌體同步，是在真實硬體上最適合先執行的命令。</p>
+<p>命令表分為 9 個群組，與原始碼的資料夾配置相符：</p>
+<p>下方每個命令的確切參數範圍，皆複製自該命令自身內建的說明
+文字（其原始檔案位於 <code>ble-atcmd/src/command/</code> 下的 <code>test_cmd()</code>）——可在
+真實硬體上執行 <code>AT+&lt;CMD&gt;=?</code> 即時查看相同的文字。</p>
+<p><strong>Other</strong></p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>說明</th>
+<th>參數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+RFRST</code></td>
+<td>RF/SoC 重設。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>+HELP</code></td>
+<td>印出完整命令清單。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>+ROLE?</code></td>
+<td>依 host id 讀取角色（central/peripheral）。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>+ALLPARAM?</code></td>
+<td>傾印所有快取的 BLE 參數（位址、廣播／掃描參數、廣播資料、scan response、連線參數、MTU）。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>+SLEEP</code></td>
+<td>允許裝置在閒置時睡眠。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>+WAKEUP</code></td>
+<td>讓裝置保持清醒。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>+READFALS</code></td>
+<td>讀取 filter accept list 大小。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>+ADDFAL=&lt;num&gt;,&lt;addr&gt;</code></td>
+<td>將裝置加入 filter accept list。</td>
+<td><code>num</code>：位址類型；<code>addr</code>：<code>XX:XX:XX:XX:XX:XX</code></td>
+</tr>
+<tr>
+<td><code>+CLEARFAL</code></td>
+<td>清除 filter accept list。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>+REMOVEFAL=&lt;num&gt;,&lt;addr&gt;</code></td>
+<td>從 filter accept list 移除裝置。</td>
+<td>與 <code>+ADDFAL</code> 相同</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Advertising</strong></p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>說明</th>
+<th>參數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+ENADV</code></td>
+<td>啟用廣播。一律針對 host id 1（peripheral 角色）。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>+DISADV</code></td>
+<td>停用廣播。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>+ADVINT?</code> / <code>+ADVINT=&lt;min&gt;,&lt;max&gt;</code></td>
+<td>取得／設定廣播間隔。</td>
+<td><code>min</code>,<code>max</code>：<strong>32–16384</strong>（各 × 0.625ms）；<code>min</code> &lt; <code>max</code></td>
+</tr>
+<tr>
+<td><code>+ADVCHMAP?</code> / <code>+ADVCHMAP=&lt;num&gt;</code></td>
+<td>取得／設定廣播通道對應表。</td>
+<td><code>num</code>：<strong>0–7</strong> bitmap（bit0=ch37、bit1=ch38、bit2=ch39）</td>
+</tr>
+<tr>
+<td><code>+ADVTYPE?</code> / <code>+ADVTYPE=&lt;num&gt;[,&lt;addr_type&gt;,&lt;addr&gt;]</code></td>
+<td>取得／設定廣播類型；directed 形式（<code>&lt;num&gt;</code>=1）還需帶入目標位址。</td>
+<td><code>num</code>：<strong>0–3</strong>（0=可連線且可掃描的 undirected、1=可連線的 directed、2=可掃描的 undirected、3=不可連線的 undirected）；<code>addr_type</code>：0=public/1=random；<code>addr</code>：<code>XX:XX:XX:XX:XX:XX</code></td>
+</tr>
+<tr>
+<td><code>+ADVDATA?</code> / <code>+ADVDATA=&lt;hex&gt;</code></td>
+<td>取得／設定廣播資料。</td>
+<td><code>hex</code>：以冒號分隔的 AD 結構位元組；每個 AD 結構的第一個位元組為其長度，<strong>0x00–0x1F</strong></td>
+</tr>
+<tr>
+<td><code>+SCANRSP?</code> / <code>+SCANRSP=&lt;hex&gt;</code></td>
+<td>取得／設定 scan response 資料。</td>
+<td>與 <code>+ADVDATA</code> 相同的 hex 格式</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Connect</strong></p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>說明</th>
+<th>參數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+DISCON=&lt;host_id&gt;</code></td>
+<td>中斷指定的連線。</td>
+<td><code>host_id</code>：<strong>0–1</strong></td>
+</tr>
+<tr>
+<td><code>+CONINT?</code> / <code>+CONINT=&lt;host_id&gt;,&lt;min&gt;,&lt;max&gt;</code></td>
+<td>取得／設定連線間隔。</td>
+<td><code>host_id</code>：0–1；<code>min</code>,<code>max</code>：<strong>6–3200</strong>（× 1.25ms）；<code>min</code> &lt; <code>max</code></td>
+</tr>
+<tr>
+<td><code>+CONLAT?</code> / <code>+CONLAT=&lt;host_id&gt;,&lt;latency&gt;</code></td>
+<td>取得／設定連線 latency。</td>
+<td><code>host_id</code>：0–1；<code>latency</code>：<strong>0–499</strong></td>
+</tr>
+<tr>
+<td><code>+CONSUPTMO?</code> / <code>+CONSUPTMO=&lt;host_id&gt;,&lt;timeout&gt;</code></td>
+<td>取得／設定 supervision timeout。</td>
+<td><code>host_id</code>：0–1；<code>timeout</code>：<strong>10–3200</strong>（× 10ms）</td>
+</tr>
+<tr>
+<td><code>+CONPARAM?</code> / <code>+CONPARAM=&lt;host_id&gt;,&lt;min&gt;,&lt;max&gt;,&lt;latency&gt;,&lt;timeout&gt;</code></td>
+<td>一次取得／設定所有連線參數。</td>
+<td><code>host_id</code>：0–1；<code>min</code>,<code>max</code>：6–3200；<code>latency</code>：0–499；<code>timeout</code>：10–3200</td>
+</tr>
+</tbody>
+</table>
+<p>這四個間隔／latency／timeout 命令在其說明文字中共用一項限制：
+<code>supervision_timeout × 4 &gt; conn_interval_max × (1 + latency)</code>。</p>
+<p><strong>Scanning</strong></p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>說明</th>
+<th>參數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+ENSCAN</code></td>
+<td>啟用掃描。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>+DISSCAN</code></td>
+<td>停用掃描。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>+SCANTYPE?</code> / <code>+SCANTYPE=&lt;num&gt;</code></td>
+<td>取得／設定掃描類型。</td>
+<td><code>num</code>：0=passive、1=active</td>
+</tr>
+<tr>
+<td><code>+SCANINT?</code> / <code>+SCANINT=&lt;num&gt;</code></td>
+<td>取得／設定掃描間隔。</td>
+<td><code>num</code>：<strong>4–16384</strong>（× 0.625ms）</td>
+</tr>
+<tr>
+<td><code>+SCANWIN?</code> / <code>+SCANWIN=&lt;num&gt;</code></td>
+<td>取得／設定掃描視窗。</td>
+<td><code>num</code>：<strong>4–16384</strong>（× 0.625ms）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Address</strong></p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>說明</th>
+<th>參數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+DEVADDR?</code> / <code>+DEVADDR=&lt;addr&gt;</code></td>
+<td>取得／設定裝置本身的位址。</td>
+<td><code>addr</code>：<code>XX:XX:XX:XX:XX:XX</code>（random 位址需要 <code>addr[5] &gt;= 0xC0</code>）</td>
+</tr>
+<tr>
+<td><code>+DEVADDRTYPE?</code> / <code>+DEVADDRTYPE=&lt;num&gt;</code></td>
+<td>取得／設定裝置本身的位址類型。</td>
+<td><code>num</code>：0=public、1=random</td>
+</tr>
+<tr>
+<td><code>+DADDR?</code> / <code>+DADDR=&lt;addr&gt;</code> / <code>+DADDR=&lt;num&gt;,&lt;addr&gt;</code></td>
+<td>取得／設定 <code>+CRCON</code> 使用的預設目標位址。</td>
+<td><code>num</code>：位址類型；<code>addr</code>：<code>XX:XX:XX:XX:XX:XX</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Connect_Other</strong></p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>說明</th>
+<th>參數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+SBOND</code> / <code>+SBOND=&lt;num&gt;</code></td>
+<td>設定 BLE 綁定旗標。</td>
+<td><code>num</code>：旗標（命令自身的說明文字中未公布範圍）</td>
+</tr>
+<tr>
+<td><code>+PLDATALEN=&lt;host_id&gt;,&lt;octets&gt;</code></td>
+<td>設定某條連線的最大 TX payload 位元組數。</td>
+<td><code>host_id</code>：0–1；<code>octets</code>：<strong>27–251</strong></td>
+</tr>
+<tr>
+<td><code>+IBOND</code></td>
+<td>初始化 BLE 綁定資訊／儲存區。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>+PHY?</code> / <code>+PHY=&lt;host_id&gt;,&lt;tx_phy&gt;,&lt;rx_phy&gt;,&lt;coded_option&gt;</code></td>
+<td>取得／設定 PHY。</td>
+<td><code>host_id</code>：0–1；<code>tx_phy</code>,<code>rx_phy</code>：1=1M、2=2M、4=Coded；<code>coded_option</code>（僅在 TX/RX=4 時使用）：0=no-preference、1=S2、2=S8</td>
+</tr>
+<tr>
+<td><code>+PREPLDATALEN?</code> / <code>+PREPLDATALEN=&lt;octets&gt;</code></td>
+<td>取得／設定偏好的 TX payload 長度。</td>
+<td><code>octets</code>：<strong>27–251</strong></td>
+</tr>
+<tr>
+<td><code>+PFMTUS=&lt;host_id&gt;,&lt;mtu&gt;</code></td>
+<td>設定偏好的 MTU 大小。</td>
+<td><code>host_id</code>：0–1；<code>mtu</code>：<strong>23–247</strong></td>
+</tr>
+<tr>
+<td><code>+RMTUS=&lt;host_id&gt;</code></td>
+<td>讀取 MTU 大小。</td>
+<td><code>host_id</code>：0–1</td>
+</tr>
+<tr>
+<td><code>+READPHY=&lt;host_id&gt;</code></td>
+<td>讀取目前的 PHY。</td>
+<td><code>host_id</code>：0–1</td>
+</tr>
+<tr>
+<td><code>+RSCCCD=&lt;host_id&gt;</code></td>
+<td>重新連線後還原上次綁定的 CCCD 狀態。</td>
+<td><code>host_id</code>：0–1</td>
+</tr>
+<tr>
+<td><code>+READRSSI=&lt;host_id&gt;</code></td>
+<td>讀取 RSSI。</td>
+<td><code>host_id</code>：0–1</td>
+</tr>
+<tr>
+<td><code>+SEC</code> / <code>+SEC=&lt;host_id&gt;</code></td>
+<td>送出 security request。</td>
+<td><code>host_id</code>：0–1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Master</strong>（GATT client 操作）</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>說明</th>
+<th>參數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+EXMTUS=&lt;host_id&gt;,&lt;mtu&gt;</code></td>
+<td>與 server 交換 MTU。</td>
+<td><code>host_id</code>：0–1；<code>mtu</code>：<strong>23–247</strong></td>
+</tr>
+<tr>
+<td><code>+READ=&lt;host_id&gt;,&lt;handle&gt;</code></td>
+<td>讀取 characteristic 值。</td>
+<td><code>host_id</code>：0–1；<code>handle</code>：<strong>0–65535</strong></td>
+</tr>
+<tr>
+<td><code>+WRITE=&lt;host_id&gt;,&lt;handle&gt;,&lt;len&gt;,&lt;data&gt;</code></td>
+<td>寫入值（有回應）。</td>
+<td><code>host_id</code>：0–1；<code>handle</code>：0–65535；<code>len</code>：<strong>0–244</strong>（必須 ≤ MTU 大小 − 3）</td>
+</tr>
+<tr>
+<td><code>+WRITENRSP=&lt;host_id&gt;,&lt;handle&gt;,&lt;len&gt;,&lt;data&gt;</code></td>
+<td>寫入值（無回應）。</td>
+<td>與 <code>+WRITE</code> 相同</td>
+</tr>
+<tr>
+<td><code>+READCCCD=&lt;host_id&gt;,&lt;handle&gt;</code></td>
+<td>讀取 CCCD。</td>
+<td><code>host_id</code>：0–1；<code>handle</code>：0–65535</td>
+</tr>
+<tr>
+<td><code>+WRITECCCD=&lt;host_id&gt;,&lt;handle&gt;,&lt;value&gt;</code></td>
+<td>寫入 CCCD。</td>
+<td><code>host_id</code>：依此命令自身的說明文字為 <strong>0–0</strong>（此群組中其他每個命令皆允許 0–1——可能是原始碼中的文件筆誤，而非刻意的限制）；<code>handle</code>：0–65535；<code>value</code>：0=同時停用、1=僅 notify、2=僅 indicate、3=notify+indicate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Create_Connect</strong></p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>說明</th>
+<th>參數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+CRCON=&lt;addr_type&gt;,&lt;addr&gt;</code></td>
+<td>建立連線，例如 <code>AT+CRCON=1,11:12:13:BB:BB:C4</code>。</td>
+<td><code>addr_type</code>：位址類型（0=public/1=random，未明確公布範圍）；<code>addr</code>：<code>XX:XX:XX:XX:XX:XX</code></td>
+</tr>
+<tr>
+<td><code>+CCCON</code></td>
+<td>取消進行中的建立連線。</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>+CCONINT?</code> / <code>+CCONINT=&lt;min&gt;,&lt;max&gt;</code></td>
+<td>取得／設定建立連線的間隔。</td>
+<td><code>min</code>,<code>max</code>：<strong>6–3200</strong>（× 1.25ms）；<code>min</code> &lt; <code>max</code></td>
+</tr>
+<tr>
+<td><code>+CCONLAT?</code> / <code>+CCONLAT=&lt;latency&gt;</code></td>
+<td>取得／設定建立連線的 latency。</td>
+<td><code>latency</code>：<strong>0–499</strong></td>
+</tr>
+<tr>
+<td><code>+CCONSUPTMO?</code> / <code>+CCONSUPTMO=&lt;timeout&gt;</code></td>
+<td>取得／設定建立連線的 supervision timeout。</td>
+<td><code>timeout</code>：<strong>10–3200</strong>（× 10ms）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Slave</strong>（GATT server 操作）</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>說明</th>
+<th>參數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+DEVAP=&lt;num&gt;</code></td>
+<td>設定 GAP appearance。</td>
+<td><code>num</code>：<strong>0–65535</strong></td>
+</tr>
+<tr>
+<td><code>+DEVNAME=&lt;string&gt;</code></td>
+<td>設定 GAP 裝置名稱。</td>
+<td><code>string</code>：長度 <strong>1–30</strong></td>
+</tr>
+<tr>
+<td><code>+PCONPAR=&lt;min&gt;,&lt;max&gt;,&lt;latency&gt;,&lt;timeout&gt;</code></td>
+<td>設定 GAP 偏好連線參數。</td>
+<td><code>min</code>,<code>max</code>：6–3200；<code>latency</code>：0–499；<code>timeout</code>：10–3200</td>
+</tr>
+<tr>
+<td><code>+NFY=&lt;host_id&gt;,&lt;handle&gt;,&lt;len&gt;,&lt;data&gt;</code></td>
+<td>送出 notification。</td>
+<td><code>host_id</code>：0–1；<code>handle</code>：0–65535；<code>len</code>：<strong>0–244</strong>（必須 ≤ MTU 大小 − 3）</td>
+</tr>
+<tr>
+<td><code>+IND=&lt;host_id&gt;,&lt;handle&gt;,&lt;len&gt;,&lt;data&gt;</code></td>
+<td>送出 indication。</td>
+<td>與 <code>+NFY</code> 相同</td>
+</tr>
+<tr>
+<td><code>+READRSP=&lt;host_id&gt;,&lt;handle&gt;,&lt;len&gt;,&lt;data&gt;</code></td>
+<td>為待處理的 characteristic 讀取送出 read response。</td>
+<td>與 <code>+NFY</code> 相同</td>
+</tr>
+</tbody>
+</table>
+<p><strong>已知限制：</strong>較新的 Extended/Periodic Advertising 與 L2CAP 命令群組
+（<code>ble_extended_advertising.h</code>、<code>ble_l2cap.h</code>——請見 User Guide 的 API 參考）在此示範中並未以
+AT 命令提供；它們仍只能直接透過 C API 使用。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="頁腳" >
+        
+          
+          <a href="RT58x_BLE_SDK_User_Guide.html" class="md-footer__link md-footer__link--prev" aria-label="上一頁: BLE 使用手冊">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一頁
+              </span>
+              <div class="md-ellipsis">
+                BLE 使用手冊
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="RT58x_BLE_SDK_Service_Profile_Guide.html" class="md-footer__link md-footer__link--next" aria-label="下一頁: Service 與 Profile">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一頁
+              </span>
+              <div class="md-ellipsis">
+                Service 與 Profile
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Rafael Microelectronics, Inc.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>

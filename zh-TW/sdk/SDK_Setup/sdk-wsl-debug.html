@@ -1,0 +1,5775 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Rafael Micro RT58x、RT584 與 RF1301 開發文件">
+      
+      
+      
+      
+        <link rel="prev" href="sdk-wsl-setup.html">
+      
+      
+        <link rel="next" href="sdk_extension.html">
+      
+      
+      <link rel="icon" href="../../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>WSL 除錯 - Rafael IoT SDK</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#wsl-openocd-vs-code-debugging-guide" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../../index.html" title="Rafael IoT SDK" class="md-header__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  <img src="../../../assets/logo-w.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Rafael IoT SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              WSL 除錯
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="選擇語言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../sdk/SDK_Setup/sdk-wsl-debug.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="sdk-wsl-debug.html" hreflang="zh-TW" class="md-select__link">
+              繁體中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK" title="前往倉庫" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Rafael-IoT-SDK
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="標籤" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  首頁
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="sdk_setup.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  開始使用
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="sdk_extension.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  VS Code 擴充套件
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../hardware/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  硬體
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../SDK_Overview/SDK_Application_Overview.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  開發指南
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Fota/RT58x_Bootloader_FOTA_Guide.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  OTA 與安全
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../BLE/RT58x_BLE_Mesh_Gateway_Command_Manual.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  參考
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Rafael IoT SDK" class="md-nav__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  <img src="../../../assets/logo-w.png" alt="logo">
+
+    </a>
+    Rafael IoT SDK
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK" title="前往倉庫" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Rafael-IoT-SDK
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    首頁
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    開始使用
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            開始使用
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sdk_setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    安裝 SDK
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sdk_build_examples.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    編譯第一個範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sdk_debug.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    燒錄與除錯
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sdk-setup-jlink.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    J-Link 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    在 WSL 上開發
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            在 WSL 上開發
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sdk-wsl-setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    WSL 除錯
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="sdk-wsl-debug.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 除錯
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      快速開始
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      目錄
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-system-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 系統架構
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 系統架構">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-overall-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 整體架構
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 工作流程
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-prerequisites-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 先決條件檢查
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 先決條件檢查">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-hardware-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 硬體需求
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-software-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 軟體需求
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 軟體需求">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      Windows 端
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wsl-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      WSL 端
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-permission-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 權限需求
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-windows-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Windows 設定
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Windows 設定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-enable-wsl2" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 啟用 WSL2
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-install-usbipd-win" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 安裝 usbipd-win
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2 安裝 usbipd-win">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#method-1-using-winget-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      方法 1：使用 winget（建議）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#method-2-manual-download" class="md-nav__link">
+    <span class="md-ellipsis">
+      方法 2：手動下載
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-configure-usb-device-sharing" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 設定 USB 裝置共用
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.3 設定 USB 裝置共用">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#331-list-usb-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3.1 列出 USB 裝置
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#332-bind-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3.2 Bind 裝置
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#333-attach-device-to-wsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3.3 將裝置 Attach 到 WSL
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-verify-device-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 確認裝置連線
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-wsl-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. WSL 設定
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. WSL 設定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-update-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 更新系統
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-install-openocd-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 安裝 OpenOCD 相依套件
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-verify-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 確認安裝
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-rafael-iot-sdk-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Rafael-IoT-SDK 設定
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Rafael-IoT-SDK 設定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-required-files-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 必要檔案清單
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-test-openocd" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 測試 OpenOCD
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-firmware-flashing" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. 韌體燒錄
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. 韌體燒錄">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-flash-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 燒錄指令
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-command-explanation" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 指令說明
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-common-flash-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 常見的燒錄位址
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-flash-output-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4 燒錄輸出範例
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-openocd-startup" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. 啟動 OpenOCD
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. 啟動 OpenOCD">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-set-execute-permission" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 設定執行權限
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-start-openocd" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 啟動 OpenOCD
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-verify-openocd-started-successfully" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 確認 OpenOCD 成功啟動
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-stop-openocd" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 停止 OpenOCD
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-openocd-configuration-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. OpenOCD 設定最佳化
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. OpenOCD 設定最佳化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-swd-clock-speed-adjustment-important" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.1 SWD 時脈速度調整（重要）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-speed-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.2 速度建議
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-adjust-based-on-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.3 依環境調整
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-other-possible-optimizations" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.5 其他可能的最佳化
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-vs-code-debug-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. VS Code Debug 設定
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. VS Code Debug 設定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-install-cortex-debug-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.1 安裝 Cortex-Debug Extension
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-configuration-explanation" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.2 設定說明
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-start-debugging" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.3 開始 Debug
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-debug-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.4 Debug 操作
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#95-setting-breakpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.5 設定 Breakpoint
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-python-environment-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Python 環境設定
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Python 環境設定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-install-python-and-basic-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.1 安裝 Python 與基本工具
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-install-required-python-packages-for-matter" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.2 安裝 Matter 所需的 Python 套件
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-verify-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.3 確認安裝
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-debugging-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Debug 工作流程
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Debug 工作流程">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-complete-debug-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      11.1 完整的 Debug 流程
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-debug-session-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      11.2 Debug 工作階段管理
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.2 Debug 工作階段管理">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#start-new-debug-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      開始新的 Debug 工作階段
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#end-debug-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      結束 Debug 工作階段
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reconnect-debugger" class="md-nav__link">
+    <span class="md-ellipsis">
+      重新連線 Debugger
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-common-debug-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      11.3 常見的 Debug 工作
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.3 常見的 Debug 工作">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#view-variable-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      檢視變數值
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      檢視記憶體
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-registers" class="md-nav__link">
+    <span class="md-ellipsis">
+      檢視暫存器
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-call-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      檢視呼叫堆疊
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. 疑難排解
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. 疑難排解">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-usb-device-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.1 USB 裝置問題
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.1 USB 裝置問題">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-cmsis-dap-not-visible-in-wsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      問題：WSL 中看不到 CMSIS-DAP
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-openocd-connection-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.2 OpenOCD 連線問題
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.2 OpenOCD 連線問題">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-error-connecting-dp-cannot-read-idr" class="md-nav__link">
+    <span class="md-ellipsis">
+      問題：Error connecting DP: cannot read IDR
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#issue-timed-out-while-waiting-for-target-halted" class="md-nav__link">
+    <span class="md-ellipsis">
+      問題：timed out while waiting for target halted
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-gdb-connection-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.3 GDB 連線問題
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.3 GDB 連線問題">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-connection-refused-port-50000" class="md-nav__link">
+    <span class="md-ellipsis">
+      問題：Connection refused (port 50000)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#issue-gdb-encodings-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      問題：GDB encodings error
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#124-vs-code-debug-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.4 VS Code Debug 問題
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.4 VS Code Debug 問題">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-executable-file-not-found" class="md-nav__link">
+    <span class="md-ellipsis">
+      問題：找不到可執行檔
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#issue-breakpoint-cannot-be-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      問題：無法設定 Breakpoint
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#125-rafael-iot-sdk-specific-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.5 Rafael-IoT SDK 特有問題
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.5 Rafael-IoT SDK 特有問題">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-python-dependencies-missing" class="md-nav__link">
+    <span class="md-ellipsis">
+      問題：缺少 Python 相依套件
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-common-errors-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. 常見錯誤速查表
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-appendix" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. 附錄
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. 附錄">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#141-reference-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.1 參考資源
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.1 參考資源">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#official-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      官方文件
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rafael-iot-sdk" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rafael IoT SDK
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vs-code-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      VS Code Extensions
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#142-port-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.2 連接埠使用
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#143-file-path-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.3 檔案路徑速查
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#144-common-commands-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.4 常用指令速查
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.4 常用指令速查">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows-powershell-administrator" class="md-nav__link">
+    <span class="md-ellipsis">
+      Windows（PowerShell，系統管理員）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      WSL
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openocd-telnet-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      OpenOCD Telnet 指令
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#145-hardware-wiring-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.5 硬體接線參考
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.5 硬體接線參考">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cmsis-dap-to-rt58x-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      CMSIS-DAP 連接 RT58x 開發板
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#146-version-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.6 版本相容性
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#147-performance-optimization-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.7 效能最佳化建議
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#148-security-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.8 安全性建議
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#149-license-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.9 授權資訊
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1410-contribution-and-feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.10 貢獻與意見回饋
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      結語
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    VS Code 擴充套件
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            VS Code 擴充套件
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sdk_extension.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    總覽
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sdk_extension_user_guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    使用手冊
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../hardware/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    硬體
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            硬體
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/rt58x.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT58x (RT581 / RT582 / RT583)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/rt584.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT584 (RT584H / RT584L / RT584HA4)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/rf1301.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF1301
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Overview/pin_out.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    GPIO 可用腳位
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Overview/Flash_Layout_Overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Flash 配置
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    開發指南
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            開發指南
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Overview/SDK_Application_Overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SDK 架構
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    建置系統
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            建置系統
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kconfig 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Development/SDK_CompilerFlow%28RafaelCMAKE%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CMake 編譯流程
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            BLE
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_SDK_User_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE 使用手冊
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_SDK_Application_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE 應用開發指南
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_SDK_Service_Profile_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Service 與 Profile
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_Mesh_SDK_Application_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh 應用開發指南
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Zigbee
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            Zigbee
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Zigbee/zigbee_application_note.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee 應用說明
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Thread
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            Thread
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Thread/Thread_User_Guid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Thread 使用手冊
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../SubG/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Sub-GHz
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            Sub-GHz
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/RT58x_RF_SubG_User_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF Sub-GHz 使用手冊
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../SubG/mesh-it-up/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_7">
+            <span class="md-nav__icon md-icon"></span>
+            Mesh It Up
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/Quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    快速開始
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/example/miu-ftd-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-ftd 範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/example/miu-mtd-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-mtd 範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/example/miu-sniffer-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-sniffer 範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/topology-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    拓撲與 Ping
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/frequency-band-reference.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    頻段
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    多協定
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_8">
+            <span class="md-nav__icon md-icon"></span>
+            多協定
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Multi_Protocol/RT58x_Multi_Protocol_Application_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee + BLE
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    OTA 與安全
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            OTA 與安全
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Fota/RT58x_Bootloader_FOTA_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bootloader 與 FOTA（RT58x）
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_SDK_OTA_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Zigbee/zigbee_ota_guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/OTA-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    參考
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            參考
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    指令手冊
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            指令手冊
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_Mesh_Gateway_Command_Manual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT584_ESL_AP_Command_Manual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ESL AP（RT584）
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Zigbee/RT58x_Zigbee_Gateway_Command_Manual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RELEASE_NOTES.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    版本說明
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      快速開始
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      目錄
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-system-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 系統架構
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 系統架構">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-overall-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 整體架構
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 工作流程
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-prerequisites-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 先決條件檢查
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 先決條件檢查">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-hardware-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 硬體需求
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-software-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 軟體需求
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 軟體需求">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      Windows 端
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wsl-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      WSL 端
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-permission-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 權限需求
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-windows-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Windows 設定
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Windows 設定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-enable-wsl2" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 啟用 WSL2
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-install-usbipd-win" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 安裝 usbipd-win
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2 安裝 usbipd-win">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#method-1-using-winget-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      方法 1：使用 winget（建議）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#method-2-manual-download" class="md-nav__link">
+    <span class="md-ellipsis">
+      方法 2：手動下載
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-configure-usb-device-sharing" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 設定 USB 裝置共用
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.3 設定 USB 裝置共用">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#331-list-usb-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3.1 列出 USB 裝置
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#332-bind-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3.2 Bind 裝置
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#333-attach-device-to-wsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3.3 將裝置 Attach 到 WSL
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-verify-device-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 確認裝置連線
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-wsl-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. WSL 設定
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. WSL 設定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-update-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 更新系統
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-install-openocd-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 安裝 OpenOCD 相依套件
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-verify-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 確認安裝
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-rafael-iot-sdk-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Rafael-IoT-SDK 設定
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Rafael-IoT-SDK 設定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-required-files-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 必要檔案清單
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-test-openocd" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 測試 OpenOCD
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-firmware-flashing" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. 韌體燒錄
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. 韌體燒錄">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-flash-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 燒錄指令
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-command-explanation" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 指令說明
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-common-flash-addresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 常見的燒錄位址
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-flash-output-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4 燒錄輸出範例
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-openocd-startup" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. 啟動 OpenOCD
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. 啟動 OpenOCD">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-set-execute-permission" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 設定執行權限
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-start-openocd" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 啟動 OpenOCD
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-verify-openocd-started-successfully" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 確認 OpenOCD 成功啟動
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-stop-openocd" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 停止 OpenOCD
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-openocd-configuration-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. OpenOCD 設定最佳化
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. OpenOCD 設定最佳化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-swd-clock-speed-adjustment-important" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.1 SWD 時脈速度調整（重要）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-speed-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.2 速度建議
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-adjust-based-on-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.3 依環境調整
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-other-possible-optimizations" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.5 其他可能的最佳化
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-vs-code-debug-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. VS Code Debug 設定
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. VS Code Debug 設定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-install-cortex-debug-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.1 安裝 Cortex-Debug Extension
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-configuration-explanation" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.2 設定說明
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-start-debugging" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.3 開始 Debug
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-debug-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.4 Debug 操作
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#95-setting-breakpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.5 設定 Breakpoint
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-python-environment-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Python 環境設定
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Python 環境設定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-install-python-and-basic-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.1 安裝 Python 與基本工具
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-install-required-python-packages-for-matter" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.2 安裝 Matter 所需的 Python 套件
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-verify-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.3 確認安裝
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-debugging-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Debug 工作流程
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Debug 工作流程">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-complete-debug-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      11.1 完整的 Debug 流程
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-debug-session-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      11.2 Debug 工作階段管理
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.2 Debug 工作階段管理">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#start-new-debug-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      開始新的 Debug 工作階段
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#end-debug-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      結束 Debug 工作階段
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reconnect-debugger" class="md-nav__link">
+    <span class="md-ellipsis">
+      重新連線 Debugger
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-common-debug-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      11.3 常見的 Debug 工作
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.3 常見的 Debug 工作">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#view-variable-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      檢視變數值
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      檢視記憶體
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-registers" class="md-nav__link">
+    <span class="md-ellipsis">
+      檢視暫存器
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#view-call-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      檢視呼叫堆疊
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. 疑難排解
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. 疑難排解">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-usb-device-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.1 USB 裝置問題
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.1 USB 裝置問題">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-cmsis-dap-not-visible-in-wsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      問題：WSL 中看不到 CMSIS-DAP
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-openocd-connection-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.2 OpenOCD 連線問題
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.2 OpenOCD 連線問題">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-error-connecting-dp-cannot-read-idr" class="md-nav__link">
+    <span class="md-ellipsis">
+      問題：Error connecting DP: cannot read IDR
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#issue-timed-out-while-waiting-for-target-halted" class="md-nav__link">
+    <span class="md-ellipsis">
+      問題：timed out while waiting for target halted
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-gdb-connection-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.3 GDB 連線問題
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.3 GDB 連線問題">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-connection-refused-port-50000" class="md-nav__link">
+    <span class="md-ellipsis">
+      問題：Connection refused (port 50000)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#issue-gdb-encodings-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      問題：GDB encodings error
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#124-vs-code-debug-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.4 VS Code Debug 問題
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.4 VS Code Debug 問題">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-executable-file-not-found" class="md-nav__link">
+    <span class="md-ellipsis">
+      問題：找不到可執行檔
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#issue-breakpoint-cannot-be-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      問題：無法設定 Breakpoint
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#125-rafael-iot-sdk-specific-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      12.5 Rafael-IoT SDK 特有問題
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.5 Rafael-IoT SDK 特有問題">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#issue-python-dependencies-missing" class="md-nav__link">
+    <span class="md-ellipsis">
+      問題：缺少 Python 相依套件
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-common-errors-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. 常見錯誤速查表
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-appendix" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. 附錄
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. 附錄">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#141-reference-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.1 參考資源
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.1 參考資源">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#official-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      官方文件
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rafael-iot-sdk" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rafael IoT SDK
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vs-code-extensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      VS Code Extensions
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#142-port-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.2 連接埠使用
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#143-file-path-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.3 檔案路徑速查
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#144-common-commands-quick-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.4 常用指令速查
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.4 常用指令速查">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows-powershell-administrator" class="md-nav__link">
+    <span class="md-ellipsis">
+      Windows（PowerShell，系統管理員）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wsl" class="md-nav__link">
+    <span class="md-ellipsis">
+      WSL
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openocd-telnet-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      OpenOCD Telnet 指令
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#145-hardware-wiring-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.5 硬體接線參考
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.5 硬體接線參考">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cmsis-dap-to-rt58x-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      CMSIS-DAP 連接 RT58x 開發板
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#146-version-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.6 版本相容性
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#147-performance-optimization-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.7 效能最佳化建議
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#148-security-recommendations" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.8 安全性建議
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#149-license-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.9 授權資訊
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1410-contribution-and-feedback" class="md-nav__link">
+    <span class="md-ellipsis">
+      14.10 貢獻與意見回饋
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      結語
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="wsl-openocd-vs-code-debugging-guide">WSL + OpenOCD + VS Code Debug 指南<a class="headerlink" href="#wsl-openocd-vs-code-debugging-guide" title="Permanent link">&para;</a></h1>
+<p><strong>適用於 RT58x（RT58x/RT584x）晶片與 Rafael-IOT-SDK 開發</strong></p>
+<hr />
+<h2 id="quick-start">快速開始<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
+<p>若您已熟悉基本流程，請依照以下步驟快速開始：</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 1. Windows: Attach debugger to WSL</span>
+usbipd<span class="w"> </span>attach<span class="w"> </span>--wsl<span class="w"> </span>--busid<span class="w"> </span>&lt;BUSID&gt;
+
+<span class="c1"># 2. WSL: Verify device</span>
+lsusb<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"0d28:0204"</span>
+
+<span class="c1"># 3. Start OpenOCD</span>
+<span class="nb">cd</span><span class="w"> </span>/path/to/Rafael-IoT-SDK/tools/Debugger/OpenOCD/script
+./openocd_rt58x.sh
+
+<span class="c1"># 4. VS Code: Press F5 to start debugging</span>
+</code></pre></div>
+<p>⚠️ <strong>第一次使用？</strong> 請完整閱讀本文件，特別是第 2-4 節。</p>
+<hr />
+<h2 id="table-of-contents">目錄<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h2>
+<ol>
+<li><a href="#1-system-architecture">系統架構</a></li>
+<li><a href="#2-prerequisites-check">先決條件檢查</a></li>
+<li><a href="#3-windows-configuration">Windows 設定</a></li>
+<li><a href="#4-wsl-configuration">WSL 設定</a></li>
+<li><a href="#5-rafael-iot-sdk-setup">Rafael-IoT-SDK 設定</a></li>
+<li><a href="#6-firmware-flashing">韌體燒錄</a></li>
+<li><a href="#7-openocd-startup">啟動 OpenOCD</a></li>
+<li><a href="#8-openocd-configuration-optimization">OpenOCD 設定最佳化</a></li>
+<li><a href="#9-vs-code-debug-configuration">VS Code Debug 設定</a></li>
+<li><a href="#10-python-environment-setup">Python 環境設定</a></li>
+<li><a href="#11-debugging-workflow">Debug 工作流程</a></li>
+<li><a href="#12-troubleshooting">疑難排解</a></li>
+<li><a href="#13-common-errors-quick-reference">常見錯誤速查表</a></li>
+<li><a href="#14-appendix">附錄</a></li>
+</ol>
+<hr />
+<h2 id="1-system-architecture">1. 系統架構<a class="headerlink" href="#1-system-architecture" title="Permanent link">&para;</a></h2>
+<h3 id="11-overall-architecture">1.1 整體架構<a class="headerlink" href="#11-overall-architecture" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>┌────────────────────────────────────────────────────────────┐
+│                        Windows Host                        │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────────┐  │
+│  │ CMSIS-DAP    │  │ usbipd-win   │  │ VS Code          │  │
+│  │ Debugger     │─▶│ USB Forward  │  │ (Frontend UI)    │  │
+│  └──────────────┘  └──────────────┘  └──────────────────┘  │
+└───────────────────────────┬────────────────────────────────┘
+                            │ USB-over-IP
+┌───────────────────────────▼─────────────────────────────────┐
+│                    WSL2 (Ubuntu 22.04)                      │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │ OpenOCD                                              │   │
+│  │ - CMSIS-DAP Driver                                   │   │
+│  │ - GDB Server (Port 50000)                            │   │
+│  └──────────────────────────────────────────────────────┘   │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │ ARM Toolchain                                        │   │
+│  │ - arm-none-eabi-gdb (Debugger)                       │   │
+│  │ - arm-none-eabi-objdump (Disassembler)               │   │
+│  └──────────────────────────────────────────────────────┘   │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │ Rafael-IoT-SDK                                       │   │
+│  │ - Source Code                                        │   │
+│  │ - Build Output (.elf, .bin)                          │   │
+│  └──────────────────────────────────────────────────────┘   │
+│  ┌──────────────────────────────────────────────────────┐   │
+│  │ VS Code cortex-debug Extension                       │   │
+│  │ - Connect to GDB                                     │   │
+│  │ - Source-level Debug Interface                       │   │
+│  └──────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────┘
+</code></pre></div>
+<h3 id="12-workflow">1.2 工作流程<a class="headerlink" href="#12-workflow" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>USB 轉發</strong>：Windows 上的 CMSIS-DAP 透過 usbipd 轉發到 WSL2</li>
+<li><strong>OpenOCD 連線</strong>：WSL2 中的 OpenOCD 連接到 CMSIS-DAP，並建立 GDB Server</li>
+<li><strong>GDB Debug</strong>：arm-none-eabi-gdb 透過連接埠 50000 連接到 GDB Server</li>
+<li><strong>VS Code 前端</strong>：cortex-debug extension 提供圖形化的 debug 介面</li>
+</ol>
+<hr />
+<h2 id="2-prerequisites-check">2. 先決條件檢查<a class="headerlink" href="#2-prerequisites-check" title="Permanent link">&para;</a></h2>
+<h3 id="21-hardware-requirements">2.1 硬體需求<a class="headerlink" href="#21-hardware-requirements" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[ ] 相容 CMSIS-DAP 的 debugger（例如 DAPLink）</li>
+<li>[ ] RT58x/RT584x 開發板</li>
+<li>[ ] USB 線（請確認是資料線，而非僅供充電的線）</li>
+<li>[ ] 正確的 SWD 接線：</li>
+<li>VTref（目標參考電壓）</li>
+<li>SWDIO（資料線）</li>
+<li>SWCLK（時脈線）</li>
+<li>GND（接地）</li>
+</ul>
+<h3 id="22-software-requirements">2.2 軟體需求<a class="headerlink" href="#22-software-requirements" title="Permanent link">&para;</a></h3>
+<h4 id="windows-side">Windows 端<a class="headerlink" href="#windows-side" title="Permanent link">&para;</a></h4>
+<ul>
+<li>[ ] Windows 10（版本 1903 以上）或 Windows 11</li>
+<li>[ ] 已啟用 WSL2</li>
+<li>[ ] Ubuntu 22.04 LTS（建議）</li>
+<li>[ ] 已安裝 usbipd-win</li>
+<li>[ ] 已安裝 VS Code</li>
+</ul>
+<h4 id="wsl-side">WSL 端<a class="headerlink" href="#wsl-side" title="Permanent link">&para;</a></h4>
+<ul>
+<li>[ ] OpenOCD（SDK/tools/Debugger/OpenOCD）</li>
+<li>[ ] ARM Toolchain（SDK/toolchain）</li>
+<li>[ ] libusb 及相關相依套件</li>
+<li>[ ] Python 3.8+</li>
+</ul>
+<h3 id="23-permission-requirements">2.3 權限需求<a class="headerlink" href="#23-permission-requirements" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[ ] Windows：系統管理員權限（用於 usbipd）</li>
+<li>[ ] WSL：sudo 權限（用於安裝套件）</li>
+</ul>
+<hr />
+<h2 id="3-windows-configuration">3. Windows 設定<a class="headerlink" href="#3-windows-configuration" title="Permanent link">&para;</a></h2>
+<h3 id="31-enable-wsl2">3.1 啟用 WSL2<a class="headerlink" href="#31-enable-wsl2" title="Permanent link">&para;</a></h3>
+<p>若尚未啟用 WSL2，請在具有系統管理員權限的 PowerShell 中執行：</p>
+<div class="highlight"><pre><span></span><code><span class="c"># Enable WSL</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-install</span>
+
+<span class="c"># Set WSL 2 as default version</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-set-default-version</span> <span class="n">2</span>
+
+<span class="c"># Install Ubuntu 22.04</span>
+<span class="n">wsl</span> <span class="p">-</span><span class="n">-install</span> <span class="n">-d</span> <span class="n">Ubuntu</span><span class="p">-</span><span class="n">22</span><span class="p">.</span><span class="n">04</span>
+</code></pre></div>
+<p>重新啟動電腦後，請完成 Ubuntu 的初始設定（建立使用者名稱與密碼）。</p>
+<h3 id="32-install-usbipd-win">3.2 安裝 usbipd-win<a class="headerlink" href="#32-install-usbipd-win" title="Permanent link">&para;</a></h3>
+<h4 id="method-1-using-winget-recommended">方法 1：使用 winget（建議）<a class="headerlink" href="#method-1-using-winget-recommended" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="c"># Execute in PowerShell with administrator privileges</span>
+<span class="n">winget</span> <span class="n">install</span> <span class="n">usbipd</span>
+</code></pre></div>
+<h4 id="method-2-manual-download">方法 2：手動下載<a class="headerlink" href="#method-2-manual-download" title="Permanent link">&para;</a></h4>
+<ol>
+<li>前往官方專案：https://github.com/dorssel/usbipd-win/releases</li>
+<li>下載最新的 <code>.msi</code> 安裝程式</li>
+<li>以系統管理員身分執行安裝程式</li>
+</ol>
+<p>安裝完成後，請<strong>重新啟動 PowerShell</strong> 讓指令生效。</p>
+<h3 id="33-configure-usb-device-sharing">3.3 設定 USB 裝置共用<a class="headerlink" href="#33-configure-usb-device-sharing" title="Permanent link">&para;</a></h3>
+<h4 id="331-list-usb-devices">3.3.1 列出 USB 裝置<a class="headerlink" href="#331-list-usb-devices" title="Permanent link">&para;</a></h4>
+<p>在具有系統管理員權限的 PowerShell 中執行：</p>
+<div class="highlight"><pre><span></span><code><span class="n">usbipd</span> <span class="n">list</span>
+</code></pre></div>
+<p><strong>預期輸出範例：</strong></p>
+<div class="highlight"><pre><span></span><code>BUSID  VID:PID    DEVICE                                                        STATE
+1-1    17ef:608d  USB Input Device                                              Not shared
+1-2    0461:0010  USB Input Device                                              Not shared
+1-5    0bda:0153  Realtek USB 2.0 Card Reader                                   Not shared
+1-8    0403:6015  USB Serial Converter                                          Not shared
+1-9    0d28:0204  USB Mass Storage Device, USB Serial Device (COM5), USB Input Not shared
+</code></pre></div>
+<p>🔍 <strong>找到您的 CMSIS-DAP 裝置</strong>：
+- 尋找 <code>VID:PID</code> 為 <code>0d28:0204</code> 的裝置
+- 記下對應的 <code>BUSID</code>（範例中為 <code>1-9</code>）</p>
+<h4 id="332-bind-device">3.3.2 Bind 裝置<a class="headerlink" href="#332-bind-device" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="c"># Set device as shareable (only need to execute once)</span>
+<span class="n">usbipd</span> <span class="n">bind</span> <span class="p">-</span><span class="n">-busid</span> <span class="n">1</span><span class="p">-</span><span class="n">9</span>
+</code></pre></div>
+<p><strong>預期輸出：</strong></p>
+<div class="highlight"><pre><span></span><code>usbipd: info: Device with busid '1-9' was already shared.
+</code></pre></div>
+<p>或是第一次執行時：</p>
+<div class="highlight"><pre><span></span><code>usbipd: info: Device with busid '1-9' successfully shared.
+</code></pre></div>
+<h4 id="333-attach-device-to-wsl">3.3.3 將裝置 Attach 到 WSL<a class="headerlink" href="#333-attach-device-to-wsl" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="c"># Attach device to WSL (need to execute after each unplug)</span>
+<span class="n">usbipd</span> <span class="n">attach</span> <span class="p">-</span><span class="n">-wsl</span> <span class="p">-</span><span class="n">-busid</span> <span class="n">1</span><span class="p">-</span><span class="n">9</span>
+</code></pre></div>
+<p><strong>預期輸出：</strong></p>
+<div class="highlight"><pre><span></span><code>usbipd: info: Using WSL distribution 'Ubuntu-22.04' to attach; the device will be available in all WSL 2 distributions.
+usbipd: info: Detected networking mode 'nat'.
+usbipd: info: Using IP address 172.25.176.1 to reach the host.
+</code></pre></div>
+<p>⚠️ <strong>重要提醒</strong>：
+- <strong>每次拔插 USB 裝置之後</strong>，都必須重新執行 <code>usbipd attach</code>
+- 裝置斷電或重新啟動後，也需要重新 attach
+- 若看到錯誤，請先嘗試 <code>usbipd detach --busid 1-9</code>，然後再重新 attach</p>
+<h3 id="34-verify-device-connection">3.4 確認裝置連線<a class="headerlink" href="#34-verify-device-connection" title="Permanent link">&para;</a></h3>
+<p>開啟 WSL 終端機並執行：</p>
+<div class="highlight"><pre><span></span><code>lsusb
+</code></pre></div>
+<p><strong>預期輸出應包含：</strong></p>
+<div class="highlight"><pre><span></span><code>Bus 001 Device 002: ID 0d28:0204 NXP ARM mbed
+</code></pre></div>
+<p>✅ 若您看到這一行，表示裝置已成功 attach 到 WSL。</p>
+<p>❌ 若沒有看到，請檢查：
+1. 是否已在 Windows 上執行 <code>usbipd attach</code>
+2. USB 線是否正確連接
+3. 裝置是否有供電</p>
+<hr />
+<h2 id="4-wsl-configuration">4. WSL 設定<a class="headerlink" href="#4-wsl-configuration" title="Permanent link">&para;</a></h2>
+<h3 id="41-update-system">4.1 更新系統<a class="headerlink" href="#41-update-system" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>upgrade<span class="w"> </span>-y
+</code></pre></div>
+<h3 id="42-install-openocd-dependencies">4.2 安裝 OpenOCD 相依套件<a class="headerlink" href="#42-install-openocd-dependencies" title="Permanent link">&para;</a></h3>
+<p>⚠️ <strong>此步驟至關重要</strong>。缺少這些函式庫會導致 OpenOCD 失敗，或顯示難以診斷的錯誤。</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>libusb-1.0-0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>libusb-1.0-0-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>libhidapi-hidraw0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>libhidapi-dev<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>libjaylink0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>libgpiod2<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>libftdi1-2<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>libcapstone4
+</code></pre></div>
+<h3 id="43-verify-installation">4.3 確認安裝<a class="headerlink" href="#43-verify-installation" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Check if critical libraries are installed</span>
+dpkg<span class="w"> </span>-l<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"libusb|libhidapi|libjaylink"</span>
+</code></pre></div>
+<p><strong>預期輸出應包含：</strong></p>
+<div class="highlight"><pre><span></span><code>ii  libhidapi-hidraw0:amd64  0.11.0-1  amd64  ...
+ii  libjaylink0:amd64        0.2.0-1   amd64  ...
+ii  libusb-1.0-0:amd64       2:1.0.26  amd64  ...
+</code></pre></div>
+<hr />
+<h2 id="5-rafael-iot-sdk-setup">5. Rafael-IoT-SDK 設定<a class="headerlink" href="#5-rafael-iot-sdk-setup" title="Permanent link">&para;</a></h2>
+<h3 id="51-required-files-checklist">5.1 必要檔案清單<a class="headerlink" href="#51-required-files-checklist" title="Permanent link">&para;</a></h3>
+<p>您需要從 <strong>Rafael-IoT-SDK</strong> 複製以下目錄：</p>
+<div class="highlight"><pre><span></span><code>Rafael-IoT-SDK/tools/
+├── Debugger/OpenOCD/
+│   ├── bin/
+│   │   └── linux/
+│   │       └── openocd          # OpenOCD executable
+│   └── script/
+│       ├── interface/
+│       │   └── cmsis-dap.cfg    # CMSIS-DAP interface config
+│       └── target/
+│           └── rt58x.cfg         # RT58x chip config
+└── toolchain/arm/
+    └── Linux/
+        └── bin/
+            ├── arm-none-eabi-gdb       # GDB debugger
+            ├── arm-none-eabi-objdump   # Disassembly tool
+            ├── arm-none-eabi-nm        # Symbol table tool
+            └── ... (other toolchain files)
+</code></pre></div>
+<h3 id="52-test-openocd">5.2 測試 OpenOCD<a class="headerlink" href="#52-test-openocd" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Test if OpenOCD can execute normally</span>
+./tools/Debugger/OpenOCD/bin/linux/openocd<span class="w"> </span>--version
+</code></pre></div>
+<p><strong>預期輸出：</strong></p>
+<div class="highlight"><pre><span></span><code>Open On-Chip Debugger 0.12.0
+Licensed under GNU GPL v2
+...
+</code></pre></div>
+<p>❌ <strong>若發生錯誤</strong>：
+- <code>cannot execute binary file</code>：架構不符，請確認使用的是 Linux 版本
+- <code>error while loading shared libraries</code>：缺少相依函式庫，請回到 4.2 節重新安裝</p>
+<hr />
+<h2 id="6-firmware-flashing">6. 韌體燒錄<a class="headerlink" href="#6-firmware-flashing" title="Permanent link">&para;</a></h2>
+<h3 id="61-flash-command">6.1 燒錄指令<a class="headerlink" href="#61-flash-command" title="Permanent link">&para;</a></h3>
+<p>在 Rafael-IoT-SDK 目錄中執行：</p>
+<div class="highlight"><pre><span></span><code>./tools/Debugger/OpenOCD/bin/linux/openocd<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span>./tools/Debugger/OpenOCD/script/interface/cmsis-dap.cfg<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span>./tools/Debugger/OpenOCD/script/target/rt58x.cfg<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-s<span class="w"> </span>./tools/Debugger/OpenOCD/script<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-c<span class="w"> </span><span class="s2">"program ./build/helloworld_RT582.elf 0x8000"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-c<span class="w"> </span><span class="s2">"reset run"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-c<span class="w"> </span><span class="s2">"shutdown"</span>
+</code></pre></div>
+<h3 id="62-command-explanation">6.2 指令說明<a class="headerlink" href="#62-command-explanation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>參數</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-f interface/cmsis-dap.cfg</code></td>
+<td>指定 debugger 介面設定</td>
+</tr>
+<tr>
+<td><code>-f target/rt58x.cfg</code></td>
+<td>指定目標晶片設定</td>
+</tr>
+<tr>
+<td><code>-s &lt;path&gt;</code></td>
+<td>腳本搜尋路徑</td>
+</tr>
+<tr>
+<td><code>-c "program &lt;file&gt; &lt;addr&gt;"</code></td>
+<td>將韌體燒錄到指定位址</td>
+</tr>
+<tr>
+<td><code>-c "reset run"</code></td>
+<td>重設並執行</td>
+</tr>
+<tr>
+<td><code>-c "shutdown"</code></td>
+<td>燒錄完成後關閉 OpenOCD</td>
+</tr>
+</tbody>
+</table>
+<h3 id="63-common-flash-addresses">6.3 常見的燒錄位址<a class="headerlink" href="#63-common-flash-addresses" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>晶片型號</th>
+<th>韌體位址</th>
+<th>Bootloader 位址</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RT58x</td>
+<td>0x00008000</td>
+<td>0x00000000</td>
+</tr>
+<tr>
+<td>RT584x</td>
+<td>0x10010000</td>
+<td>0x10000000</td>
+</tr>
+</tbody>
+</table>
+<h3 id="64-flash-output-example">6.4 燒錄輸出範例<a class="headerlink" href="#64-flash-output-example" title="Permanent link">&para;</a></h3>
+<p><strong>燒錄成功的輸出：</strong></p>
+<div class="highlight"><pre><span></span><code>Open On-Chip Debugger 0.12.0
+...
+Info : CMSIS-DAP: Interface ready
+Info : clock speed 100 kHz
+Info : SWD DPIDR 0x0bc11477
+Info : [rt58x.cpu] Cortex-M0 r0p0 processor detected
+Info : [rt58x.cpu] target has 4 breakpoints, 2 watchpoints
+...
+** Programming Started **
+Info : Padding image section 0 at 0x00008000 with 256 bytes
+** Programming Finished **
+** Verify Started **
+** Verified OK **
+** Resetting Target **
+shutdown command invoked
+</code></pre></div>
+<p>✅ 若您看到 <code>Verified OK</code>，表示燒錄成功。</p>
+<p>❌ <strong>常見錯誤</strong>：
+- <code>Error: init mode failed</code>：請參閱第 12 節疑難排解
+- <code>Error: timed out while waiting for target halted</code>：時脈速度太快，需要降低</p>
+<hr />
+<h2 id="7-openocd-startup">7. 啟動 OpenOCD<a class="headerlink" href="#7-openocd-startup" title="Permanent link">&para;</a></h2>
+<h3 id="71-set-execute-permission">7.1 設定執行權限<a class="headerlink" href="#71-set-execute-permission" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>chmod<span class="w"> </span>+x<span class="w"> </span>./tools/Debugger/OpenOCD/bin/linux/oepnocd
+chmod<span class="w"> </span>+x<span class="w"> </span>./tools/Debugger/OpenOCD/script/openocd_rt58x.sh
+</code></pre></div>
+<h3 id="72-start-openocd">7.2 啟動 OpenOCD<a class="headerlink" href="#72-start-openocd" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Method 1: Execute script directly</span>
+/tools/Debugger/OpenOCD/script/openocd_rt58x.sh<span class="w"> </span><span class="o">(</span>rt581/rt582/rt583/rt584h/rt584l/rt584ha4/rf1301<span class="o">)</span>
+</code></pre></div>
+<h3 id="73-verify-openocd-started-successfully">7.3 確認 OpenOCD 成功啟動<a class="headerlink" href="#73-verify-openocd-started-successfully" title="Permanent link">&para;</a></h3>
+<p><strong>成功的輸出範例：</strong></p>
+<div class="highlight"><pre><span></span><code>Open On-Chip Debugger 0.12.0
+Licensed under GNU GPL v2
+...
+Info : Listening on port 50001 for tcl connections
+Info : Listening on port 50002 for telnet connections
+Info : CMSIS-DAP: Interface ready
+Info : clock speed 100 kHz
+Info : SWD DPIDR 0x0bc11477
+Info : [rt58x.cpu] Cortex-M0 r0p0 processor detected
+Info : [rt58x.cpu] target has 4 breakpoints, 2 watchpoints
+Info : starting gdb server for rt58x.cpu on 50000
+Info : Listening on port 50000 for gdb connections
+</code></pre></div>
+<p>✅ 若您看到 <code>Listening on port 50000 for gdb connections</code>，表示 GDB server 已就緒。</p>
+<p>⚠️ <strong>請保持此終端機開啟。</strong> debug 工作階段期間，OpenOCD 必須持續執行。</p>
+<h3 id="74-stop-openocd">7.4 停止 OpenOCD<a class="headerlink" href="#74-stop-openocd" title="Permanent link">&para;</a></h3>
+<p>按下 <code>Ctrl + C</code> 即可停止 OpenOCD。</p>
+<hr />
+<h2 id="8-openocd-configuration-optimization">8. OpenOCD 設定最佳化<a class="headerlink" href="#8-openocd-configuration-optimization" title="Permanent link">&para;</a></h2>
+<h3 id="81-swd-clock-speed-adjustment-important">8.1 SWD 時脈速度調整（重要）<a class="headerlink" href="#81-swd-clock-speed-adjustment-important" title="Permanent link">&para;</a></h3>
+<p><strong>問題現象：</strong></p>
+<div class="highlight"><pre><span></span><code>Error: Error connecting DP: cannot read IDR
+</code></pre></div>
+<p><strong>根本原因：</strong></p>
+<p>RT58x 晶片的 SWD 介面對時脈速度很敏感。預設速度 1000 kHz 可能太快，這可能導致通訊失敗。</p>
+<h3 id="82-speed-recommendations">8.2 速度建議<a class="headerlink" href="#82-speed-recommendations" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>速度 (kHz)</th>
+<th>使用情境</th>
+<th>穩定性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1000</td>
+<td>理想條件（短線、良好的電源）</td>
+<td>⚠️ 不穩定</td>
+</tr>
+<tr>
+<td>500</td>
+<td>一般條件</td>
+<td>⚠️ 可能不穩定</td>
+</tr>
+<tr>
+<td>100</td>
+<td><strong>建議值</strong>（適用於大多數情況）</td>
+<td>✅ 穩定</td>
+</tr>
+<tr>
+<td>50</td>
+<td>長線、雜訊環境</td>
+<td>✅ 非常穩定（但較慢）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="83-adjust-based-on-environment">8.3 依環境調整<a class="headerlink" href="#83-adjust-based-on-environment" title="Permanent link">&para;</a></h3>
+<p>若 100 kHz 仍然不穩定，您可以再進一步降低：</p>
+<div class="highlight"><pre><span></span><code><span class="nv">adapter</span><span class="w"> </span>speed<span class="w"> </span><span class="mi">50</span>
+</code></pre></div>
+<h3 id="85-other-possible-optimizations">8.5 其他可能的最佳化<a class="headerlink" href="#85-other-possible-optimizations" title="Permanent link">&para;</a></h3>
+<p>若問題持續，請檢查以下因素：</p>
+<ol>
+<li>
+<p><strong>VTref 電壓</strong>：
+   <div class="highlight"><pre><span></span><code><span class="c"># Add to rt58x.cfg (if supported)</span>
+<span class="nv">adapter_nsrst_delay</span><span class="w"> </span><span class="mi">100</span>
+<span class="nv">jtag_ntrst_delay</span><span class="w"> </span><span class="mi">100</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>Reset 設定</strong>：
+   <div class="highlight"><pre><span></span><code><span class="c"># Ensure correct reset configuration</span>
+<span class="nv">reset_config</span><span class="w"> </span>srst_only<span class="w"> </span>srst_nogate
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>硬體檢查</strong>：</p>
+</li>
+<li>杜邦線長度 &lt; 20cm</li>
+<li>使用屏蔽線（若可能）</li>
+<li>確保接地良好</li>
+</ol>
+<hr />
+<h2 id="9-vs-code-debug-configuration">9. VS Code Debug 設定<a class="headerlink" href="#9-vs-code-debug-configuration" title="Permanent link">&para;</a></h2>
+<h3 id="91-install-cortex-debug-extension">9.1 安裝 Cortex-Debug Extension<a class="headerlink" href="#91-install-cortex-debug-extension" title="Permanent link">&para;</a></h3>
+<ol>
+<li>開啟 VS Code</li>
+<li>按下 <code>Ctrl + Shift + X</code> 開啟 Extensions 面板</li>
+<li>搜尋 <code>Cortex-Debug</code></li>
+<li>安裝 <strong>marus25.cortex-debug</strong></li>
+</ol>
+<h3 id="92-configuration-explanation">9.2 設定說明<a class="headerlink" href="#92-configuration-explanation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>設定項目</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gdbTarget</code></td>
+<td>OpenOCD 的 GDB 連接埠（預設 50000）</td>
+</tr>
+<tr>
+<td><code>gdbPath</code></td>
+<td>arm-none-eabi-gdb 的完整路徑</td>
+</tr>
+<tr>
+<td><code>executable</code></td>
+<td>含有 debug 符號的 .out 檔案</td>
+</tr>
+<tr>
+<td><code>servertype: "external"</code></td>
+<td>使用外部 GDB Server（OpenOCD）</td>
+</tr>
+<tr>
+<td><code>postAttachCommands</code></td>
+<td>連線後自動執行的 GDB 指令</td>
+</tr>
+</tbody>
+</table>
+<h3 id="93-start-debugging">9.3 開始 Debug<a class="headerlink" href="#93-start-debugging" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>確認 OpenOCD 正在另一個終端機中執行</strong>（請參閱第 7 節）</li>
+<li>在 VS Code 中，按下 <code>F5</code> 或按一下 debug 面板中的啟動按鈕</li>
+<li>選擇專案與開發板</li>
+<li>debugger 會連線到目標並停在 <code>main</code> 函式</li>
+</ol>
+<h3 id="94-debug-operations">9.4 Debug 操作<a class="headerlink" href="#94-debug-operations" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>快速鍵</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Continue</td>
+<td><code>F5</code></td>
+<td>繼續執行程式</td>
+</tr>
+<tr>
+<td>Step Over</td>
+<td><code>F10</code></td>
+<td>執行下一行，不會進入被呼叫的函式。</td>
+</tr>
+<tr>
+<td>Step Into</td>
+<td><code>F11</code></td>
+<td>進入函式</td>
+</tr>
+<tr>
+<td>Step Out</td>
+<td><code>Shift + F11</code></td>
+<td>離開目前的函式</td>
+</tr>
+<tr>
+<td>Restart</td>
+<td><code>Ctrl + Shift + F5</code></td>
+<td>重新開始 debug</td>
+</tr>
+<tr>
+<td>Stop</td>
+<td><code>Shift + F5</code></td>
+<td>停止 debug</td>
+</tr>
+</tbody>
+</table>
+<h3 id="95-setting-breakpoints">9.5 設定 Breakpoint<a class="headerlink" href="#95-setting-breakpoints" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>行 breakpoint</strong>：按一下行號左側</li>
+<li><strong>條件式 breakpoint</strong>：在 breakpoint 上按一下滑鼠右鍵 → Edit Breakpoint → 輸入條件運算式</li>
+<li><strong>Logpoint</strong>：在 breakpoint 上按一下滑鼠右鍵 → Add Logpoint → 輸入訊息</li>
+</ul>
+<hr />
+<h2 id="10-python-environment-setup">10. Python 環境設定<a class="headerlink" href="#10-python-environment-setup" title="Permanent link">&para;</a></h2>
+<p>Rafael-IoT-SDK 中的某些工具需要 Python 環境。</p>
+<h3 id="101-install-python-and-basic-tools">10.1 安裝 Python 與基本工具<a class="headerlink" href="#101-install-python-and-basic-tools" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-pip<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-venv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-setuptools<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-wheel
+</code></pre></div>
+<h3 id="102-install-required-python-packages-for-matter">10.2 安裝 Matter 所需的 Python 套件<a class="headerlink" href="#102-install-required-python-packages-for-matter" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Use --user flag to install to user directory</span>
+pip3<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>click<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>pyserial<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cryptography<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>cbor2<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>coloredlogs<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>construct
+</code></pre></div>
+<h3 id="103-verify-installation">10.3 確認安裝<a class="headerlink" href="#103-verify-installation" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1"># Check Python version</span>
+python3<span class="w"> </span>--version
+
+<span class="c1"># Check installed packages</span>
+pip3<span class="w"> </span>list<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"click|pyserial|cryptography"</span>
+</code></pre></div>
+<p><strong>預期輸出：</strong></p>
+<div class="highlight"><pre><span></span><code>Python 3.10.12
+click          8.1.7
+cryptography   41.0.5
+pyserial       3.5
+</code></pre></div>
+<hr />
+<h2 id="11-debugging-workflow">11. Debug 工作流程<a class="headerlink" href="#11-debugging-workflow" title="Permanent link">&para;</a></h2>
+<h3 id="111-complete-debug-flow">11.1 完整的 Debug 流程<a class="headerlink" href="#111-complete-debug-flow" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>┌─────────────────────────────────────────────────────────┐
+│ 1. Connect Hardware                                     │
+│    - Connect CMSIS-DAP to PC                            │
+│    - Connect CMSIS-DAP to RT58x board (SWD interface)   │
+│    - Power on the board                                 │
+└────────────────────┬────────────────────────────────────┘
+                     │
+┌────────────────────▼────────────────────────────────────┐
+│ 2. Windows: Forward USB to WSL                          │
+│    PowerShell (Admin):                                  │
+│    &gt; usbipd list                                        │
+│    &gt; usbipd attach --wsl --busid 1-9                    │
+└────────────────────┬────────────────────────────────────┘
+                     │
+┌────────────────────▼────────────────────────────────────┐
+│ 3. WSL: Verify device                                   │
+│    $ lsusb                                              │
+│    Should see: ID 0d28:0204 NXP ARM mbed                │
+└────────────────────┬────────────────────────────────────┘
+                     │
+┌────────────────────▼────────────────────────────────────┐
+│ 4. Start OpenOCD                                        │
+│    $ cd ~/Rafael-IoT-SDK                                │
+│    $ ./openocd_rt58x.sh rt58x                           │
+│     **Keep this terminal open                           │
+└────────────────────┬────────────────────────────────────┘
+                     │
+┌────────────────────▼────────────────────────────────────┐
+│ 5. VS Code: Start debugging                             │
+│    - Open Rafael-IoT-SDK workspace                       │
+│    - Press F5 to start debugging                        │
+│    - Select project and board                           │
+│    - Debugger halts at main                             │
+└────────────────────┬────────────────────────────────────┘
+                     │
+┌────────────────────▼────────────────────────────────────┐
+│ 6. Debug                                                │
+│    - Set breakpoints                                    │
+│    - Step through code                                  │
+│    - Inspect variables                                  │
+│    - View call stack                                    │
+└─────────────────────────────────────────────────────────┘
+</code></pre></div>
+<h3 id="112-debug-session-management">11.2 Debug 工作階段管理<a class="headerlink" href="#112-debug-session-management" title="Permanent link">&para;</a></h3>
+<h4 id="start-new-debug-session">開始新的 Debug 工作階段<a class="headerlink" href="#start-new-debug-session" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="c1"># Terminal 1: Start OpenOCD (if not already running)</span>
+./openocd_rt58x.sh<span class="w"> </span>rt58x
+
+<span class="c1"># VS Code: Press F5 to start debugging</span>
+</code></pre></div>
+<h4 id="end-debug-session">結束 Debug 工作階段<a class="headerlink" href="#end-debug-session" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="c1"># VS Code: Shift + F5 to stop debugging</span>
+<span class="c1"># Terminal 1: Ctrl + C to stop OpenOCD (if needed)</span>
+</code></pre></div>
+<h4 id="reconnect-debugger">重新連線 Debugger<a class="headerlink" href="#reconnect-debugger" title="Permanent link">&para;</a></h4>
+<p>若 debugger 中斷連線：</p>
+<ol>
+<li>停止 VS Code debug（<code>Shift + F5</code>）</li>
+<li>停止 OpenOCD（<code>Ctrl + C</code>）</li>
+<li>重新啟動 OpenOCD（<code>./openocd_rt58x.sh</code>）</li>
+<li>重新啟動 VS Code debug（<code>F5</code>）</li>
+</ol>
+<h3 id="113-common-debug-tasks">11.3 常見的 Debug 工作<a class="headerlink" href="#113-common-debug-tasks" title="Permanent link">&para;</a></h3>
+<h4 id="view-variable-values">檢視變數值<a class="headerlink" href="#view-variable-values" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code># In VS Code's Debug Console
+-exec print variable_name
+-exec p variable_name
+
+# View struct
+-exec p *struct_ptr
+
+# View array
+-exec p array[0]@10    # View first 10 elements
+</code></pre></div>
+<h4 id="view-memory">檢視記憶體<a class="headerlink" href="#view-memory" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code>-exec x/10x 0x20000000    # View 10 words in hex
+-exec x/10c 0x20000000    # View 10 bytes as characters
+</code></pre></div>
+<h4 id="view-registers">檢視暫存器<a class="headerlink" href="#view-registers" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code>-exec info registers      # View all registers
+-exec p $r0              # View specific register
+</code></pre></div>
+<h4 id="view-call-stack">檢視呼叫堆疊<a class="headerlink" href="#view-call-stack" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code>-exec bt                 # Show backtrace
+-exec frame 2            # Switch to frame 2
+</code></pre></div>
+<hr />
+<h2 id="12-troubleshooting">12. 疑難排解<a class="headerlink" href="#12-troubleshooting" title="Permanent link">&para;</a></h2>
+<h3 id="121-usb-device-issues">12.1 USB 裝置問題<a class="headerlink" href="#121-usb-device-issues" title="Permanent link">&para;</a></h3>
+<h4 id="issue-cmsis-dap-not-visible-in-wsl">問題：WSL 中看不到 CMSIS-DAP<a class="headerlink" href="#issue-cmsis-dap-not-visible-in-wsl" title="Permanent link">&para;</a></h4>
+<p><strong>現象：</strong></p>
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>lsusb
+<span class="c1"># Device 0d28:0204 is missing from the output</span>
+</code></pre></div>
+<p><strong>解決方式：</strong></p>
+<ol>
+<li>
+<p><strong>檢查 Windows 是否已 attach：</strong>
+   <div class="highlight"><pre><span></span><code><span class="c"># PowerShell (Admin)</span>
+<span class="n">usbipd</span> <span class="n">list</span>
+<span class="c"># Confirm device state is "Attached - Ubuntu-22.04"</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>若狀態為「Not shared」或「Not attached」：</strong>
+   <div class="highlight"><pre><span></span><code><span class="n">usbipd</span> <span class="n">bind</span> <span class="p">-</span><span class="n">-busid</span> <span class="n">1</span><span class="p">-</span><span class="n">9</span>
+<span class="n">usbipd</span> <span class="n">attach</span> <span class="p">-</span><span class="n">-wsl</span> <span class="p">-</span><span class="n">-busid</span> <span class="n">1</span><span class="p">-</span><span class="n">9</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>若問題持續：</strong>
+   <div class="highlight"><pre><span></span><code><span class="c"># Try detach then attach</span>
+<span class="n">usbipd</span> <span class="n">detach</span> <span class="p">-</span><span class="n">-busid</span> <span class="n">1</span><span class="p">-</span><span class="n">9</span>
+<span class="n">usbipd</span> <span class="n">attach</span> <span class="p">-</span><span class="n">-wsl</span> <span class="p">-</span><span class="n">-busid</span> <span class="n">1</span><span class="p">-</span><span class="n">9</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>最後手段：重新插拔 USB 裝置：</strong></p>
+</li>
+<li>拔除 CMSIS-DAP</li>
+<li>等待 5 秒</li>
+<li>重新插上</li>
+<li>執行 <code>usbipd attach --wsl --busid 1-9</code></li>
+</ol>
+<h3 id="122-openocd-connection-issues">12.2 OpenOCD 連線問題<a class="headerlink" href="#122-openocd-connection-issues" title="Permanent link">&para;</a></h3>
+<h4 id="issue-error-connecting-dp-cannot-read-idr">問題：Error connecting DP: cannot read IDR<a class="headerlink" href="#issue-error-connecting-dp-cannot-read-idr" title="Permanent link">&para;</a></h4>
+<p><strong>現象：</strong></p>
+<div class="highlight"><pre><span></span><code>Error: Error connecting DP: cannot read IDR
+</code></pre></div>
+<p><strong>根本原因：</strong>
+- SWD 時脈速度太快
+- VTref 電壓不足
+- 接線問題</p>
+<p><strong>解決方式：</strong></p>
+<ol>
+<li>
+<p><strong>降低 SWD 時脈速度（最常見的解決方式）：</strong>
+   <div class="highlight"><pre><span></span><code><span class="c1"># Edit rt58x.cfg</span>
+nano<span class="w"> </span>tools/Debugger/OpenOCD/script/target/rt58x.cfg
+
+<span class="c1"># Change adapter speed to 100 or lower</span>
+adapter<span class="w"> </span>speed<span class="w"> </span><span class="m">100</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>檢查硬體連接：</strong></p>
+</li>
+<li>確認 VTref 腳位已連接</li>
+<li>使用三用電表量測 VTref 電壓（應為 3.3V）</li>
+<li>
+<p>檢查 SWDIO、SWCLK、GND 的連接</p>
+</li>
+<li>
+<p><strong>檢查目標板電源：</strong></p>
+</li>
+<li>確認目標板已開機</li>
+<li>
+<p>檢查 LED 指示燈是否亮起</p>
+</li>
+<li>
+<p><strong>嘗試重設：</strong>
+   <div class="highlight"><pre><span></span><code><span class="c1"># While OpenOCD is running, execute in another terminal</span>
+telnet<span class="w"> </span>localhost<span class="w"> </span><span class="m">50002</span>
+&gt;<span class="w"> </span>reset<span class="w"> </span>halt
+&gt;<span class="w"> </span><span class="nb">exit</span>
+</code></pre></div></p>
+</li>
+</ol>
+<h4 id="issue-timed-out-while-waiting-for-target-halted">問題：timed out while waiting for target halted<a class="headerlink" href="#issue-timed-out-while-waiting-for-target-halted" title="Permanent link">&para;</a></h4>
+<p><strong>現象：</strong></p>
+<div class="highlight"><pre><span></span><code>Error: timed out while waiting for target halted
+</code></pre></div>
+<p><strong>解決方式：</strong></p>
+<ol>
+<li>
+<p><strong>降低時脈速度：</strong>
+   <div class="highlight"><pre><span></span><code><span class="nv">adapter</span><span class="w"> </span>speed<span class="w"> </span><span class="mi">50</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>增加逾時時間：</strong>
+   加入 <code>rt58x.cfg</code>：
+   <div class="highlight"><pre><span></span><code><span class="nv">adapter</span><span class="w"> </span>speed<span class="w"> </span><span class="mi">100</span>
+<span class="nv">jtag</span><span class="w"> </span>configure<span class="w"> </span>rt58x.cpu<span class="w"> </span><span class="o">-</span>event<span class="w"> </span>examine-end<span class="w"> </span><span class="k">{</span>
+<span class="w">    </span><span class="nv">targets</span><span class="w"> </span>rt58x.cpu
+<span class="w">    </span><span class="nv">halt</span>
+<span class="w">    </span><span class="nv">wait_halt</span><span class="w"> </span><span class="mi">2000</span>
+<span class="k">}</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>檢查目標板狀態：</strong></p>
+</li>
+<li>目標板可能處於低功耗模式</li>
+<li>嘗試手動重設目標板</li>
+</ol>
+<h3 id="123-gdb-connection-issues">12.3 GDB 連線問題<a class="headerlink" href="#123-gdb-connection-issues" title="Permanent link">&para;</a></h3>
+<h4 id="issue-connection-refused-port-50000">問題：Connection refused (port 50000)<a class="headerlink" href="#issue-connection-refused-port-50000" title="Permanent link">&para;</a></h4>
+<p><strong>現象：</strong></p>
+<div class="highlight"><pre><span></span><code>Error: Unable to connect to GDB server at localhost:50000
+Connection refused
+</code></pre></div>
+<p><strong>根本原因：</strong>
+OpenOCD 未執行，或 GDB Server 未啟動</p>
+<p><strong>解決方式：</strong></p>
+<ol>
+<li>
+<p><strong>檢查 OpenOCD 是否正在執行：</strong>
+   <div class="highlight"><pre><span></span><code>ps<span class="w"> </span>aux<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>openocd
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>檢查連接埠是否正在監聽：</strong>
+   <div class="highlight"><pre><span></span><code>netstat<span class="w"> </span>-tuln<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="m">50000</span>
+<span class="c1"># or</span>
+ss<span class="w"> </span>-tuln<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="m">50000</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>重新啟動 OpenOCD：</strong>
+   <div class="highlight"><pre><span></span><code><span class="c1"># Stop existing OpenOCD</span>
+sudo<span class="w"> </span>killall<span class="w"> </span>openocd
+
+<span class="c1"># Restart</span>
+./openocd_rt58x.sh<span class="w"> </span>rt584h
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>檢查防火牆設定：</strong>
+   <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span>status
+<span class="c1"># If enabled, allow port 50000</span>
+sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">50000</span>/tcp
+</code></pre></div></p>
+</li>
+</ol>
+<h4 id="issue-gdb-encodings-error">問題：GDB encodings error<a class="headerlink" href="#issue-gdb-encodings-error" title="Permanent link">&para;</a></h4>
+<p><strong>現象：</strong></p>
+<div class="highlight"><pre><span></span><code>Python Exception &lt;class 'LookupError'&gt; unknown encoding: ANSI_X3.4-1968
+</code></pre></div>
+<p><strong>根本原因：</strong>
+Python 環境的編碼設定問題</p>
+<p><strong>解決方式：</strong></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Add to ~/.bashrc</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s1">'export LC_ALL=C.UTF-8'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+<span class="nb">echo</span><span class="w"> </span><span class="s1">'export LANG=C.UTF-8'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+
+<span class="c1"># Reload configuration</span>
+<span class="nb">source</span><span class="w"> </span>~/.bashrc
+
+<span class="c1"># Restart VS Code and WSL</span>
+</code></pre></div>
+<h3 id="124-vs-code-debug-issues">12.4 VS Code Debug 問題<a class="headerlink" href="#124-vs-code-debug-issues" title="Permanent link">&para;</a></h3>
+<h4 id="issue-executable-file-not-found">問題：找不到可執行檔<a class="headerlink" href="#issue-executable-file-not-found" title="Permanent link">&para;</a></h4>
+<p><strong>現象：</strong></p>
+<div class="highlight"><pre><span></span><code>Error: Unable to find executable file at ./build/&lt;project name&gt;_&lt;chip&gt;.elf
+</code></pre></div>
+<p><strong>解決方式：</strong></p>
+<ol>
+<li><strong>確認檔案路徑正確：</strong>
+   <div class="highlight"><pre><span></span><code>ls<span class="w"> </span>-lh<span class="w"> </span>./build/&lt;project<span class="w"> </span>name&gt;_&lt;chip&gt;.elf
+</code></pre></div></li>
+</ol>
+<h4 id="issue-breakpoint-cannot-be-set">問題：無法設定 Breakpoint<a class="headerlink" href="#issue-breakpoint-cannot-be-set" title="Permanent link">&para;</a></h4>
+<p><strong>現象：</strong>
+Breakpoint 顯示為灰色圓圈或警告符號</p>
+<p><strong>解決方式：</strong></p>
+<ol>
+<li>
+<p><strong>確認編譯時包含 debug 符號：</strong>
+   <div class="highlight"><pre><span></span><code><span class="c1"># Check if compilation options include -g</span>
+<span class="c1"># Ensure using debug mode when recompiling</span>
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>檢查原始碼檔案路徑是否相符：</strong></p>
+</li>
+<li>
+<p>在 VS Code 中開啟的檔案路徑必須與編譯時使用的路徑一致</p>
+</li>
+<li>
+<p><strong>使用 <code>set breakpoint pending on</code>：</strong>
+   此指令已包含在 <code>launch.json</code> 的 <code>postAttachCommands</code> 中</p>
+</li>
+</ol>
+<h3 id="125-rafael-iot-sdk-specific-issues">12.5 Rafael-IoT SDK 特有問題<a class="headerlink" href="#125-rafael-iot-sdk-specific-issues" title="Permanent link">&para;</a></h3>
+<h4 id="issue-python-dependencies-missing">問題：缺少 Python 相依套件<a class="headerlink" href="#issue-python-dependencies-missing" title="Permanent link">&para;</a></h4>
+<p><strong>現象：</strong></p>
+<div class="highlight"><pre><span></span><code>ModuleNotFoundError: No module named 'click'
+</code></pre></div>
+<p><strong>解決方式：</strong></p>
+<p>重新安裝 Python 相依套件（請參閱第 10 節）：</p>
+<div class="highlight"><pre><span></span><code>pip3<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span>click<span class="w"> </span>pyserial<span class="w"> </span>cryptography<span class="w"> </span>cbor2<span class="w"> </span>coloredlogs
+</code></pre></div>
+<hr />
+<h2 id="13-common-errors-quick-reference">13. 常見錯誤速查表<a class="headerlink" href="#13-common-errors-quick-reference" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>錯誤訊息</th>
+<th>可能原因</th>
+<th>解決方式</th>
+<th>參考章節</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cannot read IDR</code></td>
+<td>SWD 時脈太快 / VTref 問題 / 接線錯誤</td>
+<td>將 adapter speed 降低到 100 或 50</td>
+<td>8.2, 12.2</td>
+</tr>
+<tr>
+<td><code>timed out while waiting</code></td>
+<td>目標未就緒 / 時脈太快</td>
+<td>降低時脈速度 / 增加逾時時間</td>
+<td>12.2</td>
+</tr>
+<tr>
+<td><code>CMSIS-DAP not found</code></td>
+<td>未執行 usbipd attach</td>
+<td>重新執行 attach 指令</td>
+<td>3.3.3, 12.1</td>
+</tr>
+<tr>
+<td><code>Connection refused (50000)</code></td>
+<td>OpenOCD 未執行</td>
+<td>啟動 OpenOCD</td>
+<td>7.3, 12.3</td>
+</tr>
+<tr>
+<td><code>GDB encodings error</code></td>
+<td>Python 編碼設定問題</td>
+<td>設定 LC_ALL 與 LANG 環境變數</td>
+<td>12.3</td>
+</tr>
+<tr>
+<td><code>No such file openocd</code></td>
+<td>未複製 OpenOCD 或權限不足</td>
+<td>重新複製並設定執行權限</td>
+<td>5.3, 12.5</td>
+</tr>
+<tr>
+<td><code>error while loading shared libraries</code></td>
+<td>缺少相依函式庫</td>
+<td>安裝 OpenOCD 相依套件</td>
+<td>4.2</td>
+</tr>
+<tr>
+<td><code>Unable to find executable file</code></td>
+<td>檔案路徑錯誤 / 尚未編譯</td>
+<td>檢查路徑或重新編譯</td>
+<td>12.4</td>
+</tr>
+<tr>
+<td><code>Breakpoint cannot be set</code></td>
+<td>缺少 debug 符號 / 路徑不符</td>
+<td>以 debug 模式編譯 / 檢查路徑</td>
+<td>12.4</td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError</code></td>
+<td>缺少 Python 相依套件</td>
+<td>安裝所需的 Python 套件</td>
+<td>10.2, 12.5</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="14-appendix">14. 附錄<a class="headerlink" href="#14-appendix" title="Permanent link">&para;</a></h2>
+<h3 id="141-reference-resources">14.1 參考資源<a class="headerlink" href="#141-reference-resources" title="Permanent link">&para;</a></h3>
+<h4 id="official-documentation">官方文件<a class="headerlink" href="#official-documentation" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>usbipd-win 專案</strong>：https://github.com/dorssel/usbipd-win</li>
+<li><strong>OpenOCD 官方文件</strong>：http://openocd.org/documentation/</li>
+<li><strong>ARM Cortex-M 開發指南</strong>：https://developer.arm.com/documentation/</li>
+</ul>
+<h4 id="rafael-iot-sdk">Rafael IoT SDK<a class="headerlink" href="#rafael-iot-sdk" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>程式碼儲存庫</strong>：https://github.com/RafaelMicro/Rafael-IoT-SDK</li>
+</ul>
+<h4 id="vs-code-extensions">VS Code Extensions<a class="headerlink" href="#vs-code-extensions" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Cortex-Debug</strong>：https://marketplace.visualstudio.com/items?itemName=marus25.cortex-debug</li>
+</ul>
+<h3 id="142-port-usage">14.2 連接埠使用<a class="headerlink" href="#142-port-usage" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>連接埠</th>
+<th>通訊協定</th>
+<th>用途</th>
+<th>備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50000</td>
+<td>TCP</td>
+<td>GDB Server</td>
+<td>GDB 連線連接埠</td>
+</tr>
+<tr>
+<td>50001</td>
+<td>TCP</td>
+<td>TCL Server</td>
+<td>OpenOCD 腳本介面</td>
+</tr>
+<tr>
+<td>50002</td>
+<td>TCP</td>
+<td>Telnet Server</td>
+<td>互動式指令介面</td>
+</tr>
+</tbody>
+</table>
+<h3 id="143-file-path-quick-reference">14.3 檔案路徑速查<a class="headerlink" href="#143-file-path-quick-reference" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>Rafael-IoT-SDK/
+├── .vscode/
+│   └── launch.json                    # VS Code debug configuration
+├── tools/
+│   ├── Debugger/
+│   │   └── OpenOCD/
+│   │       ├── bin/linux/openocd      # OpenOCD executable
+│   │       └── script/
+│   │           ├── interface/
+│   │           │   └── cmsis-dap.cfg  # CMSIS-DAP configuration
+│   │           │── target/
+│   │           │   └── rt58x.cfg      # RT58x chip configuration
+│   │           └── openocd_rt58x.sh   # OpenOCD startup script
+│   └── toolchain/
+│       └── arm/Linux/bin/
+│           └── arm-none-eabi-gdb      # GDB debugger
+├── build/
+│   └── &lt;project&gt;-&lt;chip&gt;.elf  # Debug symbols file
+│
+└──
+</code></pre></div>
+<h3 id="144-common-commands-quick-reference">14.4 常用指令速查<a class="headerlink" href="#144-common-commands-quick-reference" title="Permanent link">&para;</a></h3>
+<h4 id="windows-powershell-administrator">Windows（PowerShell，系統管理員）<a class="headerlink" href="#windows-powershell-administrator" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="c"># List USB devices</span>
+<span class="n">usbipd</span> <span class="n">list</span>
+
+<span class="c"># Bind device</span>
+<span class="n">usbipd</span> <span class="n">bind</span> <span class="p">-</span><span class="n">-busid</span> <span class="n">1</span><span class="p">-</span><span class="n">9</span>
+
+<span class="c"># Attach to WSL</span>
+<span class="n">usbipd</span> <span class="n">attach</span> <span class="p">-</span><span class="n">-wsl</span> <span class="p">-</span><span class="n">-busid</span> <span class="n">1</span><span class="p">-</span><span class="n">9</span>
+
+<span class="c"># Detach</span>
+<span class="n">usbipd</span> <span class="n">detach</span> <span class="p">-</span><span class="n">-busid</span> <span class="n">1</span><span class="p">-</span><span class="n">9</span>
+</code></pre></div>
+<h4 id="wsl">WSL<a class="headerlink" href="#wsl" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="c1"># Verify USB device</span>
+lsusb<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"0d28:0204"</span>
+
+<span class="c1"># Start OpenOCD</span>
+./openocd_rt58x.sh
+
+<span class="c1"># Stop all OpenOCD processes</span>
+sudo<span class="w"> </span>killall<span class="w"> </span>openocd
+
+<span class="c1"># Check if OpenOCD is running</span>
+ps<span class="w"> </span>aux<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>openocd
+
+<span class="c1"># Check port listening</span>
+netstat<span class="w"> </span>-tuln<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="m">5000</span>
+</code></pre></div>
+<h4 id="openocd-telnet-commands">OpenOCD Telnet 指令<a class="headerlink" href="#openocd-telnet-commands" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><span class="c1"># Connect to OpenOCD</span>
+telnet<span class="w"> </span>localhost<span class="w"> </span><span class="m">50002</span>
+
+<span class="c1"># Common commands</span>
+&gt;<span class="w"> </span>halt<span class="w">                 </span><span class="c1"># Halt target</span>
+&gt;<span class="w"> </span>resume<span class="w">               </span><span class="c1"># Resume execution</span>
+&gt;<span class="w"> </span>reset<span class="w"> </span>halt<span class="w">           </span><span class="c1"># Reset and halt</span>
+&gt;<span class="w"> </span>reset<span class="w"> </span>run<span class="w">            </span><span class="c1"># Reset and run</span>
+&gt;<span class="w"> </span>reg<span class="w">                  </span><span class="c1"># View registers</span>
+&gt;<span class="w"> </span>mdw<span class="w"> </span>0x20000000<span class="w"> </span><span class="m">10</span><span class="w">    </span><span class="c1"># View memory (10 words)</span>
+&gt;<span class="w"> </span><span class="nb">exit</span><span class="w">                 </span><span class="c1"># Exit telnet</span>
+</code></pre></div>
+<h3 id="145-hardware-wiring-reference">14.5 硬體接線參考<a class="headerlink" href="#145-hardware-wiring-reference" title="Permanent link">&para;</a></h3>
+<h4 id="cmsis-dap-to-rt58x-board">CMSIS-DAP 連接 RT58x 開發板<a class="headerlink" href="#cmsis-dap-to-rt58x-board" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>CMSIS-DAP 腳位</th>
+<th>RT58x 腳位</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VTref</td>
+<td>VDD / 3V3</td>
+<td>目標參考電壓（僅用於偵測，不是供電）</td>
+</tr>
+<tr>
+<td>SWDIO</td>
+<td>SWDIO</td>
+<td>資料線</td>
+</tr>
+<tr>
+<td>SWCLK</td>
+<td>SWCLK</td>
+<td>時脈線</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>GND</td>
+<td>接地（必須連接）</td>
+</tr>
+<tr>
+<td>RESET (optional)</td>
+<td>RESET / nRST</td>
+<td>硬體重設（建議連接）</td>
+</tr>
+</tbody>
+</table>
+<p>⚠️ <strong>重要注意事項：</strong>
+- VTref 僅用於電壓偵測。請勿用它來為開發板供電。
+- 請檢查 GND 連接。GND 連接不良是常見的問題原因。
+- 請讓杜邦線保持在 20 cm 以內。較長的線會造成干擾。
+- RESET 線是選用的，但它能讓 debug 更穩定。</p>
+<h3 id="146-version-compatibility">14.6 版本相容性<a class="headerlink" href="#146-version-compatibility" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>元件</th>
+<th>建議版本</th>
+<th>最低版本</th>
+<th>備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>11</td>
+<td>10 (1903+)</td>
+<td>必須支援 WSL2</td>
+</tr>
+<tr>
+<td>WSL</td>
+<td>2</td>
+<td>2</td>
+<td>WSL1 不支援 USB 轉發</td>
+</tr>
+<tr>
+<td>Ubuntu</td>
+<td>22.04 LTS</td>
+<td>20.04 LTS</td>
+<td>建議使用 LTS 版本</td>
+</tr>
+<tr>
+<td>OpenOCD</td>
+<td>0.12.0</td>
+<td>0.11.0</td>
+<td>來自 RT58x SDK</td>
+</tr>
+<tr>
+<td>VS Code</td>
+<td>最新版</td>
+<td>1.70.0</td>
+<td>必須支援 cortex-debug extension</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>3.10+</td>
+<td>3.8+</td>
+<td>Kconfig 編輯器需要</td>
+</tr>
+</tbody>
+</table>
+<h3 id="147-performance-optimization-recommendations">14.7 效能最佳化建議<a class="headerlink" href="#147-performance-optimization-recommendations" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>SWD 時脈速度</strong>：</li>
+<li>開發 debug：100 kHz（建議）</li>
+<li>穩定之後：可嘗試提高到 500 kHz</li>
+<li>
+<p>量產燒錄：1000 kHz（需確保穩定）</p>
+</li>
+<li>
+<p><strong>GDB 最佳化</strong>：
+   加入 <code>launch.json</code> 的 <code>preLaunchCommands</code>：
+   <div class="highlight"><pre><span></span><code>"preLaunchCommands": [
+  "set mem inaccessible-by-default off",
+  "set remotetimeout 60",
+  "set print pretty on"
+]
+</code></pre></div></p>
+</li>
+<li>
+<p><strong>OpenOCD 記錄層級</strong>：
+   <div class="highlight"><pre><span></span><code><span class="c1"># Reduce log output to improve performance</span>
+sudo<span class="w"> </span>./tools/Debugger/OpenOCD/bin/linux/openocd<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-s<span class="w"> </span>./tools/Debugger/OpenOCD/script<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span>interface/cmsis-dap.cfg<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span>target/rt58x.cfg<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-c<span class="w"> </span><span class="s2">"gdb_port 50000; tcl_port 50001; telnet_port 50002"</span><span class="w"> </span><span class="se">\</span>
+</code></pre></div></p>
+</li>
+</ol>
+<h3 id="148-security-recommendations">14.8 安全性建議<a class="headerlink" href="#148-security-recommendations" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>權限管理</strong>：</li>
+<li>僅在必要時使用 sudo</li>
+<li>
+<p>可考慮使用 udev 規則來避免使用 sudo（見下方）</p>
+</li>
+<li>
+<p><strong>不使用 sudo 存取 USB（選用設定）</strong>：</p>
+</li>
+</ol>
+<p>建立 udev 規則：
+   <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/udev/rules.d/99-cmsis-dap.rules
+</code></pre></div></p>
+<p>加入內容：
+   <div class="highlight"><pre><span></span><code># CMSIS-DAP debugger
+SUBSYSTEM=="usb", ATTR{idVendor}=="0d28", ATTR{idProduct}=="0204", MODE="0666", GROUP="plugdev"
+</code></pre></div></p>
+<p>重新載入規則：
+   <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>udevadm<span class="w"> </span>control<span class="w"> </span>--reload-rules
+sudo<span class="w"> </span>udevadm<span class="w"> </span>trigger
+
+<span class="c1"># Add current user to plugdev group</span>
+sudo<span class="w"> </span>usermod<span class="w"> </span>-a<span class="w"> </span>-G<span class="w"> </span>plugdev<span class="w"> </span><span class="nv">$USER</span>
+
+<span class="c1"># Logout and login to apply group changes</span>
+</code></pre></div></p>
+<ol>
+<li><strong>網路安全</strong>：</li>
+<li>GDB Server 只監聽 127.0.0.1（localhost）</li>
+<li>請勿將 50000-50002 連接埠暴露給外部網路</li>
+</ol>
+<h3 id="149-license-information">14.9 授權資訊<a class="headerlink" href="#149-license-information" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>OpenOCD</strong>：GPL v2</li>
+<li><strong>ARM Toolchain</strong>：依 ARM 授權</li>
+<li><strong>usbipd-win</strong>：GPL v3</li>
+<li><strong>cortex-debug</strong>：MIT License</li>
+</ul>
+<h3 id="1410-contribution-and-feedback">14.10 貢獻與意見回饋<a class="headerlink" href="#1410-contribution-and-feedback" title="Permanent link">&para;</a></h3>
+<p>若您發現本文件有任何錯誤或有改進建議，請透過以下方式回饋：</p>
+<ol>
+<li>向專案儲存庫提交 Issue</li>
+<li>寄送電子郵件給技術支援團隊</li>
+<li>在團隊會議中提出</li>
+</ol>
+<hr />
+<h2 id="conclusion">結語<a class="headerlink" href="#conclusion" title="Permanent link">&para;</a></h2>
+<p>本指南涵蓋了在 WSL 環境中使用 OpenOCD debug RT58x 晶片的完整工作流程。完成本文件中的步驟後，您可以：</p>
+<p>✅ 成功設定 Windows + WSL2 開發環境
+✅ 使用 CMSIS-DAP debugger 連接 RT58x
+✅ 透過 VS Code 進行原始碼層級的 debug
+✅ 解決常見的連線與設定問題</p>
+<hr />
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="頁腳" >
+        
+          
+          <a href="sdk-wsl-setup.html" class="md-footer__link md-footer__link--prev" aria-label="上一頁: WSL 設定">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一頁
+              </span>
+              <div class="md-ellipsis">
+                WSL 設定
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="sdk_extension.html" class="md-footer__link md-footer__link--next" aria-label="下一頁: 總覽">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一頁
+              </span>
+              <div class="md-ellipsis">
+                總覽
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Rafael Microelectronics, Inc.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,4431 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Rafael Micro RT58x、RT584 與 RF1301 開發文件">
+      
+      
+      
+      
+        <link rel="prev" href="../SubG/mesh-it-up/frequency-band-reference.html">
+      
+      
+        <link rel="next" href="../Fota/RT58x_Bootloader_FOTA_Guide.html">
+      
+      
+      <link rel="icon" href="../../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Zigbee + BLE - Rafael IoT SDK</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rt58x-zigbeeble-multi-protocol-application-guide" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../../index.html" title="Rafael IoT SDK" class="md-header__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  <img src="../../../assets/logo-w.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Rafael IoT SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Zigbee + BLE
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="選擇語言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../sdk/Multi_Protocol/RT58x_Multi_Protocol_Application_Guide.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="RT58x_Multi_Protocol_Application_Guide.html" hreflang="zh-TW" class="md-select__link">
+              繁體中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK" title="前往倉庫" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Rafael-IoT-SDK
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="標籤" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  首頁
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../SDK_Setup/sdk_setup.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  開始使用
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../SDK_Setup/sdk_extension.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  VS Code 擴充套件
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../hardware/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  硬體
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../SDK_Overview/SDK_Application_Overview.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  開發指南
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Fota/RT58x_Bootloader_FOTA_Guide.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  OTA 與安全
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../BLE/RT58x_BLE_Mesh_Gateway_Command_Manual.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  參考
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Rafael IoT SDK" class="md-nav__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  <img src="../../../assets/logo-w.png" alt="logo">
+
+    </a>
+    Rafael IoT SDK
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK" title="前往倉庫" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Rafael-IoT-SDK
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    首頁
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    開始使用
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            開始使用
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk_setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    安裝 SDK
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk_build_examples.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    編譯第一個範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk_debug.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    燒錄與除錯
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk-setup-jlink.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    J-Link 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    在 WSL 上開發
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            在 WSL 上開發
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk-wsl-setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk-wsl-debug.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 除錯
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    VS Code 擴充套件
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            VS Code 擴充套件
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk_extension.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    總覽
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk_extension_user_guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    使用手冊
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../hardware/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    硬體
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            硬體
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/rt58x.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT58x (RT581 / RT582 / RT583)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/rt584.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT584 (RT584H / RT584L / RT584HA4)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/rf1301.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF1301
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Overview/pin_out.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    GPIO 可用腳位
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Overview/Flash_Layout_Overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Flash 配置
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    開發指南
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            開發指南
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Overview/SDK_Application_Overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SDK 架構
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    建置系統
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            建置系統
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kconfig 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Development/SDK_CompilerFlow%28RafaelCMAKE%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CMake 編譯流程
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            BLE
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_SDK_User_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE 使用手冊
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_SDK_Application_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE 應用開發指南
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_SDK_Service_Profile_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Service 與 Profile
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_Mesh_SDK_Application_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh 應用開發指南
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Zigbee
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            Zigbee
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Zigbee/zigbee_application_note.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee 應用說明
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Thread
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            Thread
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Thread/Thread_User_Guid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Thread 使用手冊
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../SubG/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Sub-GHz
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_6" id="__nav_5_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            Sub-GHz
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/RT58x_RF_SubG_User_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF Sub-GHz 使用手冊
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../SubG/mesh-it-up/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_7" id="__nav_5_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_7">
+            <span class="md-nav__icon md-icon"></span>
+            Mesh It Up
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/Quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    快速開始
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/example/miu-ftd-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-ftd 範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/example/miu-mtd-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-mtd 範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/example/miu-sniffer-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-sniffer 範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/topology-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    拓撲與 Ping
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/frequency-band-reference.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    頻段
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_8" id="__nav_5_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    多協定
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_8">
+            <span class="md-nav__icon md-icon"></span>
+            多協定
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Zigbee + BLE
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="RT58x_Multi_Protocol_Application_Guide.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee + BLE
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      簡介
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      目錄
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-system-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 系統架構
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 系統架構">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-multi-protocol-rf-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 多協定 RF 模式
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-task-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Task 架構
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-concurrency-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 並行規則
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-file-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 檔案結構
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-build-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.5 編譯設定
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-application-development" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 應用程式開發
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 應用程式開發">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-application-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 應用程式流程
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-initialization" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 初始化
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-zigbee-application-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Zigbee 應用程式迴圈
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-zigbee-stack-signal-handler" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Zigbee 堆疊 Signal Handler
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-zcl-message-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 ZCL 訊息處理
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-endpoint-and-cluster-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.6 Endpoint 與 Cluster 定義
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-ble-application-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.7 BLE 應用程式 Task
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-ble-host-callbacks-and-event-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.8 BLE Host Callback 與事件處理
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#29-ble-application-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.9 BLE 應用程式請求
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#210-ble-initialization-sequence-and-hci-pacing" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.10 BLE 初始化順序與 HCI 節流
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#211-persistence-recovery-and-watchdog" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.11 持久性資料、復原與 Watchdog
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ble-transparent-service-trsp" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. BLE Transparent Service (TRSP)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. BLE Transparent Service (TRSP)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-service-and-characteristic-uuids" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Service 與 Characteristic UUID
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-profile-composition" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Profile 組成
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-ble-to-uart-data-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 BLE 到 UART 的資料路徑
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-uart-to-ble-data-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 UART 到 BLE 的資料路徑
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-in-band-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 頻內指令
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-running-the-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. 執行 Demo
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 執行 Demo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 前置條件
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-build-and-flash" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 編譯與燒錄
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-joining-a-zigbee-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 加入 Zigbee 網路
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-controlling-the-light-over-zigbee" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 透過 Zigbee 控制燈具
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-connecting-over-ble" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.5 透過 BLE 連線
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-transparent-data-transfer" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.6 透明資料傳輸
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-factory-reset-over-ble" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.7 透過 BLE 恢復原廠設定
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-firmware-update-ota" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. 韌體更新（OTA）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 韌體更新（OTA）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 概觀
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-firmware-update-over-ble-fota" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 透過 BLE 更新韌體（FOTA）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-firmware-update-over-zigbee-ota-upgrade-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 透過 Zigbee 更新韌體（OTA Upgrade Cluster）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-notes-and-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 注意事項與限制
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      參考資料
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    OTA 與安全
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            OTA 與安全
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Fota/RT58x_Bootloader_FOTA_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bootloader 與 FOTA（RT58x）
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_SDK_OTA_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Zigbee/zigbee_ota_guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/OTA-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    參考
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            參考
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    指令手冊
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            指令手冊
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_Mesh_Gateway_Command_Manual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT584_ESL_AP_Command_Manual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ESL AP（RT584）
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Zigbee/RT58x_Zigbee_Gateway_Command_Manual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RELEASE_NOTES.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    版本說明
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      簡介
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#table-of-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      目錄
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-system-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 系統架構
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 系統架構">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-multi-protocol-rf-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 多協定 RF 模式
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-task-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Task 架構
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-concurrency-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 並行規則
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-file-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 檔案結構
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-build-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.5 編譯設定
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-application-development" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 應用程式開發
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 應用程式開發">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-application-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 應用程式流程
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-initialization" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 初始化
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-zigbee-application-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Zigbee 應用程式迴圈
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-zigbee-stack-signal-handler" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Zigbee 堆疊 Signal Handler
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-zcl-message-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 ZCL 訊息處理
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-endpoint-and-cluster-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.6 Endpoint 與 Cluster 定義
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-ble-application-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.7 BLE 應用程式 Task
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-ble-host-callbacks-and-event-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.8 BLE Host Callback 與事件處理
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#29-ble-application-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.9 BLE 應用程式請求
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#210-ble-initialization-sequence-and-hci-pacing" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.10 BLE 初始化順序與 HCI 節流
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#211-persistence-recovery-and-watchdog" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.11 持久性資料、復原與 Watchdog
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-ble-transparent-service-trsp" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. BLE Transparent Service (TRSP)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. BLE Transparent Service (TRSP)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-service-and-characteristic-uuids" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Service 與 Characteristic UUID
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-profile-composition" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Profile 組成
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-ble-to-uart-data-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 BLE 到 UART 的資料路徑
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-uart-to-ble-data-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 UART 到 BLE 的資料路徑
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-in-band-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 頻內指令
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-running-the-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. 執行 Demo
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 執行 Demo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 前置條件
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-build-and-flash" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 編譯與燒錄
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-joining-a-zigbee-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 加入 Zigbee 網路
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-controlling-the-light-over-zigbee" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 透過 Zigbee 控制燈具
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-connecting-over-ble" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.5 透過 BLE 連線
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-transparent-data-transfer" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.6 透明資料傳輸
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-factory-reset-over-ble" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.7 透過 BLE 恢復原廠設定
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-firmware-update-ota" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. 韌體更新（OTA）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 韌體更新（OTA）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 概觀
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-firmware-update-over-ble-fota" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 透過 BLE 更新韌體（FOTA）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-firmware-update-over-zigbee-ota-upgrade-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 透過 Zigbee 更新韌體（OTA Upgrade Cluster）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-notes-and-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 注意事項與限制
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      參考資料
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="rt58x-zigbeeble-multi-protocol-application-guide">RT58x Zigbee/BLE 多協定應用指南<a class="headerlink" href="#rt58x-zigbeeble-multi-protocol-application-guide" title="Permanent link">&para;</a></h1>
+<h2 id="introduction">簡介<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<p>多協定應用程式會在單一 RT58x SoC 上同時執行兩個協定堆疊：透過 IEEE 802.15.4 的 Zigbee 堆疊，以及透過 BLE 的 Bluetooth LE host，兩者共用同一個 2.4 GHz 無線電。
+這讓產品在保有 Zigbee 功能的同時，還能提供 BLE 通道，用於配置（provisioning）、
+診斷、序列埠透傳與韌體更新。</p>
+<p>本指南以
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee-ble/zb-ble-lighting-app"><code>examples/zigbee-ble/zb-ble-lighting-app</code></a>
+說明其架構與應用程式開發流程，該範例結合了：</p>
+<ul>
+<li>一個 <strong>Zigbee 可調光燈具</strong>（Basic、Identify、Groups、Scenes、On/Off、Level Control，外加 OTA
+  Upgrade client），以及</li>
+<li>一個 <strong>BLE peripheral</strong>，提供用於序列埠透傳的 Transparent Service（TRSP），以及用於透過 BLE 進行韌體更新的 FOTA
+  service。</li>
+</ul>
+<p>單一協定的開發請參閱
+<a href="../Zigbee/zigbee_application_note.html">Zigbee Application Note</a> 與
+<a href="../BLE/RT58x_BLE_SDK_Application_Guide.html">RT58x BLE SDK Application Guide</a>；本指南著重於
+同時執行兩者時特有的事項。</p>
+<h2 id="table-of-contents">目錄<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h2>
+<ol>
+<li><a href="#1-system-architecture">系統架構</a></li>
+<li><a href="#2-application-development">應用程式開發</a></li>
+<li><a href="#3-ble-transparent-service-trsp">BLE Transparent Service (TRSP)</a></li>
+<li><a href="#4-running-the-demo">執行 Demo</a></li>
+<li><a href="#5-firmware-update-ota">韌體更新（OTA）</a></li>
+<li><a href="#references">參考資料</a></li>
+</ol>
+<hr />
+<h2 id="1-system-architecture">1. 系統架構<a class="headerlink" href="#1-system-architecture" title="Permanent link">&para;</a></h2>
+<h3 id="11-multi-protocol-rf-mode">1.1 多協定 RF 模式<a class="headerlink" href="#11-multi-protocol-rf-mode" title="Permanent link">&para;</a></h3>
+<p>兩個堆疊共用同一個無線電，因此 RF 子系統必須以多協定模式啟動，且
+多協定 RF 韌體必須連結進映像檔。以下三處設定必須一致：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>設定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/main.c</code></td>
+<td><code>hosal_rf_init(HOSAL_RF_MODE_MULTI_PROTOCOL)</code></td>
+</tr>
+<tr>
+<td><code>default-*.config</code></td>
+<td><code>CONFIG_RF_FW_INCLUDE_MULTI_2P4G=y</code>, <code>CONFIG_RF_MCU_CONST_LOAD_SUPPORTED=y</code></td>
+</tr>
+<tr>
+<td><code>CMakeLists.txt</code></td>
+<td><code>sdk_add_compile_options(-DSET_SYS_CLK=1)</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>HOSAL_RF_MODE_MULTI_PROTOCOL</code> 會載入 2.4 GHz 多協定 RF 韌體，該韌體會在
+BLE link layer 與 802.15.4 MAC 之間分時共用無線電。單一協定的編譯（例如
+<code>CONFIG_RF_FW_INCLUDE_PCI=y</code> 搭配 <code>HOSAL_RF_MODE_RUCI_CMD</code>）無法同時服務兩個堆疊 — 後
+啟動的堆疊將無法傳送。</p>
+<p>BLE host 及其 service 也必須在設定中啟用：</p>
+<div class="highlight"><pre><span></span><code>CONFIG_BUILD_COMPONENT_BLUETOOTH=y
+CONFIG_BUILD_COMPONENT_BLUETOOTH_LE_HOST=y
+CONFIG_BLUETOOTH_LE_SERVICE_GAP=y
+CONFIG_BLUETOOTH_LE_SERVICE_GATT=y
+CONFIG_BLUETOOTH_LE_SERVICE_DIS=y
+CONFIG_BLUETOOTH_LE_SERVICE_TRSP=y
+CONFIG_BLUETOOTH_LE_SERVICE_FOTA=y
+CONFIG_BLE_SUPPORT_NUM_CONN_MAX=1
+CONFIG_BUILD_COMPONENT_ZIGBEE=y
+</code></pre></div>
+<h3 id="12-task-architecture">1.2 Task 架構<a class="headerlink" href="#12-task-architecture" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>  +---------------------------- User Application ----------------------------+
+  |                                                                          |
+  |   app_main_loop()  "app-zigbee"          ble_trsp_task()  "app-ble"      |
+  |        ^                                       ^                         |
+  |        | task notification                     | g_app_msg_q (40 msgs)   |
+  |        | + g_zb_app_evt_var bitmask            |                         |
+  |        |                                       |                         |
+  |   zboss_signal_handler()                  ble_evt_handler()              |
+  |   zigbee_zcl_msg_handler()                ble_svcs_trsps_evt_handler()   |
+  |                                           ble_svcs_fotas_evt_handler()   |
+  +--------|-------------------------------------------|---------------------+
+           |                                           |
+  +--------v----------------------+     +--------------v---------------------+
+  |  zbStackTask  "zb-thread"     |     |  BLE host task                     |
+  |  Zigbee 3.0 &amp; network stack   |     |  HCI TX task                       |
+  |                               |     |  BLE host stack + GATT services    |
+  +--------|----------------------+     +--------------|---------------------+
+           |                                           |
+           |  802.15.4 frames                          |  HCI commands / ACL
+           |                                           |
+  +--------v-------------------------------------------v---------------------+
+  |  __rf_proc  "hoasl-rf"                                                   |
+  |  Multi-protocol 2.4 GHz RF firmware  (802.15.4 MAC + BLE link layer)     |
+  +--------|-----------------------------------------------------------------+
+           |
+  +--------v-----------------------------------------------------------------+
+  |  HOSAL peripheral drivers (GPIO, UART, PWM, Flash, WDT, LPM)             |
+  +--------|-----------------------------------------------------------------+
+           |
+  +--------v-----------------------------------------------------------------+
+  |  RT58x hardware platform                                                 |
+  +--------------------------------------------------------------------------+
+</code></pre></div>
+<p>每個方塊都是獨立的 FreeRTOS task。這些 task 由 <code>zigbee_app_init()</code>
+（<code>app-zigbee</code>）、<code>zbStart()</code>（<code>zb-thread</code>）、<code>ble_trsp_app_init()</code>（<code>app-ble</code>，以及透過 <code>ble_host_stack_init()</code> 建立的 BLE host 與
+HCI TX task）和 <code>hosal_rf_init()</code>（<code>hoasl-rf</code>）所建立；task
+參數位於這些呼叫之中，以及
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee-ble/zb-ble-lighting-app/rtos/config/rt582/FreeRTOSConfig.h"><code>rtos/config/rt582/FreeRTOSConfig.h</code></a>。</p>
+<p>兩個應用程式 task 刻意保持獨立：彼此互不阻塞，因此緩慢的
+Zigbee 操作（network steering、flash 寫入）不會使 BLE 連線停頓，反之亦然。
+兩個堆疊的優先權皆高於任一應用程式 task，因此即使應用程式忙碌，
+協定時序仍能獲得保障。</p>
+<h3 id="13-concurrency-rules">1.3 並行規則<a class="headerlink" href="#13-concurrency-rules" title="Permanent link">&para;</a></h3>
+<p>由於現在有兩個應用程式 task 與兩個堆疊並存，必須遵守三條規則。</p>
+<p><strong>1. 將每一個 ZBOSS 呼叫包在 <code>ZB_THREAD_SAFE()</code> 中。</strong> Zigbee 堆疊執行於 <code>zbStackTask</code>，因此任何
+從 <code>app-zigbee</code>、<code>app-ble</code> 或 timer callback 呼叫的
+ZBOSS API，都必須取得堆疊鎖（<code>zbLock()</code> / <code>zbUnlock()</code>）：</p>
+<div class="highlight"><pre><span></span><code><span class="cm">/* From the BLE task: a TRSP command triggers a Zigbee factory reset. */</span>
+<span class="n">ZB_THREAD_SAFE</span><span class="p">(</span><span class="n">zigbee_do_factory_reset</span><span class="p">();)</span>
+
+<span class="cm">/* From the application task: read network parameters after joining. */</span>
+<span class="n">ZB_THREAD_SAFE</span><span class="p">(</span><span class="n">g_panid</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="n">zb_get_pan_id</span><span class="p">();</span>
+<span class="w">               </span><span class="n">g_short_addr</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">zb_get_short_address</span><span class="p">();</span>
+<span class="w">               </span><span class="n">g_joined_channel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">zb_get_current_channel</span><span class="p">();)</span>
+</code></pre></div>
+<p>當呼叫會回傳值時，請使用 <code>ZB_THREAD_SAFE_RET(ret, ...)</code>。已在堆疊
+context 中執行的程式碼 — <code>zigbee_zcl_msg_handler()</code> 與 <code>zboss_signal_handler()</code> — 已持有該鎖，
+不得再次取得。這兩個巨集皆定義於
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/zigbee/zboss_port/include/zigbee_platform.h"><code>components/network/zigbee/zboss_port/include/zigbee_platform.h</code></a>。</p>
+<p><strong>2. 將兩種事件機制分開。</strong> Zigbee 端使用 task notification 加上
+事件 bitmask；BLE 端則使用由 counting semaphore 保護的 FreeRTOS queue。兩者不可
+互換：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Zigbee 應用程式 task</th>
+<th>BLE 應用程式 task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>發送訊號</td>
+<td><code>ZIGBEE_APP_NOTIFY(ebit)</code> / <code>ZIGBEE_APP_NOTIFY_ISR(ebit)</code></td>
+<td><code>ble_app_request_set(host_id, request, from_isr)</code></td>
+</tr>
+<tr>
+<td>載體</td>
+<td><code>g_zb_app_evt_var</code> bitmask + <code>xTaskNotifyGive()</code></td>
+<td><code>app_queue_t</code> 的 <code>g_app_msg_q</code> queue</td>
+</tr>
+<tr>
+<td>取用</td>
+<td><code>ZIGBEE_APP_GET_NOTIFY(sevent)</code></td>
+<td><code>xQueueReceive(g_app_msg_q, ...)</code></td>
+</tr>
+<tr>
+<td>事件</td>
+<td><code>ZB_APP_EVENT_INIT</code>, <code>ZB_APP_EVENT_NOT_JOINED</code>, <code>ZB_APP_EVENT_JOINED</code></td>
+<td><code>APP_REQUEST_ADV_START</code>, <code>APP_REQUEST_TRSPS_DATA_SEND</code>, <code>APP_REQUEST_FOTA_TIMER_EXPIRY</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>3. 遵守中斷 context 的限制。</strong> <code>ZIGBEE_APP_NOTIFY_ISR()</code> 與
+<code>ble_app_request_set(..., from_isr = true)</code> 是可在 ISR 中安全使用的版本；UART RX callback 與
+WDT ISR 會使用它們（或僅設定旗標），且絕不呼叫會阻塞的 API。<code>main.c</code> 中的 WDT ISR 就是
+一個實際範例：它設定 <code>g_wdt_timeout_warn</code>，並讓 <code>app_main_loop()</code> 印出訊息，因為
+<code>log_error()</code> 需要取得 UART semaphore，而這無法在 ISR 中取得。</p>
+<h3 id="14-file-structure">1.4 檔案結構<a class="headerlink" href="#14-file-structure" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>examples/zigbee-ble/zb-ble-lighting-app/
+├── CMakeLists.txt
+├── Kconfig
+├── default-RT582-EVB.config
+├── default-RT583-EVB.config
+├── default-RT584H-EVB.config
+├── default-RT584HA4-EVB.config
+├── default-RT584L-EVB.config
+├── include
+│   ├── ble_app.h                 BLE application queue / request / link-state types
+│   ├── ble_profile.h             Service-info structure per link, MAX_NUM_CONN_* limits
+│   ├── ble_trsp_app.h            ble_trsp_app_init() — the BLE subsystem entry point
+│   ├── device_api.h              PWM light control interface
+│   ├── zigbee_api.h              Zigbee events, scene/startup databases, attribute accessors
+│   └── zigbee_zcl_msg_handler.h  ZCL message handler prototype
+├── rtos
+│   ├── CMakeLists.txt
+│   └── config
+│       ├── rt582/FreeRTOSConfig.h
+│       └── rt584/FreeRTOSConfig.h
+└── src
+    ├── main.c                    Entry point, start-up sequence, Zigbee app loop, WDT
+    ├── ble_trsp_app.c            BLE task, host callbacks, TRSP + FOTA handling, TRSP UART
+    ├── ble_profile_app.c         Per-link profile data instance
+    ├── ble_profile_def.c         Service combination and attribute-database mapping
+    ├── zigbee_api.c              Network start-up, ZBOSS signal handler, persistence
+    ├── zcl_construction.c        Attributes, clusters, endpoints, OTA client attributes
+    ├── zigbee_zcl_msg_handler.c  ZCL command handling (On/Off, Level, Scenes, Groups, …)
+    └── device_api.c              PWM light output
+</code></pre></div>
+<p>Zigbee 端的檔案所扮演的角色，與單一協定的 Zigbee 範例相同；四個
+<code>ble_*</code> 檔案以及 <code>main.c</code> 中的 BLE 部分，則是雙協定整合所新增的內容。</p>
+<h3 id="15-build-configuration">1.5 編譯設定<a class="headerlink" href="#15-build-configuration" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>CMakeLists.txt</code></strong> — 列出原始檔（包含三個 <code>ble_*.c</code> 檔案）、啟用 BLE
+  編譯選項、依晶片設定 EnhancedFlashDataset 區域、選擇 Zigbee 角色巨集，
+  並以 <code>sdk_set_main_file()</code> + <code>setup_project(zb-ble-lighting-app)</code> 作結：</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="nb">sdk_add_compile_options</span><span class="p">(</span><span class="s">-DBLE_SUPPORT_NUM_CONN_MAX=</span><span class="o">${</span><span class="nv">CONFIG_BLE_SUPPORT_NUM_CONN_MAX</span><span class="o">}</span>
+<span class="w">                        </span><span class="s">-DBLE_PAWR_SELECT=</span><span class="o">${</span><span class="nv">CONFIG_SUPPORT_PAWR</span><span class="o">}</span><span class="p">)</span>
+<span class="nb">sdk_add_compile_options</span><span class="p">(</span><span class="s">-DSET_SYS_CLK=1</span><span class="p">)</span>
+
+<span class="nb">if</span><span class="w"> </span><span class="p">(</span><span class="s">CONFIG_HOSAL_SOC_IDLE_SLEEP</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">add_definitions</span><span class="p">(</span><span class="s">-DZB_ED_ROLE</span><span class="w"> </span><span class="s">-DZB_USE_SLEEP</span><span class="p">)</span>
+<span class="nb">endif</span><span class="p">()</span>
+</code></pre></div>
+<p>因此 <code>CONFIG_HOSAL_SOC_IDLE_SLEEP</code> 在編譯期就決定了該版本是市電供電的
+  router 還是會睡眠的 end device；它會一併改變 Zigbee 角色、低功耗設定與
+  watchdog 策略。隨附的設定檔皆未設定它，亦即為 <strong>router</strong>。</p>
+<ul>
+<li><strong>EnhancedFlashDataset 區域</strong> — 於 <code>CMakeLists.txt</code> 中依晶片設定：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>晶片</th>
+<th><code>EFD_START_ADDR</code></th>
+<th><code>ENV_AREA_SIZE</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RT581 / RT582</td>
+<td><code>0xF0000</code></td>
+<td><code>0x4000</code></td>
+</tr>
+<tr>
+<td>RT583</td>
+<td><code>0x1E0000</code></td>
+<td><code>0x10000</code></td>
+</tr>
+<tr>
+<td>RT584H / RT584L</td>
+<td><code>0x101E0000</code></td>
+<td><code>0x10000</code></td>
+</tr>
+<tr>
+<td>RT584HA4</td>
+<td><code>0x103E0000</code></td>
+<td><code>0x10000</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>Kconfig</code></strong> — 應用程式自己的選單。此範例提供 TRSP 操作用的 UART：</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>選項</th>
+<th>預設值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CONFIG_APP_TRSP_OPERATION_UART_PORT</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>CONFIG_APP_TRSP_OPERATION_UART_TX_PIN</code></td>
+<td>28</td>
+</tr>
+<tr>
+<td><code>CONFIG_APP_TRSP_OPERATION_UART_RX_PIN</code></td>
+<td>29</td>
+</tr>
+<tr>
+<td><code>CONFIG_APP_TRSP_OPERATION_UART_BAUDRATE</code></td>
+<td>115200</td>
+</tr>
+</tbody>
+</table>
+<p>支援的 baud rate 為 115200、38400、57600、500000、1000000 與 2000000；其他任何值都會使
+  編譯因 <code>#error</code> 而中止。</p>
+<ul>
+<li><strong><code>default-&lt;CHIP&gt;-EVB.config</code></strong> — 每個支援的晶片（RT582、
+  RT583、RT584H、RT584HA4、RT584L）各有一份預先產生的設定檔。此檔案是 CMake 樹唯一讀取的輸入。除了 §1.1 中的
+  多協定設定之外，它還會選用 <code>CONFIG_ZIGBEE_BLE_EXAMPLE=y</code>、
+  <code>CONFIG_ZIGBEE_BLE_LIGHTING_APP=y</code>、<code>CONFIG_APP_WDT_ENABLE=y</code>、
+  <code>CONFIG_BUILD_COMPONENT_ENHANCED_FLASH_DATASET=y</code>，以及 stdio UART
+  （<code>CONFIG_UART_STDIO_PORT=0</code>，TX GPIO17，RX GPIO16，115200）。</li>
+</ul>
+<hr />
+<h2 id="2-application-development">2. 應用程式開發<a class="headerlink" href="#2-application-development" title="Permanent link">&para;</a></h2>
+<h3 id="21-application-flow">2.1 應用程式流程<a class="headerlink" href="#21-application-flow" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>main()
+ ├─ uart_stdio_init() / vHeapRegionsInt() / hosal_flash_init()
+ ├─ enhanced_flash_dataset_init() ──► check_reboot_count()
+ ├─ hosal_rf_init(HOSAL_RF_MODE_MULTI_PROTOCOL)      ─► starts "hoasl-rf"
+ ├─ hosal_lpm_init()
+ ├─ zigbee_app_init()   ─► creates "app-zigbee", pwm_ctl_init()
+ ├─ zbStart()           ─► creates "zb-thread"
+ ├─ ble_trsp_app_init() ─► queues/semaphores, ble_host_stack_init(), TRSP UART,
+ │                         FOTA timer, creates "app-ble"
+ └─ vTaskStartScheduler()
+
+ "app-zigbee"                              "app-ble"
+   register device context                   ble_init()
+   install endpoint handlers                   host callbacks, PHY, address, MTU,
+   ZIGBEE_APP_NOTIFY(ZB_APP_EVENT_INIT)        profile init, ble_fota_init()
+        │                                    APP_REQUEST_ADV_START
+        v                                         │
+   wait for notification  &lt;── zboss_signal_handler v
+        │                     zigbee_zcl_msg_handler   wait on g_app_msg_q
+        v                                              │
+   INIT      → zigbee_app_nwk_start()                   ├─ QUEUE_TYPE_APP_REQ  → ble_app_main()
+   NOT_JOINED→ bdb_start_top_level_commissioning()      └─ QUEUE_TYPE_OTHERS   → ble_evt_handler()
+   JOINED    → restore scene/startup state,                                      service handlers
+               start the Zigbee OTA client
+</code></pre></div>
+<h3 id="22-initialization">2.2 初始化<a class="headerlink" href="#22-initialization" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">uart_stdio_init</span><span class="p">();</span>
+<span class="w">    </span><span class="n">vHeapRegionsInt</span><span class="p">();</span>
+<span class="w">    </span><span class="n">hosal_flash_init</span><span class="p">();</span>
+<span class="w">    </span><span class="n">log_info</span><span class="p">(</span><span class="s">"%s version : %s"</span><span class="p">,</span><span class="w"> </span><span class="n">CONFIG_BUILD_PROJECT</span><span class="p">,</span><span class="w"> </span><span class="n">CONFIG_PROJECT_VERSION</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">enhanced_flash_dataset_init</span><span class="p">();</span>
+<span class="w">    </span><span class="n">check_reboot_count</span><span class="p">();</span>
+<span class="w">    </span><span class="n">hosal_rf_init</span><span class="p">(</span><span class="n">HOSAL_RF_MODE_MULTI_PROTOCOL</span><span class="p">);</span>
+<span class="w">    </span><span class="n">hosal_lpm_init</span><span class="p">();</span>
+<span class="cp">#ifdef ZB_USE_SLEEP</span>
+<span class="w">    </span><span class="n">hosal_lpm_ioctrl</span><span class="p">(</span><span class="n">HOSAL_LPM_SET_POWER_LEVEL</span><span class="p">,</span><span class="w"> </span><span class="n">HOSAL_LPM_SLEEP</span><span class="p">);</span>
+<span class="w">    </span><span class="n">hosal_lpm_ioctrl</span><span class="p">(</span><span class="n">HOSAL_LPM_ENABLE_WAKE_UP_SOURCE</span><span class="p">,</span><span class="w"> </span><span class="n">HOSAL_LOW_POWER_WAKEUP_GPIO</span><span class="p">);</span>
+<span class="cp">#endif</span>
+
+<span class="w">    </span><span class="n">zigbee_app_init</span><span class="p">();</span>
+<span class="w">    </span><span class="n">zbStart</span><span class="p">();</span>
+<span class="w">    </span><span class="n">ble_trsp_app_init</span><span class="p">();</span>
+<span class="w">    </span><span class="n">vTaskStartScheduler</span><span class="p">();</span>
+<span class="w">    </span><span class="k">while</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{;}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>順序很重要：</p>
+<ol>
+<li><strong>先初始化 stdio、heap 與 flash</strong> — 之後的所有動作都會輸出 log 並使用 heap。</li>
+<li><strong>先 <code>enhanced_flash_dataset_init()</code> 再 <code>check_reboot_count()</code></strong> — 在讀取重新開機計數器之前，持久性資料集
+   必須已可使用（見 §2.10）。</li>
+<li><strong>在任一堆疊之前先 <code>hosal_rf_init(HOSAL_RF_MODE_MULTI_PROTOCOL)</code></strong> — 兩個堆疊都要附掛到
+   RF 子系統，因此它必須先存在。</li>
+<li><strong><code>zigbee_app_init()</code> → <code>zbStart()</code></strong> — <code>zigbee_app_init()</code> 會執行 OTA bank 檢查、建立
+   <code>app-zigbee</code> task 並初始化 PWM 輸出；<code>zbStart()</code> 則建立堆疊 task 及其
+   鎖。</li>
+<li><strong>最後才是 <code>ble_trsp_app_init()</code></strong> — 它會建立 BLE queue 與 semaphore、啟動 BLE host
+   堆疊、初始化 TRSP UART 與 FOTA timer，並建立 <code>app-ble</code> task。</li>
+</ol>
+<p>請注意，真正啟動上述所有 task 的是 <code>vTaskStartScheduler()</code>；在此之前沒有任何東西會執行，所以
+兩個堆疊是平行啟動，而非依序啟動。</p>
+<h3 id="23-zigbee-application-loop">2.3 Zigbee 應用程式迴圈<a class="headerlink" href="#23-zigbee-application-loop" title="Permanent link">&para;</a></h3>
+<p><code>src/main.c</code> 中的 <code>app_main_loop()</code> 就是 <code>app-zigbee</code> task。在進入迴圈之前，它會向堆疊登錄
+endpoint 定義，並為每個 endpoint 安裝 ZCL handler：</p>
+<div class="highlight"><pre><span></span><code><span class="n">ZB_THREAD_SAFE</span><span class="p">(</span>
+<span class="w">    </span><span class="n">ZB_AF_REGISTER_DEVICE_CTX</span><span class="p">(</span><span class="o">&amp;</span><span class="n">simple_desc_light_ctx</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">simple_desc_light_ctx</span><span class="p">.</span><span class="n">ep_count</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ZB_AF_SET_ENDPOINT_HANDLER</span><span class="p">(</span>
+<span class="w">            </span><span class="n">simple_desc_light_ctx</span><span class="p">.</span><span class="n">ep_desc_list</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">ep_id</span><span class="p">,</span>
+<span class="w">            </span><span class="n">zigbee_zcl_msg_handler</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">)</span>
+<span class="n">ZIGBEE_APP_NOTIFY</span><span class="p">(</span><span class="n">ZB_APP_EVENT_INIT</span><span class="p">);</span>
+</code></pre></div>
+<p>此迴圈接著會等待 task notification，收集待處理的事件位元並進行分派：</p>
+<table>
+<thead>
+<tr>
+<th>事件</th>
+<th>動作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ZB_APP_EVENT_INIT</code></td>
+<td><code>zigbee_app_nwk_start(ZIGBEE_CHANNEL_ALL_MASK(), 32, 0)</code>；若重新開機計數器有要求，則執行 <code>zigbee_do_factory_reset()</code></td>
+</tr>
+<tr>
+<td><code>ZB_APP_EVENT_NOT_JOINED</code></td>
+<td><code>bdb_start_top_level_commissioning(ZB_BDB_NETWORK_STEERING)</code></td>
+</tr>
+<tr>
+<td><code>ZB_APP_EVENT_JOINED</code></td>
+<td><code>scene_db_check()</code>、<code>startup_db_check()</code>、<code>set_startup_status()</code>，儲存協定標記，讀取並記錄 PAN ID／short address／channel</td>
+</tr>
+</tbody>
+</table>
+<p><code>zigbee_app_nwk_start()</code> 同時也決定裝置的角色。若為 router 版本，它會呼叫
+<code>zb_set_network_router_role(channel_mask)</code> 與 <code>zb_set_max_children(32)</code>；若定義了 <code>ZB_USE_SLEEP</code>，
+則改為設定會睡眠的 end device（<code>zb_set_network_ed_role()</code>、
+<code>ED_AGING_TIMEOUT_64MIN</code>、<code>zb_set_rx_on_when_idle(0)</code>，以及 1000 ms 的 keep-alive）。IEEE 位址取自
+OTP MAC 位址；若 OTP 欄位為空白，則退而使用 flash unique ID。</p>
+<h3 id="24-zigbee-stack-signal-handler">2.4 Zigbee 堆疊 Signal Handler<a class="headerlink" href="#24-zigbee-stack-signal-handler" title="Permanent link">&para;</a></h3>
+<p><code>src/zigbee_api.c</code> 中的 <code>zboss_signal_handler()</code> 執行於堆疊 context，並將 ZBOSS signal 轉換為
+應用程式事件：</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>處理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ZB_ZDO_SIGNAL_SKIP_STARTUP</code></td>
+<td><code>zboss_start_continue()</code></td>
+</tr>
+<tr>
+<td><code>ZB_BDB_SIGNAL_DEVICE_FIRST_START</code>, <code>ZB_BDB_SIGNAL_STEERING</code>, <code>ZB_BDB_SIGNAL_DEVICE_REBOOT</code></td>
+<td>失敗時通知 <code>ZB_APP_EVENT_NOT_JOINED</code>；成功時通知 <code>ZB_APP_EVENT_JOINED</code>，並排程於 2 秒後啟動 Zigbee OTA client</td>
+</tr>
+<tr>
+<td><code>ZB_COMMON_SIGNAL_CAN_SLEEP</code></td>
+<td><code>zb_sleep_now()</code>（僅限睡眠版本）</td>
+</tr>
+<tr>
+<td><code>ZB_ZDO_SIGNAL_LEAVE</code></td>
+<td>當 <code>leave_type == ZB_NWK_LEAVE_TYPE_RESET</code> 時：重置持久性資料集、抹除 FOTA bank-information 磁區，然後執行 <code>sys_software_reset()</code></td>
+</tr>
+</tbody>
+</table>
+<p>OTA client 是從加入網路的路徑啟動，而不是在開機時啟動：</p>
+<div class="highlight"><pre><span></span><code><span class="n">ZIGBEE_APP_NOTIFY</span><span class="p">(</span><span class="n">ZB_APP_EVENT_JOINED</span><span class="p">);</span>
+<span class="n">ZB_SCHEDULE_APP_ALARM</span><span class="p">(</span><span class="n">zb_zcl_ota_upgrade_init_client</span><span class="p">,</span><span class="w"> </span><span class="n">param</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">ZB_MILLISECONDS_TO_BEACON_INTERVAL</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000</span><span class="p">));</span>
+</code></pre></div>
+<h3 id="25-zcl-message-handling">2.5 ZCL 訊息處理<a class="headerlink" href="#25-zcl-message-handling" title="Permanent link">&para;</a></h3>
+<p><code>src/zigbee_zcl_msg_handler.c</code> 中的 <code>zigbee_zcl_msg_handler()</code> 會接收所有送往
+應用程式 endpoint 的 ZCL 指令，並實作燈具的行為：屬性讀取與寫入、Basic
+reset、Identify、Groups（add / remove / remove-all，包含 add-if-identifying）、完整的 Scenes
+指令集（add、view、remove、remove-all、store、recall、get-membership、enhanced add/view、copy）、
+On/Off（on、off、toggle、off-with-effect、on-with-recall-global-scene、on-with-timed-off）以及 Level
+Control（move、step、move-to-level，含與不含 On/Off）。調光漸變與定時關閉的行為
+由軟體 timer 驅動，最終的亮度則透過
+<code>pwm_ctl_set_level()</code> 套用。</p>
+<p>Handler 程式碼執行於堆疊 context，因此<strong>不得</strong>將其 ZBOSS 呼叫包在 <code>ZB_THREAD_SAFE()</code> 中。</p>
+<h3 id="26-endpoint-and-cluster-definition">2.6 Endpoint 與 Cluster 定義<a class="headerlink" href="#26-endpoint-and-cluster-definition" title="Permanent link">&para;</a></h3>
+<p><code>src/zcl_construction.c</code> 宣告屬性、cluster 與 endpoint。共定義兩個 endpoint：</p>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Device ID</th>
+<th>Clusters</th>
+<th>角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 (<code>LIGHT_EP</code>)</td>
+<td><code>ZB_HA_DIMMABLE_LIGHT_DEVICE_ID</code> (0x0101)</td>
+<td>Basic, Identify, Groups, Scenes, On/Off, Level Control</td>
+<td>Server</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>ZB_HA_DIMMABLE_LIGHT_DEVICE_ID</code> (0x0101)</td>
+<td>OTA Upgrade</td>
+<td>Client</td>
+</tr>
+</tbody>
+</table>
+<p>Basic cluster 的識別資訊為 <code>RafaelMicro</code> / <code>Light0001</code>，date code 與軟體 build ID 為
+<code>20220121</code>。OTA Upgrade client 的屬性（<code>upgrade_server</code>、<code>file_offset</code>、<code>file_version</code>、
+<code>downloaded_file_ver</code>、<code>image_status</code>、<code>manufacturer</code>、<code>image_type</code> 等）在此宣告，並由應用程式透過
+<code>zigbee_api.h</code> 中的存取函式（<code>z_get_file_version()</code>、
+<code>z_set_file_version()</code>、<code>z_set_OTA_status()</code> 等）存取。預設的 <code>file_version</code> 為 <code>0x01010101</code>。</p>
+<h3 id="27-ble-application-task">2.7 BLE 應用程式 Task<a class="headerlink" href="#27-ble-application-task" title="Permanent link">&para;</a></h3>
+<p><code>ble_trsp_app_init()</code> 建立 BLE 端，並建立 <code>app-ble</code> task：</p>
+<div class="highlight"><pre><span></span><code><span class="n">g_app_msg_q</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">xQueueCreate</span><span class="p">(</span><span class="n">APP_QUEUE_SIZE</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">app_queue_t</span><span class="p">));</span>
+<span class="n">semaphore_cb</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">xSemaphoreCreateCounting</span><span class="p">(</span><span class="n">BLE_APP_CB_QUEUE_SIZE</span><span class="p">,</span><span class="w"> </span><span class="n">BLE_APP_CB_QUEUE_SIZE</span><span class="p">);</span>
+<span class="n">semaphore_isr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xSemaphoreCreateCounting</span><span class="p">(</span><span class="n">APP_ISR_QUEUE_SIZE</span><span class="p">,</span><span class="w"> </span><span class="n">APP_ISR_QUEUE_SIZE</span><span class="p">);</span>
+<span class="n">semaphore_app</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xSemaphoreCreateCounting</span><span class="p">(</span><span class="n">APP_REQ_QUEUE_SIZE</span><span class="p">,</span><span class="w"> </span><span class="n">APP_REQ_QUEUE_SIZE</span><span class="p">);</span>
+<span class="p">...</span>
+<span class="n">ble_host_stack_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ble_task_level</span><span class="p">);</span>
+<span class="n">app_uart_init</span><span class="p">();</span>
+<span class="n">g_fota_timer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xTimerCreate</span><span class="p">(</span><span class="s">"fota-tmr"</span><span class="p">,</span><span class="w"> </span><span class="n">pdMS_TO_TICKS</span><span class="p">(</span><span class="mi">1000</span><span class="p">),</span><span class="w"> </span><span class="n">pdTRUE</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">fota_timer_handler</span><span class="p">);</span>
+<span class="n">xTaskCreate</span><span class="p">(</span><span class="n">ble_trsp_task</span><span class="p">,</span><span class="w"> </span><span class="s">"app-ble"</span><span class="p">,</span><span class="w"> </span><span class="n">BLE_TRSP_TASK_STACK_SIZE</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">BLE_TRSP_TASK_PRIORITY</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+</code></pre></div>
+<p><code>ble_task_level</code> 是一個 <code>ble_task_priority_t</code>（宣告於 <code>ble_api.h</code>），其中帶有
+BLE host 與 HCI TX task 的優先權，這些 task 由 <code>ble_host_stack_init()</code> 建立。</p>
+<p>單一 queue 承載所有種類的 BLE 工作項目，每一類生產者各有一個 counting semaphore 來預留
+容量，使任何生產者都無法餓死其他生產者：</p>
+<table>
+<thead>
+<tr>
+<th>生產者</th>
+<th>Semaphore</th>
+<th>槽位數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BLE host callback</td>
+<td><code>semaphore_cb</code></td>
+<td><code>BLE_APP_CB_QUEUE_SIZE</code> = 32</td>
+</tr>
+<tr>
+<td>由 ISR 產生的請求（UART RX）</td>
+<td><code>semaphore_isr</code></td>
+<td><code>APP_ISR_QUEUE_SIZE</code> = 2</td>
+</tr>
+<tr>
+<td>由 task 產生的請求</td>
+<td><code>semaphore_app</code></td>
+<td><code>APP_REQ_QUEUE_SIZE</code> = 6</td>
+</tr>
+</tbody>
+</table>
+<p>Queue 深度為三者之和（40）。Task 在放入 queue 之前會先取得 semaphore，
+消費端則在處理完項目後歸還，因此一連串的 host 事件絕不會塞滿 queue，
+也不會使 ISR 無法投遞。</p>
+<p><code>ble_trsp_task()</code> 先執行一次 <code>ble_init()</code>，請求開始廣播，然後分派 queue 項目：</p>
+<div class="highlight"><pre><span></span><code><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">p_app_q</span><span class="p">.</span><span class="n">param_type</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="k">case</span><span class="w"> </span><span class="no">QUEUE_TYPE_APP_REQ</span><span class="p">:</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p_app_q</span><span class="p">.</span><span class="n">from_isr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">xSemaphoreGive</span><span class="p">(</span><span class="n">semaphore_isr</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">else</span><span class="w">                  </span><span class="p">{</span><span class="w"> </span><span class="n">xSemaphoreGive</span><span class="p">(</span><span class="n">semaphore_app</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">ble_app_main</span><span class="p">(</span><span class="o">&amp;</span><span class="n">p_app_q</span><span class="p">.</span><span class="n">param</span><span class="p">.</span><span class="n">app_req</span><span class="p">);</span>
+<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+
+<span class="k">case</span><span class="w"> </span><span class="no">QUEUE_TYPE_OTHERS</span><span class="p">:</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">p_app_q</span><span class="p">.</span><span class="n">param</span><span class="p">.</span><span class="n">pt_tlv</span><span class="o">-&gt;</span><span class="n">type</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">APP_GENERAL_EVENT</span><span class="p">:</span><span class="w">                          </span><span class="cm">/* GAP / ADV / connection events  */</span>
+<span class="w">        </span><span class="n">ble_evt_handler</span><span class="p">((</span><span class="n">ble_evt_param_t</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">p_app_q</span><span class="p">.</span><span class="n">param</span><span class="p">.</span><span class="n">pt_tlv</span><span class="o">-&gt;</span><span class="n">value</span><span class="p">);</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">APP_SERVICE_EVENT</span><span class="p">:</span><span class="w">                          </span><span class="cm">/* dispatched to the service      */</span>
+<span class="w">        </span><span class="p">...</span><span class="n">att_db_link</span><span class="p">[</span><span class="n">host_id</span><span class="p">].</span><span class="n">p_server_db</span><span class="p">[</span><span class="n">cb_index</span><span class="p">]</span><span class="o">-&gt;</span><span class="n">att_handler</span><span class="p">(</span><span class="n">p_svcs_param</span><span class="p">);</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">APP_L2CAP_DATA_EVENT</span><span class="p">:</span>
+<span class="w">    </span><span class="k">default</span><span class="o">:</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">vPortFree</span><span class="p">(</span><span class="n">p_app_q</span><span class="p">.</span><span class="n">param</span><span class="p">.</span><span class="n">pt_tlv</span><span class="p">);</span>
+<span class="w">    </span><span class="n">xSemaphoreGive</span><span class="p">(</span><span class="n">semaphore_cb</span><span class="p">);</span>
+<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="28-ble-host-callbacks-and-event-handling">2.8 BLE Host Callback 與事件處理<a class="headerlink" href="#28-ble-host-callbacks-and-event-handling" title="Permanent link">&para;</a></h3>
+<p>三個 callback 會將 host 事件移入應用程式 queue；每個 callback 都會配置一個 <code>ble_tlv_t</code>、複製
+事件內容並投遞，失敗時則釋放 semaphore 並釋放緩衝區：</p>
+<table>
+<thead>
+<tr>
+<th>Callback</th>
+<th>登錄對象</th>
+<th>Payload</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ble_app_event_cb()</code></td>
+<td><code>APP_GENERAL_EVENT</code></td>
+<td><code>ble_evt_param_t</code></td>
+</tr>
+<tr>
+<td><code>ble_service_data_cb()</code></td>
+<td><code>APP_SERVICE_EVENT</code></td>
+<td><code>ble_evt_att_param_t</code></td>
+</tr>
+<tr>
+<td><code>ble_l2cap_data_cb()</code></td>
+<td><code>APP_L2CAP_DATA_EVENT</code></td>
+<td><code>ble_l2cap_evt_param_t</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="n">ble_host_callback_set</span><span class="p">(</span><span class="n">APP_GENERAL_EVENT</span><span class="p">,</span><span class="w">    </span><span class="n">ble_app_event_cb</span><span class="p">);</span>
+<span class="n">ble_host_callback_set</span><span class="p">(</span><span class="n">APP_SERVICE_EVENT</span><span class="p">,</span><span class="w">    </span><span class="n">ble_service_data_cb</span><span class="p">);</span>
+<span class="n">ble_host_callback_set</span><span class="p">(</span><span class="n">APP_L2CAP_DATA_EVENT</span><span class="p">,</span><span class="w"> </span><span class="n">ble_l2cap_data_cb</span><span class="p">);</span>
+</code></pre></div>
+<p>接著 <code>ble_evt_handler()</code> 會在 task context 中處理一般事件：</p>
+<table>
+<thead>
+<tr>
+<th>事件</th>
+<th>處理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BLE_ADV_EVT_SET_ENABLE</code></td>
+<td>將連線狀態更新為 <code>STATE_ADVERTISING</code> / <code>STATE_STANDBY</code></td>
+</tr>
+<tr>
+<td><code>BLE_GAP_EVT_CONN_COMPLETE</code></td>
+<td>設為 <code>STATE_CONNECTED</code>，記錄 host ID</td>
+</tr>
+<tr>
+<td><code>BLE_GAP_EVT_CONN_PARAM_UPDATE</code></td>
+<td>記錄更新內容</td>
+</tr>
+<tr>
+<td><code>BLE_GAP_EVT_PHY_READ</code>, <code>BLE_GAP_EVT_PHY_UPDATE</code></td>
+<td>記錄 TX/RX PHY</td>
+</tr>
+<tr>
+<td><code>BLE_ATT_GATT_EVT_MTU_EXCHANGE</code></td>
+<td>將協商後的 MTU 儲存於 <code>g_trsp_mtu</code>（用於 TRSP 分段）</td>
+</tr>
+<tr>
+<td><code>BLE_ATT_GATT_EVT_WRITE_SUGGESTED_DEFAULT_DATA_LENGTH</code>, <code>BLE_ATT_GATT_EVT_DATA_LENGTH_CHANGE</code></td>
+<td>記錄結果</td>
+</tr>
+<tr>
+<td><code>BLE_GAP_EVT_DISCONN_COMPLETE</code></td>
+<td><code>ble_fota_disconnect()</code>，設為 <code>STATE_STANDBY</code>，重新開始廣播</td>
+</tr>
+</tbody>
+</table>
+<p>斷線時重新開始廣播，意味著裝置無需任何使用者操作，隨時都能透過 BLE 連上。</p>
+<h3 id="29-ble-application-requests">2.9 BLE 應用程式請求<a class="headerlink" href="#29-ble-application-requests" title="Permanent link">&para;</a></h3>
+<p><code>ble_app_request_set()</code> 可從 task 或中斷 context 向 BLE task 投遞請求，
+並由 <code>app_peripheral_handler()</code> 執行：</p>
+<table>
+<thead>
+<tr>
+<th>請求</th>
+<th>處理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>APP_REQUEST_ADV_START</code></td>
+<td>重置 GATT/TRSP/FOTA service 資料、<code>ble_cmd_default_mtu_size_set()</code>、<code>adv_init()</code>、<code>adv_enable()</code>，並將 <code>g_trsp_mtu</code> 重置為最小值</td>
+</tr>
+<tr>
+<td><code>APP_REQUEST_TRSPS_DATA_SEND</code></td>
+<td>將待傳送的 UART 緩衝區以 notification（或 indication，視 CCCD 而定）送出；失敗時設定 <code>g_data_send_pending</code> 並重新排入 queue</td>
+</tr>
+<tr>
+<td><code>APP_REQUEST_FOTA_TIMER_EXPIRY</code></td>
+<td><code>ble_fota_timerexpiry_handler(host_id)</code></td>
+</tr>
+</tbody>
+</table>
+<p>廣播使用 <code>ADV_TYPE_ADV_IND</code>，間隔為 160 個單位（100 ms），涵蓋所有 channel，
+廣播 payload 僅攜帶 flags，裝置名稱 <code>LIGHTING_TRSP</code> 則放在 scan
+response 中。</p>
+<h3 id="210-ble-initialization-sequence-and-hci-pacing">2.10 BLE 初始化順序與 HCI 節流<a class="headerlink" href="#210-ble-initialization-sequence-and-hci-pacing" title="Permanent link">&para;</a></h3>
+<p><code>ble_init()</code> 在 <code>ble_trsp_task()</code> 開始時執行一次：</p>
+<ol>
+<li>登錄三個 host callback，</li>
+<li><code>ble_cmd_phy_controller_init()</code>，</li>
+<li><code>ble_cmd_read_unique_code()</code> — 成功時，從 MP sector 設定裝置位址與 identity resolving key；
+   否則退而使用 <code>DEVICE_ADDR</code> 中的 static random 位址，</li>
+<li><code>ble_cmd_resolvable_address_init()</code>，</li>
+<li><code>ble_cmd_suggest_data_len_set(BLE_GATT_DATA_LENGTH_MAX)</code>，</li>
+<li><code>server_profile_init(APP_TRSP_P_HOST_ID)</code> — GAP、GATT、DIS、TRSPS 與 FOTAS，</li>
+<li><code>ble_fota_fw_buffer_flash_check()</code> 與 <code>ble_fota_init()</code>。</li>
+</ol>
+<p>每個 HCI 負擔較重的步驟之間，會以 <code>ble_hci_cmd_step_delay()</code>（20 ms）與
+<code>ble_wait_hci_cmd_queue_ready()</code> 隔開，後者會等待直到 HCI 指令 queue 與 common queue 都有剩餘
+容量：</p>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">ble_wait_hci_cmd_queue_ready</span><span class="p">(</span><span class="n">TickType_t</span><span class="w"> </span><span class="n">timeout_ticks</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">TickType_t</span><span class="w"> </span><span class="n">start_ticks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xTaskGetTickCount</span><span class="p">();</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(;;)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">g_hci_tx_cmd_handle</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">g_hci_common_handle</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">            </span><span class="p">(</span><span class="n">uxQueueSpacesAvailable</span><span class="p">(</span><span class="n">g_hci_tx_cmd_handle</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">4U</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">            </span><span class="p">(</span><span class="n">uxQueueSpacesAvailable</span><span class="p">(</span><span class="n">g_hci_common_handle</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">5U</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">xTaskGetTickCount</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start_ticks</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">timeout_ticks</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">vTaskDelay</span><span class="p">(</span><span class="n">pdMS_TO_TICKS</span><span class="p">(</span><span class="mi">10</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>這種節流在多協定編譯中特別重要：無線電是共用的，因此 HCI 指令的消化速度
+比僅有 BLE 的應用程式更慢，連續發出初始化指令
+可能使 HCI queue 溢位。新增更多初始化步驟時，請保留這種節流機制。</p>
+<h3 id="211-persistence-recovery-and-watchdog">2.11 持久性資料、復原與 Watchdog<a class="headerlink" href="#211-persistence-recovery-and-watchdog" title="Permanent link">&para;</a></h3>
+<p><strong>持久性資料。</strong> EnhancedFlashDataset 儲存四個 key：</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reboot</code></td>
+<td>供下方復原機制使用的重新開機計數器</td>
+</tr>
+<tr>
+<td><code>scenedb</code></td>
+<td><code>scene_db_t</code> — 全域 scene、16 筆的 scene 表、16 筆的 group 表</td>
+</tr>
+<tr>
+<td><code>startupdb</code></td>
+<td><code>startup_entry_t</code> — 上次的 On/Off 狀態、上次的 level、StartUpOnOff、StartUpCurrentLevel</td>
+</tr>
+<tr>
+<td><code>prot</code></td>
+<td>目前使用的協定標記，於加入網路後寫入</td>
+</tr>
+</tbody>
+</table>
+<p>當 key 不存在時，<code>scene_db_check()</code> 與 <code>startup_db_check()</code> 會建立空白紀錄；
+<code>set_startup_status()</code> 會還原所設定的開機行為，並據此驅動 PWM。</p>
+<p><strong>重新開機計數復原。</strong> <code>check_reboot_count()</code> 會在開機時遞增 <code>reboot</code> key，等待 500 ms
+後再將其清除。因此正常完成的重新開機會使計數器維持為零，而
+快速連續五次開關電源會使其達到五並設定 <code>reset_to_default</code>，當處理 <code>ZB_APP_EVENT_INIT</code> 時，這會觸發
+<code>zigbee_do_factory_reset()</code>。這讓使用者有辦法對沒有按鈕的裝置進行
+恢復原廠設定。</p>
+<p><strong>Watchdog。</strong> 當 <code>CONFIG_APP_WDT_ENABLE=y</code> 時，應用程式會以 8 秒逾時與
+500 ms 的警告中斷啟動 WDT（prescale 32，即 1 MHz）。餵狗策略依編譯類型而定：</p>
+<ul>
+<li><strong>Router（沒有 <code>ZB_USE_SLEEP</code>）</strong> — 計數器持續運作，因此 <code>app_main_loop()</code> 以 1 秒逾時等待其
+  notification，並在每次迴圈迭代時餵 WDT。</li>
+<li><strong>會睡眠的 end device（<code>ZB_USE_SLEEP</code>）</strong> — WDT 在睡眠時被凍結，且 task 會無限期阻塞，
+  因此餵狗改由 <code>vApplicationIdleHook()</code> 執行：進入 idle 就證明系統
+  正常，這與應用程式 task 是否被通知無關。若有 task 持續空轉而不讓出，idle task 永遠無法執行，
+  因此真正的當機仍會觸發重置。</li>
+</ul>
+<p><code>WDT_TIMEOUT_MS</code> 必須大於最長的連續<em>清醒</em>處理突發時間 — network steering、
+flash 抹除/寫入、OTA 區塊處理 — 而不是睡眠週期。啟動時會檢查
+<code>hosal_wdt_reset_event_get()</code>，因此即使當機導致警告無法
+印出，仍能回報先前發生過 watchdog 重置。</p>
+<hr />
+<h2 id="3-ble-transparent-service-trsp">3. BLE Transparent Service (TRSP)<a class="headerlink" href="#3-ble-transparent-service-trsp" title="Permanent link">&para;</a></h2>
+<h3 id="31-service-and-characteristic-uuids">3.1 Service 與 Characteristic UUID<a class="headerlink" href="#31-service-and-characteristic-uuids" title="Permanent link">&para;</a></h3>
+<p>Transparent Service 是 Rafael 專有的 service，用來透過 BLE 模擬序列埠。此類
+service 的定義方式請參閱
+<a href="../BLE/RT58x_BLE_SDK_Service_Profile_Guide.html">RT58x BLE SDK Service &amp; Profile Guide</a>；實作位於
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/bluetooth/ble-host/ble-service/trsps"><code>components/network/bluetooth/ble-host/ble-service/trsps/</code></a>。</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>UUID</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TRSP Service</td>
+<td><code>00112233445566778899AABBCCDDEEFF</code></td>
+<td>透過 BLE 傳輸的序列資料</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Characteristic</th>
+<th>UUID</th>
+<th>屬性</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UDATR01</code></td>
+<td><code>101112131415161718191A1B1C1D1E1F</code></td>
+<td>Read</td>
+<td>client 可讀取的靜態資料</td>
+</tr>
+<tr>
+<td><code>UDATNI01</code></td>
+<td><code>303132333435363738393A3B3C3D3E3F</code></td>
+<td>Notify / Indicate</td>
+<td>裝置到 client 的資料</td>
+</tr>
+<tr>
+<td><code>UDATRW01</code></td>
+<td><code>505152535455565758595A5B5C5D5E5F</code></td>
+<td>Read / Write / Write-without-response</td>
+<td>client 到裝置的資料</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-profile-composition">3.2 Profile 組成<a class="headerlink" href="#32-profile-composition" title="Permanent link">&para;</a></h3>
+<p><code>include/ble_profile.h</code> 宣告每條連線的 service 資訊與連線上限
+（<code>MAX_NUM_CONN_GAPS</code>、<code>_GATTS</code>、<code>_DIS</code>、<code>_TRSPS</code>、<code>_FOTAS</code>，皆為 1），而 <code>src/ble_profile_def.c</code>
+將這些 service 組合成 link 0 的屬性資料庫：</p>
+<div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="n">ble_att_param_t</span><span class="w"> </span><span class="o">*</span><span class="k">const</span><span class="w"> </span><span class="n">att_service_comb00</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">ATT_NULL_INVALID</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ATT_GAPS_SERVICE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ATT_GATTS_SERVICE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ATT_DIS_SERVICE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ATT_TRSPS_SERVICE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ATT_FOTAS_SERVICE</span><span class="p">,</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>此範例是單一連線的 peripheral（<code>CONFIG_BLE_SUPPORT_NUM_CONN_MAX=1</code>），
+<code>src/ble_profile_app.c</code> 提供唯一的 profile 資料執行個體，其
+<code>gap_role = BLE_GAP_ROLE_PERIPHERAL</code>。<code>server_profile_init()</code> 會依序初始化每個 service，並
+登錄兩個應用程式 handler — <code>ble_svcs_trsps_evt_handler</code> 與
+<code>ble_svcs_fotas_evt_handler</code>。</p>
+<h3 id="33-ble-to-uart-data-path">3.3 BLE 到 UART 的資料路徑<a class="headerlink" href="#33-ble-to-uart-data-path" title="Permanent link">&para;</a></h3>
+<p>寫入 <code>UDATRW01</code> 的資料，會先交給頻內指令解析器（§3.5），否則
+轉送至 TRSP UART：</p>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">ble_svcs_trsps_evt_handler</span><span class="p">(</span><span class="n">ble_evt_att_param_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_param</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">gatt_role</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">BLE_GATT_ROLE_SERVER</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">event</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">BLESERVICE_TRSPS_UDATRW01_WRITE_EVENT</span><span class="p">:</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">BLESERVICE_TRSPS_UDATRW01_WRITE_WITHOUT_RSP_EVENT</span><span class="p">:</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">length</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0U</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">handle_trsp_command</span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">length</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">hosal_uart_send</span><span class="p">(</span><span class="o">&amp;</span><span class="n">trsp_uart_dev</span><span class="p">,</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">length</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">BLESERVICE_TRSPS_UDATRW01_READ_EVENT</span><span class="p">:</span>
+<span class="w">        </span><span class="cm">/* answer a read request with a fixed string */</span>
+<span class="w">        </span><span class="p">...</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="34-uart-to-ble-data-path">3.4 UART 到 BLE 的資料路徑<a class="headerlink" href="#34-uart-to-ble-data-path" title="Permanent link">&para;</a></h3>
+<p>TRSP UART 以中斷 RX 模式運作。<code>uart_data_handler()</code> 會累積字元，並在一行結束（<code>\n</code> 或 <code>\r</code>）
+或緩衝區達到 <code>g_trsp_mtu - 3</code> bytes 時送出緩衝區內容 —
+這是在協商後的 MTU 下，單一 notification 所能容納的最大 payload：</p>
+<div class="highlight"><pre><span></span><code>UART1 RX ISR
+   uart0_rx_callback() ─► uart_data_handler(ch)
+        │  on '\n'/'\r' or (index &gt;= g_trsp_mtu - 3)
+        v
+   trsp_data_send_from_isr(buffer, length)
+        │  copy into g_rx_buffer[g_uart_index] (UART_BUFF_DEPTH = 2)
+        v
+   ble_app_request_set(APP_TRSP_P_HOST_ID, APP_REQUEST_TRSPS_DATA_SEND, true)
+        │
+        v
+   "app-ble": app_peripheral_handler()
+        │  ble_svcs_trsps_server_send(... hdl_udatni01 ...)
+        │  notification if the CCCD selects notify, indication if it selects indicate
+        v
+   BLE client
+</code></pre></div>
+<p>兩個緩衝區輪流使用，而 <code>g_data_send_pending</code> 提供反壓（back-pressure）：當有傳送
+尚未完成時，新的 ISR 資料會被丟棄，而不是覆寫尚未傳送的緩衝區。
+若傳送失敗，該請求會重新排入 queue。</p>
+<h3 id="35-in-band-commands">3.5 頻內指令<a class="headerlink" href="#35-in-band-commands" title="Permanent link">&para;</a></h3>
+<p><code>handle_trsp_command()</code> 會在接收到的 TRSP payload 被轉送到 UART 之前先行檢查，這
+讓 BLE client 不需要額外的 GATT service 就能控制 Zigbee 端。此範例實作了
+一個指令：</p>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">handle_trsp_command</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">length</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">leave_cmd</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Leave"</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">length</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">leave_cmd</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1U</span><span class="p">))</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">        </span><span class="p">(</span><span class="n">memcmp</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">leave_cmd</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">leave_cmd</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1U</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"TRSP command: Leave -&gt; factory reset</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">ZB_THREAD_SAFE</span><span class="p">(</span><span class="n">zigbee_do_factory_reset</span><span class="p">();)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>回傳 <code>true</code> 表示已消耗該 payload，因此不會回送到 UART。若要新增指令，請擴充此
+函式 — 並請記得它執行於 <code>app-ble</code> task，因此每個 ZBOSS 呼叫都需要
+<code>ZB_THREAD_SAFE()</code>（§1.3）。</p>
+<hr />
+<h2 id="4-running-the-demo">4. 執行 Demo<a class="headerlink" href="#4-running-the-demo" title="Permanent link">&para;</a></h2>
+<h3 id="41-prerequisites">4.1 前置條件<a class="headerlink" href="#41-prerequisites" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>一片 RT58x EVB</strong>，已燒錄本範例。支援的目標：RT582、RT583、RT584H、RT584HA4 與
+  RT584L EVB。</li>
+<li><strong>一個可加入的 Zigbee 網路</strong> — 任何已啟用 permit-join 的 Zigbee 3.0 coordinator。</li>
+<li><strong>一個 BLE client</strong> — 能瀏覽 GATT service 並寫入 characteristic 的手機 App 或 PC 工具；
+  FOTA 更新另外還需要 Rafael 行動應用程式。</li>
+<li><strong>序列埠連線：</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>UART</th>
+<th>腳位</th>
+<th>設定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>除錯主控台（log 輸出）</td>
+<td>UART0</td>
+<td>TX GPIO17, RX GPIO16</td>
+<td>115200 8N1</td>
+</tr>
+<tr>
+<td>TRSP 操作 UART</td>
+<td>UART1</td>
+<td>TX GPIO28, RX GPIO29</td>
+<td>115200 8N1（可設定，§1.5）</td>
+</tr>
+</tbody>
+</table>
+<p>只要有除錯主控台就足以跟著操作 demo。只有在想測試雙向透傳時，才需要將 TRSP UART 連接到第二個終端機。</p>
+<h3 id="42-build-and-flash">4.2 編譯與燒錄<a class="headerlink" href="#42-build-and-flash" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>cmake<span class="w"> </span>-DCUSTOM_CONFIG_DIR<span class="o">=</span><span class="s2">"examples/zigbee-ble/zb-ble-lighting-app/default-RT582-EVB.config"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">      </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build_zb_ble<span class="w"> </span>-G<span class="w"> </span>Ninja
+cmake<span class="w"> </span>--build<span class="w"> </span>build_zb_ble<span class="w"> </span>-j16
+</code></pre></div>
+<p>請確認 <code>arm-none-eabi-gcc</code>、<code>cmake</code> 與 <code>ninja</code> 位於 PATH 中。請參閱
+<a href="../SDK_Setup/sdk_setup.html">設定指南</a>。CMake 會在第一次建立
+建置目錄時設定 generator。若之後要更換 generator，請刪除建置目錄，
+再重新執行 cmake 指令。</p>
+<p>編譯後會將映像檔寫入建置目錄，檔名為 <code>zb-ble-lighting-app_&lt;CHIP&gt;.elf/.bin/.hex</code>。
+toolchain 設定與 Rafael 擴充套件請參閱<a href="../SDK_Setup/sdk_setup.html">設定指南</a>。
+燒錄程序請參閱<a href="../SDK_Setup/sdk_build_examples.html">編譯範例</a>。</p>
+<p>若要變更設定，請在儲存庫根目錄執行 <code>python3 -m menuconfig</code>，並將結果儲存覆寫
+範例的 <code>.config</code> 檔案。</p>
+<h3 id="43-joining-a-zigbee-network">4.3 加入 Zigbee 網路<a class="headerlink" href="#43-joining-a-zigbee-network" title="Permanent link">&para;</a></h3>
+<p>重置後，裝置會記錄其版本與 MAC 位址、啟動兩個堆疊並開始 network
+steering。成功後，主控台會回報網路參數：</p>
+<div class="highlight"><pre><span></span><code>zb-ble-lighting-app version : &lt;version&gt;
+15p4 MAC Address : XX:XX:XX:XX:XX:XX:XX:XX
+ZigBee APP init
+BLE advertising
+ZigBee APP joined
+startup status: onoff = 0, level = 1
+Protocol: Zigbee
+PAN ID: 1213, Short Addr: 4E8D, Channel: 12
+</code></pre></div>
+<p>兩個應用程式 task 各自獨立輸出 log，因此 Zigbee 與 BLE 各行之間的確切交錯順序
+每次開機都可能不同。</p>
+<p>若沒有任何網路接受該裝置，會引發 <code>ZB_APP_EVENT_NOT_JOINED</code>，並由
+<code>bdb_start_top_level_commissioning(ZB_BDB_NETWORK_STEERING)</code> 重試。請在
+coordinator 上啟用 permit-join 並重置裝置，以立即重試。網路參數是持久保存的，因此在重新開關電源
+之後，裝置無需重新配置（commissioning）即可重新加入先前的網路。</p>
+<p>請注意，BLE peripheral 全程都在廣播 — 它不會等待 Zigbee 端
+加入網路，加入網路也不會中斷廣播。</p>
+<h3 id="44-controlling-the-light-over-zigbee">4.4 透過 Zigbee 控制燈具<a class="headerlink" href="#44-controlling-the-light-over-zigbee" title="Permanent link">&para;</a></h3>
+<p>裝置加入網路後，燈具會回應 endpoint 1 上的標準 ZCL 指令：</p>
+<table>
+<thead>
+<tr>
+<th>Cluster</th>
+<th>行為</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>On/Off</td>
+<td>On、Off 與 Toggle 會在目前 level 與 0 之間切換 PWM 輸出；支援 off-with-effect 與 on-with-timed-off</td>
+</tr>
+<tr>
+<td>Level Control</td>
+<td>Move、Step 與 Move-to-Level 會對 PWM 輸出調光，含與不含 On/Off 連動；漸變由 timer 驅動</td>
+</tr>
+<tr>
+<td>Identify</td>
+<td>在 <code>IdentifyTime</code> 的期間內，以 50 % 每 200 ms 閃爍輸出，然後還原先前的狀態</td>
+</tr>
+<tr>
+<td>Groups</td>
+<td>最多 16 個群組成員身分，儲存於 <code>scenedb</code></td>
+</tr>
+<tr>
+<td>Scenes</td>
+<td>最多 16 個 scene，儲存 On/Off 狀態、level 與轉換時間，儲存於 <code>scenedb</code></td>
+</tr>
+</tbody>
+</table>
+<p>開機行為遵循 <code>StartUpOnOff</code> 與 <code>StartUpCurrentLevel</code> 屬性，這些屬性會在裝置加入網路時
+從 <code>startupdb</code> 還原。</p>
+<h3 id="45-connecting-over-ble">4.5 透過 BLE 連線<a class="headerlink" href="#45-connecting-over-ble" title="Permanent link">&para;</a></h3>
+<p>裝置以 <strong><code>LIGHTING_TRSP</code></strong> 為名稱廣播，廣播間隔為 100 ms；完整的 local
+name 位於 scan response 中。使用任何 BLE client 連線後，您應該會看到主控台回報
+連線與協商後的 MTU：</p>
+<div class="highlight"><pre><span></span><code>BLE advertising
+BLE connected, ID=0
+BLE MTU=247
+BLE conn updated, ID=0
+</code></pre></div>
+<p>GATT 資料庫提供 GAP、GATT、Device Information、TRSP（§3.1）與 FOTA。斷線時，
+裝置會記錄原因並自動重新開始廣播。</p>
+<h3 id="46-transparent-data-transfer">4.6 透明資料傳輸<a class="headerlink" href="#46-transparent-data-transfer" title="Permanent link">&para;</a></h3>
+<p><strong>BLE 到 UART：</strong> 將 payload 寫入 <code>UDATRW01</code> characteristic
+（<code>505152535455565758595A5B5C5D5E5F</code>），可使用 write 或 write-without-response。除非
+符合某個頻內指令，否則這些 byte 會出現在 TRSP UART（UART1，115200 8N1）上。</p>
+<p><strong>UART 到 BLE：</strong> 在 <code>UDATNI01</code>（<code>303132333435363738393A3B3C3D3E3F</code>）上啟用 notification，
+然後在 TRSP UART 終端機中輸入一行。當您按下 Enter 時，該行會以
+notification 傳送，若達到 <code>MTU - 3</code> bytes 則會更早傳送。若未針對 notification 或 indication 啟用
+CCCD，則不會傳送任何資料。</p>
+<h3 id="47-factory-reset-over-ble">4.7 透過 BLE 恢復原廠設定<a class="headerlink" href="#47-factory-reset-over-ble" title="Permanent link">&para;</a></h3>
+<p>將字串 <code>Leave</code> 寫入 <code>UDATRW01</code>，會把 Zigbee 端重置為全新出廠狀態：</p>
+<div class="highlight"><pre><span></span><code>TRSP command: Leave -&gt; factory reset
+Device do factory reset
+</code></pre></div>
+<p>其順序為 <code>zigbee_do_factory_reset()</code> → <code>zb_bdb_reset_via_local_action()</code> →
+<code>ZB_ZDO_SIGNAL_LEAVE</code>（<code>leave_type == ZB_NWK_LEAVE_TYPE_RESET</code>），這會將持久性
+資料集重置為預設值、抹除 FOTA bank-information 磁區、等待 300 ms，然後呼叫
+<code>sys_software_reset()</code>。由於裝置會重新開機，BLE 連線也會中斷；重新開機之後，
+它會再次廣播，並從頭開始 network steering。</p>
+<p>不使用 BLE client 也可以達成相同的恢復原廠設定，方法是在短時間內連續對裝置開關電源五次
+（§2.11）。</p>
+<hr />
+<h2 id="5-firmware-update-ota">5. 韌體更新（OTA）<a class="headerlink" href="#5-firmware-update-ota" title="Permanent link">&para;</a></h2>
+<h3 id="51-overview">5.1 概觀<a class="headerlink" href="#51-overview" title="Permanent link">&para;</a></h3>
+<p>此範例包含兩條獨立的韌體更新路徑：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>BLE FOTA</th>
+<th>Zigbee OTA Upgrade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>傳輸方式</td>
+<td>BLE 連線，FOTA GATT service</td>
+<td>Zigbee 網路，OTA Upgrade cluster</td>
+</tr>
+<tr>
+<td>對端</td>
+<td>手機 App／PC 工具</td>
+<td>Zigbee OTA server（coordinator 或 gateway）</td>
+</tr>
+<tr>
+<td>應用程式端</td>
+<td><code>ble_trsp_app.c</code>（<code>ble_fota_*</code>）</td>
+<td>Endpoint 10 OTA client，<code>zcl_construction.c</code></td>
+</tr>
+<tr>
+<td>前置條件</td>
+<td>已建立 BLE 連線</td>
+<td>裝置已加入 Zigbee 網路</td>
+</tr>
+<tr>
+<td>文件</td>
+<td><a href="../BLE/RT58x_BLE_SDK_OTA_Guide.html">RT58x BLE SDK OTA Guide</a></td>
+<td>見下方 §5.3</td>
+</tr>
+</tbody>
+</table>
+<p>兩者都會將新映像檔寫入相同的雙 bank flash 配置，並在下一次重置時由 bootloader 套用，因此<strong>同一時間只能進行一個更新</strong>。</p>
+<h3 id="52-firmware-update-over-ble-fota">5.2 透過 BLE 更新韌體（FOTA）<a class="headerlink" href="#52-firmware-update-over-ble-fota" title="Permanent link">&para;</a></h3>
+<p>完整的 BLE FOTA 程序 — 雙 bank flash 配置、建置含系統
+資訊的 BLE <code>.bin</code>、使用 PC 工具產生 FOTA bin 檔案、從行動 App 執行更新，
+以及 FOTA 指令／資料協定 — 皆記載於
+<strong><a href="../BLE/RT58x_BLE_SDK_OTA_Guide.html">RT58x BLE SDK OTA Guide</a></strong>。該程序可原封不動地套用於本
+範例；本節僅說明範例如何串接 FOTA service。</p>
+<p><strong>Service。</strong> <code>ATT_FOTAS_SERVICE</code> 是屬性資料庫的一部分（§3.2），並在
+<code>server_profile_init()</code> 的最後進行初始化：</p>
+<div class="highlight"><pre><span></span><code><span class="k">return</span><span class="w"> </span><span class="n">ble_svcs_fotas_init</span><span class="p">(</span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="n">BLE_GATT_ROLE_SERVER</span><span class="p">,</span>
+<span class="w">                           </span><span class="o">&amp;</span><span class="n">p_profile_info</span><span class="o">-&gt;</span><span class="n">svcs_info_fotas</span><span class="p">,</span>
+<span class="w">                           </span><span class="n">ble_svcs_fotas_evt_handler</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>初始化。</strong> <code>ble_init()</code> 以 <code>ble_fota_fw_buffer_flash_check()</code> 作結 — 它會在任何傳輸開始之前驗證
+更新 bank — 隨後是 <code>ble_fota_init()</code>。</p>
+<p><strong>指令與資料處理。</strong> Service handler 會將兩個 characteristic 都轉送至 FOTA 狀態
+機，並（重新）啟動驅動它的 timer：</p>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">ble_svcs_fotas_evt_handler</span><span class="p">(</span><span class="n">ble_evt_att_param_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_param</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">gatt_role</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">BLE_GATT_ROLE_SERVER</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">event</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">BLESERVICE_FOTAS_DATA_WRITE_WITHOUT_RSP_EVENT</span><span class="p">:</span>
+<span class="w">        </span><span class="n">ble_fota_data</span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">);</span>
+<span class="w">        </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">fota_sw_timer_start</span><span class="p">();</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">BLESERVICE_FOTAS_COMMAND_WRITE_EVENT</span><span class="p">:</span>
+<span class="w">        </span><span class="n">ble_fota_cmd</span><span class="p">(</span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="n">p_param</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">);</span>
+<span class="w">        </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">fota_sw_timer_start</span><span class="p">();</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Timer。</strong> <code>g_fota_timer</code> 是在 <code>ble_trsp_app_init()</code> 中建立、每 1 秒自動重新載入的 FreeRTOS timer。
+其 callback 只在連線期間執行；當 <code>ble_fota_timertick()</code> 回傳 <code>EXPIRED</code> 時，它會
+投遞 <code>APP_REQUEST_FOTA_TIMER_EXPIRY</code>，讓 <code>ble_fota_timerexpiry_handler()</code> 在 task context
+中執行，而不是在 timer service task 中執行。</p>
+<p><strong>斷線。</strong> 斷線 handler 會呼叫 <code>ble_fota_disconnect()</code>，使被中斷的
+傳輸能乾淨地放棄，下一次連線可以重新開始。</p>
+<p><strong>結果回報。</strong> 在 bootloader 套用映像檔之後，<code>zb_app_ota_status_chk()</code>（於啟動時由
+<code>zigbee_app_init()</code> 呼叫）會讀取 bank 資訊，當
+<code>fotabank_ready == FOTA_IMAGE_READY</code> 且 <code>fota_result == FOTA_RESULT_SUCCESS</code> 時記錄 <code>OTA success</code>，並抹除該磁區，
+使結果只會回報一次。</p>
+<h3 id="53-firmware-update-over-zigbee-ota-upgrade-cluster">5.3 透過 Zigbee 更新韌體（OTA Upgrade Cluster）<a class="headerlink" href="#53-firmware-update-over-zigbee-ota-upgrade-cluster" title="Permanent link">&para;</a></h3>
+<p>Endpoint 10 帶有一個 OTA Upgrade <strong>client</strong>，因此裝置也可由 Zigbee OTA
+server 更新。此 client 並非在開機時啟動，而是在裝置加入網路後兩秒，由
+<code>zboss_signal_handler()</code> 啟動：</p>
+<div class="highlight"><pre><span></span><code><span class="n">ZB_SCHEDULE_APP_ALARM</span><span class="p">(</span><span class="n">zb_zcl_ota_upgrade_init_client</span><span class="p">,</span><span class="w"> </span><span class="n">param</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">ZB_MILLISECONDS_TO_BEACON_INTERVAL</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000</span><span class="p">));</span>
+</code></pre></div>
+<p>client 屬性在 <code>zcl_construction.c</code> 中宣告，應用程式可透過 <code>zigbee_api.h</code> 讀取或更新：</p>
+<table>
+<thead>
+<tr>
+<th>存取函式</th>
+<th>屬性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>z_get_upgrade_server_addr()</code></td>
+<td><code>UpgradeServerID</code></td>
+</tr>
+<tr>
+<td><code>z_get_file_version()</code> / <code>z_set_file_version()</code></td>
+<td><code>CurrentFileVersion</code>（預設 <code>0x01010101</code>）</td>
+</tr>
+<tr>
+<td><code>z_set_OTA_status()</code></td>
+<td><code>ImageUpgradeStatus</code></td>
+</tr>
+<tr>
+<td><code>z_set_OTA_downloaded_file_version()</code></td>
+<td><code>DownloadedFileVersion</code></td>
+</tr>
+<tr>
+<td><code>z_set_OTA_downloaded_file_offset()</code></td>
+<td><code>FileOffset</code></td>
+</tr>
+</tbody>
+</table>
+<p>目前的檔案版本會由 <code>zb_app_ota_status_chk()</code> 在啟動時記錄，該函式同時也執行
+§5.2 所述的 bank 資訊檢查 — 兩條更新路徑使用的是同一套機制。</p>
+<h3 id="54-notes-and-limitations">5.4 注意事項與限制<a class="headerlink" href="#54-notes-and-limitations" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>一次只能進行一個更新。</strong> 兩條路徑都以同一個更新 bank 為目標。請勿在 BLE FOTA 傳輸進行中
+  啟動 Zigbee OTA 下載，反之亦然。</li>
+<li><strong>避免在配置（commissioning）期間更新。</strong> 當 Zigbee 堆疊正在進行 network steering 或
+  重新加入網路時，無線電忙於掃描，BLE 可用的共用無線電工作週期會
+  大幅下降。請只在裝置已加入網路（或已停止重試）之後，再開始 BLE FOTA 傳輸，
+  若在更新中途開始配置，傳輸速度也會變慢。</li>
+<li><strong>Watchdog 餘裕。</strong> WDT 逾時必須大於映像檔處理最長的單次突發時間 —
+  在堆疊運作期間將區塊寫入 flash。若您縮短 <code>WDT_TIMEOUT_MS</code> 或在
+  FOTA 路徑中增加工作，請重新檢查這一點（§2.11）。</li>
+<li><strong>重新開機計數器並不感知更新。</strong> 連續五次重置會觸發 Zigbee 恢復原廠設定，
+  這會抹除網路憑證，但不會抹除韌體。若新映像檔反覆
+  重置，裝置最後會以全新出廠狀態回復。</li>
+<li><strong>Bank 位址依晶片而異。</strong> <code>FOTA_UPDATE_BANK_INFO_ADDRESS</code>、
+  <code>FOTA_UPDATE_BUFFER_FW_ADDRESS</code>、<code>SIZE_OF_FOTA_BANK</code> 與 <code>APP_START_ADDRESS</code> 依晶片分別定義
+  於
+  <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/common/fota/Include/fota_define.h"><code>components/common/fota/Include/fota_define.h</code></a>；
+  另請參閱 <a href="../SDK_Overview/Flash_Layout_Overview.html">Flash 配置總覽</a>。</li>
+</ul>
+<hr />
+<h2 id="references">參考資料<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../BLE/RT58x_BLE_SDK_OTA_Guide.html">RT58x BLE SDK OTA Guide</a> — 完整的 BLE FOTA 程序</li>
+<li><a href="../BLE/RT58x_BLE_SDK_Service_Profile_Guide.html">RT58x BLE SDK Service &amp; Profile Guide</a> — 建立與組合 GATT service</li>
+<li><a href="../BLE/RT58x_BLE_SDK_Application_Guide.html">RT58x BLE SDK Application Guide</a> — 單一協定的 BLE 範例，包含 <code>periph-trsp-fota</code></li>
+<li><a href="../Zigbee/zigbee_application_note.html">Zigbee Application Note</a> — 單一協定的 Zigbee 範例與軟體流程</li>
+<li><a href="../SDK_Setup/sdk_setup.html">設定指南</a>：toolchain、編譯、燒錄、UART 與 JLink 除錯</li>
+<li><a href="../SDK_Setup/sdk_build_examples.html">編譯範例</a> — 從 VS Code Rafael 擴充套件進行編譯</li>
+<li><a href="../SDK_Overview/Flash_Layout_Overview.html">Flash 配置總覽</a> — flash 區域與 FOTA bank</li>
+<li><a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee-ble/zb-ble-lighting-app"><code>examples/zigbee-ble/zb-ble-lighting-app</code></a> — 本指南所說明的範例</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="頁腳" >
+        
+          
+          <a href="../SubG/mesh-it-up/frequency-band-reference.html" class="md-footer__link md-footer__link--prev" aria-label="上一頁: 頻段">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一頁
+              </span>
+              <div class="md-ellipsis">
+                頻段
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../Fota/RT58x_Bootloader_FOTA_Guide.html" class="md-footer__link md-footer__link--next" aria-label="下一頁: Bootloader 與 FOTA（RT58x）">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一頁
+              </span>
+              <div class="md-ellipsis">
+                Bootloader 與 FOTA（RT58x）
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Rafael Microelectronics, Inc.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>

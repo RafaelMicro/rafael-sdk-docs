@@ -1,0 +1,2904 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Rafael Micro RT58x、RT584 與 RF1301 開發文件">
+      
+      
+      
+      
+        <link rel="prev" href="../BLE/RT58x_BLE_Mesh_SDK_Application_Guide.html">
+      
+      
+        <link rel="next" href="../Thread/Thread_User_Guid.html">
+      
+      
+      <link rel="icon" href="../../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Zigbee 應用說明 - Rafael IoT SDK</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#zigbee-application-note" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../../index.html" title="Rafael IoT SDK" class="md-header__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  <img src="../../../assets/logo-w.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Rafael IoT SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Zigbee 應用說明
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="選擇語言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../sdk/Zigbee/zigbee_application_note.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="zigbee_application_note.html" hreflang="zh-TW" class="md-select__link">
+              繁體中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK" title="前往倉庫" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Rafael-IoT-SDK
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="標籤" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  首頁
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../SDK_Setup/sdk_setup.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  開始使用
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../SDK_Setup/sdk_extension.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  VS Code 擴充套件
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../hardware/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  硬體
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../SDK_Overview/SDK_Application_Overview.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  開發指南
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Fota/RT58x_Bootloader_FOTA_Guide.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  OTA 與安全
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../BLE/RT58x_BLE_Mesh_Gateway_Command_Manual.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  參考
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Rafael IoT SDK" class="md-nav__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  <img src="../../../assets/logo-w.png" alt="logo">
+
+    </a>
+    Rafael IoT SDK
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK" title="前往倉庫" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Rafael-IoT-SDK
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    首頁
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    開始使用
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            開始使用
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk_setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    安裝 SDK
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk_build_examples.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    編譯第一個範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk_debug.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    燒錄與除錯
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk-setup-jlink.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    J-Link 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    在 WSL 上開發
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            在 WSL 上開發
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk-wsl-setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk-wsl-debug.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 除錯
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    VS Code 擴充套件
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            VS Code 擴充套件
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk_extension.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    總覽
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk_extension_user_guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    使用手冊
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../hardware/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    硬體
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            硬體
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/rt58x.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT58x (RT581 / RT582 / RT583)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/rt584.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT584 (RT584H / RT584L / RT584HA4)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/rf1301.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF1301
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Overview/pin_out.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    GPIO 可用腳位
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Overview/Flash_Layout_Overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Flash 配置
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    開發指南
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            開發指南
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Overview/SDK_Application_Overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SDK 架構
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    建置系統
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            建置系統
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kconfig 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Development/SDK_CompilerFlow%28RafaelCMAKE%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CMake 編譯流程
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            BLE
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_SDK_User_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE 使用手冊
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_SDK_Application_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE 應用開發指南
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_SDK_Service_Profile_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Service 與 Profile
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_Mesh_SDK_Application_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh 應用開發指南
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Zigbee
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            Zigbee
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Zigbee 應用說明
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="zigbee_application_note.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee 應用說明
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      簡介
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rafael-zigbee-application-software-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rafael Zigbee 應用程式軟體流程
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Rafael Zigbee 應用程式軟體流程">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calling-zboss-apis-from-the-application-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      從應用程式 Task 呼叫 ZBOSS API
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zigbee-example-source-code-file-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      Zigbee 範例原始碼檔案結構
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zigbee-device-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      Zigbee 裝置範例
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rt58x-evaluation-board-operation" class="md-nav__link">
+    <span class="md-ellipsis">
+      RT58x 評估板操作
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compilation-and-image-update-procedure" class="md-nav__link">
+    <span class="md-ellipsis">
+      編譯與映像檔更新程序
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Thread
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            Thread
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Thread/Thread_User_Guid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Thread 使用手冊
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../SubG/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Sub-GHz
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_6" id="__nav_5_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            Sub-GHz
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/RT58x_RF_SubG_User_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF Sub-GHz 使用手冊
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../SubG/mesh-it-up/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_7" id="__nav_5_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_7">
+            <span class="md-nav__icon md-icon"></span>
+            Mesh It Up
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/Quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    快速開始
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/example/miu-ftd-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-ftd 範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/example/miu-mtd-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-mtd 範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/example/miu-sniffer-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-sniffer 範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/topology-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    拓撲與 Ping
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/frequency-band-reference.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    頻段
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_8" id="__nav_5_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    多協定
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_8">
+            <span class="md-nav__icon md-icon"></span>
+            多協定
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Multi_Protocol/RT58x_Multi_Protocol_Application_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee + BLE
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    OTA 與安全
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            OTA 與安全
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Fota/RT58x_Bootloader_FOTA_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bootloader 與 FOTA（RT58x）
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_SDK_OTA_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="zigbee_ota_guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/OTA-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    參考
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            參考
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    指令手冊
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            指令手冊
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_Mesh_Gateway_Command_Manual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT584_ESL_AP_Command_Manual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ESL AP（RT584）
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="RT58x_Zigbee_Gateway_Command_Manual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RELEASE_NOTES.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    版本說明
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      簡介
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rafael-zigbee-application-software-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rafael Zigbee 應用程式軟體流程
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Rafael Zigbee 應用程式軟體流程">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#calling-zboss-apis-from-the-application-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      從應用程式 Task 呼叫 ZBOSS API
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zigbee-example-source-code-file-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      Zigbee 範例原始碼檔案結構
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zigbee-device-examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      Zigbee 裝置範例
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rt58x-evaluation-board-operation" class="md-nav__link">
+    <span class="md-ellipsis">
+      RT58x 評估板操作
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compilation-and-image-update-procedure" class="md-nav__link">
+    <span class="md-ellipsis">
+      編譯與映像檔更新程序
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="zigbee-application-note">Zigbee 應用說明<a class="headerlink" href="#zigbee-application-note" title="Permanent link">&para;</a></h1>
+<h2 id="introduction">簡介<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<p>本文主要介紹使用 RT58x 平台開發 Zigbee 應用所需的資訊，包括：</p>
+<ul>
+<li>Rafael Zigbee 應用程式軟體流程</li>
+<li>Zigbee 範例原始碼檔案結構說明</li>
+<li>SDK 所提供的 Zigbee 裝置範例</li>
+<li>RT58x 評估板的操作方式</li>
+<li>Zigbee 範例的編譯方式</li>
+</ul>
+<p>本說明涵蓋 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee"><code>examples/zigbee/</code></a> 下的 Zigbee 裝置範例——
+燈具、開關、插座、門鎖與感測器。</p>
+<h2 id="rafael-zigbee-application-software-flow">Rafael Zigbee 應用程式軟體流程<a class="headerlink" href="#rafael-zigbee-application-software-flow" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>  +---------------------------- User Application ----------------------------+
+  |                                                                          |
+  |   Application input: button / sensor / timer   (device_api.c)            |
+  |        |                                                                 |
+  |        |  ZIGBEE_APP_NOTIFY / ZIGBEE_APP_NOTIFY_ISR                      |
+  |        |  (set a bit in g_zb_app_evt_var, then signal the task)          |
+  |        v                                                                 |
+  |   app_main_loop()   "app-zigbee"                                         |
+  |        ^                                                                 |
+  |        |  ZB_APP_EVENT_INIT / ZB_APP_EVENT_NOT_JOINED / _JOINED          |
+  |        |                                                                 |
+  |   zboss_signal_handler()        zigbee_zcl_msg_handler()                 |
+  |                                       |                                  |
+  |                                       |  start / stop                    |
+  |                                       v                                  |
+  |                                  FreeRTOS timer callbacks                |
+  |                                  identify / dimming / timed-off          |
+  +-----|---|----------------------------------------------------------------+
+        |   ^
+        |   |   down: ZBOSS API calls, wrapped in ZB_THREAD_SAFE(...)
+        |   |   up:   endpoint handler and stack signal callbacks
+        v   |
+  +-----|---|-------------------- Zigbee Stack ------------------------------+
+  |   zbStackTask   "zb-thread"                                              |
+  |   Zigbee 3.0 and network stack                                           |
+  |   holds the stack lock (zb_extLock) while it runs                        |
+  +-----|--------------------------------------------------------------------+
+        |   IEEE 802.15.4 frames
+        v
+  +-----|------------------------ RF Function -------------------------------+
+  |   __rf_proc   "hoasl-rf"                                                 |
+  |   IEEE 802.15.4 MAC and radio control                                    |
+  +-----|--------------------------------------------------------------------+
+        |
+        v
+  +-----|-------------------- Peripheral Function ---------------------------+
+  |   HOSAL peripheral drivers   GPIO, UART, PWM, Flash, WDT                 |
+  |   Also reached directly by app_main_loop, the ZCL handler and the        |
+  |   timer callbacks (pwm_ctl_set_level, efd_*, log), and by the            |
+  |   stack for NVRAM (zb_osif_nvram_*)                                      |
+  +-----|--------------------------------------------------------------------+
+        |
+        v
+  +--------------------------------------------------------------------------+
+  |   RT58x hardware platform                                                |
+  +--------------------------------------------------------------------------+
+</code></pre></div>
+<p>此流程圖說明以 Zigbee 為基礎的應用程式中各軟體層之間的互動，採用由應用層向下至硬體平台的分層架構。此流程展示使用者的操作如何經由各軟體層處理與管理，最後透過硬體傳送出去。</p>
+<p>當發生應用程式特定的輸入時——依範例不同，可能是按鈕按下、感測器讀值或軟體計時器——會觸發事件通知（ZIGBEE_APP_NOTIFY 或 ZIGBEE_APP_NOTIFY_ISR）並傳送至應用程式的主迴圈（app_main_loop），該主迴圈是在即時作業系統（RTOS）中運作的一個 task。此通知會觸發 app_main_loop，它作為 RTOS task，是使用者層級應用程式邏輯的主要進入點與處理者。兩個巨集都會在應用程式事件變數中設定一個 bit，然後通知應用程式 task；在中斷（interrupt）情境下請使用 ISR 版本。由實體按鈕驅動的範例（<code>switch</code>、<code>wall-switch</code>、<code>door-lock</code>、<code>door-sensor</code>、<code>thermostat</code>）會在其 <code>device_api.c</code> 的 GPIO callback 中發出此通知。</p>
+<p>app_main_loop 負責將訊息或事件分派給各種處理常式（handler），例如 Zigbee Cluster Library（ZCL）訊息處理常式（zigbee_zcl_msg_handler）或 Zigbee Stack 訊號處理常式（zboss_signal_handler）。這些處理常式會與 Zigbee Stack task（zbStackTask）互動，後者同樣以 RTOS task 的形式執行。</p>
+<p>Zigbee Stack 包含 Zigbee 3.0 與網路協定堆疊，負責處理來自上層應用程式的訊息以及協定相關的工作。Zigbee 3.0 與網路協定堆疊實作 Zigbee 協定功能，依據 Zigbee 3.0 規格管理網路通訊、封包路由與資料處理。zbStackTask 會與底層的 RF 處理 task（__rf_proc）互動，後者負責 IEEE802.15.4 無線通訊。zbStackTask 與上層處理常式（zigbee_zcl_msg_handler 與 zboss_signal_handler）以及下層的周邊與 RF 功能皆進行雙向通訊。</p>
+<p>此外，app_main_loop、ZCL 訊息處理常式以及應用程式的軟體計時器 callback，會透過 HOSAL 周邊驅動程式存取硬體資源，管理 GPIO、UART、PWM、Flash 及其他硬體功能。在 <code>lighting-app</code> 中，這些計時器 callback 負責產生識別閃爍（<code>t_id</code>，200 ms）、調光漸變（<code>t_lv</code>）、帶效果的關閉淡出（<code>t_off</code>）以及開啟後定時關閉的倒數（<code>t_ow</code>）；它們最終都會呼叫 <code>pwm_ctl_set_level()</code>。</p>
+<p>應用程式事件路徑僅從兩處進入：範例本身的輸入處理，以及 <code>zboss_signal_handler()</code> 回報網路狀態變更。ZCL 訊息處理常式直接對命令作出動作——更新屬性、驅動硬體並透過無線方式回應——而不是發出應用程式事件。</p>
+<p>最底層標示為 RT58X 硬體平台，代表依上述軟體 task 的指示，實際執行訊號傳輸、周邊運作與 RF 通訊的實體硬體元件與積體電路。</p>
+<p>Rafael Zigbee 應用程式軟體流程的設計，使 Zigbee 應用程式能有效率地將使用者操作轉換為具體的裝置行為，並與無線網路中的其他裝置通訊，達成智慧連網裝置應用的目標。</p>
+<h3 id="calling-zboss-apis-from-the-application-task">從應用程式 Task 呼叫 ZBOSS API<a class="headerlink" href="#calling-zboss-apis-from-the-application-task" title="Permanent link">&para;</a></h3>
+<p>Zigbee stack 在其自己的 task（zbStackTask）中執行，因此從 <code>app_main_loop</code>（或任何其他應用程式 task）呼叫的 ZBOSS API，
+必須與它進行序列化（serialise）。請將每一個此類呼叫包在
+<code>ZB_THREAD_SAFE()</code> 中，它會取得並釋放 stack lock（<code>zbLock()</code> / <code>zbUnlock()</code>）：</p>
+<div class="highlight"><pre><span></span><code><span class="n">ZB_THREAD_SAFE</span><span class="p">(</span><span class="n">bdb_start_top_level_commissioning</span><span class="p">(</span><span class="n">ZB_BDB_NETWORK_STEERING</span><span class="p">);)</span>
+
+<span class="n">ZB_THREAD_SAFE</span><span class="p">(</span><span class="n">g_panid</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">zb_get_pan_id</span><span class="p">();</span>
+<span class="w">               </span><span class="n">g_short_addr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">zb_get_short_address</span><span class="p">();)</span>
+</code></pre></div>
+<p>當呼叫會傳回值時，請改用 <code>ZB_THREAD_SAFE_RET(ret, ...)</code> 這個版本。這兩個巨集皆定義於
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/zigbee/zboss_port/include/zigbee_platform.h"><code>components/network/zigbee/zboss_port/include/zigbee_platform.h</code></a>。
+已在 stack 情境中執行的程式碼——ZCL 訊息處理常式與 <code>zboss_signal_handler()</code>——
+本來就持有該 lock，不得再次取得。</p>
+<h2 id="zigbee-example-source-code-file-structure">Zigbee 範例原始碼檔案結構<a class="headerlink" href="#zigbee-example-source-code-file-structure" title="Permanent link">&para;</a></h2>
+<p><div class="highlight"><pre><span></span><code>examples/zigbee/lighting-app/
+├── CMakeLists.txt
+├── Kconfig
+├── default-RT582-EVB.config
+├── default-RT583-EVB.config
+├── default-RT584H-EVB.config
+├── default-RT584HA4-EVB.config
+├── default-RT584L-EVB.config
+├── include
+│   ├── device_api.h
+│   ├── zigbee_api.h
+│   └── zigbee_zcl_msg_handler.h
+├── rtos
+│   ├── CMakeLists.txt
+│   └── config
+│       ├── rt582
+│       │   └── FreeRTOSConfig.h
+│       └── rt584
+│           └── FreeRTOSConfig.h
+└──  src
+    ├── device_api.c
+    ├── main.c
+    ├── zcl_construction.c
+    ├── zigbee_api.c
+    └── zigbee_zcl_msg_handler.c
+</code></pre></div>
+一個 Zigbee 範例由上列檔案組成，且 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee"><code>examples/zigbee/</code></a> 中的每個 Zigbee 裝置範例都採用此結構。各檔案的內容會依 Zigbee 裝置類型而異。此處的說明是以 <code>./examples/zigbee/lighting-app/</code> 相關的檔案為基礎。</p>
+<ul>
+<li>
+<p>main.c
+此檔案是 Zigbee 應用程式的進入點（main）。它會初始化 Zigbee stack、RF 硬體，並檢查裝置重新開機的條件。主應用程式迴圈（app_main_loop）負責處理 Zigbee 事件，例如網路初始化、加入網路的流程，以及在不同 Zigbee stack 事件發生時管理裝置狀態。啟動順序為 <code>hosal_rf_init()</code> → <code>zigbee_app_init()</code>（建立應用程式 task）→ <code>zbStart()</code> → <code>vTaskStartScheduler()</code>；接著 <code>app_main_loop()</code> 會以 <code>ZB_AF_REGISTER_DEVICE_CTX()</code> 註冊裝置 context，並以 <code>ZB_AF_SET_ENDPOINT_HANDLER()</code> 為每個 endpoint 安裝 ZCL 處理常式，然後才進入其事件迴圈。</p>
+</li>
+<li>
+<p>device_api.c
+此檔案實作裝置特定的控制函式，主要用於管理 PWM（脈波寬度調變）運作。它以指定的頻率與輸出腳位初始化 PWM 設定（pwm_ctl_init），並提供一個函式（pwm_ctl_set_level）來調整 PWM duty cycle，以控制裝置的亮度​。</p>
+</li>
+<li>
+<p>zcl_construction.c
+此原始檔包含屬性定義與 Zigbee Cluster Library（ZCL）設定，包括基本裝置屬性、OTA（Over-The-Air）更新屬性，以及 Zigbee endpoint 與 cluster 的定義。它描述所支援的功能，包括基本裝置資訊、韌體詳細資料與 OTA 升級參數。</p>
+</li>
+<li>
+<p>zigbee_api.c
+定義 Zigbee 專用的 API 函式，負責管理網路啟動（zigbee_app_nwk_start）、OTA 更新檢查、處理 scene 資料庫、啟動設定，以及回應 Zigbee stack 訊號。此檔案包含 Zigbee 運作所需的事件處理機制，以及與硬體元件的互動。</p>
+</li>
+<li>
+<p>zigbee_zcl_msg_handler.c
+此檔案處理從其他 Zigbee 裝置收到的 ZCL 訊息，處理用於管理裝置狀態、scene、group 與 on/off 操作的命令。它包含計時器的詳細實作，用以管理裝置狀態轉換、調光效果，以及各種 ZCL 命令的處理，例如新增、移除、儲存或回復 scene​。</p>
+</li>
+<li>
+<p>device_api.h
+標頭檔，定義裝置特定控制函式的原型，主要用於 PWM 控制（pwm_ctl_init、pwm_ctl_set_level）。它作為對應 <code>.c</code> 實作的介面，用於裝置層級的硬體控制。</p>
+</li>
+<li>
+<p>zigbee_api.h
+標頭檔，提供重要資料結構（scene_entry_t、startup_entry_t）的宣告，以及與 Zigbee 網路管理、事件處理、scene 管理與啟動設定介接的函式原型。此標頭檔是 Zigbee 相關應用程式邏輯與互動的重要參考。</p>
+</li>
+<li>
+<p>zigbee_zcl_msg_handler.h
+宣告處理 Zigbee Cluster Library（ZCL）訊息的函式原型（zigbee_zcl_msg_handler）。此處理常式負責處理來自 Zigbee stack 的 ZCL 命令，並確保在應用程式情境中作出適當的反應或動作。</p>
+</li>
+<li>
+<p>CMakeLists.txt
+範例的建置描述：要編譯的原始檔、應用程式專用的編譯選項、EnhancedFlashDataset 所使用的 flash 位址、Zigbee 角色巨集（<code>ZB_ED_ROLE</code> /
+<code>ZB_USE_SLEEP</code>，由 <code>CONFIG_HOSAL_SOC_IDLE_SLEEP</code> 選擇）、主檔案
+（<code>sdk_set_main_file()</code>），以及最後連結映像檔的 <code>setup_project()</code>。</p>
+</li>
+<li>
+<p>Kconfig
+範例自己的設定選單，在選取該範例時由
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/config/examples/zigbee_examples.config"><code>config/examples/zigbee_examples.config</code></a> 引入。對於 Zigbee 裝置範例，此檔案目前是空的佔位檔；
+當應用程式需要自己的 <code>menuconfig</code> 選項時，請在此加入 <code>config</code> 項目，這些項目之後會成為
+<code>CONFIG_*</code> 編譯定義。</p>
+</li>
+<li>
+<p>default-\&lt;CHIP&gt;-EVB.config
+每個支援的晶片（RT582、RT583、RT584H、RT584HA4、RT584L）各有一個預先產生的設定檔。
+此檔案是 CMake 樹狀結構唯一讀取的輸入：它選擇晶片、開發板、啟用的元件與範例本身，並透過 <code>-DCUSTOM_CONFIG_DIR</code> 傳給 CMake。它也透過 <code>CONFIG_HOSAL_SOC_IDLE_SLEEP</code> 固定了所發布建置的 Zigbee 角色。</p>
+</li>
+<li>
+<p>rtos/
+範例所使用的 FreeRTOS 設定：<code>rtos/CMakeLists.txt</code> 會選擇與目標系列相符的
+<code>FreeRTOSConfig.h</code>（<code>config/rt582/</code> 或 <code>config/rt584/</code>）。請在此調整 task
+大小、tick 頻率與 heap 設定。</p>
+</li>
+</ul>
+<h2 id="zigbee-device-examples">Zigbee 裝置範例<a class="headerlink" href="#zigbee-device-examples" title="Permanent link">&para;</a></h2>
+<p>下表列出 Zigbee 裝置範例，以及各範例在其 <code>zcl_construction.c</code> 中宣告的 endpoint 定義。每個範例另外還會宣告第二個 endpoint，其中只包含
+OTA Upgrade cluster，並支援全部五種 EVB 目標。Role 欄為所發布的 <code>default-*.config</code> 檔案中設定的角色；它由 <code>CONFIG_HOSAL_SOC_IDLE_SLEEP</code> 決定，因此這些範例中的任何一個都
+可以編譯成任一種角色。</p>
+<table>
+<thead>
+<tr>
+<th>範例</th>
+<th>HA device ID</th>
+<th>主要 cluster（應用程式 endpoint）</th>
+<th>預設角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee/lighting-app"><code>lighting-app</code></a></td>
+<td>0x0101 Dimmable Light</td>
+<td>Basic, Identify, Scenes, Groups, On/Off, Level Control</td>
+<td>Router</td>
+</tr>
+<tr>
+<td><a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee/wall-switch"><code>wall-switch</code></a></td>
+<td>0x0103 On/Off Light Switch</td>
+<td>Basic, Identify, Groups, On/Off, Level Control (client)</td>
+<td>Router</td>
+</tr>
+<tr>
+<td><a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee/switch"><code>switch</code></a></td>
+<td>0x0103 On/Off Light Switch</td>
+<td>Basic, Identify, Groups, On/Off (client)</td>
+<td>Sleepy end device</td>
+</tr>
+<tr>
+<td><a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee/smart-plug"><code>smart-plug</code></a></td>
+<td>0x0051 Smart Plug</td>
+<td>Basic, Identify, Groups, On/Off, Metering, Electrical Measurement</td>
+<td>Sleepy end device</td>
+</tr>
+<tr>
+<td><a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee/door-lock"><code>door-lock</code></a></td>
+<td>0x000A Door Lock</td>
+<td>Basic, Identify, Groups, Power Configuration, IAS Zone, Door Lock</td>
+<td>Sleepy end device</td>
+</tr>
+<tr>
+<td><a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee/door-sensor"><code>door-sensor</code></a></td>
+<td>0x0402 IAS Zone</td>
+<td>Basic, Identify, Groups, Power Configuration, IAS Zone</td>
+<td>Sleepy end device</td>
+</tr>
+<tr>
+<td><a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee/pir-sensor"><code>pir-sensor</code></a></td>
+<td>0x0402 IAS Zone</td>
+<td>Basic, Identify, Groups, Power Configuration, IAS Zone</td>
+<td>Sleepy end device</td>
+</tr>
+<tr>
+<td><a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee/temperature-sensor"><code>temperature-sensor</code></a></td>
+<td>0x0302 Temperature Sensor</td>
+<td>Basic, Identify, Groups, Power Configuration, Temperature Measurement, Relative Humidity Measurement</td>
+<td>Sleepy end device</td>
+</tr>
+<tr>
+<td><a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee/illuminance-sensor"><code>illuminance-sensor</code></a></td>
+<td>0x0106 Light Sensor</td>
+<td>Basic, Identify, Groups, Power Configuration, Illuminance Measurement</td>
+<td>Sleepy end device</td>
+</tr>
+<tr>
+<td><a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee/thermostat"><code>thermostat</code></a></td>
+<td>0x0301 Thermostat</td>
+<td>Basic, Identify, Groups, Thermostat</td>
+<td>Sleepy end device</td>
+</tr>
+</tbody>
+</table>
+<p>若要建立新的裝置類型，請從 cluster 組合最接近目標裝置的範例開始，並修改 <code>zcl_construction.c</code>（屬性、cluster、endpoint）、<code>zigbee_zcl_msg_handler.c</code>
+（命令處理）與 <code>device_api.c</code>（硬體控制）。</p>
+<h2 id="rt58x-evaluation-board-operation">RT58x 評估板操作<a class="headerlink" href="#rt58x-evaluation-board-operation" title="Permanent link">&para;</a></h2>
+<ul>
+<li>各晶片可用的 GPIO 列於
+  <a href="../SDK_Overview/pin_out.html">GPIO pinout 表</a>。範例所驅動的腳位是其 <code>device_api.c</code> 中編譯時的
+  預設值——<code>lighting-app</code> 在 <code>CONFIG_APP_LIGHTING_PWM_PIN</code>（GPIO20）上驅動其 PWM 輸出，並使用 <code>CONFIG_APP_LIGHTING_PWM_ID</code>（PWM0），兩者皆以
+  <code>#ifndef</code> 後備值定義，因此可由 Kconfig 選項或編譯定義覆寫。</li>
+<li>除錯主控台（debug console）是範例 <code>.config</code> 中設定的 stdio UART
+  （預設為 <code>CONFIG_UART_STDIO_PORT=0</code>、TX GPIO17、RX GPIO16、115200 8N1）。終端機設定請參閱
+  <a href="../SDK_Setup/sdk_extension.html#serial-monitor">Serial Monitor</a>。</li>
+<li>燒錄方式請參閱 <a href="../SDK_Setup/sdk_extension.html#download-flash-the-board">Download (Flash the Board)</a>。</li>
+<li>JLink 除錯請參閱 <a href="../SDK_Setup/sdk-setup-jlink.html">J-Link setup</a>。</li>
+</ul>
+<h2 id="compilation-and-image-update-procedure">編譯與映像檔更新程序<a class="headerlink" href="#compilation-and-image-update-procedure" title="Permanent link">&para;</a></h2>
+<p>每個 Zigbee 範例都是透過讓 CMake 指向其中一個 <code>default-&lt;CHIP&gt;-EVB.config</code> 檔案來編譯：</p>
+<div class="highlight"><pre><span></span><code>cmake<span class="w"> </span>-DCUSTOM_CONFIG_DIR<span class="o">=</span><span class="s2">"examples/zigbee/lighting-app/default-RT582-EVB.config"</span><span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build_zigbee<span class="w"> </span>-G<span class="w"> </span>Ninja
+cmake<span class="w"> </span>--build<span class="w"> </span>build_zigbee<span class="w"> </span>-j16
+</code></pre></div>
+<p>請確認 <code>arm-none-eabi-gcc</code>、<code>cmake</code> 與 <code>ninja</code> 已在 PATH 中。請參閱
+<a href="../SDK_Setup/sdk_setup.html">Setup guide</a>。CMake 會在第一次建立 build 目錄時設定 generator。若之後要變更 generator，請刪除 build 目錄，然後再次執行 cmake 命令。</p>
+<p>映像檔會產生於 build 目錄中，檔名為 <code>&lt;CONFIG_BUILD_PROJECT&gt;_&lt;CHIP&gt;.elf/.bin/.hex</code>。若要
+變更設定，請在儲存庫根目錄執行 <code>python3 -m menuconfig</code>，並將結果儲存回
+範例的 <code>.config</code> 檔案；Zigbee 範例由
+<code>CONFIG_ZIGBEE_EXAMPLE</code> 搭配各範例專屬的符號（例如
+<code>CONFIG_ZIGBEE_LIGHTING_APP</code>）選取，而 Zigbee stack 本身則由 <code>CONFIG_BUILD_COMPONENT_ZIGBEE</code> 選取。</p>
+<p>關於 toolchain 設定、VS Code Rafael 擴充功能的建置流程，以及映像檔更新（燒錄）
+程序，請參閱：
+* <a href="../SDK_Setup/sdk_setup.html">Setup guide</a>：toolchain、建置、燒錄、UART 與 JLink 除錯
+* <a href="../SDK_Setup/sdk_build_examples.html">Build Examples</a> — 從 VS Code Rafael 擴充功能建置與燒錄
+* <a href="../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29.html">SDK Configuration System (Kconfig)</a> — <code>.config</code> 檔案如何產生與使用</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="頁腳" >
+        
+          
+          <a href="../BLE/RT58x_BLE_Mesh_SDK_Application_Guide.html" class="md-footer__link md-footer__link--prev" aria-label="上一頁: BLE Mesh 應用開發指南">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一頁
+              </span>
+              <div class="md-ellipsis">
+                BLE Mesh 應用開發指南
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../Thread/Thread_User_Guid.html" class="md-footer__link md-footer__link--next" aria-label="下一頁: Thread 使用手冊">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一頁
+              </span>
+              <div class="md-ellipsis">
+                Thread 使用手冊
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Rafael Microelectronics, Inc.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>

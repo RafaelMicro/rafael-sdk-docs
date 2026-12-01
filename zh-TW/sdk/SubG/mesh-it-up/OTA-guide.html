@@ -1,0 +1,3647 @@
+
+<!doctype html>
+<html lang="zh-TW" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Rafael Micro RT58x、RT584 與 RF1301 開發文件">
+      
+      
+      
+      
+        <link rel="prev" href="../../Zigbee/zigbee_ota_guide.html">
+      
+      
+        <link rel="next" href="../../BLE/RT58x_BLE_Mesh_Gateway_Command_Manual.html">
+      
+      
+      <link rel="icon" href="../../../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Mesh It Up OTA - Rafael IoT SDK</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#thread-over-the-air-ota-update-guide" class="md-skip">
+          跳轉到
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="頁首">
+    <a href="../../../index.html" title="Rafael IoT SDK" class="md-header__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  <img src="../../../../assets/logo-w.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Rafael IoT SDK
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Mesh It Up OTA
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="選擇語言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../sdk/SubG/mesh-it-up/OTA-guide.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="OTA-guide.html" hreflang="zh-TW" class="md-select__link">
+              繁體中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋" placeholder="搜尋" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="搜尋">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜尋引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK" title="前往倉庫" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Rafael-IoT-SDK
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="標籤" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  首頁
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../SDK_Setup/sdk_setup.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  開始使用
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../SDK_Setup/sdk_extension.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  VS Code 擴充套件
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../hardware/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  硬體
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../SDK_Overview/SDK_Application_Overview.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  開發指南
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../Fota/RT58x_Bootloader_FOTA_Guide.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  OTA 與安全
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../BLE/RT58x_BLE_Mesh_Gateway_Command_Manual.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  參考
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="導覽列" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="Rafael IoT SDK" class="md-nav__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  <img src="../../../../assets/logo-w.png" alt="logo">
+
+    </a>
+    Rafael IoT SDK
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK" title="前往倉庫" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Rafael-IoT-SDK
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    首頁
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    開始使用
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            開始使用
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    安裝 SDK
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_build_examples.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    編譯第一個範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_debug.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    燒錄與除錯
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-setup-jlink.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    J-Link 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    在 WSL 上開發
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            在 WSL 上開發
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-wsl-setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk-wsl-debug.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 除錯
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    VS Code 擴充套件
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            VS Code 擴充套件
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_extension.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    總覽
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Setup/sdk_extension_user_guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    使用手冊
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../hardware/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    硬體
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            硬體
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rt58x.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT58x (RT581 / RT582 / RT583)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rt584.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT584 (RT584H / RT584L / RT584HA4)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../hardware/rf1301.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF1301
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/pin_out.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    GPIO 可用腳位
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/Flash_Layout_Overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Flash 配置
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    開發指南
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            開發指南
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Overview/SDK_Application_Overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SDK 架構
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    建置系統
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            建置系統
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kconfig 設定
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../SDK_Development/SDK_CompilerFlow%28RafaelCMAKE%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CMake 編譯流程
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            BLE
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_User_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE 使用手冊
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_Application_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE 應用開發指南
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_Service_Profile_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Service 與 Profile
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_Mesh_SDK_Application_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh 應用開發指南
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Zigbee
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            Zigbee
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/zigbee_application_note.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee 應用說明
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Thread
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            Thread
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Thread/Thread_User_Guid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Thread 使用手冊
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Sub-GHz
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            Sub-GHz
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RT58x_RF_SubG_User_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF Sub-GHz 使用手冊
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_7">
+            <span class="md-nav__icon md-icon"></span>
+            Mesh It Up
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    快速開始
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="example/miu-ftd-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-ftd 範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="example/miu-mtd-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-mtd 範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="example/miu-sniffer-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-sniffer 範例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="topology-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    拓撲與 Ping
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="frequency-band-reference.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    頻段
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    多協定
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_8">
+            <span class="md-nav__icon md-icon"></span>
+            多協定
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Multi_Protocol/RT58x_Multi_Protocol_Application_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee + BLE
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    OTA 與安全
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            OTA 與安全
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Fota/RT58x_Bootloader_FOTA_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bootloader 與 FOTA（RT58x）
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_SDK_OTA_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/zigbee_ota_guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up OTA
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="OTA-guide.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up OTA
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-software-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 軟體設定
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 軟體設定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-enable-ota" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 啟用 OTA
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-device-type-bin_type" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 裝置類型（bin_type）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-signed-images-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 簽章 image（選用）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-uart-firmware-download-pc-leader" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. UART 韌體下載（PC → Leader）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. UART 韌體下載（PC → Leader）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-sop" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 SOP
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-network-ota-leader-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Network OTA（Leader → Mesh）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Network OTA（Leader → Mesh）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-how-it-works-automatic" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 運作方式（自動）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-sop" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 SOP
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cli-command-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. CLI 指令參考
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-a-uart-binary-protocol-uart-download" class="md-nav__link">
+    <span class="md-ellipsis">
+      附錄 A — UART 二進位協定（UART Download）
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-b-fota-image-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      附錄 B — FOTA Image 格式
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-c-network-ota-protocol-thread-mesh-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      附錄 C — Network OTA 協定（Thread mesh 端）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="附錄 C — Network OTA 協定（Thread mesh 端）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#c1-roles-and-participation" class="md-nav__link">
+    <span class="md-ellipsis">
+      C.1 角色與參與條件
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c2-packet-formats" class="md-nav__link">
+    <span class="md-ellipsis">
+      C.2 封包格式
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c3-per-state-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      C.3 各狀態行為
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c4-stage-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      C.4 階段流程
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    參考
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            參考
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    指令手冊
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            指令手冊
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT58x_BLE_Mesh_Gateway_Command_Manual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BLE/RT584_ESL_AP_Command_Manual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ESL AP（RT584）
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Zigbee/RT58x_Zigbee_Gateway_Command_Manual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RELEASE_NOTES.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    版本說明
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-software-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 軟體設定
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 軟體設定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-enable-ota" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 啟用 OTA
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-device-type-bin_type" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 裝置類型（bin_type）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-signed-images-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 簽章 image（選用）
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-uart-firmware-download-pc-leader" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. UART 韌體下載（PC → Leader）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. UART 韌體下載（PC → Leader）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-sop" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 SOP
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-network-ota-leader-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Network OTA（Leader → Mesh）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Network OTA（Leader → Mesh）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-how-it-works-automatic" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 運作方式（自動）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-sop" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 SOP
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cli-command-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. CLI 指令參考
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-a-uart-binary-protocol-uart-download" class="md-nav__link">
+    <span class="md-ellipsis">
+      附錄 A — UART 二進位協定（UART Download）
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-b-fota-image-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      附錄 B — FOTA Image 格式
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix-c-network-ota-protocol-thread-mesh-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      附錄 C — Network OTA 協定（Thread mesh 端）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="附錄 C — Network OTA 協定（Thread mesh 端）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#c1-roles-and-participation" class="md-nav__link">
+    <span class="md-ellipsis">
+      C.1 角色與參與條件
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c2-packet-formats" class="md-nav__link">
+    <span class="md-ellipsis">
+      C.2 封包格式
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c3-per-state-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      C.3 各狀態行為
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c4-stage-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      C.4 階段流程
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="thread-over-the-air-ota-update-guide">Thread 無線更新（OTA）指南<a class="headerlink" href="#thread-over-the-air-ota-update-guide" title="Permanent link">&para;</a></h1>
+<p>本指南將引導您從 PC 更新整個 Rafael MIU Thread
+mesh 的韌體。更新分為兩個步驟，且工具幾乎會自動完成每個環節：</p>
+<ul>
+<li><strong>UART Download：</strong> 透過 UART 將新的韌體 image 從 PC 複製到
+  Leader 節點的 OTA flash。</li>
+<li><strong>Network OTA：</strong> Leader 透過 Thread 網路將 image 分送到 mesh 中的每個
+  節點。每個節點套用新韌體後會
+  <strong>自動重新開機</strong>——不需要手動重新開機的步驟。</li>
+</ul>
+<div class="highlight"><pre><span></span><code>flowchart LR
+    A["PC Tool (.bin)"] --&gt;|"UART"| B["Leader OTA Flash"]
+    B --&gt;|"Thread mesh"| C["All Nodes"]
+    C --&gt;|"auto-reboot"| D["All Nodes Running New FW"]
+</code></pre></div>
+<hr />
+<h2 id="1-software-configuration">1. 軟體設定<a class="headerlink" href="#1-software-configuration" title="Permanent link">&para;</a></h2>
+<h3 id="11-enable-ota">1.1 啟用 OTA<a class="headerlink" href="#11-enable-ota" title="Permanent link">&para;</a></h3>
+<p>編譯前，請在您的 <code>CMakeLists.txt</code> 中設定下列巨集：</p>
+<div class="highlight"><pre><span></span><code><span class="nb">set</span><span class="p">(</span><span class="s">CONFIG_APP_TASK_OTA_ENABLE</span><span class="w"> </span><span class="s">1</span><span class="p">)</span>
+</code></pre></div>
+<p>這會啟用 OTA 服務工作（task）、背景 flash 管理，以及
+自動網路復原流程。</p>
+<h3 id="12-device-type-bin_type">1.2 裝置類型（<code>bin_type</code>）<a class="headerlink" href="#12-device-type-bin_type" title="Permanent link">&para;</a></h3>
+<p>每台裝置都帶有一個 12 位元組的 <code>bin_type</code> 字串——由 <strong>IC 區段</strong>加上
+<strong>角色區段</strong>組成（例如 <code>miu-ftd-1301</code>）。這是決定裝置是否加入某次 OTA 的唯一數值：
+image 內嵌其自身的 <code>img_bin_type</code>，而
+裝置只會套用 <code>img_bin_type</code> 與自身 <code>bin_type</code> 相符的 image。
+因此，<em>「要更新哪些裝置」</em>等同於<em>「要傳送哪個二進位檔」</em>。</p>
+<p><code>bin_type</code> 在<strong>編譯時期</strong>固定於 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/sub-g/mesh-it-up/miu-ftd/src/app_task.c"><code>app_task.c</code></a>，
+其中 IC 區段由您所編譯的 <code>CONFIG_RFxxxx</code> 決定，而角色
+區段則來自專案（miu-ftd 或 miu-mtd）：</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#if defined(CONFIG_RF1301)</span>
+<span class="cp">#define BIN_TYPE_ARR 'm','i','u','-','f','t','d','-','1','3','0','1'   </span><span class="c1">// miu-ftd-1301</span>
+<span class="cp">#elif defined(CONFIG_RT581) || defined(CONFIG_RT582)</span>
+<span class="cp">#define BIN_TYPE_ARR 'm','i','u','-','f','t','d','-','r','5','8','1'   </span><span class="c1">// miu-ftd-r581</span>
+<span class="cp">#endif</span>
+<span class="k">const</span><span class="w"> </span><span class="n">sys_information_t</span><span class="w"> </span><span class="n">systeminfo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SYSTEMINFO_INIT</span><span class="p">(</span><span class="n">BIN_TYPE_ARR</span><span class="p">);</span>
+</code></pre></div>
+<p>若需要不同的類型字串，請編輯 <code>BIN_TYPE_ARR</code>。若要更新多種裝置
+類型，請為每種類型各編譯一個二進位檔，並對每個檔案各執行一次 OTA——每次的流程
+都相同。</p>
+<blockquote>
+<p>時間／重試相關常數（multicast 間隔、wake watchdog、重試次數等）
+同樣可在
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/sub-g/mesh-it-up/miu-common/include/app_ota.h"><code>app_ota.h</code></a>
+中調整；它們出貨時已有合理的預設值。</p>
+</blockquote>
+<h3 id="13-signed-images-optional">1.3 簽章 image（選用）<a class="headerlink" href="#13-signed-images-optional" title="Permanent link">&para;</a></h3>
+<p>燒錄了 ECDSA-P256 公鑰的裝置，只會執行帶有相符簽章的
+韌體。未燒錄金鑰的裝置仍會接受未簽章的
+image，因此簽章為選用。</p>
+<p><strong>金鑰對是在 IOT Evaluation Tool 中產生</strong>，位於其「FOTA update
+tool」頁面——而不是在此處。輸入檔名後，點選一次 <strong>Generate</strong> 產生
+私鑰，再點選一次產生公鑰；兩者都會產生在
+<code>IoT_EVALUATION_TOOL.exe</code> 旁邊。</p>
+<div align="center">
+<img src="../../../../sdk/SubG/mesh-it-up/picture/iot-eval-fota-tool.jpg" width="500" alt="IOT Evaluation Tool FOTA 頁面">
+
+<em>圖 1：在 IOT Evaluation Tool 中產生金鑰對。Sub-G 只需要兩個
+<strong>Generate</strong> 按鈕——Output、Signature、
+Compress 與「Output bin For ISP Tool」屬於 ISP/BLE 流程。</em>
+</div>
+
+<p>此工具只會<strong>載入</strong> <code>private.pem</code> 來進行簽章；它不會產生金鑰，
+而將公鑰燒錄到裝置中，則是使用 Security Boot Tool 完成。</p>
+<p>若要簽章，請在 <strong>OTA Download</strong> 分頁的 <strong>Signing key</strong> 列中選擇金鑰
+（圖 3）：</p>
+<ul>
+<li><strong>Browse...</strong> — 選擇 <code>private.pem</code>。若誤選公鑰，
+  會被拒絕並附上說明。</li>
+<li><strong>Clear</strong> — 回到未簽章的 image。</li>
+<li>若未設定金鑰，會顯示 <code>None -- image will be UNSIGNED</code>。</li>
+</ul>
+<p><strong>FOTA image</strong> 方塊會接著在其 <code>Signing:</code> 行回報結果——
+<code>UNSIGNED</code> 或 <code>signed, stage-1 verify size N</code>。傳送前請檢查該行。</p>
+<p>工具接著會以與 bootloader 完全相同的方式驗證 image。<strong>若驗證
+失敗，將不會建置任何內容，也不會傳送任何資料。</strong></p>
+<hr />
+<h2 id="2-uart-firmware-download-pc-leader">2. UART 韌體下載（PC → Leader）<a class="headerlink" href="#2-uart-firmware-download-pc-leader" title="Permanent link">&para;</a></h2>
+<p>在此階段，工具會透過 UART 將韌體 image 傳輸到 Leader 節點的 OTA
+flash。工具會自動處理所有協定切換——傳輸期間您
+不需要輸入任何 CLI 指令。</p>
+<h3 id="21-sop">2.1 SOP<a class="headerlink" href="#21-sop" title="Permanent link">&para;</a></h3>
+<p><strong>步驟 1 — 連線</strong></p>
+<ol>
+<li>透過 UART 將 Leader 節點連接到 PC。</li>
+<li>開啟 <strong>MiuTool</strong>，並前往 <strong>OTA Download</strong> 分頁。</li>
+<li>選擇 <strong>COM Port</strong> 與 <strong>Baud Rate</strong>：</li>
+<li><code>115200</code> — 標準速率，相容於所有設定。</li>
+<li><code>2000000</code> — 高速（建議使用，每次傳輸約 25 秒）。</li>
+<li>點選 <strong>Connect</strong>。</li>
+</ol>
+<div align="center">
+<img src="../../../../sdk/SubG/mesh-it-up/picture/ota-tool-connection.jpg" width="600" alt="工具連線">
+
+<em>圖 2：序列埠設定</em>
+</div>
+
+<p><strong>步驟 2 — 選擇韌體</strong></p>
+<ol>
+<li>點選 <strong>Browse...</strong> 並選擇已編譯的二進位檔（<code>miu-ftd.bin</code>、
+   <code>miu-mtd.bin</code> 等）。</li>
+<li>工具會自動讀取韌體版本與 bin_type、壓縮
+   image，並加上 FOTA header。若已設定簽章金鑰
+   （請見 1.3），它也會在傳送前對 image 簽章並進行自我檢查。</li>
+</ol>
+<div align="center">
+<img src="../../../../sdk/SubG/mesh-it-up/picture/ota-tool-load-file.jpg" width="450" alt="檔案選擇">
+
+<em>圖 3：選擇韌體二進位檔與簽章金鑰</em>
+</div>
+
+<p><strong>步驟 3 — 開始下載</strong></p>
+<ol>
+<li>點選 <strong>Start OTA Download</strong>。工具會關閉裝置 log、清除 OTA
+   flash，並自動串流傳送 image。</li>
+<li>等待進度列到達 100%。</li>
+</ol>
+<div align="center">
+<img src="../../../../sdk/SubG/mesh-it-up/picture/ota-tool-progress.jpg" width="600" alt="下載進度">
+
+<em>圖 4：下載進行中</em>
+</div>
+
+<p><strong>步驟 4 — 驗證</strong></p>
+<p>您可以透過兩種方式確認所儲存的 image：</p>
+<p><strong>選項 A — CLI。</strong> 在 Leader 上輸入 <code>ota</code>：</p>
+<div class="highlight"><pre><span></span><code>&gt; ota
+ota state          : Done
+ota image version  : 0x34594a38
+ota image bin type : miu-ftd-1301
+ota image size     : 0x00043426
+ota image crc      : 0xf2820a13
+current bin version: 0x335b5b32
+</code></pre></div>
+<p><strong>選項 B — Network OTA 分頁。</strong> Network OTA 分頁頂端的 <strong>OTA Flash Image</strong>
+列會顯示相同的 <code>version</code> 與 <code>bin_type</code>。點選 <strong>Refresh</strong> 可
+重新讀取。</p>
+<div align="center">
+<img src="../../../../sdk/SubG/mesh-it-up/picture/ota-tool-flash-info.jpg" width="600" alt="OTA Flash Image 列">
+
+<em>圖 5：OTA Flash Image 列，顯示所儲存的 version 與 bin_type</em>
+</div>
+
+<hr />
+<h2 id="3-network-ota-leader-mesh">3. Network OTA（Leader → Mesh）<a class="headerlink" href="#3-network-ota-leader-mesh" title="Permanent link">&para;</a></h2>
+<p>image 存入 Leader 的 OTA flash 後，此階段會將它推送到整個
+mesh。</p>
+<h3 id="31-how-it-works-automatic">3.1 運作方式（自動）<a class="headerlink" href="#31-how-it-works-automatic" title="Permanent link">&para;</a></h3>
+<p>您只需點選一次 <strong>Start OTA</strong>，然後觀察裝置表格。在幕後，
+韌體會自行執行多階段流程：</p>
+<blockquote>
+<p>它會先<strong>喚醒</strong>任何睡眠中的裝置，將 image 以 <strong>multicast</strong> 同時傳送給所有節點，
+然後逐一走訪網路中的每個<strong>節點以補齊任何缺少的
+片段</strong>。只有 bin_type 與 image 相符的裝置才會參與。當節點
+取得完整的 image 後，會驗證 CRC 並<strong>自行重新開機</strong>——您
+永遠不需要傳送重新開機指令。</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code>flowchart TD
+    S["Click ▶ Start OTA"] --&gt; W["Wake sleeping devices"]
+    W --&gt; M["Multicast image to all nodes in parallel"]
+    M --&gt; G["Fill in missing pieces, node by node"]
+    G --&gt; R["Each node verifies CRC and auto-reboots"]
+    R --&gt; D["Whole mesh running new firmware"]
+</code></pre></div>
+<p>由於整個 mesh 會平行接收再進行修補，在大型且有損耗的網路上，一次完整更新
+可能耗時數分鐘至約 1–1.5 小時。
+只要讓工具持續執行，並觀察 <strong>Done</strong> 計數上升即可。</p>
+<blockquote>
+<p><strong>給工程師：</strong> mesh 端的 wire protocol、各節點狀態機，以及
+逐階段的順序，記載於<a href="#appendix-c--network-ota-protocol-thread-mesh-side">附錄 C</a>。
+一般使用時<strong>不需要</strong>其中任何內容。</p>
+</blockquote>
+<h3 id="32-sop">3.2 SOP<a class="headerlink" href="#32-sop" title="Permanent link">&para;</a></h3>
+<p>開啟 <strong>Network OTA</strong> 分頁並連線到 Leader 節點。</p>
+<div align="center">
+<img src="../../../../sdk/SubG/mesh-it-up/picture/ota-tool-network-ota-overview.jpg" width="700" alt="Network OTA 分頁總覽">
+
+<em>圖 6：Network OTA 分頁——控制項（左）、即時裝置表格（右）</em>
+</div>
+
+<p><strong>步驟 1 — 確認 Leader 上的 image</strong></p>
+<p>頂端的 <strong>OTA Flash Image</strong> 列會顯示目前儲存在 Leader 中的
+<code>version</code> 與 <code>bin_type</code>（來自 UART Download）。點選 <strong>Refresh</strong> 可
+重新讀取。</p>
+<p><strong>步驟 2 — 開始 OTA</strong></p>
+<ol>
+<li>設定參數（預設值適用於大多數設定）：</li>
+<li><strong>Segments</strong> — 每次 burst 的 chunk 數量（預設 <code>255</code>）。</li>
+<li><strong>Interval ms</strong> — 封包之間的延遲（預設 <code>1000</code>）。</li>
+<li>點選 <strong>▶ Start OTA</strong>。</li>
+</ol>
+<p>按鈕會變成 <strong>■ Stop OTA</strong>，且裝置表格會自動開始填入——不需要另外的
+掃描步驟。每個有回應的節點都會顯示為一列：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">欄位</th>
+<th style="text-align: left;">說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>IPv6 / RLOC</strong></td>
+<td style="text-align: left;">節點在 mesh 中的位址</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>BinType</strong></td>
+<td style="text-align: left;">節點上執行的韌體類型</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Version</strong></td>
+<td style="text-align: left;">目前的韌體版本</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>State</strong></td>
+<td style="text-align: left;">OTA 進度（<code>Idle</code>、接收中、<code>Done</code>、<code>Reboot</code> 等）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Progress</strong></td>
+<td style="text-align: left;">完成百分比</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RxMode</strong></td>
+<td style="text-align: left;">無線電強制開啟（<code>1</code>）或正常睡眠（<code>0</code>）</td>
+</tr>
+</tbody>
+</table>
+<p>摘要會顯示 <strong>Devices</strong> 與 <strong>Done</strong> 的計數。請等待直到 <strong>Done = N/N</strong>。
+到達 <code>Done</code>/<code>Reboot</code> 的節點正在套用新韌體，之後會以新版本
+重新上線。</p>
+<div align="center">
+<img src="../../../../sdk/SubG/mesh-it-up/picture/ota-tool-network-ota-table.jpg" width="700" alt="Network OTA 裝置表格">
+
+<em>圖 7：Network OTA 期間的即時裝置表格</em>
+</div>
+
+<blockquote>
+<p>使用 <strong>⟳ Poll Now</strong> 可強制立即重新整理表格，並使用 <strong>🕒 Timeline
+(HTML)</strong> 匯出各裝置的進度時間軸，以便用於報告。</p>
+</blockquote>
+<p><strong>步驟 3 — 補齊落後的節點（若有）</strong></p>
+<p>若在網路穩定後仍有少數節點未達 <code>Done</code>：</p>
+<ol>
+<li>先點選 <strong>■ Stop OTA</strong> 結束 multicast 工作階段。multicast OTA 執行期間，
+   unicast 會被鎖定。</li>
+<li>選取未完成的列——點選 <strong>Select → Old</strong> 可選取所有不在
+   目標版本的項目，或手動勾選列。</li>
+<li>點選 <strong>→ Unicast: Selected</strong>。</li>
+</ol>
+<p><strong>Stop OTA</strong> 與 <strong>→ Unicast: Selected</strong> 兩個按鈕都顯示在
+控制面板中（見圖 6）——此步驟不需要額外的畫面。</p>
+<p>工具會以 unicast 逐一更新這些節點，直到它們完成。執行期間，
+按鈕會變成 <strong>■ Stop Unicast</strong>。</p>
+<p>這就是完整的流程——<strong>不需要手動重新開機</strong>，也<strong>不需要手動喚醒</strong>
+的步驟。開始新的工作階段前，可使用 <strong>Clear Table</strong> 重設檢視。</p>
+<blockquote>
+<p>若之後要確認每個節點都已改用新韌體，請使用
+<strong>Topology</strong> 分頁：先掃描，再將舊版本輸入 <strong>Search</strong>，即可看出哪些
+裝置（若有）沒有套用更新，以及它們位於 mesh 中的哪個位置。
+請見 <a href="topology-guide.html"><code>topology-guide.md</code></a>。</p>
+</blockquote>
+<hr />
+<h2 id="4-cli-command-reference">4. CLI 指令參考<a class="headerlink" href="#4-cli-command-reference" title="Permanent link">&para;</a></h2>
+<p>這些指令由工具代您發出；列出它們僅供參考與手動
+診斷之用。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">指令</th>
+<th style="text-align: left;">說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>ota</code></td>
+<td style="text-align: left;">列印已儲存的 OTA image 資訊與目前狀態。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ota erase</code></td>
+<td style="text-align: left;">手動清除 OTA flash 分割區。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ota download</code></td>
+<td style="text-align: left;">進入 UART 下載模式（由工具自動觸發）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ota start &lt;segments&gt; &lt;interval_ms&gt;</code></td>
+<td style="text-align: left;">啟動 network OTA（wake → multicast → gap-fill → auto-reboot）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ota send &lt;ipv6&gt;</code></td>
+<td style="text-align: left;">以 unicast 將 image 傳送到單一節點。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ota stop</code></td>
+<td style="text-align: left;">中止目前的 OTA 工作階段。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ota status &lt;ipv6&gt; &lt;ftd/mtd/all&gt; &lt;timeout_ms&gt;</code></td>
+<td style="text-align: left;">查詢符合條件之節點的 OTA 狀態。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ota self</code></td>
+<td style="text-align: left;">列印此節點自身的 OTA 狀態。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ota debug &lt;level&gt;</code></td>
+<td style="text-align: left;">設定 OTA debug log 的詳細程度。</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="appendix-a-uart-binary-protocol-uart-download">附錄 A — UART 二進位協定（UART Download）<a class="headerlink" href="#appendix-a-uart-binary-protocol-uart-download" title="Permanent link">&para;</a></h2>
+<p>一般使用時不需要本節——工具會自動處理二進位
+協定。此處提供僅供整合與除錯之用。</p>
+<p>所有封包都使用下列 frame。除非另有註明，多位元組欄位皆為 <strong>little-endian</strong>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">欄位</th>
+<th style="text-align: left;">大小</th>
+<th style="text-align: left;">說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Preamble</td>
+<td style="text-align: left;">4 bytes</td>
+<td style="text-align: left;"><code>FF FC FC FF</code>（固定）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Length</td>
+<td style="text-align: left;">1 byte</td>
+<td style="text-align: left;">從 Cmd ID 到 Payload 結尾的位元組數（不含 Preamble 與 Checksum）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cmd ID</td>
+<td style="text-align: left;">4 bytes</td>
+<td style="text-align: left;">指令識別碼</td>
+</tr>
+<tr>
+<td style="text-align: left;">Address</td>
+<td style="text-align: left;">2 bytes</td>
+<td style="text-align: left;"><code>00 00</code>（host → device）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mode</td>
+<td style="text-align: left;">1 byte</td>
+<td style="text-align: left;"><code>00</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Payload</td>
+<td style="text-align: left;">N bytes</td>
+<td style="text-align: left;">指令專屬資料</td>
+</tr>
+<tr>
+<td style="text-align: left;">Checksum</td>
+<td style="text-align: left;">1 byte</td>
+<td style="text-align: left;">從 Length 到 Payload 結尾所有位元組總和的 1 的補數</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Flash Erase Request</strong>
+<div class="highlight"><pre><span></span><code>FF FC FC FF  07  00 00 00 F0  00 00  00  08
+</code></pre></div></p>
+<p><strong>Flash Erase ACK</strong>
+<div class="highlight"><pre><span></span><code>FF FC FC FF  0B  00 80 00 F0  00 00  00  00 00 00 00  84
+</code></pre></div></p>
+<p><strong>OTA Data Packet</strong> — 每個 chunk 傳送一次（最多 221 位元組資料）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">欄位</th>
+<th style="text-align: left;">大小</th>
+<th style="text-align: left;">值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Preamble</td>
+<td style="text-align: left;">4 B</td>
+<td style="text-align: left;"><code>FF FC FC FF</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Length</td>
+<td style="text-align: left;">1 B</td>
+<td style="text-align: left;">7 + payload 長度</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cmd ID</td>
+<td style="text-align: left;">4 B</td>
+<td style="text-align: left;"><code>01 00 00 F0</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Address</td>
+<td style="text-align: left;">2 B</td>
+<td style="text-align: left;"><code>00 00</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Mode</td>
+<td style="text-align: left;">1 B</td>
+<td style="text-align: left;"><code>00</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">file_type</td>
+<td style="text-align: left;">2 B</td>
+<td style="text-align: left;"><code>01 00</code>（固定）</td>
+</tr>
+<tr>
+<td style="text-align: left;">manufacturer_code</td>
+<td style="text-align: left;">2 B</td>
+<td style="text-align: left;"><code>34 12</code>（固定）</td>
+</tr>
+<tr>
+<td style="text-align: left;">file_version</td>
+<td style="text-align: left;">4 B</td>
+<td style="text-align: left;">來自 FOTA header 的韌體版本</td>
+</tr>
+<tr>
+<td style="text-align: left;">file_size</td>
+<td style="text-align: left;">4 B</td>
+<td style="text-align: left;">FOTA image 的總大小（位元組）</td>
+</tr>
+<tr>
+<td style="text-align: left;">total_packets</td>
+<td style="text-align: left;">4 B</td>
+<td style="text-align: left;">封包總數（N）</td>
+</tr>
+<tr>
+<td style="text-align: left;">current_index</td>
+<td style="text-align: left;">4 B</td>
+<td style="text-align: left;">此封包的索引（從 0 起算）</td>
+</tr>
+<tr>
+<td style="text-align: left;">data_length</td>
+<td style="text-align: left;">2 B</td>
+<td style="text-align: left;">此封包中的資料位元組數</td>
+</tr>
+<tr>
+<td style="text-align: left;">data</td>
+<td style="text-align: left;">≤221 B</td>
+<td style="text-align: left;">FOTA image chunk</td>
+</tr>
+<tr>
+<td style="text-align: left;">Checksum</td>
+<td style="text-align: left;">1 B</td>
+<td style="text-align: left;">1 的補數 checksum</td>
+</tr>
+</tbody>
+</table>
+<p><strong>OTA Data ACK</strong>
+<div class="highlight"><pre><span></span><code>FF FC FC FF  0B  00 80 00 F0  00 00  00  [current_index: 4B LE]  [checksum]
+</code></pre></div></p>
+<p><strong>Finish Command</strong>
+<div class="highlight"><pre><span></span><code>FF FC FC FF  07  02 00 00 F0  00 00  00  06
+</code></pre></div></p>
+<p><strong>Finish ACK</strong>
+<div class="highlight"><pre><span></span><code>FF FC FC FF  0B  00 80 00 F0  00 00  00  00 00 00 00  84
+</code></pre></div></p>
+<p><strong>NACK (Device Error)</strong>
+<div class="highlight"><pre><span></span><code>FF FC FC FF  0B  00 90 00 F0  00 00  00  [status: 4B]  [checksum]
+</code></pre></div></p>
+<h2 id="appendix-b-fota-image-format">附錄 B — FOTA Image 格式<a class="headerlink" href="#appendix-b-fota-image-format" title="Permanent link">&para;</a></h2>
+<p>傳送前，工具會從原始韌體二進位檔建立 FOTA image：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">欄位</th>
+<th style="text-align: left;">大小</th>
+<th style="text-align: left;">說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">version</td>
+<td style="text-align: left;">4 bytes</td>
+<td style="text-align: left;">韌體版本（從二進位檔中的 <code>VerGet</code> 標記擷取）</td>
+</tr>
+<tr>
+<td style="text-align: left;">bin_type</td>
+<td style="text-align: left;">12 bytes</td>
+<td style="text-align: left;">韌體類型字串，例如 <code>miu-ftd-1301</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">crc32</td>
+<td style="text-align: left;">4 bytes</td>
+<td style="text-align: left;">壓縮後 payload 的 CRC32（big-endian）</td>
+</tr>
+<tr>
+<td style="text-align: left;">start_address</td>
+<td style="text-align: left;">4 bytes</td>
+<td style="text-align: left;"><code>00 00 00 00</code>（保留）</td>
+</tr>
+<tr>
+<td style="text-align: left;">end_address</td>
+<td style="text-align: left;">4 bytes</td>
+<td style="text-align: left;">壓縮後 payload 的大小（位元組，big-endian）</td>
+</tr>
+<tr>
+<td style="text-align: left;">signature_len</td>
+<td style="text-align: left;">4 bytes</td>
+<td style="text-align: left;">簽章所涵蓋的壓縮後 payload 長度（big-endian）。未簽章的 image 為 <code>00 00 00 00</code>；請見 1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">payload</td>
+<td style="text-align: left;">N bytes</td>
+<td style="text-align: left;">LZMA 壓縮的韌體（FORMAT_ALONE、dict=64KB、lc=3、lp=0、pb=2）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="appendix-c-network-ota-protocol-thread-mesh-side">附錄 C — Network OTA 協定（Thread mesh 端）<a class="headerlink" href="#appendix-c-network-ota-protocol-thread-mesh-side" title="Permanent link">&para;</a></h2>
+<p>一般使用時<strong>不需要</strong>本節——工具與韌體會自動執行
+整個 mesh 端的交換流程。此處提供給想在協定層級
+理解、監聽（sniff）或除錯 network OTA 的工程師。</p>
+<h3 id="c1-roles-and-participation">C.1 角色與參與條件<a class="headerlink" href="#c1-roles-and-participation" title="Permanent link">&para;</a></h3>
+<p>這些是 Thread 拓撲角色，與二進位檔類型無關：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">角色</th>
+<th style="text-align: left;">說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Leader</strong></td>
+<td style="text-align: left;">OTA image 的來源；在 multicast 階段擔任 multicast 傳送端；確認每個 Router；服務其自身的 child。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Router</strong>（FTD）</td>
+<td style="text-align: left;">隨時保持清醒；接收 multicast／由 Leader 補齊；服務其自身的 child。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Child</strong>（MTD / SED）</td>
+<td style="text-align: left;">睡眠中的葉節點；被喚醒以接收 image，僅作為接收端。</td>
+</tr>
+</tbody>
+</table>
+<p>單次 OTA 只攜帶<strong>一個</strong>二進位檔。裝置是否參與並套用該 image，
+完全由 <code>bin_type</code> 是否相符決定：</p>
+<ul>
+<li>每台裝置都有自己的 <code>bin_type</code>（12 位元組的 IC + 角色字串，例如
+  <code>miu-ftd-1301</code> 或 <code>miu-mtd-1301</code>），於編譯時期固定並儲存在
+  <code>systeminfo</code> 中。</li>
+<li>image 內嵌 <code>img_bin_type</code>（位於 flash 偏移 <code>0x20</code>，亦即 seq 0 之內）。</li>
+<li>接收到 image 時，裝置會將 <code>img_bin_type</code> 與自己的
+  <code>bin_type</code> 比較：只有相符時才會寫入、套用並重新開機；不相符則
+  不參與。</li>
+</ul>
+<p>若要更新多種裝置類型，請對每個二進位檔各執行一次 OTA——<strong>每次的流程
+都相同</strong>。<code>miu-ftd-1301</code> / <code>miu-mtd-1301</code> 僅為範例。</p>
+<h3 id="c2-packet-formats">C.2 封包格式<a class="headerlink" href="#c2-packet-formats" title="Permanent link">&para;</a></h3>
+<p>每個封包以其 <strong>CoAP URL</strong> 識別；payload 為下方的 packed struct，
+欄位順序 = wire 順序。<code>bin_type</code> / <code>img_bin_type</code> 為 12 位元組的
+IC + 角色字串。</p>
+<p><strong><code>ota/data</code> — DATA（image 資料封包）</strong>
+<div class="highlight"><pre><span></span><code>| version(4) | size(4) | crc(4) | seq(2) | segments(2) | interval(2) | is_unicast(1) | data[256] |
+</code></pre></div>
+| 欄位 | 說明 |
+| :--- | :--- |
+| <code>seq</code> | 此封包的序號（從 0 起算） |
+| <code>segments</code> | 每個封包的 payload 大小（位元組） |
+| <code>interval</code> | multicast 傳送間隔（ms） |
+| <code>is_unicast</code> | 1 = unicast 補齊／手動傳送；0 = multicast |</p>
+<blockquote>
+<p>DATA <strong>不含</strong> <code>bin_type</code> 欄位：image 的 <code>img_bin_type</code> 內嵌於
+image 內容中（偏移 <code>0x20</code>，位於 <code>seq 0</code> 之內），並隨資料一同寫入 flash。
+wake／confirm 階段所使用的預先篩選 <code>img_bin_type</code>，則是由 <code>ota/rxmode</code> 與
+<code>ota/execute</code> 明確攜帶。</p>
+</blockquote>
+<p><strong><code>ota/req</code> — BITMAP（缺少片段清單）</strong>
+<div class="highlight"><pre><span></span><code>| version(4) | total_num(2) | byte_offset(2) | byte_len(2) | data[byte_len] |
+</code></pre></div>
+- 接收端將其完整的 bitmap 傳送給傳送端（bit = 1 表示已有／bit = 0 表示缺少）。
+- <code>version</code>：識別此次 OTA；不相符者會被丟棄。
+- <code>total_num</code>：bitmap 所描述的片段總數；<code>data</code>：原始 bitmap 位元組。
+- <code>byte_offset</code> / <code>byte_len</code>：對於非常大的 image，bitmap 會被切分（每則訊息 ≤256 B）；通常以單一訊息傳送（offset = 0）。</p>
+<p><strong><code>ota/resp</code> — RESPONSE（補齊資料）</strong>
+<div class="highlight"><pre><span></span><code>| version(4) | size(4) | crc(4) | seq(2) | segments(2) | data[256] |
+</code></pre></div>
+- 傳送端依據對方的 bitmap，一次批次推送缺少的片段，不等待每個封包的 ack。</p>
+<p><strong><code>ota/status</code> — STATUS</strong></p>
+<p>GET（查詢）：
+<div class="highlight"><pre><span></span><code>| flag=0x40(1) | device_type(1) | report_time(2, ms) |
+</code></pre></div>
+- <code>device_type</code>：<code>0x50</code> = FTD / <code>0x51</code> = MTD / <code>0x52</code> = ALL。</p>
+<p>REPORT（回覆）：
+<div class="highlight"><pre><span></span><code>| flag=0x41(1) | version(4) | rxmode(1) | state(1) | progress_bar(1) | bin_type[12] | dst_ipv6(16) | src_mleid(16) | state_remain_ms(4) | state_enter_tick(4) | rloc16(2) |
+</code></pre></div>
+| 欄位 | 說明 |
+| :--- | :--- |
+| <code>rxmode</code> | 1 = rx-on（清醒）／0 = sleepy |
+| <code>state</code> | 目前的 OTA 狀態（見 C.3） |
+| <code>progress_bar</code> | 接收進度百分比；<code>== 100</code> 表示 bitmap 已滿 |
+| <code>bin_type</code> | 裝置自身的 <code>bin_type</code>（用於識別裝置） |
+| <code>dst_ipv6</code> | 路由目的位址 |
+| <code>src_mleid</code> | 傳送端的 Mesh-Local EID：穩定的裝置鍵值 |
+| <code>state_remain_ms</code> | 目前狀態的計時器觸發前所剩的時間（0 = 沒有計時器） |
+| <code>state_enter_tick</code> | 進入目前狀態時的 tick（原始的 <code>xTaskGetTickCount()</code>）；工具會乘以 <code>portTICK_PERIOD_MS</code> 並將相鄰樣本相減，以得到前一個狀態的停留時間。重新開機時會重置，因此負的差值代表曾發生重新開機。 |
+| <code>rloc16</code> | RLOC16：高 6 位元 = router id，低 10 位元 = child id——可用來重建 parent/child 拓撲。 |</p>
+<p><strong><code>ota/execute</code> — EXECUTE（指令）</strong>
+<div class="highlight"><pre><span></span><code>| flag(1) | time(2, ms) | bin_type[12] | img_bin_type[12] |
+</code></pre></div>
+| <code>flag</code> | 指令 |
+| :--- | :--- |
+| <code>0x61</code> | REBOOT |
+| <code>0x62</code> | STOP |
+| <code>0x63</code> | PHASE3（wake 預先通知／confirm 完成後自我觸發） |
+| <code>0x64</code> | PHASE2 |
+| <code>0x65</code> | PHASE3_CHILD |
+- <code>time</code>：通常為毫秒；在 per-child 階段，此欄位改為攜帶 <code>total_num</code>（片段總數）。
+- <code>bin_type</code>：此處攜帶 image 中繼資料（version/size/crc），用於冷啟動補齊。
+- <code>img_bin_type</code>：此次執行的二進位檔類型；不相符的接收端會回覆 Idle。</p>
+<p><strong><code>ota/rxmode</code> — RXMODE（喚醒／睡眠）</strong>
+<div class="highlight"><pre><span></span><code>| OnWhenIdle(1) | version(4) | img_bin_type(12) | total_segments(2) | interval(2) |
+</code></pre></div>
+- <code>OnWhenIdle</code>：1 = 切換為 rx-on（清醒）／0 = 回到 sleepy。
+- <code>img_bin_type</code> / <code>total_segments</code> / <code>interval</code>：讓 child 比對自己的 <code>bin_type</code>，並估計必須保持清醒多久。</p>
+<p><strong>CoAP 傳輸類型</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">URL</th>
+<th style="text-align: left;">封包</th>
+<th style="text-align: left;">條件</th>
+<th style="text-align: left;">類型</th>
+<th style="text-align: left;">備註</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>ota/data</code></td>
+<td style="text-align: left;">DATA</td>
+<td style="text-align: left;">multicast</td>
+<td style="text-align: left;">NON</td>
+<td style="text-align: left;">Multicast 廣播</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ota/data</code></td>
+<td style="text-align: left;">DATA</td>
+<td style="text-align: left;">unicast</td>
+<td style="text-align: left;">CON</td>
+<td style="text-align: left;">手動 <code>ota send</code> 單一裝置更新；接收端會回 ack</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ota/req</code></td>
+<td style="text-align: left;">BITMAP</td>
+<td style="text-align: left;">unicast</td>
+<td style="text-align: left;">NON</td>
+<td style="text-align: left;">接收端傳送其完整的缺少清單</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ota/resp</code></td>
+<td style="text-align: left;">RESPONSE</td>
+<td style="text-align: left;">unicast</td>
+<td style="text-align: left;">NON</td>
+<td style="text-align: left;">推送補齊資料（使用 NON 以避免耗盡 buffer）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ota/status</code></td>
+<td style="text-align: left;">STATUS</td>
+<td style="text-align: left;">any</td>
+<td style="text-align: left;">NON</td>
+<td style="text-align: left;">查詢／回報</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ota/execute</code></td>
+<td style="text-align: left;">EXECUTE</td>
+<td style="text-align: left;">any</td>
+<td style="text-align: left;">NON</td>
+<td style="text-align: left;">Wake 預先通知／confirm</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ota/rxmode</code></td>
+<td style="text-align: left;">RXMODE</td>
+<td style="text-align: left;">unicast</td>
+<td style="text-align: left;">NON</td>
+<td style="text-align: left;">預先喚醒／per-child 喚醒</td>
+</tr>
+</tbody>
+</table>
+<h3 id="c3-per-state-behavior">C.3 各狀態行為<a class="headerlink" href="#c3-per-state-behavior" title="Permanent link">&para;</a></h3>
+<p><strong>Leader / Router（FTD）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">狀態</th>
+<th style="text-align: left;">行為</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>OTA_IDLE</code></td>
+<td style="text-align: left;">初始狀態／OTA 結束。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>OTA_PHASE1_RECEIVING</code></td>
+<td style="text-align: left;">接收 multicast；每個封包寫入 flash 並更新 bitmap。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>OTA_PHASE1_FILLING</code></td>
+<td style="text-align: left;">用於手動 <code>ota send</code> 單一裝置補齊流程。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>OTA_PHASE2_CONFIRMING</code></td>
+<td style="text-align: left;"><strong>僅限 Leader：</strong> 逐一對每個 Router 傳送 confirm 指令、檢查 bitmap 是否為 100%、補齊缺口；主迴圈結束後會再重新掃描所有 Router 一次（grace re-scan）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>OTA_PHASE2_FILLING</code></td>
+<td style="text-align: left;"><strong>僅限 Router：</strong> 收到 confirm 指令後，將其 bitmap 傳送給 Leader，並被批次推送缺少的片段。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>OTA_PHASE3_CONFIRMING</code></td>
+<td style="text-align: left;">逐一對每個 child 傳送 per-child 指令並等待 bitmap；約 10 秒後重送，3 次無回應後略過。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>OTA_PHASE3_REPAIRING</code></td>
+<td style="text-align: left;">收到 child 的 bitmap 後，批次推送缺少的片段，再重新檢查 bitmap 並補齊差異，直到 child 回報 100%。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>OTA_PHASE3_WAITING</code></td>
+<td style="text-align: left;">bitmap 未滿且沒有計時器——為<strong>終端閒置狀態</strong>：不 poll、不自動復原、保留 bitmap。只有外部觸發才會離開（見 C.4）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>OTA_UNICAST_RECEIVING</code></td>
+<td style="text-align: left;">接收手動 <code>ota send</code> 的 unicast 資料。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>OTA_DONE</code></td>
+<td style="text-align: left;">資料完整（CRC 通過）；等待 per-child 收尾或開機訊號。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>OTA_REBOOT</code></td>
+<td style="text-align: left;">已寫入開機資訊；等待重新開機進入新韌體。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Child（MTD / SED）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">狀態</th>
+<th style="text-align: left;">行為</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>OTA_IDLE</code></td>
+<td style="text-align: left;">初始狀態／OTA 結束；維持 SED 睡眠。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>OTA_PHASE0_PREWAKE</code></td>
+<td style="text-align: left;">收到 RXMODE ON 且 <code>bin_type</code> 相符後短暫進入；切換為 rx-on 以等待第一個 DATA 封包；wake watchdog 逾時時，保留 bitmap 並回到 <code>OTA_PHASE3_WAITING</code> 與睡眠。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>OTA_PHASE1_RECEIVING</code></td>
+<td style="text-align: left;">與 Router 一同接收 multicast；視窗到期（或提早達 100%）時回到 sleepy；若 bitmap 未滿則移到 <code>OTA_PHASE3_WAITING</code>。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>OTA_PHASE3_FILLING</code></td>
+<td style="text-align: left;">被 per-child 指令喚醒後：將其 bitmap 傳送給 Router，被批次推送補齊資料，寫入 flash 與 bitmap 直到 100%。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>OTA_PHASE3_WAITING</code></td>
+<td style="text-align: left;">與 FTD 相同：終端閒置，回到睡眠，不 poll，保留 bitmap。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>OTA_UNICAST_RECEIVING</code></td>
+<td style="text-align: left;">接收手動 <code>ota send</code> 的 unicast 資料。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>OTA_DONE</code></td>
+<td style="text-align: left;">資料完整（CRC 通過），已寫入開機資訊；等待 per-child 指令，或在 fallback 逾時後自行重新開機。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>OTA_REBOOT</code></td>
+<td style="text-align: left;">重新開機進入新韌體。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="c4-stage-flow">C.4 階段流程<a class="headerlink" href="#c4-stage-flow" title="Permanent link">&para;</a></h3>
+<p>child（sleepy）只會在兩個時間點被喚醒，且都需要 <code>bin_type</code>
+相符；一旦接收完成或逾時，就會回到 sleepy：</p>
+<ol>
+<li><strong>Pre-wake：</strong> 收到 RXMODE ON → 切換為 rx-on，並與 Router 一同
+   接收 multicast。</li>
+<li><strong>Per-child fill：</strong> 未被 pre-wake 涵蓋的，或在 multicast 之後
+   仍缺少片段的，會被逐一喚醒以補齊。</li>
+</ol>
+<div class="highlight"><pre><span></span><code>sequenceDiagram
+    participant L as Leader
+    participant R as Router
+    participant C as Child
+    Note over L,C: Stage 0 - Pre-wake (3 rounds, 10s apart)
+    L-&gt;&gt;R: multicast pre-announce (img_bin_type)
+    R-&gt;&gt;C: RXMODE ON to own sleeping children
+    Note over C: bin_type match → rx-on + wake watchdog, mismatch → stay asleep
+    Note over L,C: Stage 1 - Multicast (whole mesh, in parallel)
+    L-&gt;&gt;R: ff03::1 OTA DATA (per packet)
+    L--&gt;&gt;C: same multicast
+    Note over R,C: write flash + bitmap, full + CRC → Done
+    Note over C: not full → Ph3:Waiting (sleepy child also sleeps)
+    Note over L,R: Stage 2 - Per-Router confirm
+    loop per Router, until 100% (max 3 rounds)
+        L-&gt;&gt;R: confirm (ask for bitmap)
+        R-&gt;&gt;L: ota/req current bitmap
+        L-&gt;&gt;R: ota/resp push missing segments
+    end
+    Note over L,C: Stage 3 - Per-child fill (every child, by its own parent)
+    loop each Router - per own child, until 100% (max 3 rounds)
+        R-&gt;&gt;C: per-child command (unicast, img_bin_type)
+        Note over C: no wake packet, self-wakes on match, else stays asleep
+        C-&gt;&gt;R: ota/req current bitmap
+        R-&gt;&gt;C: ota/resp push missing segments
+    end
+    loop Leader - per own child, until 100% (max 3 rounds)
+        L-&gt;&gt;C: per-child command (unicast, img_bin_type)
+        C-&gt;&gt;L: ota/req current bitmap
+        L-&gt;&gt;C: ota/resp push missing segments
+    end
+    Note over L,C: full + CRC → write boot info → auto-reboot, pure forwarder → Idle
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到頂端
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="頁腳" >
+        
+          
+          <a href="../../Zigbee/zigbee_ota_guide.html" class="md-footer__link md-footer__link--prev" aria-label="上一頁: Zigbee OTA">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一頁
+              </span>
+              <div class="md-ellipsis">
+                Zigbee OTA
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../BLE/RT58x_BLE_Mesh_Gateway_Command_Manual.html" class="md-footer__link md-footer__link--next" aria-label="下一頁: BLE Mesh Gateway">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一頁
+              </span>
+              <div class="md-ellipsis">
+                BLE Mesh Gateway
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Rafael Microelectronics, Inc.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u8907\u88fd", "clipboard.copy": "\u8907\u88fd", "search.result.more.one": "\u6b64\u9801\u5c1a\u6709 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.more.other": "\u6b64\u9801\u5c1a\u6709 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.none": "\u6c92\u6709\u7b26\u5408\u7684\u9805\u76ee", "search.result.one": "\u627e\u5230 1 \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.other": "\u627e\u5230 # \u500b\u7b26\u5408\u7684\u9805\u76ee", "search.result.placeholder": "\u6253\u5b57\u9032\u884c\u641c\u5c0b", "search.result.term.missing": "\u7f3a\u5c11\u5b57\u8a5e", "select.version": "\u9078\u64c7\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>
