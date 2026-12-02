@@ -20,16 +20,7 @@
 
 ## GPIO 與腳位功能
 
-RT582，QFN 5x5 40-pin：
-
-![RT582 腳位功能](img/RT58x_PinOut.jpg)
-
-- UART0（console）在 GPIO16（RX）/ GPIO17（TX）。
-- SWD 在專用的 SWCLK / SWDIO 腳。
-
-!!! danger "資料衝突 — 請確認"
-    上圖只列 24 支 GPIO（GPIO0–9、14–17、20–23、28–31）。
-    [GPIO 可用腳位](../sdk/SDK_Overview/pin_out.md)卻標示 RT581/RT582/RT583 的 32 支 GPIO 全部可用。
+腳位多工表、console UART 與 SWD 腳位見 [RT582 腳位功能](../sdk/SDK_Overview/pin_out.md#rt582-pin-functions)。
 
 ## 相關文件
 
