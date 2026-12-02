@@ -14,7 +14,7 @@
         <link rel="prev" href="rt58x.html">
       
       
-        <link rel="next" href="rf1301.html">
+        <link rel="next" href="../sdk/SDK_Overview/pin_out.html">
       
       
       <link rel="icon" href="../assets/favicon.png">
@@ -22,7 +22,7 @@
     
     
       
-        <title>RT584 (RT584H / RT584L / RT584HA4) - Rafael IoT SDK</title>
+        <title>RT584 (RT584H / RT584L / RT584HA4 / RF1301) - Rafael IoT SDK</title>
       
     
     
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#rt584-rt584h-rt584l-rt584ha4" class="md-skip">
+        <a href="#rt584-rt584h-rt584l-rt584ha4-rf1301" class="md-skip">
           Skip to content
         </a>
       
@@ -111,7 +111,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              RT584 (RT584H / RT584L / RT584HA4)
+              RT584 (RT584H / RT584L / RT584HA4 / RF1301)
             
           </span>
         </div>
@@ -855,8 +855,6 @@
       
         
       
-        
-      
     
     
     
@@ -949,7 +947,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4)
+    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
     
   </span>
   
@@ -962,7 +960,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4)
+    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
     
   </span>
   
@@ -1015,29 +1013,6 @@
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="rf1301.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    RF1301
-    
-  </span>
-  
-
-      </a>
     </li>
   
 
@@ -2415,7 +2390,8 @@
   
 
 
-<h1 id="rt584-rt584h-rt584l-rt584ha4">RT584 (RT584H / RT584L / RT584HA4)<a class="headerlink" href="#rt584-rt584h-rt584l-rt584ha4" title="Permanent link">&para;</a></h1>
+<h1 id="rt584-rt584h-rt584l-rt584ha4-rf1301">RT584 (RT584H / RT584L / RT584HA4 / RF1301)<a class="headerlink" href="#rt584-rt584h-rt584l-rt584ha4-rf1301" title="Permanent link">&para;</a></h1>
+<p>RF1301 uses the RT584 platform code (same driver, SVD and OpenOCD target) with its own linker script and flash size.</p>
 <h2 id="key-specs">Key specs<a class="headerlink" href="#key-specs" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2424,11 +2400,13 @@
 <th>RT584H</th>
 <th>RT584L</th>
 <th>RT584HA4</th>
+<th>RF1301</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Core</td>
+<td>Cortex-M33</td>
 <td>Cortex-M33</td>
 <td>Cortex-M33</td>
 <td>Cortex-M33</td>
@@ -2438,15 +2416,18 @@
 <td>2 MB</td>
 <td>2 MB</td>
 <td>4 MB</td>
+<td>1 MB</td>
 </tr>
 <tr>
 <td>App area</td>
 <td>1920 KB</td>
 <td>1920 KB</td>
 <td>1984 KB</td>
+<td>896 KB</td>
 </tr>
 <tr>
 <td>Bootloader</td>
+<td>64 KB</td>
 <td>64 KB</td>
 <td>64 KB</td>
 <td>64 KB</td>
@@ -2456,10 +2437,12 @@
 <td>192 KB</td>
 <td>192 KB</td>
 <td>192 KB</td>
+<td>192 KB</td>
 </tr>
 <tr>
 <td>System clock</td>
 <td>32 / 48 / 64 MHz, default 48 MHz</td>
+<td>same</td>
 <td>same</td>
 <td>same</td>
 </tr>
@@ -2468,9 +2451,11 @@
 <td>5x5</td>
 <td>4x4</td>
 <td>TODO</td>
+<td>TODO</td>
 </tr>
 <tr>
 <td>Secure Boot</td>
+<td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
@@ -2480,277 +2465,31 @@
 <td><code>rt584H.ld</code></td>
 <td><code>rt584L.ld</code></td>
 <td><code>rt584HA4.ld</code></td>
+<td><code>rf1301.ld</code></td>
 </tr>
 </tbody>
 </table>
 <ul>
 <li>RT584HA4: code above <code>0x10200000</code> (2 MB) cannot run reliably, so the app area stops at 1984 KB. The upper flash holds the OTA bank. See <a href="../sdk/SDK_Overview/Flash_Layout_Overview.html">Flash layout</a>.</li>
+<li>RF1301: Sub-GHz radio. Available GPIOs: 0, 1, 4–11, 14–17, 20–23, 28–31 (22 pins).</li>
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">TODO — needs input</p>
 <ul>
 <li>RT584HA4 package and GPIO availability.</li>
 <li>RT584HA4 extra RAM: the linker script reserves a 16 KB communication-subsystem region at the top of RAM — confirm the total RAM.</li>
+<li>RF1301 package and supported Sub-GHz bands.</li>
 <li>Operating voltage, current consumption, RF TX power and sensitivity (datasheet).</li>
 <li>Datasheet download link.</li>
 </ul>
 </div>
 <h2 id="gpio-and-pin-functions">GPIO and pin functions<a class="headerlink" href="#gpio-and-pin-functions" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>GPIO</th>
-<th>RF1301</th>
-<th>RT584H (5x5)</th>
-<th>RT584L (4x4)</th>
-<th>Boot strap</th>
-<th>AIO</th>
-<th>Default</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>GPIO0</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td></td>
-<td></td>
-<td>GPIO0</td>
-</tr>
-<tr>
-<td>GPIO1</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td></td>
-<td></td>
-<td>GPIO1</td>
-</tr>
-<tr>
-<td>GPIO2</td>
-<td>❌</td>
-<td>✅</td>
-<td>❌</td>
-<td></td>
-<td></td>
-<td>GPIO2</td>
-</tr>
-<tr>
-<td>GPIO3</td>
-<td>❌</td>
-<td>✅</td>
-<td>❌</td>
-<td></td>
-<td></td>
-<td>GPIO3</td>
-</tr>
-<tr>
-<td>GPIO4</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td></td>
-<td></td>
-<td>GPIO4</td>
-</tr>
-<tr>
-<td>GPIO5</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td></td>
-<td></td>
-<td>GPIO5</td>
-</tr>
-<tr>
-<td>GPIO6</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td></td>
-<td></td>
-<td>GPIO6</td>
-</tr>
-<tr>
-<td>GPIO7</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td></td>
-<td></td>
-<td>GPIO7</td>
-</tr>
-<tr>
-<td>GPIO8</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td></td>
-<td></td>
-<td>GPIO8</td>
-</tr>
-<tr>
-<td>GPIO9</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td></td>
-<td></td>
-<td>GPIO9</td>
-</tr>
-<tr>
-<td>GPIO10</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td></td>
-<td></td>
-<td>SWCLK</td>
-</tr>
-<tr>
-<td>GPIO11</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td></td>
-<td></td>
-<td>SWDIO</td>
-</tr>
-<tr>
-<td>GPIO14</td>
-<td>✅</td>
-<td>✅</td>
-<td>❌</td>
-<td></td>
-<td></td>
-<td>GPIO14</td>
-</tr>
-<tr>
-<td>GPIO15</td>
-<td>✅</td>
-<td>✅</td>
-<td>❌</td>
-<td></td>
-<td></td>
-<td>GPIO15</td>
-</tr>
-<tr>
-<td>GPIO16</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td></td>
-<td></td>
-<td>UART0_RX</td>
-</tr>
-<tr>
-<td>GPIO17</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td></td>
-<td>UART0_TX</td>
-</tr>
-<tr>
-<td>GPIO20</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td></td>
-<td>GPIO20</td>
-</tr>
-<tr>
-<td>GPIO21</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td>AIO0</td>
-<td>GPIO21</td>
-</tr>
-<tr>
-<td>GPIO22</td>
-<td>✅</td>
-<td>✅</td>
-<td>❌</td>
-<td></td>
-<td>AIO1</td>
-<td>GPIO22</td>
-</tr>
-<tr>
-<td>GPIO23</td>
-<td>✅</td>
-<td>✅</td>
-<td>❌</td>
-<td></td>
-<td>AIO2</td>
-<td>GPIO23</td>
-</tr>
-<tr>
-<td>GPIO26</td>
-<td>❌</td>
-<td>⚠️</td>
-<td>❌</td>
-<td></td>
-<td></td>
-<td>GPIO26</td>
-</tr>
-<tr>
-<td>GPIO28</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td></td>
-<td>AIO4</td>
-<td>GPIO28</td>
-</tr>
-<tr>
-<td>GPIO29</td>
-<td>✅</td>
-<td>✅</td>
-<td>✅</td>
-<td></td>
-<td>AIO5</td>
-<td>GPIO29</td>
-</tr>
-<tr>
-<td>GPIO30</td>
-<td>✅</td>
-<td>✅</td>
-<td>❌</td>
-<td></td>
-<td>AIO6</td>
-<td>GPIO30</td>
-</tr>
-<tr>
-<td>GPIO31</td>
-<td>✅</td>
-<td>✅</td>
-<td>❌</td>
-<td></td>
-<td>AIO7</td>
-<td>GPIO31</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li>UART0 (console) is on GPIO16 (RX) / GPIO17 (TX).</li>
-<li>SWD is on GPIO10 (SWCLK) / GPIO11 (SWDIO).</li>
-<li>GPIO17, GPIO20 and GPIO21 are boot-strap pins.</li>
-<li>RF1301 uses the RT584 platform; see the RF1301 column above for its pins.</li>
-</ul>
-<div class="admonition danger">
-<p class="admonition-title">Conflict — please confirm</p>
-<p>GPIO26 (⚠️ in the table): the chip pin-function table marks it unavailable on every RT584 package,
-but <a href="../sdk/SDK_Overview/pin_out.html">GPIO availability</a> marks it available on RT584H.</p>
-</div>
+<p>See <a href="../sdk/SDK_Overview/pin_out.html#rt584-rf1301-pin-functions">RT584 / RF1301 pin functions</a> for the pins on each package, boot-strap pins, AIO and default functions.</p>
 <h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../sdk/SDK_Overview/Flash_Layout_Overview.html">Flash layout</a></li>
 <li><a href="../sdk/SDK_Overview/pin_out.html">GPIO availability</a></li>
+<li><a href="../sdk/SubG/index.html">Sub-GHz overview</a> and <a href="../sdk/SubG/mesh-it-up/frequency-band-reference.html">Sub-GHz frequency bands</a> (RF1301)</li>
 <li>RT584 Secure Boot, RT584 bootloader / FOTA and peripheral guides are not published yet.</li>
 </ul>
 
@@ -2805,13 +2544,13 @@ but <a href="../sdk/SDK_Overview/pin_out.html">GPIO availability</a> marks it av
         
         
           
-          <a href="rf1301.html" class="md-footer__link md-footer__link--next" aria-label="Next: RF1301">
+          <a href="../sdk/SDK_Overview/pin_out.html" class="md-footer__link md-footer__link--next" aria-label="Next: GPIO Availability">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                RF1301
+                GPIO Availability
               </div>
             </div>
             <div class="md-footer__button md-icon">

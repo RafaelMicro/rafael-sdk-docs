@@ -11,7 +11,7 @@
       
       
       
-        <link rel="prev" href="../../hardware/rf1301.html">
+        <link rel="prev" href="../../hardware/rt584.html">
       
       
         <link rel="next" href="Flash_Layout_Overview.html">
@@ -76,7 +76,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#rt581rt582rt583rf1301rt584hrt584l-gpio-pinout-table" class="md-skip">
+        <a href="#gpio-pinout" class="md-skip">
           跳轉到
         </a>
       
@@ -855,8 +855,6 @@
       
         
       
-        
-      
     
     
     
@@ -940,30 +938,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4)
-    
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../hardware/rf1301.html" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    RF1301
+    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
     
   </span>
   
@@ -990,6 +965,19 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    GPIO 可用腳位
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="pin_out.html" class="md-nav__link md-nav__link--active">
         
   
@@ -1001,6 +989,73 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目錄">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#rt58x-rt581-rt582-rt583" class="md-nav__link">
+    <span class="md-ellipsis">
+      RT58x（RT581 / RT582 / RT583）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RT58x（RT581 / RT582 / RT583）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rt582-pin-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      RT582 腳位功能
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rt584-rt584h-rt584l-rf1301" class="md-nav__link">
+    <span class="md-ellipsis">
+      RT584（RT584H / RT584L / RF1301）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RT584（RT584H / RT584L / RF1301）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rt584-rf1301-pin-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      RT584 / RF1301 腳位功能
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -2304,6 +2359,62 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目錄
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#rt58x-rt581-rt582-rt583" class="md-nav__link">
+    <span class="md-ellipsis">
+      RT58x（RT581 / RT582 / RT583）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RT58x（RT581 / RT582 / RT583）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rt582-pin-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      RT582 腳位功能
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rt584-rt584h-rt584l-rf1301" class="md-nav__link">
+    <span class="md-ellipsis">
+      RT584（RT584H / RT584L / RF1301）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RT584（RT584H / RT584L / RF1301）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rt584-rf1301-pin-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      RT584 / RF1301 腳位功能
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -2321,19 +2432,313 @@
   
 
 
-<h1 id="rt581rt582rt583rf1301rt584hrt584l-gpio-pinout-table">RT581/RT582/RT583/RF1301/RT584H/RT584L GPIO 腳位對照表<a class="headerlink" href="#rt581rt582rt583rf1301rt584hrt584l-gpio-pinout-table" title="Permanent link">&para;</a></h1>
+<h1 id="gpio-pinout">GPIO 腳位<a class="headerlink" href="#gpio-pinout" title="Permanent link">&para;</a></h1>
+<h2 id="rt58x-rt581-rt582-rt583">RT58x（RT581 / RT582 / RT583）<a class="headerlink" href="#rt58x-rt581-rt582-rt583" title="Permanent link">&para;</a></h2>
+<p>RT581、RT582、RT583 的 32 支 GPIO（GPIO0–GPIO31）都可用。</p>
+<h3 id="rt582-pin-functions">RT582 腳位功能<a class="headerlink" href="#rt582-pin-functions" title="Permanent link">&para;</a></h3>
+<p>RT582，QFN 5x5 40-pin。下表每支 GPIO 都可設為 open-drain。</p>
+<table>
+<thead>
+<tr>
+<th>腳位</th>
+<th>預設功能</th>
+<th>QSPI0</th>
+<th>QSPI0 CSN</th>
+<th>QSPI1</th>
+<th>UART</th>
+<th>I2C</th>
+<th>PWM</th>
+<th>I2S</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPIO0</td>
+<td>GPIO0</td>
+<td></td>
+<td>SPI0_CSN1/2/3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>I2S0_BCK</td>
+</tr>
+<tr>
+<td>GPIO1</td>
+<td>GPIO1</td>
+<td></td>
+<td>SPI0_CSN1/2/3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>I2S0_WCK</td>
+</tr>
+<tr>
+<td>GPIO2</td>
+<td>GPIO2</td>
+<td></td>
+<td>SPI0_CSN1/2/3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>I2S0_SDO</td>
+</tr>
+<tr>
+<td>GPIO3</td>
+<td>GPIO3</td>
+<td></td>
+<td>SPI0_CSN1/2/3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>I2S0_SDI</td>
+</tr>
+<tr>
+<td>GPIO4</td>
+<td>GPIO4</td>
+<td>SPI0_SDATA2</td>
+<td></td>
+<td></td>
+<td>UART1_TX</td>
+<td></td>
+<td></td>
+<td>I2S0_MCLK</td>
+</tr>
+<tr>
+<td>GPIO5</td>
+<td>GPIO5</td>
+<td>SPI0_SDATA3</td>
+<td></td>
+<td></td>
+<td>UART1_RX</td>
+<td></td>
+<td></td>
+<td>I2S0_MCLK</td>
+</tr>
+<tr>
+<td>GPIO6</td>
+<td>GPIO6</td>
+<td>SPI0_SCLK</td>
+<td></td>
+<td></td>
+<td>UART2_TX</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO7</td>
+<td>GPIO7</td>
+<td>SPI0_CSN0</td>
+<td></td>
+<td></td>
+<td>UART2_RX</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO8</td>
+<td>GPIO8</td>
+<td>SPI0_SDATA0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>PWM0</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO9</td>
+<td>GPIO9</td>
+<td>SPI0_SDATA1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>PWM1</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO14</td>
+<td>GPIO14</td>
+<td>SPI0_SDATA2</td>
+<td></td>
+<td>SPI1_SDATA2</td>
+<td>UART1_RTSN</td>
+<td></td>
+<td>PWM2</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO15</td>
+<td>GPIO15</td>
+<td>SPI0_SDATA3</td>
+<td></td>
+<td>SPI1_SDATA3</td>
+<td>UART1_CTSN</td>
+<td></td>
+<td>PWM3</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO16</td>
+<td>UART0_RX</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO17</td>
+<td>UART0_TX</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO20</td>
+<td>GPIO20</td>
+<td></td>
+<td></td>
+<td></td>
+<td>UART1_RTSN</td>
+<td>SCL</td>
+<td>PWM0/1/2/3/4</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO21</td>
+<td>GPIO21</td>
+<td></td>
+<td></td>
+<td></td>
+<td>UART1_CTSN</td>
+<td>SDA</td>
+<td>PWM0/1/2/3/4</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO22</td>
+<td>GPIO22</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>SCL</td>
+<td>PWM0/1/2/3/4</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO23</td>
+<td>GPIO23</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>SDA</td>
+<td>PWM0/1/2/3/4</td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO28 (AIO4)</td>
+<td>GPIO28</td>
+<td>SPI0_SCLK</td>
+<td></td>
+<td>SPI1_SCLK</td>
+<td>UART1_TX</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO29 (AIO5)</td>
+<td>GPIO29</td>
+<td>SPI0_CSN0</td>
+<td></td>
+<td>SPI1_CSN</td>
+<td>UART1_RX</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO30 (AIO6)</td>
+<td>GPIO30</td>
+<td>SPI0_SDATA0</td>
+<td></td>
+<td>SPI1_SDATA0</td>
+<td>UART2_TX</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>GPIO31 (AIO7)</td>
+<td>GPIO31</td>
+<td>SPI0_SDATA1</td>
+<td></td>
+<td>SPI1_SDATA1</td>
+<td>UART2_RX</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>SWCLK</td>
+<td>SWCLK</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>SWDIO</td>
+<td>SWDIO</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>UART0（console）在 GPIO16（RX）/ GPIO17（TX）。</li>
+<li>SWD 在專用的 SWCLK / SWDIO 腳。</li>
+<li>此表列出 24 支 GPIO，但另一份資料標示 RT581/RT582/RT583 的 32 支（GPIO0–GPIO31）都可用，請確認哪個正確。</li>
+</ul>
+<hr />
+<h2 id="rt584-rt584h-rt584l-rf1301">RT584（RT584H / RT584L / RF1301）<a class="headerlink" href="#rt584-rt584h-rt584l-rf1301" title="Permanent link">&para;</a></h2>
+<h3 id="rt584-rf1301-pin-functions">RT584 / RF1301 腳位功能<a class="headerlink" href="#rt584-rf1301-pin-functions" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>✅ = 腳位可用  ❌ = 腳位不可用</p>
 </blockquote>
-<hr />
 <table>
 <thead>
 <tr>
 <th>GPIO</th>
-<th>(RT581/RT582/RT583)</th>
 <th>RF1301</th>
-<th>RT584H</th>
-<th>RT584L</th>
+<th>RT584H (5x5)</th>
+<th>RT584L (4x4)</th>
+<th>開機 strap</th>
+<th>AIO</th>
+<th>預設功能</th>
 </tr>
 </thead>
 <tbody>
@@ -2342,119 +2747,135 @@
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
-<td>✅</td>
+<td></td>
+<td></td>
+<td>GPIO0</td>
 </tr>
 <tr>
 <td>GPIO1</td>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
-<td>✅</td>
+<td></td>
+<td></td>
+<td>GPIO1</td>
 </tr>
 <tr>
 <td>GPIO2</td>
-<td>✅</td>
 <td>❌</td>
 <td>✅</td>
 <td>❌</td>
+<td></td>
+<td></td>
+<td>GPIO2</td>
 </tr>
 <tr>
 <td>GPIO3</td>
-<td>✅</td>
 <td>❌</td>
 <td>✅</td>
 <td>❌</td>
+<td></td>
+<td></td>
+<td>GPIO3</td>
 </tr>
 <tr>
 <td>GPIO4</td>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
-<td>✅</td>
+<td></td>
+<td></td>
+<td>GPIO4</td>
 </tr>
 <tr>
 <td>GPIO5</td>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
-<td>✅</td>
+<td></td>
+<td></td>
+<td>GPIO5</td>
 </tr>
 <tr>
 <td>GPIO6</td>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
-<td>✅</td>
+<td></td>
+<td></td>
+<td>GPIO6</td>
 </tr>
 <tr>
 <td>GPIO7</td>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
-<td>✅</td>
+<td></td>
+<td></td>
+<td>GPIO7</td>
 </tr>
 <tr>
 <td>GPIO8</td>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
-<td>✅</td>
+<td></td>
+<td></td>
+<td>GPIO8</td>
 </tr>
 <tr>
 <td>GPIO9</td>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
-<td>✅</td>
+<td></td>
+<td></td>
+<td>GPIO9</td>
 </tr>
 <tr>
 <td>GPIO10</td>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
-<td>✅</td>
+<td></td>
+<td></td>
+<td>SWCLK</td>
 </tr>
 <tr>
 <td>GPIO11</td>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>GPIO12</td>
-<td>✅</td>
-<td>❌</td>
-<td>❌</td>
-<td>❌</td>
-</tr>
-<tr>
-<td>GPIO13</td>
-<td>✅</td>
-<td>❌</td>
-<td>❌</td>
-<td>❌</td>
+<td></td>
+<td></td>
+<td>SWDIO</td>
 </tr>
 <tr>
 <td>GPIO14</td>
 <td>✅</td>
 <td>✅</td>
-<td>✅</td>
 <td>❌</td>
+<td></td>
+<td></td>
+<td>GPIO14</td>
 </tr>
 <tr>
 <td>GPIO15</td>
 <td>✅</td>
 <td>✅</td>
-<td>✅</td>
 <td>❌</td>
+<td></td>
+<td></td>
+<td>GPIO15</td>
 </tr>
 <tr>
 <td>GPIO16</td>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
-<td>✅</td>
+<td></td>
+<td></td>
+<td>UART0_RX</td>
 </tr>
 <tr>
 <td>GPIO17</td>
@@ -2462,20 +2883,8 @@
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
-</tr>
-<tr>
-<td>GPIO18</td>
-<td>✅</td>
-<td>❌</td>
-<td>❌</td>
-<td>❌</td>
-</tr>
-<tr>
-<td>GPIO19</td>
-<td>✅</td>
-<td>❌</td>
-<td>❌</td>
-<td>❌</td>
+<td></td>
+<td>UART0_TX</td>
 </tr>
 <tr>
 <td>GPIO20</td>
@@ -2483,6 +2892,8 @@
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td></td>
+<td>GPIO20</td>
 </tr>
 <tr>
 <td>GPIO21</td>
@@ -2490,79 +2901,81 @@
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
+<td>AIO0</td>
+<td>GPIO21</td>
 </tr>
 <tr>
 <td>GPIO22</td>
 <td>✅</td>
 <td>✅</td>
-<td>✅</td>
 <td>❌</td>
+<td></td>
+<td>AIO1</td>
+<td>GPIO22</td>
 </tr>
 <tr>
 <td>GPIO23</td>
 <td>✅</td>
 <td>✅</td>
-<td>✅</td>
 <td>❌</td>
-</tr>
-<tr>
-<td>GPIO24</td>
-<td>✅</td>
-<td>❌</td>
-<td>❌</td>
-<td>❌</td>
-</tr>
-<tr>
-<td>GPIO25</td>
-<td>✅</td>
-<td>❌</td>
-<td>❌</td>
-<td>❌</td>
+<td></td>
+<td>AIO2</td>
+<td>GPIO23</td>
 </tr>
 <tr>
 <td>GPIO26</td>
-<td>✅</td>
 <td>❌</td>
-<td>✅</td>
+<td>⚠️</td>
 <td>❌</td>
-</tr>
-<tr>
-<td>GPIO27</td>
-<td>✅</td>
-<td>❌</td>
-<td>❌</td>
-<td>❌</td>
+<td></td>
+<td></td>
+<td>GPIO26</td>
 </tr>
 <tr>
 <td>GPIO28</td>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
-<td>✅</td>
+<td></td>
+<td>AIO4</td>
+<td>GPIO28</td>
 </tr>
 <tr>
 <td>GPIO29</td>
 <td>✅</td>
 <td>✅</td>
 <td>✅</td>
-<td>✅</td>
+<td></td>
+<td>AIO5</td>
+<td>GPIO29</td>
 </tr>
 <tr>
 <td>GPIO30</td>
 <td>✅</td>
 <td>✅</td>
-<td>✅</td>
 <td>❌</td>
+<td></td>
+<td>AIO6</td>
+<td>GPIO30</td>
 </tr>
 <tr>
 <td>GPIO31</td>
 <td>✅</td>
 <td>✅</td>
-<td>✅</td>
 <td>❌</td>
+<td></td>
+<td>AIO7</td>
+<td>GPIO31</td>
 </tr>
 </tbody>
 </table>
+<ul>
+<li>UART0（console）在 GPIO16（RX）/ GPIO17（TX）。</li>
+<li>SWD 在 GPIO10（SWCLK）/ GPIO11（SWDIO）。</li>
+<li>GPIO17、GPIO20、GPIO21 是開機 strap 腳。</li>
+<li>GPIO12、GPIO13、GPIO18、GPIO19、GPIO24、GPIO25、GPIO27 在這個家族的晶片上都不可用。</li>
+<li>GPIO26（⚠️）：晶片腳位功能表標示所有 RT584 封裝都不可用，但另一份資料標示 RT584H 可用，請確認。</li>
+</ul>
 
 
 
@@ -2598,7 +3011,7 @@
       <nav class="md-footer__inner md-grid" aria-label="頁腳" >
         
           
-          <a href="../../hardware/rf1301.html" class="md-footer__link md-footer__link--prev" aria-label="上一頁: RF1301">
+          <a href="../../hardware/rt584.html" class="md-footer__link md-footer__link--prev" aria-label="上一頁: RT584 (RT584H / RT584L / RT584HA4 / RF1301)">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2608,7 +3021,7 @@
                 上一頁
               </span>
               <div class="md-ellipsis">
-                RF1301
+                RT584 (RT584H / RT584L / RT584HA4 / RF1301)
               </div>
             </div>
           </a>

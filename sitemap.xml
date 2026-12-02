@@ -15,13 +15,6 @@
         <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/hardware/index.html"/>
     </url>
     <url>
-        <loc>Nonehardware/rf1301.html</loc>
-        <lastmod>2026-12-02</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="Nonehardware/rf1301.html"/>
-        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/hardware/rf1301.html"/>
-    </url>
-    <url>
         <loc>Nonehardware/rt584.html</loc>
         <lastmod>2026-12-02</lastmod>
         <changefreq>daily</changefreq>
@@ -321,13 +314,6 @@
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/hardware/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="Nonehardware/index.html"/>
-    </url>
-    <url>
-        <loc>Nonezh-TW/hardware/rf1301.html</loc>
-        <lastmod>2026-12-02</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="zh-TW" href="Nonezh-TW/hardware/rf1301.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="Nonehardware/rf1301.html"/>
     </url>
     <url>
         <loc>Nonezh-TW/hardware/rt584.html</loc>
