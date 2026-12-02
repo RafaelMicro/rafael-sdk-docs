@@ -221,4 +221,4 @@ cmake --build build_zigbee -j16
 程序，請參閱：
 * [Setup guide](../SDK_Setup/sdk_setup.md)：toolchain、建置、燒錄、UART 與 JLink 除錯
 * [Build Examples](../SDK_Setup/sdk_build_examples.md) — 從 VS Code Rafael 擴充功能建置與燒錄
-* [SDK Configuration System (Kconfig)](<../SDK_Development/SDK_ConfigurationSystem(Kconfig).md>) — `.config` 檔案如何產生與使用
+* [Rafael 擴充套件，「Kconfig 編輯器」](../SDK_Setup/sdk_extension.md#the-kconfig-editor) — `.config` 檔案如何建立與編輯

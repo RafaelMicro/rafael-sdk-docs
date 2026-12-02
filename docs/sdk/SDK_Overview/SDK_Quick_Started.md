@@ -14,16 +14,15 @@ Use this page to find the correct document for your task.
 ### Setup, build, and debug
 
 1. [sdk_setup.md](../SDK_Setup/sdk_setup.md) — install VS Code, the toolchain, and the Rafael extension
-2. [sdk_extension.md](../SDK_Setup/sdk_extension.md) — how to use the Rafael extension
+2. [sdk_extension.md](../SDK_Setup/sdk_extension.md) — how to use the Rafael extension, including debugging
 3. [sdk_build_examples.md](../SDK_Setup/sdk_build_examples.md) — build and flash your first example, or build from the command line
-4. [sdk_debug.md](../SDK_Setup/sdk_debug.md) — debug toolbar and debug views
-5. [sdk-setup-jlink.md](../SDK_Setup/sdk-setup-jlink.md) — SEGGER J-Link setup
-6. [sdk-wsl-setup.md](../SDK_Setup/sdk-wsl-setup.md) and [sdk-wsl-debug.md](../SDK_Setup/sdk-wsl-debug.md) — build and debug in WSL
+4. [sdk-setup-jlink.md](../SDK_Setup/sdk-setup-jlink.md) — SEGGER J-Link setup
+5. [sdk-wsl-setup.md](../SDK_Setup/sdk-wsl-setup.md) and [sdk-wsl-debug.md](../SDK_Setup/sdk-wsl-debug.md) — build and debug in WSL
 
 ### Build system
 
 - [SDK_CompilerFlow(RafaelCMAKE).md](<../SDK_Development/SDK_CompilerFlow(RafaelCMAKE).md>) — how the CMake build is put together
-- [SDK_ConfigurationSystem(Kconfig).md](<../SDK_Development/SDK_ConfigurationSystem(Kconfig).md>) — how the `.config` files are generated and used
+- [sdk_extension.md, "The Kconfig Editor"](../SDK_Setup/sdk_extension.md#the-kconfig-editor) — how the `.config` file is created and edited
 
 ### Bootloader and FOTA
 
@@ -59,7 +58,7 @@ Use this page to find the correct document for your task.
 
 ### Thread
 
-- [Thread_User_Guid.md](../Thread/Thread_User_Guid.md)
+- [Thread_User_Guide.md](../Thread/Thread_User_Guide.md)
 
 ### Multi-Protocol
 

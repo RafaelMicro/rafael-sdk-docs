@@ -61,7 +61,6 @@ plugins:
             Get Started: 開始使用
             Set Up the SDK: 安裝 SDK
             Build Your First Example: 編譯第一個範例
-            Flash and Debug: 燒錄與除錯
             J-Link Setup: J-Link 設定
             Develop on WSL: 在 WSL 上開發
             WSL Setup: WSL 設定
@@ -75,8 +74,6 @@ plugins:
             Development Guides: 開發指南
             SDK Architecture: SDK 架構
             Build System: 建置系統
-            Kconfig Configuration: Kconfig 設定
-            CMake Build Flow: CMake 編譯流程
             BLE User Guide: BLE 使用手冊
             BLE Application Guide: BLE 應用開發指南
             Services & Profiles: Service 與 Profile
@@ -133,7 +130,6 @@ nav:
   - Get Started:
       - Set Up the SDK: sdk/SDK_Setup/sdk_setup.md
       - Build Your First Example: sdk/SDK_Setup/sdk_build_examples.md
-      - Flash and Debug: sdk/SDK_Setup/sdk_debug.md
       - J-Link Setup: sdk/SDK_Setup/sdk-setup-jlink.md
       - Develop on WSL:
           - WSL Setup: sdk/SDK_Setup/sdk-wsl-setup.md
@@ -148,9 +144,7 @@ nav:
       - Flash Layout: sdk/SDK_Overview/Flash_Layout_Overview.md
   - Development Guides:
       - SDK Architecture: sdk/SDK_Overview/SDK_Application_Overview.md
-      - Build System:
-          - Kconfig Configuration: sdk/SDK_Development/SDK_ConfigurationSystem(Kconfig).md
-          - CMake Build Flow: sdk/SDK_Development/SDK_CompilerFlow(RafaelCMAKE).md
+      - Build System: sdk/SDK_Development/SDK_CompilerFlow(RafaelCMAKE).md
       - BLE:
           - BLE User Guide: sdk/BLE/RT58x_BLE_SDK_User_Guide.md
           - BLE Application Guide: sdk/BLE/RT58x_BLE_SDK_Application_Guide.md
@@ -159,7 +153,7 @@ nav:
       - Zigbee:
           - Zigbee Application Note: sdk/Zigbee/zigbee_application_note.md
       - Thread:
-          - Thread User Guide: sdk/Thread/Thread_User_Guid.md
+          - Thread User Guide: sdk/Thread/Thread_User_Guide.md
       - Sub-GHz:
           - Sub-GHz Overview: sdk/SubG/README.md
           - RF Sub-GHz User Guide: sdk/SubG/RT58x_RF_SubG_User_Guide.md

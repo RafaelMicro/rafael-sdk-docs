@@ -198,6 +198,27 @@ OpenOCD 存取探針。在 Linux 上，J-Link Software Pack 是選用的。沒�
    server，並使用您編譯產生的 ELF 檔案與晶片的 SVD 檔案。
 3. 您可以使用 breakpoint、單步執行、變數檢視，以及周邊暫存器的即時檢視。
 
+工作階段執行時，除錯工具列有以下按鈕：
+
+| 按鈕 | 功能 | 快捷鍵 |
+|---|---|---|
+| Reset Device | 重設程式 | |
+| Continue | 繼續執行 | F5 |
+| Step Over | 執行目前這一行，停在此函式的下一行 | F10 |
+| Step Into | 進入被呼叫的函式 | F11 |
+| Step Out | 執行到目前函式返回為止 | Shift+F11 |
+| Restart | 重新啟動除錯工作階段 | Ctrl+Shift+F5 |
+| Stop | 停止除錯工作階段 | Shift+F5 |
+
+**Run and Debug** 檢視會顯示以下面板：
+
+- **Variables** — 目前範圍內變數的值。您可以修改它們。
+- **Watch** — 您選擇追蹤的變數或運算式。
+- **Call Stack** — 目前的函式呼叫序列。
+- **Breakpoints** — 所有 breakpoint。您可以逐一啟用或停用。
+- **XPeripherals** — 晶片的周邊暫存器，以名稱顯示，名稱取自 SVD 檔案。
+- **Debug Console** — debugger 指令與程式輸出。例如 `-exec x/10x <addr>` 會印出 10 個 word 的記憶體。若需要完整的 hex 記憶體檢視，請另外安裝 `mcu-debug.memory-view` extension。
+
 `cortex-debug` 是必要的。若您已將它移除，**Start Debug** 會告知您，並提供一個按鈕讓您重新安裝。
 
 按下 `F5` 也會啟動 debug 工作階段。這會使用一個範本

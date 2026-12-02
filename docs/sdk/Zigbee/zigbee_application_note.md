@@ -235,4 +235,4 @@ For the toolchain setup, the VS Code Rafael extension build flow, and the image 
 procedure, please refer to:
 * [Setup guide](../SDK_Setup/sdk_setup.md): toolchain, build, flash, UART and JLink debug
 * [Build Examples](../SDK_Setup/sdk_build_examples.md) — building and programming from the VS Code Rafael extension
-* [SDK Configuration System (Kconfig)](<../SDK_Development/SDK_ConfigurationSystem(Kconfig).md>) — how the `.config` files are generated and consumed
+* [Rafael Extension, "The Kconfig Editor"](../SDK_Setup/sdk_extension.md#the-kconfig-editor) — how the `.config` file is created and edited

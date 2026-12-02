@@ -14,16 +14,15 @@
 ### 設定、編譯與除錯 { #setup-build-and-debug }
 
 1. [sdk_setup.md](../SDK_Setup/sdk_setup.md) — 安裝 VS Code、toolchain 與 Rafael 擴充套件
-2. [sdk_extension.md](../SDK_Setup/sdk_extension.md) — 如何使用 Rafael 擴充套件
+2. [sdk_extension.md](../SDK_Setup/sdk_extension.md) — 如何使用 Rafael 擴充套件，包含除錯
 3. [sdk_build_examples.md](../SDK_Setup/sdk_build_examples.md) — 編譯並燒錄您的第一個範例，或從命令列編譯
-4. [sdk_debug.md](../SDK_Setup/sdk_debug.md) — 除錯工具列與除錯檢視
-5. [sdk-setup-jlink.md](../SDK_Setup/sdk-setup-jlink.md) — SEGGER J-Link 設定
-6. [sdk-wsl-setup.md](../SDK_Setup/sdk-wsl-setup.md) 與 [sdk-wsl-debug.md](../SDK_Setup/sdk-wsl-debug.md) — 在 WSL 中編譯與除錯
+4. [sdk-setup-jlink.md](../SDK_Setup/sdk-setup-jlink.md) — SEGGER J-Link 設定
+5. [sdk-wsl-setup.md](../SDK_Setup/sdk-wsl-setup.md) 與 [sdk-wsl-debug.md](../SDK_Setup/sdk-wsl-debug.md) — 在 WSL 中編譯與除錯
 
 ### 編譯系統 { #build-system }
 
 - [SDK_CompilerFlow(RafaelCMAKE).md](<../SDK_Development/SDK_CompilerFlow(RafaelCMAKE).md>) — CMake 編譯是如何組成的
-- [SDK_ConfigurationSystem(Kconfig).md](<../SDK_Development/SDK_ConfigurationSystem(Kconfig).md>) — `.config` 檔案如何產生與使用
+- [sdk_extension.md，「Kconfig 編輯器」](../SDK_Setup/sdk_extension.md#the-kconfig-editor) — `.config` 檔案如何建立與編輯
 
 ### Bootloader 與 FOTA { #bootloader-and-fota }
 
@@ -59,7 +58,7 @@
 
 ### Thread { #thread }
 
-- [Thread_User_Guid.md](../Thread/Thread_User_Guid.md)
+- [Thread_User_Guide.md](../Thread/Thread_User_Guide.md)
 
 ### Multi-Protocol { #multi-protocol }
 

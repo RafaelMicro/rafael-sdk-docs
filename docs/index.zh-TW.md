@@ -83,5 +83,5 @@ Rafael Micro RT58x、RT584、RF1301 無線 SoC 開發套件 — BLE、BLE Mesh�
 | 知道我的封裝有哪些 GPIO | [GPIO 可用腳位](sdk/SDK_Overview/pin_out.md) |
 | 知道 App、OTA bank、NVM 在 Flash 的哪裡 | [Flash 配置](sdk/SDK_Overview/Flash_Layout_Overview.md) |
 | 空中更新韌體 | [Bootloader 與 FOTA](sdk/Fota/RT58x_Bootloader_FOTA_Guide.md) |
-| 修改編譯選項 | [Kconfig](sdk/SDK_Development/SDK_ConfigurationSystem(Kconfig).md) |
+| 修改編譯選項 | [Kconfig 編輯器](sdk/SDK_Setup/sdk_extension.md#the-kconfig-editor) |
 | 建 Sub-GHz mesh 網路 | [Mesh It Up 快速開始](sdk/SubG/mesh-it-up/Quick-start.md) |

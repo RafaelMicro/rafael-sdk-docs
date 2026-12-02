@@ -278,6 +278,29 @@ Click **Debug** in the sidebar. You can also run **Rafael: Start Debug**:
 3. You get breakpoints, stepping, variable inspection, and live views of
    peripheral registers.
 
+While a session runs, the debug toolbar has these buttons:
+
+| Button | Function | Shortcut |
+|---|---|---|
+| Reset Device | Reset the program | |
+| Continue | Continue running | F5 |
+| Step Over | Run the current line, then stop at the next line in this function | F10 |
+| Step Into | Step into the called function | F11 |
+| Step Out | Run until the current function returns | Shift+F11 |
+| Restart | Restart the debug session | Ctrl+Shift+F5 |
+| Stop | Stop the debug session | Shift+F5 |
+
+The **Run and Debug** view shows these panels:
+
+- **Variables** — the values of the variables in scope. You can change them.
+- **Watch** — the variables or expressions you choose to track.
+- **Call Stack** — the active function calls.
+- **Breakpoints** — all breakpoints. You can enable or disable each one.
+- **XPeripherals** — the chip's peripheral registers, by name, read from the SVD file.
+- **Debug Console** — debugger commands and program output. For example,
+  `-exec x/10x <addr>` prints 10 words of memory. For a full hex memory view,
+  install the separate `mcu-debug.memory-view` extension.
+
 `cortex-debug` is required. If you removed it, **Start Debug** tells you and
 offers a button to install it again.
 

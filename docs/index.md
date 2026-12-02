@@ -83,5 +83,5 @@ SDK for Rafael Micro RT58x, RT584 and RF1301 wireless SoCs — BLE, BLE Mesh, Zi
 | Know which GPIOs exist on my package | [GPIO availability](sdk/SDK_Overview/pin_out.md) |
 | Know where my app, OTA bank and NVM live in flash | [Flash layout](sdk/SDK_Overview/Flash_Layout_Overview.md) |
 | Update firmware over the air | [Bootloader & FOTA](sdk/Fota/RT58x_Bootloader_FOTA_Guide.md) |
-| Change a build option | [Kconfig](sdk/SDK_Development/SDK_ConfigurationSystem(Kconfig).md) |
+| Change a build option | [Kconfig editor](sdk/SDK_Setup/sdk_extension.md#the-kconfig-editor) |
 | Build a Sub-GHz mesh | [Mesh It Up quick start](sdk/SubG/mesh-it-up/Quick-start.md) |
