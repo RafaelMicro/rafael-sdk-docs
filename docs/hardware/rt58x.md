@@ -20,16 +20,7 @@
 
 ## GPIO and pin functions
 
-RT582, QFN 5x5 40-pin:
-
-![RT582 pin functions](img/RT58x_PinOut.jpg)
-
-- UART0 (console) is on GPIO16 (RX) / GPIO17 (TX).
-- SWD is on dedicated SWCLK / SWDIO pins.
-
-!!! danger "Conflict — please confirm"
-    The picture above lists 24 GPIOs (GPIO0–9, 14–17, 20–23, 28–31).
-    [GPIO availability](../sdk/SDK_Overview/pin_out.md) marks all 32 GPIOs as available on RT581/RT582/RT583.
+See [RT582 pin functions](../sdk/SDK_Overview/pin_out.md#rt582-pin-functions) for the pin multiplexing table, console UART and SWD pins.
 
 ## Related
 

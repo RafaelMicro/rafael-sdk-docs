@@ -145,8 +145,7 @@ nav:
   - Hardware:
       - Chip Overview: hardware/index.md
       - RT58x (RT581 / RT582 / RT583): hardware/rt58x.md
-      - RT584 (RT584H / RT584L / RT584HA4): hardware/rt584.md
-      - RF1301: hardware/rf1301.md
+      - RT584 (RT584H / RT584L / RT584HA4 / RF1301): hardware/rt584.md
       - GPIO Availability: sdk/SDK_Overview/pin_out.md
       - Flash Layout: sdk/SDK_Overview/Flash_Layout_Overview.md
   - Development Guides:

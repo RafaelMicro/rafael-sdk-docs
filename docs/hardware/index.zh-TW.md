@@ -8,7 +8,7 @@
 | RT584H | Cortex-M33 | 2 MB | 1920 KB | 192 KB | 32 / 48 / 64 MHz | [RT584](rt584.md) |
 | RT584L | Cortex-M33 | 2 MB | 1920 KB | 192 KB | 32 / 48 / 64 MHz | [RT584](rt584.md) |
 | RT584HA4 | Cortex-M33 | 4 MB | 1984 KB | 192 KB | 32 / 48 / 64 MHz | [RT584](rt584.md) |
-| RF1301 | Cortex-M33 | 1 MB | 896 KB | 192 KB | 32 / 48 / 64 MHz | [RF1301](rf1301.md) |
+| RF1301 | Cortex-M33 | 1 MB | 896 KB | 192 KB | 32 / 48 / 64 MHz | [RT584](rt584.md) |
 
 - **App 區**是應用程式映像可用的空間，其餘 Flash 放 bootloader、OTA bank 與 MP sector。見 [Flash 配置](../sdk/SDK_Overview/Flash_Layout_Overview.md)。
 - **RAM** 是應用程式 linker script 使用的 SRAM 總量。FreeRTOS heap 是扣掉 `.data`、`.bss` 與 2 KB main stack 後剩下的全部 — 見 [RAM 與 heap](#ram-heap)。
