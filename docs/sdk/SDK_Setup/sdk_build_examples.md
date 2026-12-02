@@ -20,6 +20,16 @@ button.
 If you have no debug probe, use **Rafael: Download via UART (ISP Lite)** instead. See
 [Rafael Extension, "Download"](sdk_extension.md#download-flash-the-board).
 
+> **Nothing prints?** The application does not start at the beginning of flash. It starts at
+> `0x8000` on RT58x and at `0x10010000` on RT584 and RF1301. The bootloader in front of it
+> starts the application. Building an example does not build a bootloader, and **Download** does
+> not write one. If the chip is new or you used **Erase Chip…**, write the prebuilt bootloader
+> for your chip first. The prebuilt files are in
+> [`examples/bootloader-app/Prebuild/`](https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bootloader-app/Prebuild). Use the
+> **Bootloader image** row of the ISP Lite panel. See the
+> [Rafael Extension, "Download"](sdk_extension.md#download-flash-the-board). For how the bootloader works, see the
+> [Bootloader FOTA guide](../Fota/Bootloader_FOTA_Guide.md).
+
 ## Building from the command line
 
 You do not need the extension or VS Code to build. Every build runs a plain CMake configure

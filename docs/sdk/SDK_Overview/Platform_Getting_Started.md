@@ -47,13 +47,15 @@ directly. This lets the same application code run on different chips.
 This structure appears in the SDK directory tree:
 
 ```
-Rafael-IoT-SDK-Internal/
+Rafael-IoT-SDK/
 ├── cmake/            build-system scripts (CMake DSL, toolchain, compiler flags)
 ├── components/       common/  cpc/  libc/  network/ (protocol stacks)  platform/ (HOSAL + chip drivers)  utility/
 ├── config/            Kconfig files that build up your project's .config
 ├── docs/              you are here
 ├── examples/          one directory per protocol family, each example has a default-<CHIP>-<BOARD>.config
+├── scripts/           CI build scripts (daily, QA, and library builds)
 ├── thirdparty/        FreeRTOS, TensorFlow Lite Micro
+├── toolchain/         toolchain install notes; installing on the PATH is recommended
 ├── tools/             flashing, debugging, and production tools, plus the Rafael VS Code extension
 └── user_project/      your own project, outside the examples directory
 ```
@@ -78,15 +80,17 @@ build and flash the `helloworld` example.
 ## 4. Start your own application
 
 Flash the bootloader before you flash an application. An empty chip cannot start an application
-image without a bootloader.
+image without a bootloader. **Download** does not write the bootloader.
 
-1. Build the `examples/bootloader-app` project for your chip. This is the bootloader's source
-   (`main.c`, `bootloader.c`, `isp.c`, `slip.c`).
-   `components/platform/soc/<family>/<family>_bootloader/` only holds its linker script and
-   startup code.
-2. In the Rafael extension, open the **Download** panel.
-3. Enter the bootloader image in the **Bootloader image** field.
+1. Find the prebuilt bootloader for your chip in `examples/bootloader-app/Prebuild/`.
+2. Run **Rafael: Download via UART (ISP Lite)**, then connect to the board.
+3. Put the prebuilt file in the **Bootloader image** row.
 4. Click **Download**.
+
+See [Rafael Extension, "Download"](../SDK_Setup/sdk_extension.md#download-flash-the-board). To
+change the bootloader itself, build `examples/bootloader-app`. Its source is `main.c`,
+`bootloader.c`, `isp.c`, and `slip.c`. `components/platform/soc/<family>/<family>_bootloader/`
+only holds its linker script and startup code.
 
 To create your own project:
 

@@ -68,7 +68,6 @@ plugins:
             WSL Debugging: WSL 除錯
             VS Code Extension: VS Code 擴充套件
             Overview: 總覽
-            User Guide: 使用手冊
             Hardware: 硬體
             Chip Overview: 晶片總覽
             GPIO Availability: GPIO 可用腳位
@@ -139,9 +138,7 @@ nav:
       - Develop on WSL:
           - WSL Setup: sdk/SDK_Setup/sdk-wsl-setup.md
           - WSL Debugging: sdk/SDK_Setup/sdk-wsl-debug.md
-  - VS Code Extension:
-      - Overview: sdk/SDK_Setup/sdk_extension.md
-      - User Guide: sdk/SDK_Setup/sdk_extension_user_guide.md
+  - VS Code Extension: sdk/SDK_Setup/sdk_extension.md
   - Hardware:
       - Chip Overview: hardware/index.md
       - RT58x (RT581 / RT582 / RT583): hardware/rt58x.md

@@ -33,7 +33,7 @@ SDK for Rafael Micro RT58x, RT584 and RF1301 wireless SoCs — BLE, BLE Mesh, Zi
 
     Build, flash, debug and monitor from the Rafael extension.
 
-    [:octicons-arrow-right-24: User guide](sdk/SDK_Setup/sdk_extension_user_guide.md)
+    [:octicons-arrow-right-24: Extension guide](sdk/SDK_Setup/sdk_extension.md)
 
 -   :material-chip: **Hardware**
 
@@ -73,7 +73,7 @@ SDK for Rafael Micro RT58x, RT584 and RF1301 wireless SoCs — BLE, BLE Mesh, Zi
 
 1. **Install** VS Code, the ARM toolchain and the Rafael extension — [Set up the SDK](sdk/SDK_Setup/sdk_setup.md).
 2. **Build** an example — [Build your first example](sdk/SDK_Setup/sdk_build_examples.md).
-3. **Flash and debug** — [Extension user guide](sdk/SDK_Setup/sdk_extension_user_guide.md).
+3. **Flash and debug** — [Rafael Extension](sdk/SDK_Setup/sdk_extension.md#download-flash-the-board).
 
 ## I want to…
 

@@ -16,7 +16,7 @@ Before you begin, ensure you have the following hardware:
  
 ### Figure 1: RT58X Development EVK Board
   <p align="center">
-    <img src="../../picture/evk.png" alt="RT58X Development EVK Board" width="600"/>
+    <img src="picture/evk.png" alt="RT58X Development EVK Board" width="600"/>
   </p>
 
 
@@ -58,24 +58,31 @@ For the full channel-to-frequency mapping of each band, see [`Frequency Band Ref
 Once your development environment is set up as per the [`Rafael-IoT-SDK Setup Guide`](../../SDK_Setup/), you can proceed to build and flash your first MIU FTD example. Our goal is to simply run the miu-ftd example on a single board to confirm the setup is working.
 
 ### 4.1 Select and Build miu-ftd Example:
-### Figure 2: RT58X miu build ftd user space
-  <p align="center">
-    <img src="picture/miu-build-ftd-user-space.jpg" alt="RT58X miu build ftd user space" width="600"/>
-  </p>
 
-* Using the Rafael VS Code Extension (typically found in the sidebar or status bar), select the miu-ftd example and your target RT58x board.
+* Click the **Build Configuration** entry in the VS Code status bar and select:
+  - **Project**: `examples/sub-g/mesh-it-up/miu-ftd`
+  - **Chip / Board**: `RT581-EVB` or `RF1301-EVB`
+  - **Build Type**: `Release` or `Debug`
 
-* Click the extension's "Build" button.
+  The status bar then shows, for example:
 
-* Verify that the compilation completes successfully in the VS Code TERMINAL panel. The compiled .bin file (e.g., miu-ftd.bin) will be located in the example's build folder.
+  ```
+  miu-ftd | RT581-EVB | Release     Build     Download     Serial
+  ```
+
+* Click **Build**. Errors and warnings appear in the **Problems** panel.
+
+* The build writes `miu-ftd_<CHIP>.bin` (for example `miu-ftd_RT581.bin`) to `examples/sub-g/mesh-it-up/miu-ftd/build/`.
+
+See [Rafael Extension](../../SDK_Setup/sdk_extension.md) for details on each button.
 
 ### 4.2 Flash miu-ftd Example to Board:
 
 * Ensure your J-Link or CMSIS-DAP debugger is correctly connected to your development board.
 
-* In the Rafael MIU VS Code Extension, click the "Download" button for the miu-ftd example.
+* Click **Download**.
 
-* Monitor the flashing process in the VS Code TERMINAL panel.
+* **Download** does not write the bootloader. On a new chip, or after **Erase Chip…**, write the prebuilt bootloader first, or nothing will print. See [Build Your First Example](../../SDK_Setup/sdk_build_examples.md).
 
 ### 4.3 Connect UART Debug Tool:
 
@@ -94,17 +101,18 @@ Mesh It Up FTD
 Band               : SubG_915M
 Data Rate          : 300K
 Active Timestamp   : 1
-Channel            : 1
-Wake-up Channel    : 0
+Channel            : 2
 Ext PAN ID         : 000db80000000000
 Mesh Local Prefix  : fd00:0db8:0000:0000::/64
-Network Key        : 00112233445566778899aabbccddeeff
+Network Key        : 000102030405060708090a0b0c0d0e0f
 Network Name       : Rafael Miu
 Link Mode          : 1, 1, 1
 PAN ID             : 0xabcd
 Extaddr            : 5600000000000000
 UDP PORT           : 0x162e
 ```
+
+`Extaddr` is the factory EUI-64 of the board, so it is different on every device.
 
 ### 4.5 Verification: If you observe similar output, congratulations! Your development environment is correctly set up, and your first MIU example is running successfully.
 
@@ -129,17 +137,18 @@ Prepare 3 EVK development boards (assumed as EVK #1, #2, #3).
     ```bash
     factoryreset
     ```
-    > **Note:** EVK #3 (MTD) has no CLI interface and cannot run `factoryreset`. To reset its stored credentials, perform a clean reflash of the firmware.
+    > **Note:** EVK #3 (MTD) sleeps most of the time and has no CLI, so it cannot run `factoryreset`. To clear its stored dataset, erase the flash and download the firmware again.
+
 ### 5.3 Leader Initialization (EVK #1)
 1.  **Power On Leader (EVK #1):**
-    When no existing Thread network is detected, EVK #1 will automatically form a new network and promote itself to Leader. This may take up to 1 minute.
+    When no existing Thread network is detected, EVK #1 will automatically form a new network and promote itself to Leader after a while.
 2.  **Verify Leader State:**
     * In the CLI terminal for EVK #1, input:
         ```bash
         state
         ```
     * **Expected Output:** `leader`
-    * If the device is still `detached` after 1 minute, you can manually force it:
+    * To get started faster, you can promote it right away instead of waiting:
         ```bash
         state leader
         ```
@@ -149,7 +158,7 @@ Prepare 3 EVK development boards (assumed as EVK #1, #2, #3).
 2.  Both devices will automatically scan and join the network established by EVK #1 using default parameters.
 3.  **Verify States:**
     * In the CLI terminal for EVK #2, input `state`. **Expected Output:** `router`
-    * EVK #3 (MTD) has no CLI. Verify attachment by observing the UART boot log — it will print `Current role : child` once it joins.
+    * EVK #3 (MTD) has no CLI. Check its UART log: it prints `Current role       : child` once it joins.
 
 ---
 
@@ -158,11 +167,11 @@ Prepare 3 EVK development boards (assumed as EVK #1, #2, #3).
 We will verify application-layer connectivity using UDP and Ping commands from the Leader.
 
 1.  **Get MTD's Mesh Local EID:**
-    * EVK #3 (MTD) has no CLI. Its Mesh Local EID is printed in the UART boot log after attaching:
+    * EVK #3 (MTD) has no CLI. Its Mesh Local EID is printed in the UART log after attaching:
         ```
-        Mesh IPv6 Address  : fd00:db8:0:0:200:0:0:0
+        Mesh IPv6 Address  : fd00:db8:0:0:a0b4:c3d2:5e67:890a
         ```
-    * Use this address as the target in the following commands.
+    * Use this address as the target in the following commands. The examples below use the address above; replace it with your own.
 
 2.  **Send UDP Command from Leader:**
     * Return to the Leader (EVK #1) CLI terminal and input the `app udp` command.
@@ -171,10 +180,7 @@ We will verify application-layer connectivity using UDP and Ping commands from t
         ```bash
         app udp send fd00:db8:0:0:a0b4:c3d2:5e67:890a -x 123456
         ```
-    * **Expected Result:** The MTD (EVK #3) should show 
-        ```bash
-        123456
-        ```
+    * **Expected Result:** The MTD (EVK #3) prints the received payload as a hex dump (`12 34 56`).
 3.  **Send ping Command from Leader:**
     * Return to the Leader (EVK #1) CLI terminal and input the `ping` command.
     * **Command Format:** `ping <Target EID/RLOC IPv6> <Size> <Count>`
@@ -201,5 +207,5 @@ You have successfully built and verified the MIU Mesh network. Please refer to t
     * [`Mesh Topology and Ping Guide`](topology-guide.md) — the same `state` and
       `ping` checks above, done for a whole network at once from the PC tool
     * [`miu-sniffer Example Guide`](example/miu-sniffer-guide.md)
-* **Advanced Features (To be completed):**
+* **Advanced Features:**
     * [`OTA Guide`](OTA-guide.md)

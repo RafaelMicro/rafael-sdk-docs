@@ -33,7 +33,7 @@ Rafael Micro RT58x、RT584、RF1301 無線 SoC 開發套件 — BLE、BLE Mesh�
 
     在 Rafael 擴充套件裡編譯、燒錄、除錯與看 log。
 
-    [:octicons-arrow-right-24: 使用手冊](sdk/SDK_Setup/sdk_extension_user_guide.md)
+    [:octicons-arrow-right-24: 擴充套件說明](sdk/SDK_Setup/sdk_extension.md)
 
 -   :material-chip: **硬體**
 
@@ -73,7 +73,7 @@ Rafael Micro RT58x、RT584、RF1301 無線 SoC 開發套件 — BLE、BLE Mesh�
 
 1. **安裝** VS Code、ARM toolchain 與 Rafael 擴充套件 — [安裝 SDK](sdk/SDK_Setup/sdk_setup.md)。
 2. **編譯**範例 — [編譯第一個範例](sdk/SDK_Setup/sdk_build_examples.md)。
-3. **燒錄與除錯** — [擴充套件使用手冊](sdk/SDK_Setup/sdk_extension_user_guide.md)。
+3. **燒錄與除錯** — [Rafael 擴充套件](sdk/SDK_Setup/sdk_extension.md#download-flash-the-board)。
 
 ## 我想要…
 

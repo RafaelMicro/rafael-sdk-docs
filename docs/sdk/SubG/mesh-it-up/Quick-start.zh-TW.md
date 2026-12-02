@@ -16,7 +16,7 @@
  
 ### 圖 1：RT58X 開發 EVK 板 { #figure-1-rt58x-development-evk-board }
   <p align="center">
-    <img src="../../picture/evk.png" alt="RT58X 開發 EVK 板" width="600"/>
+    <img src="picture/evk.png" alt="RT58X 開發 EVK 板" width="600"/>
   </p>
 
 

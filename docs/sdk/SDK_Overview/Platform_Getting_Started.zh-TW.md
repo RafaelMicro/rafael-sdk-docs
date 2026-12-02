@@ -46,13 +46,15 @@ task 的形式執行。應用程式程式碼必須使用 HOSAL API 存取周邊�
 此架構反映在 SDK 的目錄樹中：
 
 ```
-Rafael-IoT-SDK-Internal/
+Rafael-IoT-SDK/
 ├── cmake/            build-system scripts (CMake DSL, toolchain, compiler flags)
 ├── components/       common/  cpc/  libc/  network/ (protocol stacks)  platform/ (HOSAL + chip drivers)  utility/
 ├── config/            Kconfig files that build up your project's .config
 ├── docs/              you are here
 ├── examples/          one directory per protocol family, each example has a default-<CHIP>-<BOARD>.config
+├── scripts/           CI build scripts (daily, QA, and library builds)
 ├── thirdparty/        FreeRTOS, TensorFlow Lite Micro
+├── toolchain/         toolchain install notes; installing on the PATH is recommended
 ├── tools/             flashing, debugging, and production tools, plus the Rafael VS Code extension
 └── user_project/      your own project, outside the examples directory
 ```
@@ -77,15 +79,17 @@ Ninja 編譯。您也可以不使用擴充套件，直接從命令列編譯。�
 ## 4. 開始您自己的應用程式 { #4-start-your-own-application }
 
 燒錄應用程式之前，請先燒錄 bootloader。空白的晶片若沒有 bootloader，就無法啟動應用程式
-映像檔。
+映像檔。**Download** 不會寫入 bootloader。
 
-1. 為您的晶片編譯 `examples/bootloader-app` 專案。這是 bootloader 的原始碼
-   （`main.c`、`bootloader.c`、`isp.c`、`slip.c`）。
-   `components/platform/soc/<family>/<family>_bootloader/` 僅存放其 linker script 與
-   startup 程式碼。
-2. 在 Rafael 擴充套件中，開啟 **Download** 面板。
-3. 在 **Bootloader image** 欄位中輸入 bootloader 映像檔。
+1. 在 `examples/bootloader-app/Prebuild/` 中找到您晶片的預先編譯 bootloader。
+2. 執行 **Rafael: Download via UART (ISP Lite)**，然後連線到電路板。
+3. 將預先編譯的檔案放入 **Bootloader image** 列。
 4. 按下 **Download**。
+
+請參閱 [Rafael 擴充套件，「Download」](../SDK_Setup/sdk_extension.md#download-flash-the-board)。若要
+修改 bootloader 本身，請編譯 `examples/bootloader-app`。其原始碼為 `main.c`、`bootloader.c`、
+`isp.c` 與 `slip.c`。`components/platform/soc/<family>/<family>_bootloader/` 僅存放其
+linker script 與 startup 程式碼。
 
 若要建立您自己的專案：
 
