@@ -2607,11 +2607,10 @@ node is the weak link?"</em>, and <em>"can the Leader still reach that far corne
 before or after an <a href="OTA-guide.html">OTA run</a>.</p>
 <p>Nothing is written to the network. A scan only reads: it is safe to run at any
 time on a production mesh.</p>
-<div class="highlight"><pre><span></span><code>flowchart LR
+<pre class="mermaid"><code>flowchart LR
     A["PC Tool"] --&gt;|"UART"| B["Attached FTD&lt;br/&gt;(Leader or Router)"]
     B --&gt;|"Thread diagnostics"| C["Every router&lt;br/&gt;and every child"]
-    C --&gt; D["Topology graph&lt;br/&gt;+ device table"]
-</code></pre></div>
+    C --&gt; D["Topology graph&lt;br/&gt;+ device table"]</code></pre>
 <hr />
 <h2 id="1-prerequisites">1. Prerequisites<a class="headerlink" href="#1-prerequisites" title="Permanent link">&para;</a></h2>
 <p><strong>The attached device must be a Leader or a Router.</strong> The scan uses the Thread

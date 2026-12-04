@@ -2606,11 +2606,10 @@
 <em>「我的節點是否全部都加入了？」</em>、<em>「哪個
 節點是薄弱環節？」</em>，以及<em>「Leader 是否仍能連到那個遠端角落？」</em></p>
 <p>此操作不會對網路寫入任何資料。掃描只會讀取：在正式運作的 mesh 上隨時執行都很安全。</p>
-<div class="highlight"><pre><span></span><code>flowchart LR
+<pre class="mermaid"><code>flowchart LR
     A["PC Tool"] --&gt;|"UART"| B["Attached FTD&lt;br/&gt;(Leader or Router)"]
     B --&gt;|"Thread diagnostics"| C["Every router&lt;br/&gt;and every child"]
-    C --&gt; D["Topology graph&lt;br/&gt;+ device table"]
-</code></pre></div>
+    C --&gt; D["Topology graph&lt;br/&gt;+ device table"]</code></pre>
 <hr />
 <h2 id="1-prerequisites">1. 先決條件<a class="headerlink" href="#1-prerequisites" title="Permanent link">&para;</a></h2>
 <p><strong>所連接的裝置必須是 Leader 或 Router。</strong> 掃描會使用 Thread

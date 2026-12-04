@@ -2844,7 +2844,8 @@ itself — see §3.3), and the app-signature recheck after <code>Update</code> a
 when secure boot is supported regardless of what happened above. The diagram
 keeps "secure boot supported?" and "is the image valid?" as separate,
 visible decisions.</p>
-<div class="highlight"><pre><span></span><code>stateDiagram-v2
+<pre class="mermaid"><code>
+stateDiagram-v2
     direction TB
     [*] --&gt; ISPLoop
 
@@ -2883,7 +2884,7 @@ visible decisions.</p>
     Update : write fota_result
     Jump : jump_to_application()
     Hang : while (1) {}
-</code></pre></div>
+</code></pre>
 <p>The <code>&lt;&lt;choice&gt;&gt;</code> boxes only carry a short edge label rather than the fuller
 condition detail (exact field names, magic values, etc.) — that detail is in
 §3.1–§3.4 below.</p>

@@ -2690,6 +2690,10 @@
   
 
 
+<div class="admonition warning">
+<p class="admonition-title">英文原文已更新</p>
+<p>這份中文翻譯可能已過時，最新內容請切換到 English 版本。</p>
+</div>
 <h1 id="thread-over-the-air-ota-update-guide">Thread 無線更新（OTA）指南<a class="headerlink" href="#thread-over-the-air-ota-update-guide" title="Permanent link">&para;</a></h1>
 <p>本指南將引導您從 PC 更新整個 Rafael MIU Thread
 mesh 的韌體。更新分為兩個步驟，且工具幾乎會自動完成每個環節：</p>
@@ -2700,11 +2704,10 @@ mesh 的韌體。更新分為兩個步驟，且工具幾乎會自動完成每個
   節點。每個節點套用新韌體後會
   <strong>自動重新開機</strong>——不需要手動重新開機的步驟。</li>
 </ul>
-<div class="highlight"><pre><span></span><code>flowchart LR
+<pre class="mermaid"><code>flowchart LR
     A["PC Tool (.bin)"] --&gt;|"UART"| B["Leader OTA Flash"]
     B --&gt;|"Thread mesh"| C["All Nodes"]
-    C --&gt;|"auto-reboot"| D["All Nodes Running New FW"]
-</code></pre></div>
+    C --&gt;|"auto-reboot"| D["All Nodes Running New FW"]</code></pre>
 <hr />
 <h2 id="1-software-configuration">1. 軟體設定<a class="headerlink" href="#1-software-configuration" title="Permanent link">&para;</a></h2>
 <h3 id="11-enable-ota">1.1 啟用 OTA<a class="headerlink" href="#11-enable-ota" title="Permanent link">&para;</a></h3>
@@ -2849,13 +2852,12 @@ mesh。</p>
 取得完整的 image 後，會驗證 CRC 並<strong>自行重新開機</strong>——您
 永遠不需要傳送重新開機指令。</p>
 </blockquote>
-<div class="highlight"><pre><span></span><code>flowchart TD
+<pre class="mermaid"><code>flowchart TD
     S["Click ▶ Start OTA"] --&gt; W["Wake sleeping devices"]
     W --&gt; M["Multicast image to all nodes in parallel"]
     M --&gt; G["Fill in missing pieces, node by node"]
     G --&gt; R["Each node verifies CRC and auto-reboots"]
-    R --&gt; D["Whole mesh running new firmware"]
-</code></pre></div>
+    R --&gt; D["Whole mesh running new firmware"]</code></pre>
 <p>由於整個 mesh 會平行接收再進行修補，在大型且有損耗的網路上，一次完整更新
 可能耗時數分鐘至約 1–1.5 小時。
 只要讓工具持續執行，並觀察 <strong>Done</strong> 計數上升即可。</p>
@@ -3247,69 +3249,304 @@ mesh。</p>
 <p>每個封包以其 <strong>CoAP URL</strong> 識別；payload 為下方的 packed struct，
 欄位順序 = wire 順序。<code>bin_type</code> / <code>img_bin_type</code> 為 12 位元組的
 IC + 角色字串。</p>
-<p><strong><code>ota/data</code> — DATA（image 資料封包）</strong>
-<div class="highlight"><pre><span></span><code>| version(4) | size(4) | crc(4) | seq(2) | segments(2) | interval(2) | is_unicast(1) | data[256] |
-</code></pre></div>
-| 欄位 | 說明 |
-| :--- | :--- |
-| <code>seq</code> | 此封包的序號（從 0 起算） |
-| <code>segments</code> | 每個封包的 payload 大小（位元組） |
-| <code>interval</code> | multicast 傳送間隔（ms） |
-| <code>is_unicast</code> | 1 = unicast 補齊／手動傳送；0 = multicast |</p>
+<p><strong><code>ota/data</code> — DATA（image 資料封包）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><code>version</code></th>
+<th style="text-align: center;"><code>size</code></th>
+<th style="text-align: center;"><code>crc</code></th>
+<th style="text-align: center;"><code>seq</code></th>
+<th style="text-align: center;"><code>segments</code></th>
+<th style="text-align: center;"><code>interval</code></th>
+<th style="text-align: center;"><code>is_unicast</code></th>
+<th style="text-align: center;"><code>data</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">4 B</td>
+<td style="text-align: center;">4 B</td>
+<td style="text-align: center;">4 B</td>
+<td style="text-align: center;">2 B</td>
+<td style="text-align: center;">2 B</td>
+<td style="text-align: center;">2 B</td>
+<td style="text-align: center;">1 B</td>
+<td style="text-align: center;">256 B</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">欄位</th>
+<th style="text-align: left;">說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>seq</code></td>
+<td style="text-align: left;">此封包的序號（從 0 起算）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>segments</code></td>
+<td style="text-align: left;">每個封包的 payload 大小（位元組）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>interval</code></td>
+<td style="text-align: left;">multicast 傳送間隔（ms）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>is_unicast</code></td>
+<td style="text-align: left;">1 = unicast 補齊／手動傳送；0 = multicast</td>
+</tr>
+</tbody>
+</table>
 <blockquote>
 <p>DATA <strong>不含</strong> <code>bin_type</code> 欄位：image 的 <code>img_bin_type</code> 內嵌於
 image 內容中（偏移 <code>0x20</code>，位於 <code>seq 0</code> 之內），並隨資料一同寫入 flash。
 wake／confirm 階段所使用的預先篩選 <code>img_bin_type</code>，則是由 <code>ota/rxmode</code> 與
 <code>ota/execute</code> 明確攜帶。</p>
 </blockquote>
-<p><strong><code>ota/req</code> — BITMAP（缺少片段清單）</strong>
-<div class="highlight"><pre><span></span><code>| version(4) | total_num(2) | byte_offset(2) | byte_len(2) | data[byte_len] |
-</code></pre></div>
-- 接收端將其完整的 bitmap 傳送給傳送端（bit = 1 表示已有／bit = 0 表示缺少）。
-- <code>version</code>：識別此次 OTA；不相符者會被丟棄。
-- <code>total_num</code>：bitmap 所描述的片段總數；<code>data</code>：原始 bitmap 位元組。
-- <code>byte_offset</code> / <code>byte_len</code>：對於非常大的 image，bitmap 會被切分（每則訊息 ≤256 B）；通常以單一訊息傳送（offset = 0）。</p>
-<p><strong><code>ota/resp</code> — RESPONSE（補齊資料）</strong>
-<div class="highlight"><pre><span></span><code>| version(4) | size(4) | crc(4) | seq(2) | segments(2) | data[256] |
-</code></pre></div>
-- 傳送端依據對方的 bitmap，一次批次推送缺少的片段，不等待每個封包的 ack。</p>
+<p><strong><code>ota/req</code> — BITMAP（缺少片段清單）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><code>version</code></th>
+<th style="text-align: center;"><code>total_num</code></th>
+<th style="text-align: center;"><code>byte_offset</code></th>
+<th style="text-align: center;"><code>byte_len</code></th>
+<th style="text-align: center;"><code>data</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">4 B</td>
+<td style="text-align: center;">2 B</td>
+<td style="text-align: center;">2 B</td>
+<td style="text-align: center;">2 B</td>
+<td style="text-align: center;"><code>byte_len</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>接收端將其完整的 bitmap 傳送給傳送端（bit = 1 表示已有／bit = 0 表示缺少）。</li>
+<li><code>version</code>：識別此次 OTA；不相符者會被丟棄。</li>
+<li><code>total_num</code>：bitmap 所描述的片段總數；<code>data</code>：原始 bitmap 位元組。</li>
+<li><code>byte_offset</code> / <code>byte_len</code>：對於非常大的 image，bitmap 會被切分（每則訊息 ≤256 B）；通常以單一訊息傳送（offset = 0）。</li>
+</ul>
+<p><strong><code>ota/resp</code> — RESPONSE（補齊資料）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><code>version</code></th>
+<th style="text-align: center;"><code>size</code></th>
+<th style="text-align: center;"><code>crc</code></th>
+<th style="text-align: center;"><code>seq</code></th>
+<th style="text-align: center;"><code>segments</code></th>
+<th style="text-align: center;"><code>data</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">4 B</td>
+<td style="text-align: center;">4 B</td>
+<td style="text-align: center;">4 B</td>
+<td style="text-align: center;">2 B</td>
+<td style="text-align: center;">2 B</td>
+<td style="text-align: center;">256 B</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>傳送端依據對方的 bitmap，一次批次推送缺少的片段，不等待每個封包的 ack。</li>
+</ul>
 <p><strong><code>ota/status</code> — STATUS</strong></p>
-<p>GET（查詢）：
-<div class="highlight"><pre><span></span><code>| flag=0x40(1) | device_type(1) | report_time(2, ms) |
-</code></pre></div>
-- <code>device_type</code>：<code>0x50</code> = FTD / <code>0x51</code> = MTD / <code>0x52</code> = ALL。</p>
-<p>REPORT（回覆）：
-<div class="highlight"><pre><span></span><code>| flag=0x41(1) | version(4) | rxmode(1) | state(1) | progress_bar(1) | bin_type[12] | dst_ipv6(16) | src_mleid(16) | state_remain_ms(4) | state_enter_tick(4) | rloc16(2) |
-</code></pre></div>
-| 欄位 | 說明 |
-| :--- | :--- |
-| <code>rxmode</code> | 1 = rx-on（清醒）／0 = sleepy |
-| <code>state</code> | 目前的 OTA 狀態（見 C.3） |
-| <code>progress_bar</code> | 接收進度百分比；<code>== 100</code> 表示 bitmap 已滿 |
-| <code>bin_type</code> | 裝置自身的 <code>bin_type</code>（用於識別裝置） |
-| <code>dst_ipv6</code> | 路由目的位址 |
-| <code>src_mleid</code> | 傳送端的 Mesh-Local EID：穩定的裝置鍵值 |
-| <code>state_remain_ms</code> | 目前狀態的計時器觸發前所剩的時間（0 = 沒有計時器） |
-| <code>state_enter_tick</code> | 進入目前狀態時的 tick（原始的 <code>xTaskGetTickCount()</code>）；工具會乘以 <code>portTICK_PERIOD_MS</code> 並將相鄰樣本相減，以得到前一個狀態的停留時間。重新開機時會重置，因此負的差值代表曾發生重新開機。 |
-| <code>rloc16</code> | RLOC16：高 6 位元 = router id，低 10 位元 = child id——可用來重建 parent/child 拓撲。 |</p>
-<p><strong><code>ota/execute</code> — EXECUTE（指令）</strong>
-<div class="highlight"><pre><span></span><code>| flag(1) | time(2, ms) | bin_type[12] | img_bin_type[12] |
-</code></pre></div>
-| <code>flag</code> | 指令 |
-| :--- | :--- |
-| <code>0x61</code> | REBOOT |
-| <code>0x62</code> | STOP |
-| <code>0x63</code> | PHASE3（wake 預先通知／confirm 完成後自我觸發） |
-| <code>0x64</code> | PHASE2 |
-| <code>0x65</code> | PHASE3_CHILD |
-- <code>time</code>：通常為毫秒；在 per-child 階段，此欄位改為攜帶 <code>total_num</code>（片段總數）。
-- <code>bin_type</code>：此處攜帶 image 中繼資料（version/size/crc），用於冷啟動補齊。
-- <code>img_bin_type</code>：此次執行的二進位檔類型；不相符的接收端會回覆 Idle。</p>
-<p><strong><code>ota/rxmode</code> — RXMODE（喚醒／睡眠）</strong>
-<div class="highlight"><pre><span></span><code>| OnWhenIdle(1) | version(4) | img_bin_type(12) | total_segments(2) | interval(2) |
-</code></pre></div>
-- <code>OnWhenIdle</code>：1 = 切換為 rx-on（清醒）／0 = 回到 sleepy。
-- <code>img_bin_type</code> / <code>total_segments</code> / <code>interval</code>：讓 child 比對自己的 <code>bin_type</code>，並估計必須保持清醒多久。</p>
+<p>GET（查詢）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><code>flag=0x40</code></th>
+<th style="text-align: center;"><code>device_type</code></th>
+<th style="text-align: center;"><code>report_time</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1 B</td>
+<td style="text-align: center;">1 B</td>
+<td style="text-align: center;">2 B (ms)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>device_type</code>：<code>0x50</code> = FTD / <code>0x51</code> = MTD / <code>0x52</code> = ALL。</li>
+</ul>
+<p>REPORT（回覆）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><code>flag=0x41</code></th>
+<th style="text-align: center;"><code>version</code></th>
+<th style="text-align: center;"><code>rxmode</code></th>
+<th style="text-align: center;"><code>state</code></th>
+<th style="text-align: center;"><code>progress_bar</code></th>
+<th style="text-align: center;"><code>bin_type</code></th>
+<th style="text-align: center;"><code>dst_ipv6</code></th>
+<th style="text-align: center;"><code>src_mleid</code></th>
+<th style="text-align: center;"><code>state_remain_ms</code></th>
+<th style="text-align: center;"><code>state_enter_tick</code></th>
+<th style="text-align: center;"><code>rloc16</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1 B</td>
+<td style="text-align: center;">4 B</td>
+<td style="text-align: center;">1 B</td>
+<td style="text-align: center;">1 B</td>
+<td style="text-align: center;">1 B</td>
+<td style="text-align: center;">12 B</td>
+<td style="text-align: center;">16 B</td>
+<td style="text-align: center;">16 B</td>
+<td style="text-align: center;">4 B</td>
+<td style="text-align: center;">4 B</td>
+<td style="text-align: center;">2 B</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">欄位</th>
+<th style="text-align: left;">說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>rxmode</code></td>
+<td style="text-align: left;">1 = rx-on（清醒）／0 = sleepy</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>state</code></td>
+<td style="text-align: left;">目前的 OTA 狀態（見 C.3）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>progress_bar</code></td>
+<td style="text-align: left;">接收進度百分比；<code>== 100</code> 表示 bitmap 已滿</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>bin_type</code></td>
+<td style="text-align: left;">裝置自身的 <code>bin_type</code>（用於識別裝置）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>dst_ipv6</code></td>
+<td style="text-align: left;">路由目的位址</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>src_mleid</code></td>
+<td style="text-align: left;">傳送端的 Mesh-Local EID：穩定的裝置鍵值</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>state_remain_ms</code></td>
+<td style="text-align: left;">目前狀態的計時器觸發前所剩的時間（0 = 沒有計時器）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>state_enter_tick</code></td>
+<td style="text-align: left;">進入目前狀態時的 tick（原始的 <code>xTaskGetTickCount()</code>）；工具會乘以 <code>portTICK_PERIOD_MS</code> 並將相鄰樣本相減，以得到前一個狀態的停留時間。重新開機時會重置，因此負的差值代表曾發生重新開機。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rloc16</code></td>
+<td style="text-align: left;">RLOC16：高 6 位元 = router id，低 10 位元 = child id——可用來重建 parent/child 拓撲。</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>ota/execute</code> — EXECUTE（指令）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><code>flag</code></th>
+<th style="text-align: center;"><code>time</code></th>
+<th style="text-align: center;"><code>bin_type</code></th>
+<th style="text-align: center;"><code>img_bin_type</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1 B</td>
+<td style="text-align: center;">2 B (ms)</td>
+<td style="text-align: center;">12 B</td>
+<td style="text-align: center;">12 B</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><code>flag</code></th>
+<th style="text-align: left;">指令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>0x61</code></td>
+<td style="text-align: left;">REBOOT</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>0x62</code></td>
+<td style="text-align: left;">STOP</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>0x63</code></td>
+<td style="text-align: left;">PHASE3（wake 預先通知／confirm 完成後自我觸發）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>0x64</code></td>
+<td style="text-align: left;">PHASE2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>0x65</code></td>
+<td style="text-align: left;">PHASE3_CHILD</td>
+</tr>
+<tr>
+<td style="text-align: left;">- <code>time</code>：通常為毫秒；在 per-child 階段，此欄位改為攜帶 <code>total_num</code>（片段總數）。</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">- <code>bin_type</code>：此處攜帶 image 中繼資料（version/size/crc），用於冷啟動補齊。</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">- <code>img_bin_type</code>：此次執行的二進位檔類型；不相符的接收端會回覆 Idle。</td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>ota/rxmode</code> — RXMODE（喚醒／睡眠）</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><code>OnWhenIdle</code></th>
+<th style="text-align: center;"><code>version</code></th>
+<th style="text-align: center;"><code>img_bin_type</code></th>
+<th style="text-align: center;"><code>total_segments</code></th>
+<th style="text-align: center;"><code>interval</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1 B</td>
+<td style="text-align: center;">4 B</td>
+<td style="text-align: center;">12 B</td>
+<td style="text-align: center;">2 B</td>
+<td style="text-align: center;">2 B</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>OnWhenIdle</code>：1 = 切換為 rx-on（清醒）／0 = 回到 sleepy。</li>
+<li><code>img_bin_type</code> / <code>total_segments</code> / <code>interval</code>：讓 child 比對自己的 <code>bin_type</code>，並估計必須保持清醒多久。</li>
+</ul>
 <p><strong>CoAP 傳輸類型</strong></p>
 <table>
 <thead>
@@ -3481,7 +3718,7 @@ wake／confirm 階段所使用的預先篩選 <code>img_bin_type</code>，則是
 <li><strong>Per-child fill：</strong> 未被 pre-wake 涵蓋的，或在 multicast 之後
    仍缺少片段的，會被逐一喚醒以補齊。</li>
 </ol>
-<div class="highlight"><pre><span></span><code>sequenceDiagram
+<pre class="mermaid"><code>sequenceDiagram
     participant L as Leader
     participant R as Router
     participant C as Child
@@ -3512,8 +3749,7 @@ wake／confirm 階段所使用的預先篩選 <code>img_bin_type</code>，則是
         C-&gt;&gt;L: ota/req current bitmap
         L-&gt;&gt;C: ota/resp push missing segments
     end
-    Note over L,C: full + CRC → write boot info → auto-reboot, pure forwarder → Idle
-</code></pre></div>
+    Note over L,C: full + CRC → write boot info → auto-reboot, pure forwarder → Idle</code></pre>
 
 
 

@@ -3797,15 +3797,14 @@ MAC header. An example code can be found in section 4.</p>
 <hr />
 <h2 id="3-setup-procedure">3. Setup Procedure<a class="headerlink" href="#3-setup-procedure" title="Permanent link">&para;</a></h2>
 <h3 id="31-main-flow">3.1 Main Flow<a class="headerlink" href="#31-main-flow" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>flowchart TD
+<pre class="mermaid"><code>flowchart TD
     A[rfb_sample_init] --&gt; B(( ))
     B --&gt; C[rfb_sample_entry]
     C --&gt; D(( ))
-    D --&gt; B
-</code></pre></div>
+    D --&gt; B</code></pre>
 <h3 id="32-initialization-flow-in-rfb_sample_init">3.2 Initialization Flow in rfb_sample_init<a class="headerlink" href="#32-initialization-flow-in-rfb_sample_init" title="Permanent link">&para;</a></h3>
 <p>The steps inside the dashed group are executed <strong>only in MAC mode</strong>.</p>
-<div class="highlight"><pre><span></span><code>flowchart TD
+<pre class="mermaid"><code>flowchart TD
     A[rfb_port_subg_init] --&gt; B
     subgraph MAC["only for MAC mode"]
         direction TB
@@ -3817,8 +3816,7 @@ MAC header. An example code can be found in section 4.</p>
     F --&gt; G["rfb_tx_init() / rfb_rx_init()"]
     G --&gt; H{ }
     H -- "15p4 mode" --&gt; I[rfb_port_rx_start]
-    H -- "MAC mode" --&gt; J["rfb_port_auto_state_set&lt;br/&gt;(only for MAC mode)"]
-</code></pre></div>
+    H -- "MAC mode" --&gt; J["rfb_port_auto_state_set&lt;br/&gt;(only for MAC mode)"]</code></pre>
 <hr />
 <h2 id="4-example-code">4. Example Code<a class="headerlink" href="#4-example-code" title="Permanent link">&para;</a></h2>
 <p>The example code in this section can be found in the project at the following path:
