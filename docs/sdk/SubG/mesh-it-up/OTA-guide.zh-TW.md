@@ -419,9 +419,11 @@ FF FC FC FF  0B  00 90 00 F0  00 00  00  [status: 4B]  [checksum]
 IC + 角色字串。
 
 **`ota/data` — DATA（image 資料封包）**
-```
-| version(4) | size(4) | crc(4) | seq(2) | segments(2) | interval(2) | is_unicast(1) | data[256] |
-```
+
+| `version` | `size` | `crc` | `seq` | `segments` | `interval` | `is_unicast` | `data` |
+| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| 4 B | 4 B | 4 B | 2 B | 2 B | 2 B | 1 B | 256 B |
+
 | 欄位 | 說明 |
 | :--- | :--- |
 | `seq` | 此封包的序號（從 0 起算） |
@@ -435,32 +437,40 @@ IC + 角色字串。
 > `ota/execute` 明確攜帶。
 
 **`ota/req` — BITMAP（缺少片段清單）**
-```
-| version(4) | total_num(2) | byte_offset(2) | byte_len(2) | data[byte_len] |
-```
+
+| `version` | `total_num` | `byte_offset` | `byte_len` | `data` |
+| :-: | :-: | :-: | :-: | :-: |
+| 4 B | 2 B | 2 B | 2 B | `byte_len` |
+
 - 接收端將其完整的 bitmap 傳送給傳送端（bit = 1 表示已有／bit = 0 表示缺少）。
 - `version`：識別此次 OTA；不相符者會被丟棄。
 - `total_num`：bitmap 所描述的片段總數；`data`：原始 bitmap 位元組。
 - `byte_offset` / `byte_len`：對於非常大的 image，bitmap 會被切分（每則訊息 ≤256 B）；通常以單一訊息傳送（offset = 0）。
 
 **`ota/resp` — RESPONSE（補齊資料）**
-```
-| version(4) | size(4) | crc(4) | seq(2) | segments(2) | data[256] |
-```
+
+| `version` | `size` | `crc` | `seq` | `segments` | `data` |
+| :-: | :-: | :-: | :-: | :-: | :-: |
+| 4 B | 4 B | 4 B | 2 B | 2 B | 256 B |
+
 - 傳送端依據對方的 bitmap，一次批次推送缺少的片段，不等待每個封包的 ack。
 
 **`ota/status` — STATUS**
 
 GET（查詢）：
-```
-| flag=0x40(1) | device_type(1) | report_time(2, ms) |
-```
+
+| `flag=0x40` | `device_type` | `report_time` |
+| :-: | :-: | :-: |
+| 1 B | 1 B | 2 B (ms) |
+
 - `device_type`：`0x50` = FTD / `0x51` = MTD / `0x52` = ALL。
 
 REPORT（回覆）：
-```
-| flag=0x41(1) | version(4) | rxmode(1) | state(1) | progress_bar(1) | bin_type[12] | dst_ipv6(16) | src_mleid(16) | state_remain_ms(4) | state_enter_tick(4) | rloc16(2) |
-```
+
+| `flag=0x41` | `version` | `rxmode` | `state` | `progress_bar` | `bin_type` | `dst_ipv6` | `src_mleid` | `state_remain_ms` | `state_enter_tick` | `rloc16` |
+| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| 1 B | 4 B | 1 B | 1 B | 1 B | 12 B | 16 B | 16 B | 4 B | 4 B | 2 B |
+
 | 欄位 | 說明 |
 | :--- | :--- |
 | `rxmode` | 1 = rx-on（清醒）／0 = sleepy |
@@ -474,9 +484,11 @@ REPORT（回覆）：
 | `rloc16` | RLOC16：高 6 位元 = router id，低 10 位元 = child id——可用來重建 parent/child 拓撲。 |
 
 **`ota/execute` — EXECUTE（指令）**
-```
-| flag(1) | time(2, ms) | bin_type[12] | img_bin_type[12] |
-```
+
+| `flag` | `time` | `bin_type` | `img_bin_type` |
+| :-: | :-: | :-: | :-: |
+| 1 B | 2 B (ms) | 12 B | 12 B |
+
 | `flag` | 指令 |
 | :--- | :--- |
 | `0x61` | REBOOT |
@@ -489,9 +501,11 @@ REPORT（回覆）：
 - `img_bin_type`：此次執行的二進位檔類型；不相符的接收端會回覆 Idle。
 
 **`ota/rxmode` — RXMODE（喚醒／睡眠）**
-```
-| OnWhenIdle(1) | version(4) | img_bin_type(12) | total_segments(2) | interval(2) |
-```
+
+| `OnWhenIdle` | `version` | `img_bin_type` | `total_segments` | `interval` |
+| :-: | :-: | :-: | :-: | :-: |
+| 1 B | 4 B | 12 B | 2 B | 2 B |
+
 - `OnWhenIdle`：1 = 切換為 rx-on（清醒）／0 = 回到 sleepy。
 - `img_bin_type` / `total_segments` / `interval`：讓 child 比對自己的 `bin_type`，並估計必須保持清醒多久。
 

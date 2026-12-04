@@ -422,9 +422,11 @@ below, field order = wire order. `bin_type` / `img_bin_type` are 12-byte
 IC + role strings.
 
 **`ota/data` — DATA (image data packet)**
-```
-| version(4) | size(4) | crc(4) | seq(2) | segments(2) | interval(2) | is_unicast(1) | data[256] |
-```
+
+| `version` | `size` | `crc` | `seq` | `segments` | `interval` | `is_unicast` | `data` |
+| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| 4 B | 4 B | 4 B | 2 B | 2 B | 2 B | 1 B | 256 B |
+
 | Field | Description |
 | :--- | :--- |
 | `seq` | This packet's sequence number (0-based) |
@@ -438,32 +440,40 @@ IC + role strings.
 > is instead carried explicitly by `ota/rxmode` and `ota/execute`.
 
 **`ota/req` — BITMAP (missing-segment list)**
-```
-| version(4) | total_num(2) | byte_offset(2) | byte_len(2) | data[byte_len] |
-```
+
+| `version` | `total_num` | `byte_offset` | `byte_len` | `data` |
+| :-: | :-: | :-: | :-: | :-: |
+| 4 B | 2 B | 2 B | 2 B | `byte_len` |
+
 - The receiver sends its whole bitmap to the sender (bit = 1 have / bit = 0 missing).
 - `version`: identifies this OTA run; a mismatch is discarded.
 - `total_num`: total segment count the bitmap describes; `data`: raw bitmap bytes.
 - `byte_offset` / `byte_len`: for very large images the bitmap is split (≤256 B per message); normally sent in one message (offset = 0).
 
 **`ota/resp` — RESPONSE (fill data)**
-```
-| version(4) | size(4) | crc(4) | seq(2) | segments(2) | data[256] |
-```
+
+| `version` | `size` | `crc` | `seq` | `segments` | `data` |
+| :-: | :-: | :-: | :-: | :-: | :-: |
+| 4 B | 4 B | 4 B | 2 B | 2 B | 256 B |
+
 - The sender pushes the missing segments in one batch based on the peer's bitmap, without waiting for a per-packet ack.
 
 **`ota/status` — STATUS**
 
 GET (query):
-```
-| flag=0x40(1) | device_type(1) | report_time(2, ms) |
-```
+
+| `flag=0x40` | `device_type` | `report_time` |
+| :-: | :-: | :-: |
+| 1 B | 1 B | 2 B (ms) |
+
 - `device_type`: `0x50` = FTD / `0x51` = MTD / `0x52` = ALL.
 
 REPORT (reply):
-```
-| flag=0x41(1) | version(4) | rxmode(1) | state(1) | progress_bar(1) | bin_type[12] | dst_ipv6(16) | src_mleid(16) | state_remain_ms(4) | state_enter_tick(4) | rloc16(2) |
-```
+
+| `flag=0x41` | `version` | `rxmode` | `state` | `progress_bar` | `bin_type` | `dst_ipv6` | `src_mleid` | `state_remain_ms` | `state_enter_tick` | `rloc16` |
+| :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| 1 B | 4 B | 1 B | 1 B | 1 B | 12 B | 16 B | 16 B | 4 B | 4 B | 2 B |
+
 | Field | Description |
 | :--- | :--- |
 | `rxmode` | 1 = rx-on (awake) / 0 = sleepy |
@@ -477,9 +487,11 @@ REPORT (reply):
 | `rloc16` | RLOC16: upper 6 bits = router id, lower 10 bits = child id — reconstructs the parent/child topology. |
 
 **`ota/execute` — EXECUTE (command)**
-```
-| flag(1) | time(2, ms) | bin_type[12] | img_bin_type[12] |
-```
+
+| `flag` | `time` | `bin_type` | `img_bin_type` |
+| :-: | :-: | :-: | :-: |
+| 1 B | 2 B (ms) | 12 B | 12 B |
+
 | `flag` | Command |
 | :--- | :--- |
 | `0x61` | REBOOT |
@@ -492,9 +504,11 @@ REPORT (reply):
 - `img_bin_type`: this run's binary type; a receiver that does not match replies Idle.
 
 **`ota/rxmode` — RXMODE (wake / sleep)**
-```
-| OnWhenIdle(1) | version(4) | img_bin_type(12) | total_segments(2) | interval(2) |
-```
+
+| `OnWhenIdle` | `version` | `img_bin_type` | `total_segments` | `interval` |
+| :-: | :-: | :-: | :-: | :-: |
+| 1 B | 4 B | 12 B | 2 B | 2 B |
+
 - `OnWhenIdle`: 1 = switch to rx-on (awake) / 0 = back to sleepy.
 - `img_bin_type` / `total_segments` / `interval`: let a child match its own `bin_type` and estimate how long it must stay awake.
 
