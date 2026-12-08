@@ -82,3 +82,14 @@
   line-height: 1.5;
   vertical-align: middle;
 }
+
+/* One system font stack for every language (Microsoft Learn style); CJK order picks TC or SC glyphs per page */
+:root { --rafael-latin: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial; }
+body {
+  --md-text-font-family: var(--rafael-latin), "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
+  --md-code-font-family: SFMono-Regular, Consolas, Menlo, "Liberation Mono", "Microsoft JhengHei", monospace;
+}
+html[lang="zh"] body, html[lang="zh-CN"] body {
+  --md-text-font-family: var(--rafael-latin), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif;
+  --md-code-font-family: SFMono-Regular, Consolas, Menlo, "Liberation Mono", "Microsoft YaHei", monospace;
+}

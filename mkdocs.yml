@@ -10,6 +10,7 @@ theme:
   language: en
   logo: assets/logo-w.png
   favicon: assets/favicon.png
+  font: false
   features:
     - navigation.tabs
     - navigation.tabs.sticky
