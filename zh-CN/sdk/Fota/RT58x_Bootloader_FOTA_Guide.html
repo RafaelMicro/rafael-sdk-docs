@@ -1,0 +1,3292 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Rafael Micro RT58x、RT584 与 RF1301 开发文档">
+      
+      
+      
+      
+        <link rel="prev" href="../Multi_Protocol/RT58x_Multi_Protocol_Application_Guide.html">
+      
+      
+        <link rel="next" href="../BLE/RT58x_BLE_SDK_OTA_Guide.html">
+      
+      
+      <link rel="icon" href="../../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Bootloader 与 FOTA（RT58x） - Rafael IoT SDK</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rt58x-bootloader-fota-guide" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../index.html" title="Rafael IoT SDK" class="md-header__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  <img src="../../../assets/logo-w.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Rafael IoT SDK<span class="sdk-version" title="Rafael IoT SDK v2.2.5">v2.2.5</span>
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Bootloader 与 FOTA（RT58x）
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="选择当前语言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../sdk/Fota/RT58x_Bootloader_FOTA_Guide.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../zh-TW/sdk/Fota/RT58x_Bootloader_FOTA_Guide.html" hreflang="zh-TW" class="md-select__link">
+              繁體中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="RT58x_Bootloader_FOTA_Guide.html" hreflang="zh-CN" class="md-select__link">
+              简体中文
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Rafael-IoT-SDK
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../index.html" class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../SDK_Setup/sdk_setup.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  开始使用
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../SDK_Setup/sdk_extension.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  VS Code 扩展
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../hardware/index.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  硬件
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../SDK_Overview/SDK_Application_Overview.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  开发指南
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="RT58x_Bootloader_FOTA_Guide.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  OTA 与安全
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../BLE/RT58x_BLE_Mesh_Gateway_Command_Manual.html" class="md-tabs__link">
+          
+  
+  
+    
+  
+  参考
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Rafael IoT SDK" class="md-nav__button md-logo" aria-label="Rafael IoT SDK" data-md-component="logo">
+      
+  <img src="../../../assets/logo-w.png" alt="logo">
+
+    </a>
+    Rafael IoT SDK
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Rafael-IoT-SDK
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    首页
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    开始使用
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            开始使用
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk_setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    安装 SDK
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk_build_examples.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    编译第一个范例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk_debug.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    烧录与调试
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk-setup-jlink.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    J-Link 设置
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    在 WSL 上开发
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            在 WSL 上开发
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk-wsl-setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 设置
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk-wsl-debug.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL 调试
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    VS Code 扩展
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            VS Code 扩展
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk_extension.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    总览
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Setup/sdk_extension_user_guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    使用手册
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../hardware/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    硬件
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            硬件
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/rt58x.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT58x (RT581 / RT582 / RT583)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/rt584.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Overview/pin_out.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    GPIO 可用引脚
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Overview/Flash_Layout_Overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Flash 配置
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    开发指南
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            开发指南
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Overview/SDK_Application_Overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SDK 架构
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    建置系统
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            建置系统
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kconfig 设置
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SDK_Development/SDK_CompilerFlow%28RafaelCMAKE%29.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CMake 编译流程
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    BLE
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            BLE
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_SDK_User_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE 使用手册
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_SDK_Application_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE 应用开发指南
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_SDK_Service_Profile_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Service 与 Profile
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_Mesh_SDK_Application_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh 应用开发指南
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Zigbee
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            Zigbee
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Zigbee/zigbee_application_note.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee 应用说明
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Thread
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            Thread
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Thread/Thread_User_Guid.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Thread 使用手册
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../SubG/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Sub-GHz
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            Sub-GHz
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/RT58x_RF_SubG_User_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RF Sub-GHz 使用手册
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../SubG/mesh-it-up/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_7">
+            <span class="md-nav__icon md-icon"></span>
+            Mesh It Up
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/Quick-start.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    快速开始
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/example/miu-ftd-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-ftd 范例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/example/miu-mtd-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-mtd 范例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/example/miu-sniffer-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    miu-sniffer 范例
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/topology-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    拓扑与 Ping
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/frequency-band-reference.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    频段
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    多协定
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_8">
+            <span class="md-nav__icon md-icon"></span>
+            多协定
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Multi_Protocol/RT58x_Multi_Protocol_Application_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee + BLE
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    OTA 与安全
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            OTA 与安全
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Bootloader 与 FOTA（RT58x）
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="RT58x_Bootloader_FOTA_Guide.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Bootloader 与 FOTA（RT58x）
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      简介
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-memory-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 内存配置图
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-fota_information_t-upgrade-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. fota_information_t（Upgrade Information）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. fota_information_t（Upgrade Information）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-example-values-by-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 各模式的范例值
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-boot-sequence-mainc" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 开机流程（main.c）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 开机流程（main.c）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-isp-loop-then-boot-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 ISP 循环，然后是开机决策
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-fota-image-pre-verification-secure-boot-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 FOTA 映像档预先验证（仅限 secure boot）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-fota-update-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 FOTA 更新运行
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-application-verification-and-handoff" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 应用程序验证与移交
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-fota_result-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. fota_result 错误码
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-isp-in-system-programming-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. ISP（in-system programming）协定
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-source-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. 源文件案
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_SDK_OTA_Guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Zigbee/zigbee_ota_guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SubG/mesh-it-up/OTA-guide.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Mesh It Up OTA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    参考
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            参考
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    指令手册
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            指令手册
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT58x_BLE_Mesh_Gateway_Command_Manual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BLE Mesh Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../BLE/RT584_ESL_AP_Command_Manual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ESL AP（RT584）
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Zigbee/RT58x_Zigbee_Gateway_Command_Manual.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Zigbee Gateway
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RELEASE_NOTES.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    版本说明
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      简介
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-memory-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 内存配置图
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-fota_information_t-upgrade-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. fota_information_t（Upgrade Information）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. fota_information_t（Upgrade Information）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-example-values-by-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 各模式的范例值
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-boot-sequence-mainc" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 开机流程（main.c）
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 开机流程（main.c）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-isp-loop-then-boot-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 ISP 循环，然后是开机决策
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-fota-image-pre-verification-secure-boot-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 FOTA 映像档预先验证（仅限 secure boot）
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-fota-update-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 FOTA 更新运行
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-application-verification-and-handoff" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 应用程序验证与移交
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-fota_result-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. fota_result 错误码
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-isp-in-system-programming-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. ISP（in-system programming）协定
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-source-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. 源文件案
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="rt58x-bootloader-fota-guide">RT58x Bootloader FOTA 指南<a class="headerlink" href="#rt58x-bootloader-fota-guide" title="Permanent link">&para;</a></h1>
+<h2 id="introduction">简介<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<p>本文档说明 RT58x/RT584 bootloader 的 FOTA（firmware
+over-the-air，固件无线更新）流程：它所依赖的内存配置、host 用来暂存
+更新的共用 <code>fota_information_t</code>「Upgrade Information」结构、bootloader 自身的开机／验证／更新
+决策顺序，以及它为初始烧录所提供的
+UART ISP 协定。</p>
+<p>本文档直接衍生自
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bootloader-app/bootloader-app"><code>examples/bootloader-app/bootloader-app/</code></a>
+目前的原代码（<code>main.c</code>、<code>bootloader.c</code>、<code>isp.c</code>、<code>slip.c</code>，以及它们的标头档），另加上位于
+<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/common/fota/Include/fota_define.h"><code>components/common/fota/Include/fota_define.h</code></a>
+的共用 <code>fota_information_t</code> 定义。
+本文档取代先前衍生自 PDF 指南、仅有流程图的说明，因为该说明
+与目前的实作并不相符。</p>
+<p><code>bootloader-app</code> 可为六个目标编译，共用同一份 <code>main.c</code>（以
+<code>#ifdef CONFIG_&lt;CHIP&gt;_NONE_OS</code> 区隔）：<strong>RT582、RT583</strong>（Cortex-M3）与 <strong>RT584H、
+RT584HA4、RT584L、RF1301</strong>（Cortex-M33）。这两组在内存配置，
+以及是否存在旧版（早于 secure-boot）芯片版本上有所不同。</p>
+<h2 id="1-memory-map">1. 内存配置图<a class="headerlink" href="#1-memory-map" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>RT582 / RT583</th>
+<th>RF1301 / RT584H / RT584HA4 / RT584L</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BOOTLOADER_START_ADDRESS</code></td>
+<td><code>0x00000000</code></td>
+<td><code>0x10000000</code></td>
+</tr>
+<tr>
+<td><code>BOOTLOADER_SIZE</code></td>
+<td><code>0x8000</code> (32 KB)</td>
+<td><code>0x10000</code> (64 KB)</td>
+</tr>
+<tr>
+<td><code>FOTA_UPDATE_BANK_INFO_ADDRESS</code>（Upgrade Information 地址）</td>
+<td><code>0x00007000</code></td>
+<td><code>0x1000F000</code></td>
+</tr>
+<tr>
+<td><code>APP_START_ADDRESS</code></td>
+<td><code>0x00008000</code></td>
+<td><code>0x10010000</code></td>
+</tr>
+<tr>
+<td>Secure-boot OTP/info 页面（<code>SECURE_BOOT_INFO_PAGE</code>）</td>
+<td><code>0x1000</code></td>
+<td><code>0x1200</code></td>
+</tr>
+</tbody>
+</table>
+<p>暂存 FOTA 映像档的缓冲区地址／大小另外还取决于 flash 大小，
+因为该缓冲区位于应用程序分割区之上：</p>
+<table>
+<thead>
+<tr>
+<th>芯片</th>
+<th>Flash</th>
+<th>压缩缓冲区</th>
+<th>大小</th>
+<th>未压缩缓冲区</th>
+<th>大小</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RT581 / RT582</td>
+<td>1 MB</td>
+<td><code>0x00099000</code></td>
+<td><code>0x57000</code></td>
+<td><code>0x0007C000</code></td>
+<td><code>0x74000</code></td>
+</tr>
+<tr>
+<td>RF1301</td>
+<td>1 MB</td>
+<td><code>0x1009C000</code></td>
+<td><code>0x54000</code></td>
+<td><code>0x10080000</code></td>
+<td><code>0x70000</code></td>
+</tr>
+<tr>
+<td>RT583</td>
+<td>2 MB</td>
+<td><code>0x0012F000</code></td>
+<td><code>0xB1000</code></td>
+<td><code>0x000F4000</code></td>
+<td><code>0xEC000</code></td>
+</tr>
+<tr>
+<td>RT584H / RT584L</td>
+<td>2 MB</td>
+<td><code>0x10132000</code></td>
+<td><code>0xAE000</code></td>
+<td><code>0x100F8000</code></td>
+<td><code>0xE8000</code></td>
+</tr>
+<tr>
+<td>RT584HA4</td>
+<td>4 MB</td>
+<td><code>0x10200000</code></td>
+<td><code>0x1D0000</code></td>
+<td><code>0x10200000</code></td>
+<td><code>0x1D0000</code></td>
+</tr>
+<tr>
+<td>（缺省／其他）</td>
+<td>512 KB</td>
+<td><code>0x0004F000</code></td>
+<td><code>0x2B000</code></td>
+<td><code>0x00041000</code></td>
+<td><code>0x39000</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-fota_information_t-upgrade-information">2. <code>fota_information_t</code>（Upgrade Information）<a class="headerlink" href="#2-fota_information_t-upgrade-information" title="Permanent link">&para;</a></h2>
+<p>位于 <code>FOTA_UPDATE_BANK_INFO_ADDRESS</code> 的结构，只在
+<code>fota_define.h</code> 中定义一次，并由 host 端的 FOTA 写入程序与 bootloader 共用。
+下列 offset 是实际编译后的配置（4-byte 字段对齐至 4
+bytes；未使用 <code>packed</code> 属性）：</p>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>字段</th>
+<th>类型</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x00</code></td>
+<td><code>status</code></td>
+<td><code>uint32_t</code></td>
+<td>Bank 烧录状态（<code>0</code> = 烧录中，<code>1</code> = 抹除失败）；bootloader 不会读取</td>
+</tr>
+<tr>
+<td><code>0x04</code></td>
+<td><code>fotabank_ready</code></td>
+<td><code>uint32_t</code></td>
+<td>当暂存的映像档完整写入后，由 host 设为 <code>0xA55A6543</code>（<code>FOTA_IMAGE_READY</code>）</td>
+</tr>
+<tr>
+<td><code>0x08</code></td>
+<td><code>fotabank_crc</code></td>
+<td><code>uint32_t</code></td>
+<td>暂存映像档（<code>fotabank_startaddr</code>、<code>fotabank_datalen</code>）的 CRC32</td>
+</tr>
+<tr>
+<td><code>0x0C</code></td>
+<td><code>fotabank_datalen</code></td>
+<td><code>uint32_t</code></td>
+<td>暂存映像档的长度，单位为 byte</td>
+</tr>
+<tr>
+<td><code>0x10</code></td>
+<td><code>fotabank_startaddr</code></td>
+<td><code>uint32_t</code></td>
+<td>暂存映像档写入的 flash 地址</td>
+</tr>
+<tr>
+<td><code>0x14</code></td>
+<td><code>target_startaddr</code></td>
+<td><code>uint32_t</code></td>
+<td>最终映像档的目的地址；必须 <code>&gt;= APP_START_ADDRESS</code></td>
+</tr>
+<tr>
+<td><code>0x18</code></td>
+<td><code>fota_result</code></td>
+<td><code>uint8_t</code></td>
+<td>由 bootloader 在更新尝试后写入。<code>0xFF</code>（已抹除的 flash）= 尚未尝试，<code>0x00</code> = 成功，其他任何值 = <code>FOTA_RESULT_ERR_*</code> 错误码（§4）</td>
+</tr>
+<tr>
+<td><code>0x19</code></td>
+<td><code>fota_image_info</code></td>
+<td><code>uint8_t</code>（bit field）</td>
+<td>bit0（<code>0x01</code>）= 映像档经 LZMA 压缩，bit1（<code>0x02</code>）= 映像档已签章</td>
+</tr>
+<tr>
+<td><code>0x1C</code></td>
+<td><code>signature_len</code></td>
+<td><code>uint32_t</code></td>
+<td>仅在映像档为压缩时才会参考 — 请见 §3.2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="21-example-values-by-mode">2.1 各模式的范例值<a class="headerlink" href="#21-example-values-by-mode" title="Permanent link">&para;</a></h3>
+<p>针对 <code>fota_image_info</code> 比特的每一种组合，host 在设置 <code>fotabank_ready</code> 之前
+应写入的内容（下方的 <code>0x8000</code>／<code>APP_START_ADDRESS</code> 代表
+此芯片实际的 <code>FOTA_UPDATE_BANK_INFO_ADDRESS</code>／
+<code>APP_START_ADDRESS</code> — 见 §1）：</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th><code>fota_image_info</code></th>
+<th><code>fotabank_crc</code></th>
+<th><code>fotabank_datalen</code></th>
+<th><code>fotabank_startaddr</code></th>
+<th><code>target_startaddr</code></th>
+<th><code>signature_len</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal（未压缩、未签章）</td>
+<td><code>0x00</code></td>
+<td>暂存映像档的 CRC32</td>
+<td>暂存映像档长度</td>
+<td>暂存映像档地址</td>
+<td><code>APP_START_ADDRESS</code></td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>Compressed</td>
+<td><code>0x01</code></td>
+<td>暂存（压缩后）映像档的 CRC32</td>
+<td>暂存映像档长度</td>
+<td>暂存映像档地址</td>
+<td><code>APP_START_ADDRESS</code></td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>Signed（未压缩）</td>
+<td><code>0x02</code></td>
+<td>暂存映像档的 CRC32</td>
+<td>暂存映像档长度</td>
+<td>暂存映像档地址</td>
+<td><code>APP_START_ADDRESS</code></td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>Compressed and signed</td>
+<td><code>0x03</code></td>
+<td>暂存映像档的 CRC32</td>
+<td>暂存映像档长度</td>
+<td>暂存映像档地址</td>
+<td><code>APP_START_ADDRESS</code></td>
+<td>仅压缩 payload 的长度（不含 0xFF 填补与 256-byte 签章页，因此一律小于 <code>fotabank_datalen</code>）</td>
+</tr>
+</tbody>
+</table>
+<p>在每一种模式下，<code>fotabank_ready</code> 一律为 <code>0xA55A6543</code> — 这个值
+是用来告诉 bootloader 有映像档已暂存。<code>signature_len</code> 只有在「Compressed」与
+「Compressed and signed」模式下，bootloader 才会读取
+（请见 §3.2 的 <code>check_verify_size</code> 推导）— 在两种未压缩模式下，
+相同的大小改为直接从位于
+<code>fotabank_startaddr + 0x28</code> 的原始映像档中读取。实务上，「Signed」与「Compressed and signed」
+只适用于激活 secure boot 的编译（§3.1）— 在这样的编译中，只要 <code>fotabank_ready</code> 已设置，
+该验证路径就会无条件运行，
+因此在该处暂存的未签章映像档（<code>0x00</code>/<code>0x01</code>）只会
+ECDSA 验证失败，而不会被视为「未签章也没问题」。</p>
+<h2 id="3-boot-sequence-mainc">3. 开机流程（<code>main.c</code>）<a class="headerlink" href="#3-boot-sequence-mainc" title="Permanent link">&para;</a></h2>
+<p>这是一个状态机，因此以 Mermaid 状态图而非
+流程图绘制：每个 <code>&lt;&lt;choice&gt;&gt;</code> 伪状态都是一个分支点，而
+<code>Reboot -&gt; ISPLoop</code> 的重新启动只是一般的回返转换 —
+实际的 <code>NVIC_SystemReset()</code> 确实会从重置矢量重新启动 MCU，
+重新运行 ISP 循环以及其后的整个流程。</p>
+<p>注意：在实际代码中，<code>Update</code> 是无条件进入的，且在没有有效的待处理映像档时
+内部不会做任何事（它会自行重新检查 <code>fotabank_ready</code> —
+见 §3.3），而 <code>Update</code> 之后的应用程序签章复查，只要支持 secure boot 就一律运行，
+不受上述任何结果影响。图中将「是否支持 secure boot？」与「映像档是否有效？」
+保留为各自独立、可见的判断。</p>
+<pre class="mermaid"><code>
+stateDiagram-v2
+    direction TB
+    [*] --&gt; ISPLoop
+
+    ISPLoop --&gt; secure_choice : ISP idle timeout
+    state secure_choice &lt;&lt;choice&gt;&gt;
+
+    secure_choice --&gt; secure_image_choice : secure boot supported
+
+    state secure_image_choice &lt;&lt;choice&gt;&gt;
+    secure_image_choice --&gt; secure_boot_supported_choice : not pending / invalid
+    secure_image_choice --&gt; Update : image pending and valid
+
+    secure_choice --&gt; Update : secure boot not supported
+    Update --&gt; secure_boot_supported_choice
+
+    state secure_boot_supported_choice &lt;&lt;choice&gt;&gt;
+    secure_boot_supported_choice --&gt; Jump : secure boot not supported
+    secure_boot_supported_choice --&gt; app_image_choice : secure boot supported
+
+    state app_image_choice &lt;&lt;choice&gt;&gt;
+    app_image_choice --&gt; fota_image_choice : app image invalid
+    app_image_choice --&gt; Jump : app image valid
+
+    state fota_image_choice &lt;&lt;choice&gt;&gt;
+    fota_image_choice --&gt; Hang : otherwise
+    fota_image_choice --&gt; Reboot : FOTA image just verified
+
+    Reboot --&gt; ISPLoop : NVIC_SystemReset()
+    Jump --&gt; [*]
+
+    ISPLoop : UART ISP mode loop
+    ISPLoop : until watchdog idle timeout
+    Update : FOTA update execution
+    Update : CRC + address check,
+    Update : decompress or copy,
+    Update : write fota_result
+    Jump : jump_to_application()
+    Hang : while (1) {}
+</code></pre>
+<p><code>&lt;&lt;choice&gt;&gt;</code> 方框上只标示简短的边缘标签，而不含较完整的
+条件细节（确切的字段名称、magic 值等）— 这些细节
+请见下方 §3.1–§3.4。</p>
+<h3 id="31-isp-loop-then-boot-decision">3.1 ISP 循环，然后是开机决策<a class="headerlink" href="#31-isp-loop-then-boot-decision" title="Permanent link">&para;</a></h3>
+<p><code>bootloader_uart_init()</code> + <code>bootloader_run_loop()</code> 会先运行，并实作一个
+以 UART 为基础的 In-System-Programming 模式（§5），由 watchdog 驱动
+（<code>bootloader.c</code> 中的 <code>keep_alive_set(&amp;g_keep_alive_init_cfg, 50)</code>）；一旦
+watchdog 触发且没有有效的 ISP 流量，循环就会返回，接着运行下方的正常开机
+逻辑。</p>
+<p>只有 <strong>RT582/RT583</strong> 的编译会依芯片版本决定是否激活 secure boot
+（<code>IC_CHIP_REVISION_MASK &lt; IC_CHIP_REVISION_MPB</code>）：较旧的版本完全不会尝试
+secure boot。接着所有编译都会读取 secure-info 页面并检查
+<code>PK_MAGIC_PATTERN</code>（<code>0x72A34B50</code>）；若不存在，也会停用该次开机的
+secure boot。在这两种「无 secure boot」的情况下，<code>fota_check</code> 都会无条件
+设为 true — 未签章、未验证的 FOTA 映像档将会被套用。</p>
+<h3 id="32-fota-image-pre-verification-secure-boot-only">3.2 FOTA 映像档预先验证（仅限 secure boot）<a class="headerlink" href="#32-fota-image-pre-verification-secure-boot-only" title="Permanent link">&para;</a></h3>
+<p>当激活 secure boot 且 <code>fotabank_ready</code> 表示有待处理的映像档时，
+bootloader 会在将其标记为可进行更新步骤之前，先验证<strong>暂存的 FOTA 映像档本身</strong>：</p>
+<ul>
+<li><code>check_verify_size</code>（要哈希／验证多少 byte）来自
+  upgrade-information 结构中的 <code>signature_len</code>（offset <code>0x1C</code>），<strong>若
+  映像档为压缩的</strong> — 此时映像档仍处于压缩状态，
+  无法从映像档本身读出大小；否则，它会以原始的
+  4-byte little-endian 值从 <code>fotabank_startaddr + 0x28</code> 读取 — 也就是签章工具
+  内嵌于原始映像档中的大小字段。</li>
+<li>该大小必须非零且小于 <code>fota_max_size</code>（由侦测到的
+  flash 大小减去 bootloader／MP-sector／页面保留区推得），否则
+  <code>fota_result</code> 会记录 <code>VERIFY_SIZE_NOT_FOUND</code> / <code>IMAGE_SIZE</code>。</li>
+<li>签章区块会从映像档之后的下一个 flash 页面边界读取。它必须以
+  <code>SIG_MAGIC_PATTERN</code>（<code>0x58BF4E53</code>）开头，并编码相同的
+  大小，否则 <code>fota_result</code> 会记录不符的错误。</li>
+<li>Bootloader 会映射像档计算 SHA-256，并依据保存于
+  secure-info 页面中的公钥，验证 ECDSA-P256
+  签章（来自签章区块的 <code>r</code>、<code>s</code>）。只有成功时，映像档才会被标记为可更新
+  （<code>fota_check = true</code>）；任何失败都会写入对应的
+  <code>FOTA_RESULT_ERR_*</code> 错误码，且该次开机会略过更新步骤。</li>
+</ul>
+<h3 id="33-fota-update-execution">3.3 FOTA 更新运行<a class="headerlink" href="#33-fota-update-execution" title="Permanent link">&para;</a></h3>
+<p>只要 <code>fota_check</code> 为 true，就会运行此步骤 — 不论是因为 secure boot 已停用
+（映像档在没有任何签章检查的情况下被套用），或是因为 §3.2 已验证过该映像档。
+它会重新检查 <code>fotabank_ready</code>、<code>fota_result</code> 仍为
+<code>0xFF</code>（因此已完成／失败的尝试绝不会重复）、暂存映像档的 CRC32，以及
+<code>target_startaddr</code> 不低于 <code>APP_START_ADDRESS</code>。若
+<code>fota_image_info</code> 的 bit0 已设置，映像档会以 LZMA 解压缩（64 KB
+dictionary）并直接写入 <code>target_startaddr</code>；否则会先抹除，
+再逐 byte 拷贝。结果会写回 <code>fota_result</code>。</p>
+<h3 id="34-application-verification-and-handoff">3.4 应用程序验证与移交<a class="headerlink" href="#34-application-verification-and-handoff" title="Permanent link">&para;</a></h3>
+<p>若不支持 secure boot，bootloader 会直接跳到
+<code>APP_START_ADDRESS</code>。若支持，bootloader 会对目前位于
+<code>APP_START_ADDRESS</code> 的应用程序映像档（而非 FOTA bank）重新运行相同的
+大小／magic／ECDSA 检查。成功（或 secure boot 已关闭）
+即进入 <code>jump_to_application()</code>。若失败，且该次开机刚好验证过 FOTA
+映像档，则会触发 <code>NVIC_SystemReset()</code> — 因此刚套用但已损坏的更新
+会得到一次自动重试的机会；否则 bootloader 会卡在
+无穷循环中，而不是启动未经验证的映像档。</p>
+<h2 id="4-fota_result-codes">4. <code>fota_result</code> 错误码<a class="headerlink" href="#4-fota_result-codes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>值</th>
+<th>宏</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x00</code></td>
+<td><code>FOTA_RESULT_SUCCESS</code></td>
+<td>更新成功套用</td>
+</tr>
+<tr>
+<td><code>0x01</code></td>
+<td><code>FOTA_RESULT_ERR_VERIFY_SIZE_NOT_FOUND</code></td>
+<td>无法判定映像档的验证大小</td>
+</tr>
+<tr>
+<td><code>0x02</code></td>
+<td><code>FOTA_RESULT_ERR_IMAGE_SIZE</code></td>
+<td>验证大小达到或超过该 flash 的最大 FOTA 大小</td>
+</tr>
+<tr>
+<td><code>0x03</code></td>
+<td><code>FOTA_RESULT_ERR_SECURE_MAGIC_PATTERN_MISMATCH</code></td>
+<td>签章区块遗失／magic 错误（<code>0x58BF4E53</code>）</td>
+</tr>
+<tr>
+<td><code>0x04</code></td>
+<td><code>FOTA_RESULT_ERR_SECURE_VERIFY_SIZE_MISMATCH</code></td>
+<td>签章区块中记录的大小与计算出的验证大小不一致</td>
+</tr>
+<tr>
+<td><code>0x05</code></td>
+<td><code>FOTA_RESULT_ERR_IMAGE_ECDSA_VERIFY_FAIL</code></td>
+<td>ECDSA-P256 签章检查失败</td>
+</tr>
+<tr>
+<td><code>0x06</code></td>
+<td><code>FOTA_RESULT_ERR_CHECK_IMAGE_CRC_FAIL</code></td>
+<td><code>fotabank_crc</code> 与暂存映像档不符</td>
+</tr>
+<tr>
+<td><code>0x07</code></td>
+<td><code>FOTA_RESULT_ERR_TARGET_ADDR_IS_ILLEGAL</code></td>
+<td><code>target_startaddr</code> 低于 <code>APP_START_ADDRESS</code></td>
+</tr>
+<tr>
+<td><code>0x08</code></td>
+<td><code>FOTA_RESULT_ERR_COMPRESS_DECODE_FAIL</code></td>
+<td>LZMA 解码（或原始拷贝）失败</td>
+</tr>
+<tr>
+<td><code>0xFF</code></td>
+<td><em>（已抹除 flash 的默认值）</em></td>
+<td>尚未尝试任何更新</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-isp-in-system-programming-protocol">5. ISP（in-system programming）协定<a class="headerlink" href="#5-isp-in-system-programming-protocol" title="Permanent link">&para;</a></h2>
+<p>在 §3 的开机逻辑运行之前，<code>bootloader_run_loop()</code> 会轮询 UART1/UART2
+（2 Mbaud，以中断驱动的 RX 写入 ring buffer），等待 host 烧录器：</p>
+<ol>
+<li><strong>同步交握</strong>（<code>bootloader_isp_proc</code>，逐 byte 处理）：</li>
+<li>Host 送出 <code>0xAA</code> → bootloader 回复四个 <code>0x55</code> byte（「wake」探测）。</li>
+<li>Host 送出 <code>0x69</code> → bootloader 重置 watchdog，并回复四个 <code>0x6A</code> byte。</li>
+<li>Host 送出 <code>0xC0</code> → 同步创建，watchdog 停止（不再有
+     闲置逾时），且 bootloader 切换进入 SLIP 指令循环。</li>
+<li><strong>SLIP 封包框架</strong>（<code>slip.c</code>）：封包以 <code>0xC0</code>
+   （<code>SLIP_DELIMITER</code>）作为分隔，并将 <code>0xC0</code>/<code>0xDB</code> byte 以 <code>0xDB</code> + <code>0xDC</code>/<code>0xDD</code>
+   （<code>SLIP_ESC</code> + <code>SLIP_ESC_DELIM</code>/<code>SLIP_ESC_ESC</code>）进行跳脱，为标准的 SLIP 编码。</li>
+<li><strong>指令封包配置</strong>（SLIP 解码后），除非另有注明，所有字段皆为
+   little-endian：</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Bytes</th>
+<th>字段</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[0]</code></td>
+<td><code>0x52</code></td>
+<td>固定的同步 byte（'R'）</td>
+</tr>
+<tr>
+<td><code>[1]</code></td>
+<td><code>seq</code></td>
+<td>序号，会在回应中回传</td>
+</tr>
+<tr>
+<td><code>[2..3]</code></td>
+<td><code>length</code></td>
+<td>Big-endian；<code>command + option + payload</code> 的长度</td>
+</tr>
+<tr>
+<td><code>[4]</code></td>
+<td><code>checksum</code></td>
+<td><code>~(byte1 + byte2 + byte3) &amp; 0xFF</code></td>
+</tr>
+<tr>
+<td><code>[5]</code></td>
+<td><code>command</code></td>
+<td>操作码，见下表</td>
+</tr>
+<tr>
+<td><code>[6]</code></td>
+<td><code>option</code></td>
+<td>依指令而定</td>
+</tr>
+<tr>
+<td><code>[7..]</code></td>
+<td>payload</td>
+<td><code>length - 2</code> 个 byte</td>
+</tr>
+<tr>
+<td>最后 2 bytes</td>
+<td>CRC16-CCITT</td>
+<td>Big-endian，涵盖到此处为止的整个封包</td>
+</tr>
+</tbody>
+</table>
+<p>会修改 flash 的指令（抹除／写入）不会立即运行：它们会
+   被放入队列（<code>bootloader_flash_op_event_trigger</code>，由 64 个 256-byte
+   缓冲区组成的资源池），再由 <code>bootloader_check_flash_op_command()</code> 处理，
+   该函数会在 SLIP byte 接收循环内被轮询，使 flash 操作
+   与接收下一个封包得以重叠进行。</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>名称</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x02</code></td>
+<td><code>ISP_WRITE_REG_CMD</code></td>
+<td>已实作 — 直接写入 32-bit 寄存器</td>
+</tr>
+<tr>
+<td><code>0x04</code></td>
+<td><code>ISP_READ_ID_CMD</code></td>
+<td>已实作 — 回传 <code>flash_get_deviceinfo()</code></td>
+</tr>
+<tr>
+<td><code>0x05</code></td>
+<td><code>ISP_READ_STATUS_CMD</code></td>
+<td>已实作 — 回传 flash 状态寄存器 1 或 2</td>
+</tr>
+<tr>
+<td><code>0x06</code></td>
+<td><code>ISP_WRITE_STATUS_CMD</code></td>
+<td>已实作（仅回 ack；与 <code>0x0B</code> 共用处理）</td>
+</tr>
+<tr>
+<td><code>0x07</code></td>
+<td><code>ISP_WRITE_BYTE_CMD</code></td>
+<td>在 enum 中声明，但<strong>未处理</strong>（落入 <code>default: break</code>）</td>
+</tr>
+<tr>
+<td><code>0x08</code></td>
+<td><code>ISP_ERASE_FLASH_CMD</code></td>
+<td>已实作 — 以 flash 操作放入队列</td>
+</tr>
+<tr>
+<td><code>0x09</code></td>
+<td><code>ISP_WRITE_MEMORY_VERIFY_CMD</code></td>
+<td>已实作 — 以 flash 操作放入队列（256-byte 页面写入）</td>
+</tr>
+<tr>
+<td><code>0x0A</code></td>
+<td><code>ISP_WRITE_JUMP_FLASH_CMD</code></td>
+<td>会回 ack，但实际的跳转／remap 代码已被注解掉 — 目前不做任何事</td>
+</tr>
+<tr>
+<td><code>0x0B</code></td>
+<td><code>ISP_WRITE_SRAM_CMD</code></td>
+<td>已实作（仅回 ack；与 <code>0x06</code> 共用处理）</td>
+</tr>
+<tr>
+<td><code>0x0C</code></td>
+<td><code>ISP_CHECK_CHIP_ID_CMD</code></td>
+<td>已实作 — 回传固定的 4-byte chip ID</td>
+</tr>
+<tr>
+<td><code>0x0E</code></td>
+<td><code>ISP_VERIFY_FLASH_CMD</code></td>
+<td>在 enum 中声明，但<strong>未处理</strong></td>
+</tr>
+<tr>
+<td><code>0x1A</code></td>
+<td><em>（未公开文档）</em></td>
+<td>已实作 — 回复 16 个 <code>0xFF</code> byte</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-source-files">6. 源文件案<a class="headerlink" href="#6-source-files" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main.c</code></td>
+<td>进入点；secure-boot 侦测、FOTA 验证／更新、应用程序移交</td>
+</tr>
+<tr>
+<td><code>bootloader.c</code> / <code>bootloader.h</code></td>
+<td>UART 驱动程序衔接层、事件队列、由 watchdog 控制的 ISP 主循环</td>
+</tr>
+<tr>
+<td><code>isp.c</code> / <code>isp.h</code></td>
+<td>ISP 指令解析／分派与回应封包产生</td>
+</tr>
+<tr>
+<td><code>slip.c</code> / <code>slip.h</code></td>
+<td>SLIP 编码／解码</td>
+</tr>
+<tr>
+<td><code>include/crc.h</code></td>
+<td>CRC16-CCITT 表与辅助函数（ISP 封包完整性）</td>
+</tr>
+<tr>
+<td><code>include/project_config.h</code></td>
+<td>此范例的电路板／周边功能开关</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../Multi_Protocol/RT58x_Multi_Protocol_Application_Guide.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: Zigbee + BLE">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                Zigbee + BLE
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../BLE/RT58x_BLE_SDK_OTA_Guide.html" class="md-footer__link md-footer__link--next" aria-label="下一页: BLE OTA">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                BLE OTA
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Rafael Microelectronics, Inc.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>
