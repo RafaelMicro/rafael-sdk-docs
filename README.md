@@ -1,6 +1,6 @@
 # Rafael IoT SDK documentation site
 
-Customer-facing docs site built with MkDocs Material, in English (`/`) and Traditional Chinese (`/zh-TW/`).
+Customer-facing docs site built with MkDocs Material, in English (`/`), Traditional Chinese (`/zh-TW/`) and Simplified Chinese (`/zh-CN/`).
 
 ## How it updates
 
@@ -32,6 +32,7 @@ Enable Pages once: **Settings → Pages → Deploy from branch → `gh-pages` / 
 | `mkdocs.yml` | this repo | nav, nav Chinese titles (`nav_translations`) |
 
 - A page with no `.zh-TW.md` shows the English text on the Chinese site.
+- Simplified Chinese is generated at build time from the `.zh-TW.md` pages with OpenCC (`hooks/zh_cn.py`, Taiwan → mainland terms); the `.zh-CN.md` files are gitignored, never edit them. Wrong terms go in `FIXES` there.
 - Chinese translations of SDK pages live next to them in `docs/sdk/` as `xxx.zh-TW.md`. The bot keeps them when it re-syncs.
 - When the English page changes after translation, the Chinese page shows a "英文原文已更新" warning. After updating the translation, run `python mark_translated.py docs/sdk/<path>.md` and commit `translations.lock.json`.
 - SDK files named `xxx_zh-TW.md` become the Chinese version of `xxx.md` automatically.
@@ -47,4 +48,4 @@ python -m venv .venv
 .venv\Scripts\python -m mkdocs serve
 ```
 
-Open http://127.0.0.1:8000 (Chinese: http://127.0.0.1:8000/zh-TW/).
+Open http://127.0.0.1:8000 (Chinese: http://127.0.0.1:8000/zh-TW/, http://127.0.0.1:8000/zh-CN/).
