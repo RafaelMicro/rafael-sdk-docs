@@ -103,9 +103,15 @@ plugins:
             Command Manuals: 指令手冊
             ESL AP (RT584): ESL AP（RT584）
             Release Notes: 版本說明
+        - locale: zh-CN
+          name: 简体中文
+          build: true
+          theme:
+            language: zh
 
 hooks:
   - hooks/drop_missing_nav.py
+  - hooks/zh_cn.py
   - hooks/stale_translation.py
   - hooks/i18n_assets.py
   - hooks/sdk_version.py

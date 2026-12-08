@@ -2,3 +2,4 @@
 site/
 sdk-src/
 __pycache__/
+docs/**/*.zh-CN.md
