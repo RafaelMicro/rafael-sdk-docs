@@ -295,7 +295,7 @@
   
     
   
-  VS Code 擴充套件
+  VS Code extension
 
         </a>
       </li>
@@ -615,7 +615,7 @@
         <li class="md-nav__item">
   <a href="#building-from-the-command-line" class="md-nav__link">
     <span class="md-ellipsis">
-      從命令列編譯
+      從 command line 編譯
     </span>
   </a>
   
@@ -823,7 +823,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 擴充套件
+    VS Code extension
     
   </span>
   
@@ -834,7 +834,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 擴充套件
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2181,7 +2181,7 @@
   
   
   <span class="md-ellipsis">
-    指令手冊
+    Command 手冊
     
   </span>
   
@@ -2192,7 +2192,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手冊
+            Command 手冊
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2332,7 +2332,7 @@
         <li class="md-nav__item">
   <a href="#building-from-the-command-line" class="md-nav__link">
     <span class="md-ellipsis">
-      從命令列編譯
+      從 command line 編譯
     </span>
   </a>
   
@@ -2370,10 +2370,10 @@
 <li>將 EVK 的 SWD 排針連接到 CMSIS-DAP 探針或 J-Link 探針。</li>
 <li>按一下 <strong>Download</strong> 燒錄開發板。</li>
 <li>開啟 <strong>Serial Monitor</strong>。選取開發板的 COM port，並將鮑率（baud rate）設為 115200。</li>
-<li>重設開發板。Hello World 範例會將輸出列印到主控台。</li>
+<li>Reset 開發板。Hello World 範例會將輸出列印到主控台。</li>
 </ol>
 <p>若您沒有 debug 探針，請改用 <strong>Rafael: Download via UART (ISP Lite)</strong>。請參閱 <a href="sdk_extension.html#download-flash-the-board">Rafael Extension，「Download」</a>。</p>
-<h2 id="building-from-the-command-line">從命令列編譯<a class="headerlink" href="#building-from-the-command-line" title="Permanent link">&para;</a></h2>
+<h2 id="building-from-the-command-line">從 command line 編譯<a class="headerlink" href="#building-from-the-command-line" title="Permanent link">&para;</a></h2>
 <p>編譯時不需要 extension 或 VS Code。每次編譯都會執行一般的 CMake configure 步驟。此步驟會讀取一個由 Kconfig 產生的 <code>.config</code> 檔案。請使用 <code>-DCUSTOM_CONFIG_DIR</code> 選項來選擇這個檔案。每個範例針對每個支援的晶片，在範例自己的資料夾中各有一個 <code>default-&lt;CHIP&gt;-&lt;BOARD&gt;.config</code> 檔案。請將 <code>-DCUSTOM_CONFIG_DIR</code> 指向該檔案：</p>
 <div class="highlight"><pre><span></span><code>cmake<span class="w"> </span>-DCUSTOM_CONFIG_DIR<span class="o">=</span><span class="s2">"examples/helloworld/default-RT582-EVB.config"</span><span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-G<span class="w"> </span>Ninja
 cmake<span class="w"> </span>--build<span class="w"> </span>build

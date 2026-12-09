@@ -293,7 +293,7 @@
   
     
   
-  VS Code 扩展
+  VS Code extension
 
         </a>
       </li>
@@ -764,7 +764,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 扩展
+    VS Code extension
     
   </span>
   
@@ -775,7 +775,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 扩展
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1115,7 +1115,7 @@
   
   
   <span class="md-ellipsis">
-    建置系统
+    构建系统
     
   </span>
   
@@ -1126,7 +1126,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_2">
             <span class="md-nav__icon md-icon"></span>
-            建置系统
+            构建系统
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2322,7 +2322,7 @@
   
   
   <span class="md-ellipsis">
-    指令手册
+    Command 手册
     
   </span>
   
@@ -2333,7 +2333,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手册
+            Command 手册
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2750,7 +2750,7 @@
 <h3 id="upgrade-image-sub-element">Upgrade image sub-element<a class="headerlink" href="#upgrade-image-sub-element" title="Permanent link">&para;</a></h3>
 <p>Tag 为 <code>0x0000</code>，其后接 4 字节的长度，再接 Rafael image header 与 payload。设备会保存从文件 offset 62（Rafael image header）起的所有内容。</p>
 <h3 id="rafael-image-header-16-bytes">Rafael image header（16 字节）<a class="headerlink" href="#rafael-image-header-16-bytes" title="Permanent link">&para;</a></h3>
-<p>Rafael image header 告知设备 payload 的建置方式，使 bootloader 得知是否需要验证签章以及解压缩映像档。</p>
+<p>Rafael image header 告知设备 payload 的构建方式，使 bootloader 得知是否需要验证签章以及解压缩映像档。</p>
 <table>
 <thead>
 <tr>
@@ -2865,8 +2865,8 @@ openssl<span class="w"> </span>ec<span class="w"> </span>-in<span class="w"> </s
 </code></pre></div>
 <p>请妥善保管私钥。设备的 bootloader 必须持有对应的公钥，才能接受已签章的映像档。</p>
 <h2 id="uploading-the-ota-file-to-the-gateway-module">将 OTA 文件上传至网关模块<a class="headerlink" href="#uploading-the-ota-file-to-the-gateway-module" title="Permanent link">&para;</a></h2>
-<p>网关模块担任 Zigbee OTA server。OTA 文件会先通过 UART 以网关 OTA 命令（<code>0xF000-xxxx</code>）上传至网关，再由网关提供给 Zigbee 设备。</p>
-<p>关于命令协定、上传流程，以及主机端必须遵守的规则（区块顺序、重传、CRC32 检查、设备下载期间的忙碌状态），请参阅
+<p>网关模块担任 Zigbee OTA server。OTA 文件会先通过 UART 以网关 OTA command（<code>0xF000-xxxx</code>）上传至网关，再由网关提供给 Zigbee 设备。</p>
+<p>关于 command 协定、上传流程，以及主机端必须遵守的规则（区块顺序、重传、CRC32 检查、设备下载期间的忙碌状态），请参阅
 <a href="RT58x_Zigbee_Gateway_Command_Manual.html#5-over-the-airota-upgrade-management">RT58x Zigbee Gateway Command Manual，第 5 节 "Over the Air(OTA) Upgrade Management"</a>。
 简言之，上传顺序如下：</p>
 <ol>
@@ -2877,8 +2877,8 @@ openssl<span class="w"> </span>ec<span class="w"> </span>-in<span class="w"> </s
 </ol>
 <p>您可以在自己的主机端软件中实作此顺序，或使用 OTA Upload Tool：</p>
 <ol>
-<li>将网关模块的命令 UART 连接至 PC。</li>
-<li>在 <strong>OTA build / upload</strong> 分页中，可依前述方式从固件 <code>.bin</code> 建置，或选择 <strong>Use existing .ota file</strong> 并挑选一个 <code>.ota</code> 文件。对于既有文件，file version、manufacturer code 与 image type 会从其 header 读取。</li>
+<li>将网关模块的 command UART 连接至 PC。</li>
+<li>在 <strong>OTA build / upload</strong> 分页中，可依前述方式从固件 <code>.bin</code> 构建，或选择 <strong>Use existing .ota file</strong> 并挑选一个 <code>.ota</code> 文件。对于既有文件，file version、manufacturer code 与 image type 会从其 header 读取。</li>
 <li>在 <strong>Gateway serial port</strong> 下，选择连接端口与 baudrate（缺省 115200）。</li>
 <li>按下 <strong>Create &amp;&amp; Upload</strong>（若为既有 <code>.ota</code> 文件则按 <strong>Upload</strong>）。</li>
 <li>等待出现 "OTA image uploaded and set as candidate."。开始时清除 FOTA bank 以及结束时验证映像档，各可能需要数秒。</li>

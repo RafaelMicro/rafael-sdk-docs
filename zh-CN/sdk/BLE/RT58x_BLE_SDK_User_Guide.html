@@ -293,7 +293,7 @@
   
     
   
-  VS Code 扩展
+  VS Code extension
 
         </a>
       </li>
@@ -764,7 +764,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 扩展
+    VS Code extension
     
   </span>
   
@@ -775,7 +775,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 扩展
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1123,7 +1123,7 @@
   
   
   <span class="md-ellipsis">
-    建置系统
+    构建系统
     
   </span>
   
@@ -1134,7 +1134,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_2">
             <span class="md-nav__icon md-icon"></span>
-            建置系统
+            构建系统
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2573,7 +2573,7 @@
   
   
   <span class="md-ellipsis">
-    指令手册
+    Command 手册
     
   </span>
   
@@ -2584,7 +2584,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手册
+            Command 手册
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -3162,7 +3162,7 @@
 </ol>
 <hr />
 <h2 id="1-ble-sdk-architecture">1. BLE SDK 架构<a class="headerlink" href="#1-ble-sdk-architecture" title="Permanent link">&para;</a></h2>
-<p>BLE 上层——BLE application 与 BLE Host——通过 HCI 层中的 HCI 命令与 BLE Controller 通信：</p>
+<p>BLE 上层——BLE application 与 BLE Host——通过 HCI 层中的 HCI command 与 BLE Controller 通信：</p>
 <div class="highlight"><pre><span></span><code> ┌─────────────────────────────┐
  │      BLE Application        │   examples/bluetooth-le/**
  ├─────────────────────────────┤
@@ -3261,7 +3261,7 @@ BLE Host core 以此预先编译的函数库形式提供——其原代码不包
 <code>RT58x_BLE_SDK_Application_Guide.md</code>（见 <code>docs/BLE/RT58x_BLE_SDK_Application_Guide.md</code>）。</p>
 <h3 id="12-ble-system-architecture">1.2 BLE 系统架构<a class="headerlink" href="#12-ble-system-architecture" title="Permanent link">&para;</a></h3>
 <p>BLE SDK 会创建数个 FreeRTOS task，用来处理 RF/HCI 处理、BLE host 处理、
-命令传输，以及应用程序本身。</p>
+command 传输，以及应用程序本身。</p>
 <h4 id="121-ble-task-definition-and-priority">1.2.1 BLE Task 定义与优先权<a class="headerlink" href="#121-ble-task-definition-and-priority" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
@@ -3285,12 +3285,12 @@ BLE Host core 以此预先编译的函数库形式提供——其原代码不包
 <tr>
 <td><code>"Host_TX"</code></td>
 <td>BLE Host core 内部，位于 <code>task_host_tx_init()</code> 中（由 <code>ble_host_subsystem_init()</code> 调用；预先编译的函数库）</td>
-<td>优先权由 <code>p_priority-&gt;hci_tx_level</code> 传入。负责将命令／ACL 数据从 host 发送至 HCI。</td>
+<td>优先权由 <code>p_priority-&gt;hci_tx_level</code> 传入。负责将 command／ACL 数据从 host 发送至 HCI。</td>
 </tr>
 <tr>
 <td>名为 <code>"main"</code> 的 task，运行 <code>app_main_task()</code></td>
 <td>范例自己的 <code>main.c</code>，例如 <code>examples/bluetooth-le/peripheral/periph-trsp/periph-trsp/src/main.c:1401</code>（<code>xTaskCreate(app_main_entry, "main", ..., E_TASK_PRIORITY_APP, NULL)</code>）</td>
-<td>每个范例的 <code>main()</code> 都会创建一个名为 <code>"main"</code> 的 task；BLE 专用的循环为 <code>app_main_task()</code>，由 <code>app_main_entry()</code> 调用。它同时处理应用程序请求与 BLE general/service/L2CAP 事件，通过同一个消息队列分派——<code>ble_app_event_cb()</code> / <code>ble_service_data_cb()</code> / <code>ble_l2cap_data_cb()</code> 是 host 回呼函数，会将 TLV 消息推入应用程序 task 所读取的同一个队列（<code>g_app_msg_q</code>）。</td>
+<td>每个范例的 <code>main()</code> 都会创建一个名为 <code>"main"</code> 的 task；BLE 专用的循环为 <code>app_main_task()</code>，由 <code>app_main_entry()</code> 调用。它同时处理应用程序请求与 BLE general/service/L2CAP 事件，通过同一个消息队列分派——<code>ble_app_event_cb()</code> / <code>ble_service_data_cb()</code> / <code>ble_l2cap_data_cb()</code> 是 host 回调函数，会将 TLV 消息推入应用程序 task 所读取的同一个队列（<code>g_app_msg_q</code>）。</td>
 </tr>
 </tbody>
 </table>
@@ -3305,11 +3305,11 @@ BLE Host core 以此预先编译的函数库形式提供——其原代码不包
 <p>（<code>ble_task_priority_t</code> 定义于
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/bluetooth/ble-host/ble-cmd-api/include/ble_api.h"><code>ble-host/ble-cmd-api/include/ble_api.h</code></a>。）</p>
 <h5 id="1211-rf-hci-processing-hoasl-rf">1.2.1.1 RF / HCI 处理（<code>hoasl-rf</code>）<a class="headerlink" href="#1211-rf-hci-processing-hoasl-rf" title="Permanent link">&para;</a></h5>
-<p>在平台 HAL 层级处理 RF/Link-Layer 中断、HCI 命令、ACL 数据与事件。</p>
+<p>在平台 HAL 层级处理 RF/Link-Layer 中断、HCI command、ACL 数据与事件。</p>
 <h5 id="1212-ble-host-task-host_subsystem">1.2.1.2 BLE Host Task（<code>HOST_SUBSYSTEM</code>）<a class="headerlink" href="#1212-ble-host-task-host_subsystem" title="Permanent link">&para;</a></h5>
 <p>BLE Host 子系统：GAP/L2CAP/ATT/GATT/SMP 处理（<code>ble_host_subsystem_handle</code>）。</p>
 <h5 id="1213-ble-cmd-transport-task-host_tx">1.2.1.3 BLE cmd transport Task（<code>Host_TX</code>）<a class="headerlink" href="#1213-ble-cmd-transport-task-host_tx" title="Permanent link">&para;</a></h5>
-<p>将应用程序的命令／ACL 数据从 host 发送至 HCI 层（<code>task_tx_handle</code>）。</p>
+<p>将应用程序的 command／ACL 数据从 host 发送至 HCI 层（<code>task_tx_handle</code>）。</p>
 <h5 id="1214-ble-application-task-main-running-app_main_task">1.2.1.4 BLE Application Task（运行 <code>app_main_task()</code> 的 <code>"main"</code>）<a class="headerlink" href="#1214-ble-application-task-main-running-app_main_task" title="Permanent link">&para;</a></h5>
 <p>同时处理应用程序请求（<code>APP_REQUEST_*</code>）与 BLE general/service/L2CAP 事件，通过
 同一个消息队列分派——请参阅 <a href="#23-ble-main-loop">2.3</a>。</p>
@@ -3332,7 +3332,7 @@ BLE Host core 以此预先编译的函数库形式提供——其原代码不包
      • QUEUE_TYPE_OTHERS/APP_SERVICE_EVENT → per-service att_handler() via att_db_link[]
      • QUEUE_TYPE_OTHERS/APP_L2CAP_DATA_EVENT
 </code></pre></div>
-<p>发送路径——应用程序发出命令，并向下流向 RF controller：</p>
+<p>发送路径——应用程序发出 command，并向下流向 RF controller：</p>
 <div class="highlight"><pre><span></span><code> app_main_task()  (task "main")
      │  app_&lt;role&gt;_handler() calls a command API, e.g. ble_cmd_adv_enable()
      ▼
@@ -3351,9 +3351,9 @@ BLE Host core 以此预先编译的函数库形式提供——其原代码不包
 <h4 id="123-ble-event-handling-flow">1.2.3 BLE 事件处理流程<a class="headerlink" href="#123-ble-event-handling-flow" title="Permanent link">&para;</a></h4>
 <p>RF/HCI 处理 task 负责处理来自 BLE controller 的 BLE 事件（由 ISR 驱动，注册于
 平台 HAL 中）。<code>HOST_SUBSYSTEM</code> task 处理该事件、运行相关的 host 端
-设置，并且——若该事件需要传递给应用程序——会调用已注册的回呼函数
+设置，并且——若该事件需要传递给应用程序——会调用已注册的回调函数
 （<code>ble_host_callback_set(APP_GENERAL_EVENT / APP_SERVICE_EVENT / APP_L2CAP_DATA_EVENT, ...)</code>）。
-这些回呼函数会将以 TLV 包装的事件复本放入应用程序自己的队列
+这些回调函数会将以 TLV 包装的事件复本放入应用程序自己的队列
 （<code>g_app_msg_q</code>），再由 <code>app_main_task()</code> 在其 <code>for (;;) { xQueueReceive(...); }</code> 循环中取出处理。</p>
 <p>应用程序层级的事件 opcode 定义于 <code>ble_event.h</code>
 （<code>components/network/bluetooth/ble-host/ble-cmd-api/include/ble_event.h</code>），而分派至
@@ -3389,7 +3389,7 @@ BLE Host core 以此预先编译的函数库形式提供——其原代码不包
 <p>RT58x BLE 一般初始化，实作于 <code>ble_init()</code>（<code>main.c:1210</code>）：</p>
 <ol>
 <li>使用 <code>ble_host_callback_set(APP_GENERAL_EVENT | APP_SERVICE_EVENT | APP_L2CAP_DATA_EVENT, ...)</code>
-   注册应用程序的 event/service/L2CAP 数据回呼函数。</li>
+   注册应用程序的 event/service/L2CAP 数据回调函数。</li>
 <li>通过 <code>ble_cmd_phy_controller_init()</code> 初始化 BLE controller（PHY 与 Link Layer）。</li>
 <li>设置设备地址——若有 OTP unique code 则使用之（<code>ble_cmd_read_unique_code()</code> +
    <code>ble_cmd_write_identity_resolving_key()</code>），否则使用固定的 <code>DEVICE_ADDR</code>。</li>
@@ -4373,7 +4373,7 @@ Bluetooth 5 Extended/Periodic Advertising 接口。</p>
 </table>
 <blockquote>
 <p>Isochronous Channels（CIS/BIS）目前仅以比特遮罩／事件码的桩（stub）形式存在
-（<code>ble_common.h</code>、<code>ble_hci_event.h</code>）——尚无专属的 <code>ble_cmd_iso*</code> 命令群组，因此
+（<code>ble_common.h</code>、<code>ble_hci_event.h</code>）——尚无专属的 <code>ble_cmd_iso*</code> command 群组，因此
 在应用编程文档中不应宣称已完整支持 ISO channel。</p>
 </blockquote>
 <h3 id="410-ble-l2cap-apis">4.10 BLE L2CAP API<a class="headerlink" href="#410-ble-l2cap-apis" title="Permanent link">&para;</a></h3>

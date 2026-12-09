@@ -293,7 +293,7 @@
   
     
   
-  VS Code 扩展
+  VS Code extension
 
         </a>
       </li>
@@ -764,7 +764,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 扩展
+    VS Code extension
     
   </span>
   
@@ -775,7 +775,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 扩展
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1123,7 +1123,7 @@
   
   
   <span class="md-ellipsis">
-    建置系统
+    构建系统
     
   </span>
   
@@ -1134,7 +1134,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_2">
             <span class="md-nav__icon md-icon"></span>
-            建置系统
+            构建系统
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1510,7 +1510,7 @@
         <li class="md-nav__item">
   <a href="#rt58x-evaluation-board-operation" class="md-nav__link">
     <span class="md-ellipsis">
-      RT58x 评估板操作
+      RT58x 开发板操作
     </span>
   </a>
   
@@ -2261,7 +2261,7 @@
   
   
   <span class="md-ellipsis">
-    指令手册
+    Command 手册
     
   </span>
   
@@ -2272,7 +2272,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手册
+            Command 手册
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2463,7 +2463,7 @@
         <li class="md-nav__item">
   <a href="#rt58x-evaluation-board-operation" class="md-nav__link">
     <span class="md-ellipsis">
-      RT58x 评估板操作
+      RT58x 开发板操作
     </span>
   </a>
   
@@ -2504,7 +2504,7 @@
 <li>Rafael Zigbee 应用程序软件流程</li>
 <li>Zigbee 范例原代码文件结构说明</li>
 <li>SDK 所提供的 Zigbee 设备范例</li>
-<li>RT58x 评估板的操作方式</li>
+<li>RT58x 开发板的操作方式</li>
 <li>Zigbee 范例的编译方式</li>
 </ul>
 <p>本说明涵盖 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee"><code>examples/zigbee/</code></a> 下的 Zigbee 设备范例——
@@ -2560,9 +2560,9 @@
 <p>此流程图说明以 Zigbee 为基础的应用程序中各软件层之间的交互，采用由应用层向下至硬件平台的分层架构。此流程展示用户的操作如何经由各软件层处理与管理，最后通过硬件发送出去。</p>
 <p>当发生应用程序特定的输入时——依范例不同，可能是按钮按下、传感器读值或软件计时器——会触发事件通知（ZIGBEE_APP_NOTIFY 或 ZIGBEE_APP_NOTIFY_ISR）并发送至应用程序的主循环（app_main_loop），该主循环是在即时操作系统（RTOS）中运作的一个 task。此通知会触发 app_main_loop，它作为 RTOS task，是用户层级应用程序逻辑的主要进入点与处理者。两个宏都会在应用程序事件变量中设置一个 bit，然后通知应用程序 task；在中断（interrupt）情境下请使用 ISR 版本。由实体按钮驱动的范例（<code>switch</code>、<code>wall-switch</code>、<code>door-lock</code>、<code>door-sensor</code>、<code>thermostat</code>）会在其 <code>device_api.c</code> 的 GPIO callback 中发出此通知。</p>
 <p>app_main_loop 负责将消息或事件分派给各种处理常式（handler），例如 Zigbee Cluster Library（ZCL）消息处理常式（zigbee_zcl_msg_handler）或 Zigbee Stack 信号处理常式（zboss_signal_handler）。这些处理常式会与 Zigbee Stack task（zbStackTask）交互，后者同样以 RTOS task 的形式运行。</p>
-<p>Zigbee Stack 包含 Zigbee 3.0 与网络协定堆栈，负责处理来自上层应用程序的消息以及协定相关的工作。Zigbee 3.0 与网络协定堆栈实作 Zigbee 协定功能，依据 Zigbee 3.0 规格管理网络通信、封包路由与数据处理。zbStackTask 会与底层的 RF 处理 task（__rf_proc）交互，后者负责 IEEE802.15.4 无线通信。zbStackTask 与上层处理常式（zigbee_zcl_msg_handler 与 zboss_signal_handler）以及下层的周边与 RF 功能皆进行双向通信。</p>
+<p>Zigbee Stack 包含 Zigbee 3.0 与网络协定堆栈，负责处理来自上层应用程序的消息以及协定相关的工作。Zigbee 3.0 与网络协定堆栈实作 Zigbee 协定功能，依据 Zigbee 3.0 规格管理网络通信、数据包路由与数据处理。zbStackTask 会与底层的 RF 处理 task（__rf_proc）交互，后者负责 IEEE802.15.4 无线通信。zbStackTask 与上层处理常式（zigbee_zcl_msg_handler 与 zboss_signal_handler）以及下层的周边与 RF 功能皆进行双向通信。</p>
 <p>此外，app_main_loop、ZCL 消息处理常式以及应用程序的软件计时器 callback，会通过 HOSAL 周边驱动程序访问硬件资源，管理 GPIO、UART、PWM、Flash 及其他硬件功能。在 <code>lighting-app</code> 中，这些计时器 callback 负责产生识别闪烁（<code>t_id</code>，200 ms）、调光渐变（<code>t_lv</code>）、带效果的关闭淡出（<code>t_off</code>）以及打开后定时关闭的倒数（<code>t_ow</code>）；它们最终都会调用 <code>pwm_ctl_set_level()</code>。</p>
-<p>应用程序事件路径仅从两处进入：范例本身的输入处理，以及 <code>zboss_signal_handler()</code> 回报网络状态变更。ZCL 消息处理常式直接对命令作出动作——更新属性、驱动硬件并通过无线方式回应——而不是发出应用程序事件。</p>
+<p>应用程序事件路径仅从两处进入：范例本身的输入处理，以及 <code>zboss_signal_handler()</code> 回报网络状态变更。ZCL 消息处理常式直接对 command 作出动作——更新属性、驱动硬件并通过无线方式回应——而不是发出应用程序事件。</p>
 <p>最底层标示为 RT58X 硬件平台，代表依上述软件 task 的指示，实际运行信号传输、周边运作与 RF 通信的实体硬件组件与集成电路。</p>
 <p>Rafael Zigbee 应用程序软件流程的设计，使 Zigbee 应用程序能有效率地将用户操作转换为具体的设备行为，并与无线网络中的其他设备通信，达成智能连网设备应用的目标。</p>
 <h3 id="calling-zboss-apis-from-the-application-task">从应用程序 Task 调用 ZBOSS API<a class="headerlink" href="#calling-zboss-apis-from-the-application-task" title="Permanent link">&para;</a></h3>
@@ -2625,7 +2625,7 @@
 </li>
 <li>
 <p>zigbee_zcl_msg_handler.c
-此文件处理从其他 Zigbee 设备收到的 ZCL 消息，处理用于管理设备状态、scene、group 与 on/off 操作的命令。它包含计时器的详细实作，用以管理设备状态转换、调光效果，以及各种 ZCL 命令的处理，例如添加、移除、保存或回复 scene​。</p>
+此文件处理从其他 Zigbee 设备收到的 ZCL 消息，处理用于管理设备状态、scene、group 与 on/off 操作的 command。它包含计时器的详细实作，用以管理设备状态转换、调光效果，以及各种 ZCL command 的处理，例如添加、移除、保存或回复 scene​。</p>
 </li>
 <li>
 <p>device_api.h
@@ -2637,11 +2637,11 @@
 </li>
 <li>
 <p>zigbee_zcl_msg_handler.h
-声明处理 Zigbee Cluster Library（ZCL）消息的函数原型（zigbee_zcl_msg_handler）。此处理常式负责处理来自 Zigbee stack 的 ZCL 命令，并确保在应用程序情境中作出适当的反应或动作。</p>
+声明处理 Zigbee Cluster Library（ZCL）消息的函数原型（zigbee_zcl_msg_handler）。此处理常式负责处理来自 Zigbee stack 的 ZCL command，并确保在应用程序情境中作出适当的反应或动作。</p>
 </li>
 <li>
 <p>CMakeLists.txt
-范例的建置描述：要编译的源文件、应用程序专用的编译选项、EnhancedFlashDataset 所使用的 flash 地址、Zigbee 角色宏（<code>ZB_ED_ROLE</code> /
+范例的构建描述：要编译的源文件、应用程序专用的编译选项、EnhancedFlashDataset 所使用的 flash 地址、Zigbee 角色宏（<code>ZB_ED_ROLE</code> /
 <code>ZB_USE_SLEEP</code>，由 <code>CONFIG_HOSAL_SOC_IDLE_SLEEP</code> 选择）、主文件
 （<code>sdk_set_main_file()</code>），以及最后链接映像档的 <code>setup_project()</code>。</p>
 </li>
@@ -2655,7 +2655,7 @@
 <li>
 <p>default-\&lt;CHIP&gt;-EVB.config
 每个支持的芯片（RT582、RT583、RT584H、RT584HA4、RT584L）各有一个预先产生的设置档。
-此文件是 CMake 树状结构唯一读取的输入：它选择芯片、开发板、激活的组件与范例本身，并通过 <code>-DCUSTOM_CONFIG_DIR</code> 传给 CMake。它也通过 <code>CONFIG_HOSAL_SOC_IDLE_SLEEP</code> 固定了所发布建置的 Zigbee 角色。</p>
+此文件是 CMake 树状结构唯一读取的输入：它选择芯片、开发板、激活的组件与范例本身，并通过 <code>-DCUSTOM_CONFIG_DIR</code> 传给 CMake。它也通过 <code>CONFIG_HOSAL_SOC_IDLE_SLEEP</code> 固定了所发布构建的 Zigbee 角色。</p>
 </li>
 <li>
 <p>rtos/
@@ -2741,8 +2741,8 @@ OTA Upgrade cluster，并支持全部五种 EVB 目标。Role 栏为所发布的
 </tbody>
 </table>
 <p>若要创建新的设备类型，请从 cluster 组合最接近目标设备的范例开始，并修改 <code>zcl_construction.c</code>（属性、cluster、endpoint）、<code>zigbee_zcl_msg_handler.c</code>
-（命令处理）与 <code>device_api.c</code>（硬件控制）。</p>
-<h2 id="rt58x-evaluation-board-operation">RT58x 评估板操作<a class="headerlink" href="#rt58x-evaluation-board-operation" title="Permanent link">&para;</a></h2>
+（command 处理）与 <code>device_api.c</code>（硬件控制）。</p>
+<h2 id="rt58x-evaluation-board-operation">RT58x 开发板操作<a class="headerlink" href="#rt58x-evaluation-board-operation" title="Permanent link">&para;</a></h2>
 <ul>
 <li>各芯片可用的 GPIO 列于
   <a href="../SDK_Overview/pin_out.html">GPIO pinout 表</a>。范例所驱动的引脚是其 <code>device_api.c</code> 中编译时的
@@ -2760,16 +2760,16 @@ OTA Upgrade cluster，并支持全部五种 EVB 目标。Role 栏为所发布的
 cmake<span class="w"> </span>--build<span class="w"> </span>build_zigbee<span class="w"> </span>-j16
 </code></pre></div>
 <p>请确认 <code>arm-none-eabi-gcc</code>、<code>cmake</code> 与 <code>ninja</code> 已在 PATH 中。请参阅
-<a href="../SDK_Setup/sdk_setup.html">Setup guide</a>。CMake 会在第一次创建 build 目录时设置 generator。若之后要变更 generator，请删除 build 目录，然后再次运行 cmake 命令。</p>
+<a href="../SDK_Setup/sdk_setup.html">Setup guide</a>。CMake 会在第一次创建 build 目录时设置 generator。若之后要变更 generator，请删除 build 目录，然后再次运行 cmake command。</p>
 <p>映像档会产生于 build 目录中，文件名为 <code>&lt;CONFIG_BUILD_PROJECT&gt;_&lt;CHIP&gt;.elf/.bin/.hex</code>。若要
 变更设置，请在保存库根目录运行 <code>python3 -m menuconfig</code>，并将结果保存回
 范例的 <code>.config</code> 文件；Zigbee 范例由
 <code>CONFIG_ZIGBEE_EXAMPLE</code> 搭配各范例专属的符号（例如
 <code>CONFIG_ZIGBEE_LIGHTING_APP</code>）选取，而 Zigbee stack 本身则由 <code>CONFIG_BUILD_COMPONENT_ZIGBEE</code> 选取。</p>
-<p>关于 toolchain 设置、VS Code Rafael 扩充功能的建置流程，以及映像档更新（烧录）
+<p>关于 toolchain 设置、VS Code Rafael extension 的构建流程，以及映像档更新（烧录）
 进程，请参阅：
-* <a href="../SDK_Setup/sdk_setup.html">Setup guide</a>：toolchain、建置、烧录、UART 与 JLink 调试
-* <a href="../SDK_Setup/sdk_build_examples.html">Build Examples</a> — 从 VS Code Rafael 扩充功能建置与烧录
+* <a href="../SDK_Setup/sdk_setup.html">Setup guide</a>：toolchain、构建、烧录、UART 与 JLink 调试
+* <a href="../SDK_Setup/sdk_build_examples.html">Build Examples</a> — 从 VS Code Rafael extension 构建与烧录
 * <a href="../SDK_Development/SDK_ConfigurationSystem%28Kconfig%29.html">SDK Configuration System (Kconfig)</a> — <code>.config</code> 文件如何产生与使用</p>
 
 

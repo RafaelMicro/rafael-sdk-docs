@@ -295,7 +295,7 @@
   
     
   
-  VS Code 扩展
+  VS Code extension
 
         </a>
       </li>
@@ -747,7 +747,7 @@
         <li class="md-nav__item">
   <a href="#1-open-command-prompt" class="md-nav__link">
     <span class="md-ellipsis">
-      1. 打开命令提示字符
+      1. 打开命令提示符
     </span>
   </a>
   
@@ -915,7 +915,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 扩展
+    VS Code extension
     
   </span>
   
@@ -926,7 +926,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 扩展
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1266,7 +1266,7 @@
   
   
   <span class="md-ellipsis">
-    建置系统
+    构建系统
     
   </span>
   
@@ -1277,7 +1277,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_2">
             <span class="md-nav__icon md-icon"></span>
-            建置系统
+            构建系统
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2273,7 +2273,7 @@
   
   
   <span class="md-ellipsis">
-    指令手册
+    Command 手册
     
   </span>
   
@@ -2284,7 +2284,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手册
+            Command 手册
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2433,7 +2433,7 @@
         <li class="md-nav__item">
   <a href="#1-open-command-prompt" class="md-nav__link">
     <span class="md-ellipsis">
-      1. 打开命令提示字符
+      1. 打开命令提示符
     </span>
   </a>
   
@@ -2547,15 +2547,15 @@
 <li>Windows 10 version 2004（Build 19041）或更新版本</li>
 <li>Windows 11</li>
 </ul>
-<h2 id="1-open-command-prompt">1. 打开命令提示字符<a class="headerlink" href="#1-open-command-prompt" title="Permanent link">&para;</a></h2>
+<h2 id="1-open-command-prompt">1. 打开命令提示符<a class="headerlink" href="#1-open-command-prompt" title="Permanent link">&para;</a></h2>
 <ol>
 <li>按下 <strong>Win + R</strong>。这会打开「运行」对话框。</li>
 <li>在文本字段中输入 <code>cmd</code>。</li>
-<li>按下 <strong>Enter</strong>，或按一下 <strong>OK</strong>。命令提示字符窗口便会打开。</li>
+<li>按下 <strong>Enter</strong>，或按一下 <strong>OK</strong>。命令提示符窗口便会打开。</li>
 </ol>
 <p><img src="../../../sdk/SDK_Setup/picture/wsl/wsl-win-r.jpg" alt="drawing" style="width:200px  height=200"/></p>
 <h2 id="2-check-your-wsl-version">2. 检查您的 WSL 版本<a class="headerlink" href="#2-check-your-wsl-version" title="Permanent link">&para;</a></h2>
-<p>运行以下指令：</p>
+<p>运行以下 command：</p>
 <div class="highlight"><pre><span></span><code>wsl --version
 </code></pre></div>
 <p><img src="../../../sdk/SDK_Setup/picture/wsl/wsl-version.jpg" alt="drawing" style="width:200px  height=200"/></p>
@@ -2584,11 +2584,11 @@
 </ol>
 <p><img src="../../../sdk/SDK_Setup/picture/wsl/wsl-open-folder-wsl.jpg" alt="drawing" style="width:200px  height=200"/></p>
 <h2 id="6-install-the-rafael-extension">6. 安装 Rafael extension<a class="headerlink" href="#6-install-the-rafael-extension" title="Permanent link">&para;</a></h2>
-<p>运行以下指令：</p>
+<p>运行以下 command：</p>
 <div class="highlight"><pre><span></span><code>code<span class="w"> </span>--install-extension<span class="w"> </span>tools/rafael_extension/rafael-iot-&lt;version&gt;.vsix
 </code></pre></div>
 <p><img src="../../../sdk/SDK_Setup/picture/wsl/wsl-install-rafael-extension-v2.jpg" alt="drawing" style="width:200px  height=200"/></p>
-<p>若看到错误消息，请先运行 <code>sudo apt update</code>，然后再运行一次安装指令。</p>
+<p>若看到错误消息，请先运行 <code>sudo apt update</code>，然后再运行一次安装 command。</p>
 <p><img src="../../../sdk/SDK_Setup/picture/wsl/wsl-install-rafaelextension-error.jpg" alt="drawing" style="width:200px  height=200"/></p>
 <h2 id="7-install-packages-in-ubuntu">7. 在 Ubuntu 中安装套件<a class="headerlink" href="#7-install-packages-in-ubuntu" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
@@ -2598,7 +2598,7 @@ sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> <
 <h2 id="8-install-the-arm-toolchain-and-add-it-to-the-path">8. 安装 ARM toolchain 并加入 PATH<a class="headerlink" href="#8-install-the-arm-toolchain-and-add-it-to-the-path" title="Permanent link">&para;</a></h2>
 <p>WSL 有自己的 PATH，与 Windows 的 PATH 是分开的。若您将 toolchain 安装在 Windows 端，WSL 内将看不到它。</p>
 <p>请下载 ARM GNU Toolchain、CMake 与 Ninja。下载链接请参阅 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/toolchain/README.md">toolchain/README.md</a>。请将它们安装在您的 WSL 文件系统内，并将每个工具的 <code>bin</code> 目录加入 PATH，例如加入 <code>~/.bashrc</code> 中。</p>
-<p>要确认安装是否成功，请运行以下指令：</p>
+<p>要确认安装是否成功，请运行以下 command：</p>
 <div class="highlight"><pre><span></span><code>arm-none-eabi-gcc<span class="w"> </span>--version
 cmake<span class="w"> </span>--version
 ninja<span class="w"> </span>--version

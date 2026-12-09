@@ -293,7 +293,7 @@
   
     
   
-  VS Code 扩展
+  VS Code extension
 
         </a>
       </li>
@@ -764,7 +764,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 扩展
+    VS Code extension
     
   </span>
   
@@ -775,7 +775,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 扩展
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1115,7 +1115,7 @@
   
   
   <span class="md-ellipsis">
-    建置系统
+    构建系统
     
   </span>
   
@@ -1126,7 +1126,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_2">
             <span class="md-nav__icon md-icon"></span>
-            建置系统
+            构建系统
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2170,7 +2170,7 @@
         <li class="md-nav__item">
   <a href="#4-cli-command-reference" class="md-nav__link">
     <span class="md-ellipsis">
-      4. CLI 指令参考
+      4. CLI command 参考
     </span>
   </a>
   
@@ -2216,7 +2216,7 @@
           <li class="md-nav__item">
   <a href="#c2-packet-formats" class="md-nav__link">
     <span class="md-ellipsis">
-      C.2 封包格式
+      C.2 数据包格式
     </span>
   </a>
   
@@ -2346,7 +2346,7 @@
   
   
   <span class="md-ellipsis">
-    指令手册
+    Command 手册
     
   </span>
   
@@ -2357,7 +2357,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手册
+            Command 手册
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2596,7 +2596,7 @@
         <li class="md-nav__item">
   <a href="#4-cli-command-reference" class="md-nav__link">
     <span class="md-ellipsis">
-      4. CLI 指令参考
+      4. CLI command 参考
     </span>
   </a>
   
@@ -2642,7 +2642,7 @@
           <li class="md-nav__item">
   <a href="#c2-packet-formats" class="md-nav__link">
     <span class="md-ellipsis">
-      C.2 封包格式
+      C.2 数据包格式
     </span>
   </a>
   
@@ -2770,12 +2770,12 @@ Compress 与「Output bin For ISP Tool」属于 ISP/BLE 流程。</em>
 <p><strong>FOTA image</strong> 方块会接着在其 <code>Signing:</code> 行回报结果——
 <code>UNSIGNED</code> 或 <code>signed, stage-1 verify size N</code>。发送前请检查该行。</p>
 <p>工具接着会以与 bootloader 完全相同的方式验证 image。<strong>若验证
-失败，将不会建置任何内容，也不会发送任何数据。</strong></p>
+失败，将不会构建任何内容，也不会发送任何数据。</strong></p>
 <hr />
 <h2 id="2-uart-firmware-download-pc-leader">2. UART 固件下载（PC → Leader）<a class="headerlink" href="#2-uart-firmware-download-pc-leader" title="Permanent link">&para;</a></h2>
 <p>在此阶段，工具会通过 UART 将固件 image 传输到 Leader 节点的 OTA
 flash。工具会自动处理所有协定切换——传输期间您
-不需要输入任何 CLI 指令。</p>
+不需要输入任何 CLI command。</p>
 <h3 id="21-sop">2.1 SOP<a class="headerlink" href="#21-sop" title="Permanent link">&para;</a></h3>
 <p><strong>步骤 1 — 连接</strong></p>
 <ol>
@@ -2850,7 +2850,7 @@ mesh。</p>
 然后逐一走访网络中的每个<strong>节点以补齐任何缺少的
 片段</strong>。只有 bin_type 与 image 相符的设备才会参与。当节点
 取得完整的 image 后，会验证 CRC 并<strong>自行重新开机</strong>——您
-永远不需要发送重新开机指令。</p>
+永远不需要发送重新开机 command。</p>
 </blockquote>
 <pre class="mermaid"><code>flowchart TD
     S["Click ▶ Start OTA"] --&gt; W["Wake sleeping devices"]
@@ -2882,7 +2882,7 @@ mesh。</p>
 <ol>
 <li>设置参数（默认值适用于大多数设置）：</li>
 <li><strong>Segments</strong> — 每次 burst 的 chunk 数量（缺省 <code>255</code>）。</li>
-<li><strong>Interval ms</strong> — 封包之间的延迟（缺省 <code>1000</code>）。</li>
+<li><strong>Interval ms</strong> — 数据包之间的延迟（缺省 <code>1000</code>）。</li>
 <li>点击 <strong>▶ Start OTA</strong>。</li>
 </ol>
 <p>按钮会变成 <strong>■ Stop OTA</strong>，且设备表格会自动开始填入——不需要另外的
@@ -2948,7 +2948,7 @@ mesh。</p>
 <p>工具会以 unicast 逐一更新这些节点，直到它们完成。运行期间，
 按钮会变成 <strong>■ Stop Unicast</strong>。</p>
 <p>这就是完整的流程——<strong>不需要手动重新开机</strong>，也<strong>不需要手动唤醒</strong>
-的步骤。开始新的工作阶段前，可使用 <strong>Clear Table</strong> 重设查看。</p>
+的步骤。开始新的工作阶段前，可使用 <strong>Clear Table</strong> reset 查看。</p>
 <blockquote>
 <p>若之后要确认每个节点都已改用新固件，请使用
 <strong>Topology</strong> 分页：先扫描，再将旧版本输入 <strong>Search</strong>，即可看出哪些
@@ -2956,13 +2956,13 @@ mesh。</p>
 请见 <a href="topology-guide.html"><code>topology-guide.md</code></a>。</p>
 </blockquote>
 <hr />
-<h2 id="4-cli-command-reference">4. CLI 指令参考<a class="headerlink" href="#4-cli-command-reference" title="Permanent link">&para;</a></h2>
-<p>这些指令由工具代您发出；列出它们仅供参考与手动
+<h2 id="4-cli-command-reference">4. CLI command 参考<a class="headerlink" href="#4-cli-command-reference" title="Permanent link">&para;</a></h2>
+<p>这些 command 由工具代您发出；列出它们仅供参考与手动
 诊断之用。</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">指令</th>
+<th style="text-align: left;">Command</th>
 <th style="text-align: left;">说明</th>
 </tr>
 </thead>
@@ -3009,7 +3009,7 @@ mesh。</p>
 <h2 id="appendix-a-uart-binary-protocol-uart-download">附录 A — UART 二进位协定（UART Download）<a class="headerlink" href="#appendix-a-uart-binary-protocol-uart-download" title="Permanent link">&para;</a></h2>
 <p>一般使用时不需要本节——工具会自动处理二进位
 协定。此处提供仅供集成与调试之用。</p>
-<p>所有封包都使用下列 frame。除非另有注明，多字节字段皆为 <strong>little-endian</strong>。</p>
+<p>所有数据包都使用下列 frame。除非另有注明，多字节字段皆为 <strong>little-endian</strong>。</p>
 <table>
 <thead>
 <tr>
@@ -3032,7 +3032,7 @@ mesh。</p>
 <tr>
 <td style="text-align: left;">Cmd ID</td>
 <td style="text-align: left;">4 bytes</td>
-<td style="text-align: left;">指令识别码</td>
+<td style="text-align: left;">Command 识别码</td>
 </tr>
 <tr>
 <td style="text-align: left;">Address</td>
@@ -3047,7 +3047,7 @@ mesh。</p>
 <tr>
 <td style="text-align: left;">Payload</td>
 <td style="text-align: left;">N bytes</td>
-<td style="text-align: left;">指令专属数据</td>
+<td style="text-align: left;">Command 专属数据</td>
 </tr>
 <tr>
 <td style="text-align: left;">Checksum</td>
@@ -3120,17 +3120,17 @@ mesh。</p>
 <tr>
 <td style="text-align: left;">total_packets</td>
 <td style="text-align: left;">4 B</td>
-<td style="text-align: left;">封包总数（N）</td>
+<td style="text-align: left;">数据包总数（N）</td>
 </tr>
 <tr>
 <td style="text-align: left;">current_index</td>
 <td style="text-align: left;">4 B</td>
-<td style="text-align: left;">此封包的索引（从 0 起算）</td>
+<td style="text-align: left;">此数据包的索引（从 0 起算）</td>
 </tr>
 <tr>
 <td style="text-align: left;">data_length</td>
 <td style="text-align: left;">2 B</td>
-<td style="text-align: left;">此封包中的数据字节数</td>
+<td style="text-align: left;">此数据包中的数据字节数</td>
 </tr>
 <tr>
 <td style="text-align: left;">data</td>
@@ -3245,11 +3245,11 @@ mesh。</p>
 </ul>
 <p>若要更新多种设备类型，请对每个二进位档各运行一次 OTA——<strong>每次的流程
 都相同</strong>。<code>miu-ftd-1301</code> / <code>miu-mtd-1301</code> 仅为范例。</p>
-<h3 id="c2-packet-formats">C.2 封包格式<a class="headerlink" href="#c2-packet-formats" title="Permanent link">&para;</a></h3>
-<p>每个封包以其 <strong>CoAP URL</strong> 识别；payload 为下方的 packed struct，
+<h3 id="c2-packet-formats">C.2 数据包格式<a class="headerlink" href="#c2-packet-formats" title="Permanent link">&para;</a></h3>
+<p>每个数据包以其 <strong>CoAP URL</strong> 识别；payload 为下方的 packed struct，
 字段顺序 = wire 顺序。<code>bin_type</code> / <code>img_bin_type</code> 为 12 字节的
 IC + 角色字符串。</p>
-<p><strong><code>ota/data</code> — DATA（image 数据封包）</strong></p>
+<p><strong><code>ota/data</code> — DATA（image 数据数据包）</strong></p>
 <table>
 <thead>
 <tr>
@@ -3286,11 +3286,11 @@ IC + 角色字符串。</p>
 <tbody>
 <tr>
 <td style="text-align: left;"><code>seq</code></td>
-<td style="text-align: left;">此封包的序号（从 0 起算）</td>
+<td style="text-align: left;">此数据包的序号（从 0 起算）</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>segments</code></td>
-<td style="text-align: left;">每个封包的 payload 大小（字节）</td>
+<td style="text-align: left;">每个数据包的 payload 大小（字节）</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>interval</code></td>
@@ -3359,7 +3359,7 @@ wake／confirm 阶段所使用的预先筛选 <code>img_bin_type</code>，则是
 </tbody>
 </table>
 <ul>
-<li>发送端依据对方的 bitmap，一次批量推送缺少的片段，不等待每个封包的 ack。</li>
+<li>发送端依据对方的 bitmap，一次批量推送缺少的片段，不等待每个数据包的 ack。</li>
 </ul>
 <p><strong><code>ota/status</code> — STATUS</strong></p>
 <p>GET（查找）：</p>
@@ -3453,7 +3453,7 @@ wake／confirm 阶段所使用的预先筛选 <code>img_bin_type</code>，则是
 </tr>
 <tr>
 <td style="text-align: left;"><code>state_enter_tick</code></td>
-<td style="text-align: left;">进入目前状态时的 tick（原始的 <code>xTaskGetTickCount()</code>）；工具会乘以 <code>portTICK_PERIOD_MS</code> 并将相邻样本相减，以得到前一个状态的停留时间。重新开机时会重置，因此负的差值代表曾发生重新开机。</td>
+<td style="text-align: left;">进入目前状态时的 tick（原始的 <code>xTaskGetTickCount()</code>）；工具会乘以 <code>portTICK_PERIOD_MS</code> 并将相邻样本相减，以得到前一个状态的停留时间。重新开机时会 reset，因此负的差值代表曾发生重新开机。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>rloc16</code></td>
@@ -3461,7 +3461,7 @@ wake／confirm 阶段所使用的预先筛选 <code>img_bin_type</code>，则是
 </tr>
 </tbody>
 </table>
-<p><strong><code>ota/execute</code> — EXECUTE（指令）</strong></p>
+<p><strong><code>ota/execute</code> — EXECUTE（command）</strong></p>
 <table>
 <thead>
 <tr>
@@ -3484,7 +3484,7 @@ wake／confirm 阶段所使用的预先筛选 <code>img_bin_type</code>，则是
 <thead>
 <tr>
 <th style="text-align: left;"><code>flag</code></th>
-<th style="text-align: left;">指令</th>
+<th style="text-align: left;">Command</th>
 </tr>
 </thead>
 <tbody>
@@ -3552,7 +3552,7 @@ wake／confirm 阶段所使用的预先筛选 <code>img_bin_type</code>，则是
 <thead>
 <tr>
 <th style="text-align: left;">URL</th>
-<th style="text-align: left;">封包</th>
+<th style="text-align: left;">数据包</th>
 <th style="text-align: left;">条件</th>
 <th style="text-align: left;">类型</th>
 <th style="text-align: left;">备注</th>
@@ -3626,7 +3626,7 @@ wake／confirm 阶段所使用的预先筛选 <code>img_bin_type</code>，则是
 </tr>
 <tr>
 <td style="text-align: left;"><code>OTA_PHASE1_RECEIVING</code></td>
-<td style="text-align: left;">接收 multicast；每个封包写入 flash 并更新 bitmap。</td>
+<td style="text-align: left;">接收 multicast；每个数据包写入 flash 并更新 bitmap。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>OTA_PHASE1_FILLING</code></td>
@@ -3634,15 +3634,15 @@ wake／confirm 阶段所使用的预先筛选 <code>img_bin_type</code>，则是
 </tr>
 <tr>
 <td style="text-align: left;"><code>OTA_PHASE2_CONFIRMING</code></td>
-<td style="text-align: left;"><strong>仅限 Leader：</strong> 逐一对每个 Router 发送 confirm 指令、检查 bitmap 是否为 100%、补齐缺口；主循环结束后会再重新扫描所有 Router 一次（grace re-scan）。</td>
+<td style="text-align: left;"><strong>仅限 Leader：</strong> 逐一对每个 Router 发送 confirm command、检查 bitmap 是否为 100%、补齐缺口；主循环结束后会再重新扫描所有 Router 一次（grace re-scan）。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>OTA_PHASE2_FILLING</code></td>
-<td style="text-align: left;"><strong>仅限 Router：</strong> 收到 confirm 指令后，将其 bitmap 发送给 Leader，并被批量推送缺少的片段。</td>
+<td style="text-align: left;"><strong>仅限 Router：</strong> 收到 confirm command 后，将其 bitmap 发送给 Leader，并被批量推送缺少的片段。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>OTA_PHASE3_CONFIRMING</code></td>
-<td style="text-align: left;">逐一对每个 child 发送 per-child 指令并等待 bitmap；约 10 秒后重送，3 次无回应后略过。</td>
+<td style="text-align: left;">逐一对每个 child 发送 per-child command 并等待 bitmap；约 10 秒后重送，3 次无回应后略过。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>OTA_PHASE3_REPAIRING</code></td>
@@ -3681,7 +3681,7 @@ wake／confirm 阶段所使用的预先筛选 <code>img_bin_type</code>，则是
 </tr>
 <tr>
 <td style="text-align: left;"><code>OTA_PHASE0_PREWAKE</code></td>
-<td style="text-align: left;">收到 RXMODE ON 且 <code>bin_type</code> 相符后短暂进入；切换为 rx-on 以等待第一个 DATA 封包；wake watchdog 逾时时，保留 bitmap 并回到 <code>OTA_PHASE3_WAITING</code> 与睡眠。</td>
+<td style="text-align: left;">收到 RXMODE ON 且 <code>bin_type</code> 相符后短暂进入；切换为 rx-on 以等待第一个 DATA 数据包；wake watchdog 超时时，保留 bitmap 并回到 <code>OTA_PHASE3_WAITING</code> 与睡眠。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>OTA_PHASE1_RECEIVING</code></td>
@@ -3689,7 +3689,7 @@ wake／confirm 阶段所使用的预先筛选 <code>img_bin_type</code>，则是
 </tr>
 <tr>
 <td style="text-align: left;"><code>OTA_PHASE3_FILLING</code></td>
-<td style="text-align: left;">被 per-child 指令唤醒后：将其 bitmap 发送给 Router，被批量推送补齐数据，写入 flash 与 bitmap 直到 100%。</td>
+<td style="text-align: left;">被 per-child command 唤醒后：将其 bitmap 发送给 Router，被批量推送补齐数据，写入 flash 与 bitmap 直到 100%。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>OTA_PHASE3_WAITING</code></td>
@@ -3701,7 +3701,7 @@ wake／confirm 阶段所使用的预先筛选 <code>img_bin_type</code>，则是
 </tr>
 <tr>
 <td style="text-align: left;"><code>OTA_DONE</code></td>
-<td style="text-align: left;">数据完整（CRC 通过），已写入开机信息；等待 per-child 指令，或在 fallback 逾时后自行重新开机。</td>
+<td style="text-align: left;">数据完整（CRC 通过），已写入开机信息；等待 per-child command，或在 fallback 超时后自行重新开机。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>OTA_REBOOT</code></td>
@@ -3711,7 +3711,7 @@ wake／confirm 阶段所使用的预先筛选 <code>img_bin_type</code>，则是
 </table>
 <h3 id="c4-stage-flow">C.4 阶段流程<a class="headerlink" href="#c4-stage-flow" title="Permanent link">&para;</a></h3>
 <p>child（sleepy）只会在两个时间点被唤醒，且都需要 <code>bin_type</code>
-相符；一旦接收完成或逾时，就会回到 sleepy：</p>
+相符；一旦接收完成或超时，就会回到 sleepy：</p>
 <ol>
 <li><strong>Pre-wake：</strong> 收到 RXMODE ON → 切换为 rx-on，并与 Router 一同
    接收 multicast。</li>

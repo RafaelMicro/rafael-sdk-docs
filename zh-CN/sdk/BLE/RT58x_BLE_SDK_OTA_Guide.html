@@ -293,7 +293,7 @@
   
     
   
-  VS Code 扩展
+  VS Code extension
 
         </a>
       </li>
@@ -764,7 +764,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 扩展
+    VS Code extension
     
   </span>
   
@@ -775,7 +775,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 扩展
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1115,7 +1115,7 @@
   
   
   <span class="md-ellipsis">
-    建置系统
+    构建系统
     
   </span>
   
@@ -1126,7 +1126,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_2">
             <span class="md-nav__icon md-icon"></span>
-            建置系统
+            构建系统
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2072,7 +2072,7 @@
           <li class="md-nav__item">
   <a href="#122-security-boot-mode" class="md-nav__link">
     <span class="md-ellipsis">
-      1.2.2 安全开机模式（Security Boot Mode）
+      1.2.2 Secure Boot（Security Boot Mode）
     </span>
   </a>
   
@@ -2128,7 +2128,7 @@
           <li class="md-nav__item">
   <a href="#21-fota-command" class="md-nav__link">
     <span class="md-ellipsis">
-      2.1 FOTA 命令
+      2.1 FOTA command
     </span>
   </a>
   
@@ -2295,7 +2295,7 @@
   
   
   <span class="md-ellipsis">
-    指令手册
+    Command 手册
     
   </span>
   
@@ -2306,7 +2306,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手册
+            Command 手册
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2493,7 +2493,7 @@
           <li class="md-nav__item">
   <a href="#122-security-boot-mode" class="md-nav__link">
     <span class="md-ellipsis">
-      1.2.2 安全开机模式（Security Boot Mode）
+      1.2.2 Secure Boot（Security Boot Mode）
     </span>
   </a>
   
@@ -2549,7 +2549,7 @@
           <li class="md-nav__item">
   <a href="#21-fota-command" class="md-nav__link">
     <span class="md-ellipsis">
-      2.1 FOTA 命令
+      2.1 FOTA command
     </span>
   </a>
   
@@ -2665,14 +2665,14 @@
 <li>点击「Output」以产生 FOTA bin 文件。</li>
 </ol>
 <p>自 SDK v1.3.0 起，建议勾选「Compress(LZMA)」选项。</p>
-<h4 id="122-security-boot-mode">1.2.2 安全开机模式（Security Boot Mode）<a class="headerlink" href="#122-security-boot-mode" title="Permanent link">&para;</a></h4>
+<h4 id="122-security-boot-mode">1.2.2 Secure Boot（Security Boot Mode）<a class="headerlink" href="#122-security-boot-mode" title="Permanent link">&para;</a></h4>
 <p>Security Boot Mode 封装了 <a href="http://slproweb.com/products/Win32OpenSSL.html">OpenSSL</a>，用来产生
 ECDSA（SHA-256）密钥对并对固件映像档签章，让 bootloader 能在接受更新之前验证签章。此处选用 ECDSA 而非 RSA，
 是因为在同等安全强度下密钥较短，且签章／验证速度较快。</p>
 <p>工具流程（6 个步骤）：</p>
 <ol>
 <li>输入私钥文件名（例如 <code>private.pem</code>）并点击「GENERATE」。</li>
-<li>输入公钥文件名（例如 <code>public.pem</code>）并点击「GENERATE」——这也会产生一份 <code>public.der</code> 凭证。</li>
+<li>输入公钥文件名（例如 <code>public.pem</code>）并点击「GENERATE」——这也会产生一份 <code>public.der</code> 证书。</li>
 <li>设置激活中 FW 的起始地址（缺省为 <code>0x8000</code>；签署 <code>bootloader.bin</code> 时会被忽略）。</li>
 <li>选择要签章的文件（例如 <code>bootloader.bin</code>）。</li>
 <li>勾选「signature」选项。</li>
@@ -2774,8 +2774,8 @@ ECDSA（SHA-256）密钥对并对固件映像档签章，让 bootloader 能在�
 <ol>
 <li>使用 ISP 工具将 <code>bootloader_Signature.bin</code> 与 <code>TRSP_FOTA_Periph_0001_Signature_ISP.bin</code> 烧录至 DUT——
    步骤与一般 ISP 下载相同，只是改用已签章的二进位档。</li>
-<li>将 <code>public.pem</code> 写入 DUT 的 security page。这个步骤才是真正让设备切换为安全模式的动作：此后设备在每次重置时
-   都会检查公钥。按下「Write」时，请在 7 秒内重置 DUT 以进入 ISP 连接模式；成功时会印出
+<li>将 <code>public.pem</code> 写入 DUT 的 security page。这个步骤才是真正让设备切换为安全模式的动作：此后设备在每次 reset 时
+   都会检查公钥。按下「Write」时，请在 7 秒内 reset DUT 以进入 ISP 连接模式；成功时会印出
    「write MAC address and public key OK」。</li>
 </ol>
 <p>进入安全模式后，使用手机 App 的 FOTA 功能将
@@ -2791,7 +2791,7 @@ ECDSA（SHA-256）密钥对并对固件映像档签章，让 bootloader 能在�
 <li><strong>Step 1</strong>——选择 FOTA bin 文件。</li>
 <li><strong>Step 2</strong>——App 解析 FOTA bin 文件的系统信息，并查找设备目前的系统信息。</li>
 <li><strong>Step 3</strong>——App 检查设备的 FW 更新缓冲区，并判断这是续传还是全新传输。若在缓冲区中发现先前未完成的更新，
-     且与新的 FW 不相符，App 会发送 Erase 命令（参阅 §3.1）——之后请从扫描页面重新连接，并从 Step 1 重新开始。
+     且与新的 FW 不相符，App 会发送 Erase command（参阅 §3.1）——之后请从扫描页面重新连接，并从 Step 1 重新开始。
      否则，App 会从上次中止的地址继续。</li>
 <li><strong>Step 4</strong>——开始以无线方式传输 FW；App 会显示进度与 log 信息。</li>
 <li><strong>Step 5</strong>——设备确认已完整收到 FW 后，会重新开机以套用新的 FW。</li>
@@ -2840,13 +2840,13 @@ finish
 <div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">ble_fota_cmd</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_data</span><span class="p">);</span>
 <span class="kt">void</span><span class="w"> </span><span class="nf">ble_fota_data</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_data</span><span class="p">);</span>
 </code></pre></div>
-<h3 id="21-fota-command">2.1 FOTA 命令<a class="headerlink" href="#21-fota-command" title="Permanent link">&para;</a></h3>
-<p><code>ble_fota_cmd()</code> 每次调用解析一个命令。payload 的第一个字节为命令 ID
+<h3 id="21-fota-command">2.1 FOTA command<a class="headerlink" href="#21-fota-command" title="Permanent link">&para;</a></h3>
+<p><code>ble_fota_cmd()</code> 每次调用解析一个 command。payload 的第一个字节为 command ID
 （<code>fota_cmd_t</code>，<code>ble_fota.h</code>）；每个 ID 后面接的数据各不相同。</p>
 <table>
 <thead>
 <tr>
-<th>命令</th>
+<th>Command</th>
 <th>ID</th>
 <th>参数</th>
 <th>备注</th>
@@ -2875,12 +2875,12 @@ finish
 <td>Apply</td>
 <td><code>0x03</code></td>
 <td>Bank0 address:4</td>
-<td>当新 FW 的长度／CRC 与 Start 命令相符后，套用新的 FW</td>
+<td>当新 FW 的长度／CRC 与 Start command 相符后，套用新的 FW</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Start 命令详细说明</strong>——<code>fota_cmd_start_t</code> 将 <code>fw_info</code>（1 字节）与 <code>signature_len</code>（3
-字节）打包成一个 4 字节字段，因此完整的 Start payload（1 字节命令 ID 之后）为 16
+<p><strong>Start command 详细说明</strong>——<code>fota_cmd_start_t</code> 将 <code>fw_info</code>（1 字节）与 <code>signature_len</code>（3
+字节）打包成一个 4 字节字段，因此完整的 Start payload（1 字节 command ID 之后）为 16
 字节：</p>
 <div class="highlight"><pre><span></span><code>octets    |1          |4       |4    |4         |1     |3          |
 parameter | CommandID | FW     | FW  | Notify   | FW   | Signature |
@@ -2892,9 +2892,9 @@ parameter | CommandID | FW     | FW  | Notify   | FW   | Signature |
 <code>ble_fota_cmd()</code> 仍接受旧版 12 字节的 payload（只有 length+CRC+interval，完全没有
 <code>fw_info</code>/<code>signature_len</code>）——而 13 字节的 payload（只含 <code>fw_info</code> 而没有签章
 字段）并不属于目前接受的两种大小。</p>
-<p>若在 FOTA 更新已进行中时又收到 Start 命令，设备不会重新开始——而是回复「Already start」indication（见下文），
+<p>若在 FOTA 更新已进行中时又收到 Start command，设备不会重新开始——而是回复「Already start」indication（见下文），
 手机会从回报的地址续传。</p>
-<p><strong>Indication</strong>——每个命令都会得到一个 indication 作为回应，内含 1 字节的错误码
+<p><strong>Indication</strong>——每个 command 都会得到一个 indication 作为回应，内含 1 字节的错误码
 （<code>fota_errcode_t</code>，<code>ble_fota.h</code>），部分错误码还会附带额外参数：</p>
 <table>
 <thead>
@@ -2916,7 +2916,7 @@ parameter | CommandID | FW     | FW  | Notify   | FW   | Signature |
 <td>Command error</td>
 <td><code>0x01</code></td>
 <td>—</td>
-<td>不支持的命令 ID</td>
+<td>不支持的 command ID</td>
 </tr>
 <tr>
 <td>Already start</td>
@@ -2957,7 +2957,7 @@ parameter | CommandID | FW     | FW  | Notify   | FW   | Signature |
 </tbody>
 </table>
 <h3 id="22-fota-data">2.2 FOTA 数据<a class="headerlink" href="#22-fota-data" title="Permanent link">&para;</a></h3>
-<p><code>ble_fota_data()</code> 负责处理实际的 FW 传输。每个数据封包都以 4 字节的标头开头：</p>
+<p><code>ble_fota_data()</code> 负责处理实际的 FW 传输。每个数据数据包都以 4 字节的标头开头：</p>
 <table>
 <thead>
 <tr>
@@ -2984,7 +2984,7 @@ parameter | CommandID | FW     | FW  | Notify   | FW   | Signature |
 </tr>
 </tbody>
 </table>
-<p>若标头无效，设备会以 notification 回复（见下表）；否则除非手机通过 Start 命令的 notify interval 设置了
+<p>若标头无效，设备会以 notification 回复（见下表）；否则除非手机通过 Start command 的 notify interval 设置了
 周期性通知，否则不会有任何回复。</p>
 <table>
 <thead>
@@ -3000,7 +3000,7 @@ parameter | CommandID | FW     | FW  | Notify   | FW   | Signature |
 <td>Periodic</td>
 <td><code>0x00</code></td>
 <td>Updating FW next-expect address:3</td>
-<td>依 Start 命令，每 <code>notify_interval</code> 字节发送一次</td>
+<td>依 Start command，每 <code>notify_interval</code> 字节发送一次</td>
 </tr>
 <tr>
 <td>Timeout</td>

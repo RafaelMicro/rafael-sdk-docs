@@ -293,7 +293,7 @@
   
     
   
-  VS Code 擴充套件
+  VS Code extension
 
         </a>
       </li>
@@ -764,7 +764,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 擴充套件
+    VS Code extension
     
   </span>
   
@@ -775,7 +775,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 擴充套件
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2072,7 +2072,7 @@
           <li class="md-nav__item">
   <a href="#122-security-boot-mode" class="md-nav__link">
     <span class="md-ellipsis">
-      1.2.2 安全開機模式（Security Boot Mode）
+      1.2.2 Secure Boot（Security Boot Mode）
     </span>
   </a>
   
@@ -2128,7 +2128,7 @@
           <li class="md-nav__item">
   <a href="#21-fota-command" class="md-nav__link">
     <span class="md-ellipsis">
-      2.1 FOTA 命令
+      2.1 FOTA command
     </span>
   </a>
   
@@ -2295,7 +2295,7 @@
   
   
   <span class="md-ellipsis">
-    指令手冊
+    Command 手冊
     
   </span>
   
@@ -2306,7 +2306,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手冊
+            Command 手冊
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2493,7 +2493,7 @@
           <li class="md-nav__item">
   <a href="#122-security-boot-mode" class="md-nav__link">
     <span class="md-ellipsis">
-      1.2.2 安全開機模式（Security Boot Mode）
+      1.2.2 Secure Boot（Security Boot Mode）
     </span>
   </a>
   
@@ -2549,7 +2549,7 @@
           <li class="md-nav__item">
   <a href="#21-fota-command" class="md-nav__link">
     <span class="md-ellipsis">
-      2.1 FOTA 命令
+      2.1 FOTA command
     </span>
   </a>
   
@@ -2665,7 +2665,7 @@
 <li>點選「Output」以產生 FOTA bin 檔案。</li>
 </ol>
 <p>自 SDK v1.3.0 起，建議勾選「Compress(LZMA)」選項。</p>
-<h4 id="122-security-boot-mode">1.2.2 安全開機模式（Security Boot Mode）<a class="headerlink" href="#122-security-boot-mode" title="Permanent link">&para;</a></h4>
+<h4 id="122-security-boot-mode">1.2.2 Secure Boot（Security Boot Mode）<a class="headerlink" href="#122-security-boot-mode" title="Permanent link">&para;</a></h4>
 <p>Security Boot Mode 封裝了 <a href="http://slproweb.com/products/Win32OpenSSL.html">OpenSSL</a>，用來產生
 ECDSA（SHA-256）金鑰對並對韌體映像檔簽章，讓 bootloader 能在接受更新之前驗證簽章。此處選用 ECDSA 而非 RSA，
 是因為在同等安全強度下金鑰較短，且簽章／驗證速度較快。</p>
@@ -2774,8 +2774,8 @@ ECDSA（SHA-256）金鑰對並對韌體映像檔簽章，讓 bootloader 能在�
 <ol>
 <li>使用 ISP 工具將 <code>bootloader_Signature.bin</code> 與 <code>TRSP_FOTA_Periph_0001_Signature_ISP.bin</code> 燒錄至 DUT——
    步驟與一般 ISP 下載相同，只是改用已簽章的二進位檔。</li>
-<li>將 <code>public.pem</code> 寫入 DUT 的 security page。這個步驟才是真正讓裝置切換為安全模式的動作：此後裝置在每次重置時
-   都會檢查公鑰。按下「Write」時，請在 7 秒內重置 DUT 以進入 ISP 連線模式；成功時會印出
+<li>將 <code>public.pem</code> 寫入 DUT 的 security page。這個步驟才是真正讓裝置切換為安全模式的動作：此後裝置在每次 reset 時
+   都會檢查公鑰。按下「Write」時，請在 7 秒內 reset DUT 以進入 ISP 連線模式；成功時會印出
    「write MAC address and public key OK」。</li>
 </ol>
 <p>進入安全模式後，使用手機 App 的 FOTA 功能將
@@ -2791,7 +2791,7 @@ ECDSA（SHA-256）金鑰對並對韌體映像檔簽章，讓 bootloader 能在�
 <li><strong>Step 1</strong>——選擇 FOTA bin 檔案。</li>
 <li><strong>Step 2</strong>——App 解析 FOTA bin 檔案的系統資訊，並查詢裝置目前的系統資訊。</li>
 <li><strong>Step 3</strong>——App 檢查裝置的 FW 更新緩衝區，並判斷這是續傳還是全新傳輸。若在緩衝區中發現先前未完成的更新，
-     且與新的 FW 不相符，App 會傳送 Erase 命令（參閱 §3.1）——之後請從掃描頁面重新連線，並從 Step 1 重新開始。
+     且與新的 FW 不相符，App 會傳送 Erase command（參閱 §3.1）——之後請從掃描頁面重新連線，並從 Step 1 重新開始。
      否則，App 會從上次中止的位址繼續。</li>
 <li><strong>Step 4</strong>——開始以無線方式傳輸 FW；App 會顯示進度與 log 資訊。</li>
 <li><strong>Step 5</strong>——裝置確認已完整收到 FW 後，會重新開機以套用新的 FW。</li>
@@ -2840,13 +2840,13 @@ finish
 <div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">ble_fota_cmd</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_data</span><span class="p">);</span>
 <span class="kt">void</span><span class="w"> </span><span class="nf">ble_fota_data</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_data</span><span class="p">);</span>
 </code></pre></div>
-<h3 id="21-fota-command">2.1 FOTA 命令<a class="headerlink" href="#21-fota-command" title="Permanent link">&para;</a></h3>
-<p><code>ble_fota_cmd()</code> 每次呼叫解析一個命令。payload 的第一個位元組為命令 ID
+<h3 id="21-fota-command">2.1 FOTA command<a class="headerlink" href="#21-fota-command" title="Permanent link">&para;</a></h3>
+<p><code>ble_fota_cmd()</code> 每次呼叫解析一個 command。payload 的第一個位元組為 command ID
 （<code>fota_cmd_t</code>，<code>ble_fota.h</code>）；每個 ID 後面接的資料各不相同。</p>
 <table>
 <thead>
 <tr>
-<th>命令</th>
+<th>Command</th>
 <th>ID</th>
 <th>參數</th>
 <th>備註</th>
@@ -2875,12 +2875,12 @@ finish
 <td>Apply</td>
 <td><code>0x03</code></td>
 <td>Bank0 address:4</td>
-<td>當新 FW 的長度／CRC 與 Start 命令相符後，套用新的 FW</td>
+<td>當新 FW 的長度／CRC 與 Start command 相符後，套用新的 FW</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Start 命令詳細說明</strong>——<code>fota_cmd_start_t</code> 將 <code>fw_info</code>（1 位元組）與 <code>signature_len</code>（3
-位元組）打包成一個 4 位元組欄位，因此完整的 Start payload（1 位元組命令 ID 之後）為 16
+<p><strong>Start command 詳細說明</strong>——<code>fota_cmd_start_t</code> 將 <code>fw_info</code>（1 位元組）與 <code>signature_len</code>（3
+位元組）打包成一個 4 位元組欄位，因此完整的 Start payload（1 位元組 command ID 之後）為 16
 位元組：</p>
 <div class="highlight"><pre><span></span><code>octets    |1          |4       |4    |4         |1     |3          |
 parameter | CommandID | FW     | FW  | Notify   | FW   | Signature |
@@ -2892,9 +2892,9 @@ parameter | CommandID | FW     | FW  | Notify   | FW   | Signature |
 <code>ble_fota_cmd()</code> 仍接受舊版 12 位元組的 payload（只有 length+CRC+interval，完全沒有
 <code>fw_info</code>/<code>signature_len</code>）——而 13 位元組的 payload（只含 <code>fw_info</code> 而沒有簽章
 欄位）並不屬於目前接受的兩種大小。</p>
-<p>若在 FOTA 更新已進行中時又收到 Start 命令，裝置不會重新開始——而是回覆「Already start」indication（見下文），
+<p>若在 FOTA 更新已進行中時又收到 Start command，裝置不會重新開始——而是回覆「Already start」indication（見下文），
 手機會從回報的位址續傳。</p>
-<p><strong>Indication</strong>——每個命令都會得到一個 indication 作為回應，內含 1 位元組的錯誤碼
+<p><strong>Indication</strong>——每個 command 都會得到一個 indication 作為回應，內含 1 位元組的錯誤碼
 （<code>fota_errcode_t</code>，<code>ble_fota.h</code>），部分錯誤碼還會附帶額外參數：</p>
 <table>
 <thead>
@@ -2916,7 +2916,7 @@ parameter | CommandID | FW     | FW  | Notify   | FW   | Signature |
 <td>Command error</td>
 <td><code>0x01</code></td>
 <td>—</td>
-<td>不支援的命令 ID</td>
+<td>不支援的 command ID</td>
 </tr>
 <tr>
 <td>Already start</td>
@@ -2984,7 +2984,7 @@ parameter | CommandID | FW     | FW  | Notify   | FW   | Signature |
 </tr>
 </tbody>
 </table>
-<p>若標頭無效，裝置會以 notification 回覆（見下表）；否則除非手機透過 Start 命令的 notify interval 設定了
+<p>若標頭無效，裝置會以 notification 回覆（見下表）；否則除非手機透過 Start command 的 notify interval 設定了
 週期性通知，否則不會有任何回覆。</p>
 <table>
 <thead>
@@ -3000,7 +3000,7 @@ parameter | CommandID | FW     | FW  | Notify   | FW   | Signature |
 <td>Periodic</td>
 <td><code>0x00</code></td>
 <td>Updating FW next-expect address:3</td>
-<td>依 Start 命令，每 <code>notify_interval</code> 位元組傳送一次</td>
+<td>依 Start command，每 <code>notify_interval</code> 位元組傳送一次</td>
 </tr>
 <tr>
 <td>Timeout</td>

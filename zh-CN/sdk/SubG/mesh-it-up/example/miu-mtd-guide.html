@@ -293,7 +293,7 @@
   
     
   
-  VS Code 扩展
+  VS Code extension
 
         </a>
       </li>
@@ -764,7 +764,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 扩展
+    VS Code extension
     
   </span>
   
@@ -775,7 +775,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 扩展
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1123,7 +1123,7 @@
   
   
   <span class="md-ellipsis">
-    建置系统
+    构建系统
     
   </span>
   
@@ -1134,7 +1134,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_2">
             <span class="md-nav__icon md-icon"></span>
-            建置系统
+            构建系统
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2297,7 +2297,7 @@
   
   
   <span class="md-ellipsis">
-    指令手册
+    Command 手册
     
   </span>
   
@@ -2308,7 +2308,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手册
+            Command 手册
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2574,7 +2574,7 @@
 <p>'miu-mtd' 范例示范最小化 Thread 设备（Minimal Thread Device，MTD）的实作。它特别针对大部分时间处于低功耗睡眠状态的电池供电设备进行优化。设备会定期唤醒，向其 parent（FTD）「轮询（poll）」消息，在维持为 mesh 网络一员的同时，达到极佳的能源效率。</p>
 <hr />
 <h2 id="2-configuration-options">2. 设置选项<a class="headerlink" href="#2-configuration-options" title="Permanent link">&para;</a></h2>
-<p><code>miu-mtd</code> 范例的行为由数个建置时期（build-time）选项控制：</p>
+<p><code>miu-mtd</code> 范例的行为由数个构建时期（build-time）选项控制：</p>
 <ul>
 <li>
 <p><strong><code>CONFIG_HOSAL_SOC_IDLE_SLEEP = y</code></strong>：
@@ -2635,7 +2635,7 @@
 * <strong>UART 控制（app_uart.h）</strong>：管理应用程序专属的 UART 行为。</p>
 <hr />
 <h2 id="4-no-cli-interface">4. 无 CLI 接口<a class="headerlink" href="#4-no-cli-interface" title="Permanent link">&para;</a></h2>
-<p><code>miu-mtd</code> 范例<strong>不会</strong>提供 CLI 接口。所有行为皆由编译／烧录时保存在 flash 中的 dataset 驱动。没有任何运行时期的指令可供输入——设备开机后会读取其设置，并立即自主开始网络运作。</p>
+<p><code>miu-mtd</code> 范例<strong>不会</strong>提供 CLI 接口。所有行为皆由编译／烧录时保存在 flash 中的 dataset 驱动。没有任何运行时期的 command 可供输入——设备开机后会读取其设置，并立即自主开始网络运作。</p>
 <p>若要变更网络参数（例如 channel、PAN ID、network key），请更新 <code>app_task.c</code> 中的值并重新烧录固件。</p>
 <hr />
 <h2 id="5-sub-ghz-frequency-data-rate-configuration">5. Sub-GHz 频段与数据速率设置<a class="headerlink" href="#5-sub-ghz-frequency-data-rate-configuration" title="Permanent link">&para;</a></h2>
@@ -2668,7 +2668,7 @@
 <p><strong>重要：</strong> 若要让设备在同一个 mesh 网络中通信，它们在编译时<strong>必须设置相同的频段与数据速率</strong>。</p>
 <hr />
 <h2 id="6-network-attach-flow">6. 网络连接流程<a class="headerlink" href="#6-network-attach-flow" title="Permanent link">&para;</a></h2>
-<p>MTD 不接受以 CLI 输入来控制网络。开机时，它会读取保存在 flash 中的 Thread dataset（网络名称、PAN ID、network key、channel 等），并立即开始扫描可连接的 parent FTD。不需要任何手动指令。</p>
+<p>MTD 不接受以 CLI 输入来控制网络。开机时，它会读取保存在 flash 中的 Thread dataset（网络名称、PAN ID、network key、channel 等），并立即开始扫描可连接的 parent FTD。不需要任何手动 command。</p>
 <blockquote>
 <p>首次开机（或干净烧录后），MTD 会使用编译时内置的缺省 dataset 并开始扫描。在打开 MTD 电源之前，请确保网络上至少已有一台使用相同 dataset 的 FTD（Leader/Router）正在运行。</p>
 </blockquote>

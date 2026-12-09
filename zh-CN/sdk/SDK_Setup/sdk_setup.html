@@ -295,7 +295,7 @@
   
     
   
-  VS Code 扩展
+  VS Code extension
 
         </a>
       </li>
@@ -877,7 +877,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 扩展
+    VS Code extension
     
   </span>
   
@@ -888,7 +888,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 扩展
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1228,7 +1228,7 @@
   
   
   <span class="md-ellipsis">
-    建置系统
+    构建系统
     
   </span>
   
@@ -1239,7 +1239,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_2">
             <span class="md-nav__icon md-icon"></span>
-            建置系统
+            构建系统
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2235,7 +2235,7 @@
   
   
   <span class="md-ellipsis">
-    指令手册
+    Command 手册
     
   </span>
   
@@ -2246,7 +2246,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手册
+            Command 手册
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2504,14 +2504,14 @@
 <p><strong>网站：</strong> https://code.visualstudio.com/</p>
 <p>请下载并运行适用于您操作系统的安装程序。保持缺省选项。缺省选项会将 VS Code 加入 PATH，而您需要 VS Code 位于 PATH 中。</p>
 <p><img src="../../../sdk/SDK_Setup/picture/tool/VsCodeDownloadPage.jpg" alt="drawing" style="width:200px  height=200"/></p>
-<p>要确认已安装的版本，请在终端机中运行以下指令：</p>
+<p>要确认已安装的版本，请在终端机中运行以下 command：</p>
 <div class="highlight"><pre><span></span><code>code<span class="w"> </span>-v
 </code></pre></div>
 <h2 id="2-install-git-and-clone-the-sdk">2. 安装 Git 并 clone SDK<a class="headerlink" href="#2-install-git-and-clone-the-sdk" title="Permanent link">&para;</a></h2>
 <p><strong>网站：</strong> https://git-scm.com/downloads</p>
 <p>运行安装程序。保持缺省选项。</p>
 <p><img src="../../../sdk/SDK_Setup/picture/tool/GitDownloadPage.jpg" alt="drawing" style="width:200px  height=200"/></p>
-<p>请使用以下指令 clone SDK：</p>
+<p>请使用以下 command clone SDK：</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/RafaelMicro/Rafael-IoT-SDK.git
 </code></pre></div>
 <p>若您先前 clone 时没有加上 <code>--recursive</code>，请改为运行：</p>
@@ -2521,9 +2521,9 @@
 <p>请将这些工具安装在您机器上一个固定的位置，并且在 SDK checkout 之外。再将该位置加入 PATH。</p>
 <p>旧版的指引是要您将工具解压缩到 SDK 自己的 <code>toolchain/</code> 文件夹内。这表示每次全新的 <code>git clone</code> 都需要重新拷贝一份工具。请改为安装在 PATH 上。如此一来，工具只需设置一次，之后您 clone 的每一份 SDK checkout 都会重复使用同一个安装。</p>
 <p><strong>ARM GCC</strong> 没有自动安装程序，请手动下载。下载链接请参阅 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/toolchain/README.md">toolchain/README.md</a>。请将它解压缩到固定的文件夹，而不是 SDK 文件夹内，并将其 <code>bin</code> 目录加入 PATH。</p>
-<p><strong>CMake 与 Ninja</strong> 有两种安装方式。您可以像 ARM GCC 一样手动下载。或者先安装 Rafael extension（见下方步骤 4），再运行 <strong>Rafael: Install / Manage Toolchain</strong>。此指令会通过您系统的套件管理员（winget、Homebrew、apt、dnf、pacman 或 zypper）安装这两个工具。这是永久性的、整台机器通用的安装。我们建议使用自动方式，它所需的设置较少，且在新的 clone 之后不需要重新安装。</p>
+<p><strong>CMake 与 Ninja</strong> 有两种安装方式。您可以像 ARM GCC 一样手动下载。或者先安装 Rafael extension（见下方步骤 4），再运行 <strong>Rafael: Install / Manage Toolchain</strong>。此 command 会通过您系统的套件管理员（winget、Homebrew、apt、dnf、pacman 或 zypper）安装这两个工具。这是永久性的、整台机器通用的安装。我们建议使用自动方式，它所需的设置较少，且在新的 clone 之后不需要重新安装。</p>
 <p>请在每个用来编译 SDK 的环境中运行此步骤。Windows、原生 Linux 与 WSL 各有独立的 PATH。若您将 toolchain 安装在 Windows，WSL 内将看不到它。请分别设置每个环境。</p>
-<p>要确认安装是否成功，请运行以下指令：</p>
+<p>要确认安装是否成功，请运行以下 command：</p>
 <div class="highlight"><pre><span></span><code>arm-none-eabi-gcc<span class="w"> </span>--version
 cmake<span class="w"> </span>--version
 ninja<span class="w"> </span>--version
@@ -2531,7 +2531,7 @@ ninja<span class="w"> </span>--version
 <p>变更 PATH 之后，请关闭 VS Code 再重新打开，extension 才会抓到新的工具。</p>
 <p>注意：Rafael extension 的 <strong>Tools</strong> 面板也可以在 SDK 自己的 <code>toolchain/</code> 文件夹内寻找 toolchain，这是较旧的、每次 clone 都要处理的方法。面板也可以使用您在其设置中指定的 toolchain 路径。我们建议使用 PATH 方法，因为它在日后重新 clone 后依然有效。若 extension 仍然找不到某个工具，请在 <strong>Tools</strong> 面板中对该工具按一下鼠标右键，选取 <strong>Change path…</strong>。请参阅 <a href="sdk_extension.html">Rafael Extension</a>。</p>
 <h2 id="4-install-the-rafael-vs-code-extension">4. 安装 Rafael VS Code extension<a class="headerlink" href="#4-install-the-rafael-vs-code-extension" title="Permanent link">&para;</a></h2>
-<p><code>.vsix</code> 文件位于 SDK checkout 中的 <code>tools/rafael_extension/rafael-iot-&lt;version&gt;.vsix</code>。请在 SDK 根目录运行以下指令来安装：</p>
+<p><code>.vsix</code> 文件位于 SDK checkout 中的 <code>tools/rafael_extension/rafael-iot-&lt;version&gt;.vsix</code>。请在 SDK 根目录运行以下 command 来安装：</p>
 <div class="highlight"><pre><span></span><code>code<span class="w"> </span>--install-extension<span class="w"> </span>tools/rafael_extension/rafael-iot-&lt;version&gt;.vsix
 </code></pre></div>
 <p>在 VS Code 中打开已 clone 的 SDK 文件夹。请使用 <strong>File → Open Folder</strong>。</p>

@@ -289,7 +289,7 @@
   
     
   
-  VS Code 扩展
+  VS Code extension
 
         </a>
       </li>
@@ -758,7 +758,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 扩展
+    VS Code extension
     
   </span>
   
@@ -769,7 +769,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 扩展
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1109,7 +1109,7 @@
   
   
   <span class="md-ellipsis">
-    建置系统
+    构建系统
     
   </span>
   
@@ -1120,7 +1120,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_2">
             <span class="md-nav__icon md-icon"></span>
-            建置系统
+            构建系统
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2116,7 +2116,7 @@
   
   
   <span class="md-ellipsis">
-    指令手册
+    Command 手册
     
   </span>
   
@@ -2127,7 +2127,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手册
+            Command 手册
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2372,7 +2372,7 @@
 <ul>
 <li>一支 debug probe。可使用 SEGGER J-Link 转接器，或 Rafael CMSIS-DAP probe。</li>
 <li>一片对应您目标芯片的 EVK。请使用 20-pin SWD 连接器将 EVK 连接到 probe。</li>
-<li>VS Code，并已安装 Rafael VS Code 扩展。</li>
+<li>VS Code，并已安装 Rafael VS Code extension。</li>
 <li>ARM toolchain、CMake 与 Ninja，且需位于 PATH 中。Windows、原生 Linux 与 WSL 各自拥有
   独立的 PATH，请在您使用的每个系统中设置 PATH。</li>
 </ul>
@@ -2403,17 +2403,17 @@ task 的形式运行。应用程序代码必须使用 HOSAL API 访问周边，�
 └── user_project/      your own project, outside the examples directory
 </code></pre></div>
 <h2 id="3-build-flash-and-debug">3. 编译、烧录与调试<a class="headerlink" href="#3-build-flash-and-debug" title="Permanent link">&para;</a></h2>
-<p>请在 Rafael 扩展的侧边栏中运行下列步骤：</p>
+<p>请在 Rafael extension 的侧边栏中运行下列步骤：</p>
 <ol>
 <li>在 <strong>Build Configuration</strong> 中，选择您的项目、芯片与电路板。</li>
 <li>按下 <strong>Build</strong>。</li>
 <li>按下 <strong>Download</strong> 将固件烧录到电路板。</li>
 <li>按下 <strong>Debug</strong> 启动调试工作阶段。</li>
 </ol>
-<p>完整细节请参阅 <a href="../SDK_Setup/sdk_extension.html">Rafael 扩展</a>。日常工作中，您
-不需要手动输入编译指令，扩展会为您运行相同的 CMake configure 步骤与
-Ninja 编译。您也可以不使用扩展，直接从命令行编译。请参阅
-<a href="../SDK_Setup/sdk_build_examples.html#building-from-the-command-line">编译范例，「从命令行编译」</a>。</p>
+<p>完整细节请参阅 <a href="../SDK_Setup/sdk_extension.html">Rafael extension</a>。日常工作中，您
+不需要手动输入编译 command，extension 会为您运行相同的 CMake configure 步骤与
+Ninja 编译。您也可以不使用 extension，直接从 command line 编译。请参阅
+<a href="../SDK_Setup/sdk_build_examples.html#building-from-the-command-line">编译范例，「从 command line 编译」</a>。</p>
 <p>范例请参阅<a href="../SDK_Setup/sdk_build_examples.html">编译范例</a>，其中示范如何
 编译并烧录 <code>helloworld</code> 范例。</p>
 <h2 id="4-start-your-own-application">4. 开始您自己的应用程序<a class="headerlink" href="#4-start-your-own-application" title="Permanent link">&para;</a></h2>
@@ -2424,18 +2424,18 @@ Ninja 编译。您也可以不使用扩展，直接从命令行编译。请参�
    （<code>main.c</code>、<code>bootloader.c</code>、<code>isp.c</code>、<code>slip.c</code>）。
    <code>components/platform/soc/&lt;family&gt;/&lt;family&gt;_bootloader/</code> 仅存放其 linker script 与
    startup 代码。</li>
-<li>在 Rafael 扩展中，打开 <strong>Download</strong> 面板。</li>
+<li>在 Rafael extension 中，打开 <strong>Download</strong> 面板。</li>
 <li>在 <strong>Bootloader image</strong> 字段中输入 bootloader 映像档。</li>
 <li>按下 <strong>Download</strong>。</li>
 </ol>
 <p>若要创建您自己的项目：</p>
 <ol>
-<li>运行指令 <strong>Rafael: Create / Copy Project</strong>。</li>
+<li>运行 command <strong>Rafael: Create / Copy Project</strong>。</li>
 <li>选择空白范本，或选择拷贝一个既有范例。</li>
 <li>选择您的芯片。</li>
 </ol>
-<p>扩展会在 <code>user_project/&lt;name&gt;</code> 中创建项目，并同时设置好编译环境。详细信息请参阅
-<a href="../SDK_Setup/sdk_extension.html#create-a-new-project">Rafael 扩展，「创建新项目」</a>。</p>
+<p>Extension 会在 <code>user_project/&lt;name&gt;</code> 中创建项目，并同时设置好编译环境。详细信息请参阅
+<a href="../SDK_Setup/sdk_extension.html#create-a-new-project">Rafael extension，「创建新项目」</a>。</p>
 <p>在 SDK 本身的 <code>examples/</code> 目录中添加范例，与在 <code>user_project/</code> 中创建您自己的项目是不同的工作，
 只有 SDK 维护人员才会进行前者。</p>
 

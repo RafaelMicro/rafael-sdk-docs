@@ -293,7 +293,7 @@
   
     
   
-  VS Code 擴充套件
+  VS Code extension
 
         </a>
       </li>
@@ -764,7 +764,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 擴充套件
+    VS Code extension
     
   </span>
   
@@ -775,7 +775,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 擴充套件
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2297,7 +2297,7 @@
   
   
   <span class="md-ellipsis">
-    指令手冊
+    Command 手冊
     
   </span>
   
@@ -2308,7 +2308,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手冊
+            Command 手冊
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2635,7 +2635,7 @@
 * <strong>UART 控制（app_uart.h）</strong>：管理應用程式專屬的 UART 行為。</p>
 <hr />
 <h2 id="4-no-cli-interface">4. 無 CLI 介面<a class="headerlink" href="#4-no-cli-interface" title="Permanent link">&para;</a></h2>
-<p><code>miu-mtd</code> 範例<strong>不會</strong>提供 CLI 介面。所有行為皆由編譯／燒錄時儲存在 flash 中的 dataset 驅動。沒有任何執行時期的指令可供輸入——裝置開機後會讀取其設定，並立即自主開始網路運作。</p>
+<p><code>miu-mtd</code> 範例<strong>不會</strong>提供 CLI 介面。所有行為皆由編譯／燒錄時儲存在 flash 中的 dataset 驅動。沒有任何執行時期的 command 可供輸入——裝置開機後會讀取其設定，並立即自主開始網路運作。</p>
 <p>若要變更網路參數（例如 channel、PAN ID、network key），請更新 <code>app_task.c</code> 中的值並重新燒錄韌體。</p>
 <hr />
 <h2 id="5-sub-ghz-frequency-data-rate-configuration">5. Sub-GHz 頻段與資料速率設定<a class="headerlink" href="#5-sub-ghz-frequency-data-rate-configuration" title="Permanent link">&para;</a></h2>
@@ -2668,7 +2668,7 @@
 <p><strong>重要：</strong> 若要讓裝置在同一個 mesh 網路中通訊，它們在編譯時<strong>必須設定相同的頻段與資料速率</strong>。</p>
 <hr />
 <h2 id="6-network-attach-flow">6. 網路連接流程<a class="headerlink" href="#6-network-attach-flow" title="Permanent link">&para;</a></h2>
-<p>MTD 不接受以 CLI 輸入來控制網路。開機時，它會讀取儲存在 flash 中的 Thread dataset（網路名稱、PAN ID、network key、channel 等），並立即開始掃描可連接的 parent FTD。不需要任何手動指令。</p>
+<p>MTD 不接受以 CLI 輸入來控制網路。開機時，它會讀取儲存在 flash 中的 Thread dataset（網路名稱、PAN ID、network key、channel 等），並立即開始掃描可連接的 parent FTD。不需要任何手動 command。</p>
 <blockquote>
 <p>首次開機（或乾淨燒錄後），MTD 會使用編譯時內建的預設 dataset 並開始掃描。在開啟 MTD 電源之前，請確保網路上至少已有一台使用相同 dataset 的 FTD（Leader/Router）正在執行。</p>
 </blockquote>

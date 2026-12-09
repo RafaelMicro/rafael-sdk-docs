@@ -293,7 +293,7 @@
   
     
   
-  VS Code 擴充套件
+  VS Code extension
 
         </a>
       </li>
@@ -764,7 +764,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 擴充套件
+    VS Code extension
     
   </span>
   
@@ -775,7 +775,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 擴充套件
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2170,7 +2170,7 @@
         <li class="md-nav__item">
   <a href="#4-cli-command-reference" class="md-nav__link">
     <span class="md-ellipsis">
-      4. CLI 指令參考
+      4. CLI command 參考
     </span>
   </a>
   
@@ -2346,7 +2346,7 @@
   
   
   <span class="md-ellipsis">
-    指令手冊
+    Command 手冊
     
   </span>
   
@@ -2357,7 +2357,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手冊
+            Command 手冊
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2596,7 +2596,7 @@
         <li class="md-nav__item">
   <a href="#4-cli-command-reference" class="md-nav__link">
     <span class="md-ellipsis">
-      4. CLI 指令參考
+      4. CLI command 參考
     </span>
   </a>
   
@@ -2775,7 +2775,7 @@ Compress 與「Output bin For ISP Tool」屬於 ISP/BLE 流程。</em>
 <h2 id="2-uart-firmware-download-pc-leader">2. UART 韌體下載（PC → Leader）<a class="headerlink" href="#2-uart-firmware-download-pc-leader" title="Permanent link">&para;</a></h2>
 <p>在此階段，工具會透過 UART 將韌體 image 傳輸到 Leader 節點的 OTA
 flash。工具會自動處理所有協定切換——傳輸期間您
-不需要輸入任何 CLI 指令。</p>
+不需要輸入任何 CLI command。</p>
 <h3 id="21-sop">2.1 SOP<a class="headerlink" href="#21-sop" title="Permanent link">&para;</a></h3>
 <p><strong>步驟 1 — 連線</strong></p>
 <ol>
@@ -2850,7 +2850,7 @@ mesh。</p>
 然後逐一走訪網路中的每個<strong>節點以補齊任何缺少的
 片段</strong>。只有 bin_type 與 image 相符的裝置才會參與。當節點
 取得完整的 image 後，會驗證 CRC 並<strong>自行重新開機</strong>——您
-永遠不需要傳送重新開機指令。</p>
+永遠不需要傳送重新開機 command。</p>
 </blockquote>
 <pre class="mermaid"><code>flowchart TD
     S["Click ▶ Start OTA"] --&gt; W["Wake sleeping devices"]
@@ -2948,7 +2948,7 @@ mesh。</p>
 <p>工具會以 unicast 逐一更新這些節點，直到它們完成。執行期間，
 按鈕會變成 <strong>■ Stop Unicast</strong>。</p>
 <p>這就是完整的流程——<strong>不需要手動重新開機</strong>，也<strong>不需要手動喚醒</strong>
-的步驟。開始新的工作階段前，可使用 <strong>Clear Table</strong> 重設檢視。</p>
+的步驟。開始新的工作階段前，可使用 <strong>Clear Table</strong> reset 檢視。</p>
 <blockquote>
 <p>若之後要確認每個節點都已改用新韌體，請使用
 <strong>Topology</strong> 分頁：先掃描，再將舊版本輸入 <strong>Search</strong>，即可看出哪些
@@ -2956,13 +2956,13 @@ mesh。</p>
 請見 <a href="topology-guide.html"><code>topology-guide.md</code></a>。</p>
 </blockquote>
 <hr />
-<h2 id="4-cli-command-reference">4. CLI 指令參考<a class="headerlink" href="#4-cli-command-reference" title="Permanent link">&para;</a></h2>
-<p>這些指令由工具代您發出；列出它們僅供參考與手動
+<h2 id="4-cli-command-reference">4. CLI command 參考<a class="headerlink" href="#4-cli-command-reference" title="Permanent link">&para;</a></h2>
+<p>這些 command 由工具代您發出；列出它們僅供參考與手動
 診斷之用。</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">指令</th>
+<th style="text-align: left;">Command</th>
 <th style="text-align: left;">說明</th>
 </tr>
 </thead>
@@ -3032,7 +3032,7 @@ mesh。</p>
 <tr>
 <td style="text-align: left;">Cmd ID</td>
 <td style="text-align: left;">4 bytes</td>
-<td style="text-align: left;">指令識別碼</td>
+<td style="text-align: left;">Command 識別碼</td>
 </tr>
 <tr>
 <td style="text-align: left;">Address</td>
@@ -3047,7 +3047,7 @@ mesh。</p>
 <tr>
 <td style="text-align: left;">Payload</td>
 <td style="text-align: left;">N bytes</td>
-<td style="text-align: left;">指令專屬資料</td>
+<td style="text-align: left;">Command 專屬資料</td>
 </tr>
 <tr>
 <td style="text-align: left;">Checksum</td>
@@ -3453,7 +3453,7 @@ wake／confirm 階段所使用的預先篩選 <code>img_bin_type</code>，則是
 </tr>
 <tr>
 <td style="text-align: left;"><code>state_enter_tick</code></td>
-<td style="text-align: left;">進入目前狀態時的 tick（原始的 <code>xTaskGetTickCount()</code>）；工具會乘以 <code>portTICK_PERIOD_MS</code> 並將相鄰樣本相減，以得到前一個狀態的停留時間。重新開機時會重置，因此負的差值代表曾發生重新開機。</td>
+<td style="text-align: left;">進入目前狀態時的 tick（原始的 <code>xTaskGetTickCount()</code>）；工具會乘以 <code>portTICK_PERIOD_MS</code> 並將相鄰樣本相減，以得到前一個狀態的停留時間。重新開機時會 reset，因此負的差值代表曾發生重新開機。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>rloc16</code></td>
@@ -3461,7 +3461,7 @@ wake／confirm 階段所使用的預先篩選 <code>img_bin_type</code>，則是
 </tr>
 </tbody>
 </table>
-<p><strong><code>ota/execute</code> — EXECUTE（指令）</strong></p>
+<p><strong><code>ota/execute</code> — EXECUTE（command）</strong></p>
 <table>
 <thead>
 <tr>
@@ -3484,7 +3484,7 @@ wake／confirm 階段所使用的預先篩選 <code>img_bin_type</code>，則是
 <thead>
 <tr>
 <th style="text-align: left;"><code>flag</code></th>
-<th style="text-align: left;">指令</th>
+<th style="text-align: left;">Command</th>
 </tr>
 </thead>
 <tbody>
@@ -3634,15 +3634,15 @@ wake／confirm 階段所使用的預先篩選 <code>img_bin_type</code>，則是
 </tr>
 <tr>
 <td style="text-align: left;"><code>OTA_PHASE2_CONFIRMING</code></td>
-<td style="text-align: left;"><strong>僅限 Leader：</strong> 逐一對每個 Router 傳送 confirm 指令、檢查 bitmap 是否為 100%、補齊缺口；主迴圈結束後會再重新掃描所有 Router 一次（grace re-scan）。</td>
+<td style="text-align: left;"><strong>僅限 Leader：</strong> 逐一對每個 Router 傳送 confirm command、檢查 bitmap 是否為 100%、補齊缺口；主迴圈結束後會再重新掃描所有 Router 一次（grace re-scan）。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>OTA_PHASE2_FILLING</code></td>
-<td style="text-align: left;"><strong>僅限 Router：</strong> 收到 confirm 指令後，將其 bitmap 傳送給 Leader，並被批次推送缺少的片段。</td>
+<td style="text-align: left;"><strong>僅限 Router：</strong> 收到 confirm command 後，將其 bitmap 傳送給 Leader，並被批次推送缺少的片段。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>OTA_PHASE3_CONFIRMING</code></td>
-<td style="text-align: left;">逐一對每個 child 傳送 per-child 指令並等待 bitmap；約 10 秒後重送，3 次無回應後略過。</td>
+<td style="text-align: left;">逐一對每個 child 傳送 per-child command 並等待 bitmap；約 10 秒後重送，3 次無回應後略過。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>OTA_PHASE3_REPAIRING</code></td>
@@ -3689,7 +3689,7 @@ wake／confirm 階段所使用的預先篩選 <code>img_bin_type</code>，則是
 </tr>
 <tr>
 <td style="text-align: left;"><code>OTA_PHASE3_FILLING</code></td>
-<td style="text-align: left;">被 per-child 指令喚醒後：將其 bitmap 傳送給 Router，被批次推送補齊資料，寫入 flash 與 bitmap 直到 100%。</td>
+<td style="text-align: left;">被 per-child command 喚醒後：將其 bitmap 傳送給 Router，被批次推送補齊資料，寫入 flash 與 bitmap 直到 100%。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>OTA_PHASE3_WAITING</code></td>
@@ -3701,7 +3701,7 @@ wake／confirm 階段所使用的預先篩選 <code>img_bin_type</code>，則是
 </tr>
 <tr>
 <td style="text-align: left;"><code>OTA_DONE</code></td>
-<td style="text-align: left;">資料完整（CRC 通過），已寫入開機資訊；等待 per-child 指令，或在 fallback 逾時後自行重新開機。</td>
+<td style="text-align: left;">資料完整（CRC 通過），已寫入開機資訊；等待 per-child command，或在 fallback 逾時後自行重新開機。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>OTA_REBOOT</code></td>

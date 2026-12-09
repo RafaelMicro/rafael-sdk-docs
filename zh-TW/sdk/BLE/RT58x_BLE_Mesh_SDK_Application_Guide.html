@@ -293,7 +293,7 @@
   
     
   
-  VS Code 擴充套件
+  VS Code extension
 
         </a>
       </li>
@@ -764,7 +764,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 擴充套件
+    VS Code extension
     
   </span>
   
@@ -775,7 +775,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 擴充套件
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1457,7 +1457,7 @@
           <li class="md-nav__item">
   <a href="#21-running-the-demo-with-cli-commands" class="md-nav__link">
     <span class="md-ellipsis">
-      2.1 使用 CLI 命令執行範例
+      2.1 使用 CLI command 執行範例
     </span>
   </a>
   
@@ -1466,7 +1466,7 @@
           <li class="md-nav__item">
   <a href="#22-running-the-demo-with-uart-command" class="md-nav__link">
     <span class="md-ellipsis">
-      2.2 使用 UART 命令執行範例
+      2.2 使用 UART command 執行範例
     </span>
   </a>
   
@@ -2294,7 +2294,7 @@
   
   
   <span class="md-ellipsis">
-    指令手冊
+    Command 手冊
     
   </span>
   
@@ -2305,7 +2305,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手冊
+            Command 手冊
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2524,7 +2524,7 @@
           <li class="md-nav__item">
   <a href="#21-running-the-demo-with-cli-commands" class="md-nav__link">
     <span class="md-ellipsis">
-      2.1 使用 CLI 命令執行範例
+      2.1 使用 CLI command 執行範例
     </span>
   </a>
   
@@ -2533,7 +2533,7 @@
           <li class="md-nav__item">
   <a href="#22-running-the-demo-with-uart-command" class="md-nav__link">
     <span class="md-ellipsis">
-      2.2 使用 UART 命令執行範例
+      2.2 使用 UART command 執行範例
     </span>
   </a>
   
@@ -2570,7 +2570,7 @@
 <p>本文件涵蓋
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/mesh"><code>examples/bluetooth-le/mesh/</code></a> 底下的 BLE Mesh 範例：<code>lightness-trsp</code> server
 範例（具備 lightness element 與 vendor 透通資料 model 的 mesh 節點），以及
-<code>gateway</code> 範例（provisioner／網路管理者，可由除錯主控台 CLI 或二進位 UART 命令集驅動）。gateway 的 UART 線路協定另於
+<code>gateway</code> 範例（provisioner／網路管理者，可由除錯主控台 CLI 或二進位 UART command set 驅動）。gateway 的 UART 線路協定另於
 <a href="RT58x_BLE_Mesh_Gateway_Command_Manual.html"><code>RT58x_BLE_Mesh_Gateway_Command_Manual.md</code></a> 中說明。</p>
 <h2 id="1-lightness-trsp-mesh-server-demo">1. lightness-trsp — Mesh Server 範例<a class="headerlink" href="#1-lightness-trsp-mesh-server-demo" title="Permanent link">&para;</a></h2>
 <p>路徑：<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/mesh/lightness-trsp"><code>examples/bluetooth-le/mesh/lightness-trsp/</code></a>。
@@ -2763,7 +2763,7 @@ segment，並重傳直到收到確認；實際的延遲公式已於 <code>lib-bl
 <h3 id="15-running-the-lightness-trsp-demo">1.5 執行 "lightness-trsp" 範例<a class="headerlink" href="#15-running-the-lightness-trsp-demo" title="Permanent link">&para;</a></h3>
 <ol>
 <li>連接 EVK 板的 USB 連接埠，並以 115200 baud 啟動序列終端機（PuTTY 或 Tera Term）。</li>
-<li>透過板上按鈕（<code>app_button_handler()</code>，<code>lightness-trsp/src/main.c</code>）將裝置重置為出廠狀態（factory-new）並開始 provisioning：</li>
+<li>透過板上按鈕（<code>app_button_handler()</code>，<code>lightness-trsp/src/main.c</code>）將裝置 reset 為出廠狀態（factory-new）並開始 provisioning：</li>
 <li><strong>Button 1</strong>——恢復原廠設定 + 開始 BLE Mesh provisioning（<code>APP_MESH_PROVISION_EVT</code>）。</li>
 <li><strong>Button 2</strong>——恢復原廠設定 + 開始 BLE GATT provisioning（<code>APP_GATT_PROVISION_EVT</code>）。</li>
 </ol>
@@ -2773,7 +2773,7 @@ mesh 網路。完成 provisioning 後，App 即可驅動 lightness element 的
 LED，並透過 vendor model 傳送資料。</p>
 <p><strong>使用另一台裝置測試。</strong> 多塊板子完成 provisioning 後，每塊板子的 log 都會印出其
 primary address。可使用其中一塊板子的 UART 主控台，透過 <code>DstAddr0x&lt;addr&gt;</code> / <code>TxAckEnable&lt;0|1&gt;</code>
-主控台命令（<code>lightness-trsp/src/main.c</code>，<code>g_user_cmd_list[]</code>）直接對另一塊板子的 vendor model 下達指令：</p>
+主控台 command（<code>lightness-trsp/src/main.c</code>，<code>g_user_cmd_list[]</code>）直接對另一塊板子的 vendor model 下達 command：</p>
 <p>將目的位址設定為 <code>0x0003</code>：</p>
 <div class="highlight"><pre><span></span><code>sysinfo: sys ver 0001
 Device provisioned ... primary address 0x0004
@@ -2813,19 +2813,19 @@ Get Rafael TRSP status from address 0x0003
 <h2 id="2-gateway-mesh-provisionernetwork-manager-demo">2. gateway — Mesh Provisioner/Network Manager 範例<a class="headerlink" href="#2-gateway-mesh-provisionernetwork-manager-demo" title="Permanent link">&para;</a></h2>
 <p>路徑：<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/mesh/gateway"><code>examples/bluetooth-le/mesh/gateway/</code></a>。
 gateway 範例提供兩個獨立的控制介面：除錯主控台 CLI（UART0），以及供主機 MCU 使用的二進位
-UART 命令集（UART1）——完整的 UART 線路協定請參閱
+UART command set（UART1）——完整的 UART 線路協定請參閱
 <a href="RT58x_BLE_Mesh_Gateway_Command_Manual.html"><code>RT58x_BLE_Mesh_Gateway_Command_Manual.md</code></a>。</p>
-<h3 id="21-running-the-demo-with-cli-commands">2.1 使用 CLI 命令執行範例<a class="headerlink" href="#21-running-the-demo-with-cli-commands" title="Permanent link">&para;</a></h3>
+<h3 id="21-running-the-demo-with-cli-commands">2.1 使用 CLI command 執行範例<a class="headerlink" href="#21-running-the-demo-with-cli-commands" title="Permanent link">&para;</a></h3>
 <ol>
 <li>連接 EVK 板的 USB 連接埠。</li>
 <li>啟動序列終端機（PuTTY 或 Tera Term）。</li>
 <li>將 baud rate 設定為 115200、無同位檢查（no parity）、1 個停止位元（stop bit）。</li>
 </ol>
-<p>CLI 命令，取自 <code>examples/bluetooth-le/mesh/gateway/cli/src/cli_cmd_gateway.c</code>：</p>
+<p>CLI command，取自 <code>examples/bluetooth-le/mesh/gateway/cli/src/cli_cmd_gateway.c</code>：</p>
 <table>
 <thead>
 <tr>
-<th>命令</th>
+<th>Command</th>
 <th>用法</th>
 <th>範例</th>
 <th>說明</th>
@@ -2836,7 +2836,7 @@ UART 命令集（UART1）——完整的 UART 線路協定請參閱
 <td><code>help</code></td>
 <td><code>help</code></td>
 <td><code>help</code></td>
-<td>列出命令</td>
+<td>列出 command</td>
 </tr>
 <tr>
 <td><code>provisionall</code></td>
@@ -2878,7 +2878,7 @@ UART 命令集（UART1）——完整的 UART 線路協定請參閱
 <td><code>nodereset</code></td>
 <td><code>nodereset [address]</code></td>
 <td><code>nodereset 0x0123</code></td>
-<td>將裝置重置為出廠狀態（factory-new）</td>
+<td>將裝置 reset 為出廠狀態（factory-new）</td>
 </tr>
 <tr>
 <td><code>devkeyset</code></td>
@@ -2904,7 +2904,7 @@ UART 命令集（UART1）——完整的 UART 線路協定請參閱
 <code>prov_device_list[MAX_PROV_DEVICE_NUM]</code> 中，<code>MAX_PROV_DEVICE_NUM = 50</code>
 （<code>cli_cmd_gateway.c</code>）——這是存放於 RAM 的陣列，不會持久儲存至 flash，因此每次 gateway 重新開機後都會
 清空（先前已 provisioning 的裝置之後需要重新設定，但它們在 mesh 網路本身中仍維持已 provisioning 的狀態）。</p>
-<p><strong>Provisioning 新裝置。</strong> 將 <code>lightness-trsp</code> 裝置重置為出廠狀態（此時它會開始廣播以供 provisioning）後，
+<p><strong>Provisioning 新裝置。</strong> 將 <code>lightness-trsp</code> 裝置 reset 為出廠狀態（此時它會開始廣播以供 provisioning）後，
 執行 <code>provisionall 1</code> 即可掃描並 provisioning 範圍內每一台未 provisioning 的裝置：</p>
 <div class="highlight"><pre><span></span><code>~# RT58x SDK for BLE Mesh ...
 BLE Mesh Client Stack initial ...
@@ -2951,9 +2951,9 @@ set onoff status 1 to node 0x0100
 App key index: 0
 present onoff: 1
 </code></pre></div>
-<h3 id="22-running-the-demo-with-uart-command">2.2 使用 UART 命令執行範例<a class="headerlink" href="#22-running-the-demo-with-uart-command" title="Permanent link">&para;</a></h3>
-<p>將 UART 轉 USB 轉接器連接至 EVK 板的 UART1 連接埠，並從主機應用程式傳送二進位命令 frame。
-完整的命令／事件參考請參閱
+<h3 id="22-running-the-demo-with-uart-command">2.2 使用 UART command 執行範例<a class="headerlink" href="#22-running-the-demo-with-uart-command" title="Permanent link">&para;</a></h3>
+<p>將 UART 轉 USB 轉接器連接至 EVK 板的 UART1 連接埠，並從主機應用程式傳送二進位 command frame。
+完整的 command／事件參考請參閱
 <a href="RT58x_BLE_Mesh_Gateway_Command_Manual.html"><code>RT58x_BLE_Mesh_Gateway_Command_Manual.md</code></a>。</p>
 
 

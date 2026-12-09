@@ -293,7 +293,7 @@
   
     
   
-  VS Code 扩展
+  VS Code extension
 
         </a>
       </li>
@@ -764,7 +764,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 扩展
+    VS Code extension
     
   </span>
   
@@ -775,7 +775,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 扩展
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1125,7 +1125,7 @@
   
   
   <span class="md-ellipsis">
-    建置系统
+    构建系统
     
   </span>
   
@@ -1136,7 +1136,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_5_2">
             <span class="md-nav__icon md-icon"></span>
-            建置系统
+            构建系统
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2160,7 +2160,7 @@
   
   
   <span class="md-ellipsis">
-    指令手册
+    Command 手册
     
   </span>
   
@@ -2171,7 +2171,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手册
+            Command 手册
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2320,13 +2320,13 @@
 
 
 <h1 id="compiler-flow-rafael-cmake">编译流程（Rafael CMake）<a class="headerlink" href="#compiler-flow-rafael-cmake" title="Permanent link">&para;</a></h1>
-<p>CMake 是一套多用途的跨平台建置系统产生器，能以不依赖特定编译器的方式，简化项目建置流程的管理。它支持多种编译器与操作系统，对于必须在不同平台上维持一致建置环境的开发人员而言，是不可或缺的工具。使用 CMake 的主要优点之一，是它能产生原生的建置工具文件（例如 Ninja 或 Makefile），再用来运行高效率的建置。这样的弹性让开发人员可以选择最适合自己工作流程的工具。</p>
-<p>IoT SDK 以 CMake 作为主要的建置工具，并特别针对 Rafael Micro 的编译环境进行调整。此设置包含一系列 CMake 函数与宏，以及特定的编译流程，可有效率地建置 IoT SDK 固件。通过 CMake，开发人员可以轻松产生 makefile 与项目文件，确保跨多个平台都有顺畅且一致的编译体验，进而提升应用程序的可携性与稳健性，更容易管理复杂的建置设置与相依关系。</p>
-<p>此外，IoT SDK 提供建议的范例与组件作为范本，让开发人员能快速开始他们的项目。这些范例与组件旨在展示最佳实务与典型的使用情境，协助开发人员了解并善用 SDK 的完整功能。凭借 CMake 强大的建置管理，以及针对 Rafael Micro 环境量身打造的支持，开发人员可以简化开发流程、缩短设置时间，并更专注于打造创新的 IoT 解决方案。</p>
+<p>CMake 是一套多用途的跨平台构建系统产生器，能以不依赖特定编译器的方式，简化项目构建流程的管理。它支持多种编译器与操作系统，对于必须在不同平台上维持一致构建环境的开发人员而言，是不可或缺的工具。使用 CMake 的主要优点之一，是它能产生原生的构建工具文件（例如 Ninja 或 Makefile），再用来运行高效率的构建。这样的弹性让开发人员可以选择最适合自己工作流程的工具。</p>
+<p>IoT SDK 以 CMake 作为主要的构建工具，并特别针对 Rafael Micro 的编译环境进行调整。此设置包含一系列 CMake 函数与宏，以及特定的编译流程，可有效率地构建 IoT SDK 固件。通过 CMake，开发人员可以轻松产生 makefile 与项目文件，确保跨多个平台都有顺畅且一致的编译体验，进而提升应用程序的可携性与稳健性，更容易管理复杂的构建设置与相依关系。</p>
+<p>此外，IoT SDK 提供建议的范例与组件作为范本，让开发人员能快速开始他们的项目。这些范例与组件旨在展示最佳实务与典型的使用情境，协助开发人员了解并善用 SDK 的完整功能。凭借 CMake 强大的构建管理，以及针对 Rafael Micro 环境量身打造的支持，开发人员可以简化开发流程、缩短设置时间，并更专注于打造创新的 IoT 解决方案。</p>
 <p>本指南分为两个主要部分：创建应用程序范例的说明，以及在 IoT SDK 中开发组件的详细步骤。</p>
 <hr />
 <h1 id="sdk-cmake-api">SDK CMake API<a class="headerlink" href="#sdk-cmake-api" title="Permanent link">&para;</a></h1>
-<p>本文档概述 Rafael IoT SDK 中所使用的自订 CMake 函数与宏，用于管理组件标记（component tagging）、创建函数库、添加源文件案，以及其他各种与建置相关的工作</p>
+<p>本文档概述 Rafael IoT SDK 中所使用的自订 CMake 函数与宏，用于管理组件标记（component tagging）、创建函数库、添加源文件案，以及其他各种与构建相关的工作</p>
 <h2 id="project-basic-apis">项目基本 API<a class="headerlink" href="#project-basic-apis" title="Permanent link">&para;</a></h2>
 <p>项目基本（Project Basic）类别包含用于设置与管理项目的必要函数与宏，其中包括产生组件标记、创建函数库，以及定义主要源文件案。</p>
 <h3 id="sdk_generate_component_tag">sdk_generate_component_tag<a class="headerlink" href="#sdk_generate_component_tag" title="Permanent link">&para;</a></h3>

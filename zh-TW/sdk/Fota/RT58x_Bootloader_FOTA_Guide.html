@@ -293,7 +293,7 @@
   
     
   
-  VS Code 擴充套件
+  VS Code extension
 
         </a>
       </li>
@@ -764,7 +764,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 擴充套件
+    VS Code extension
     
   </span>
   
@@ -775,7 +775,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 擴充套件
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2289,7 +2289,7 @@
   
   
   <span class="md-ellipsis">
-    指令手冊
+    Command 手冊
     
   </span>
   
@@ -2300,7 +2300,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手冊
+            Command 手冊
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2836,7 +2836,7 @@ ECDSA 驗證失敗，而不會被視為「未簽章也沒問題」。</p>
 <p>這是一個狀態機，因此以 Mermaid 狀態圖而非
 流程圖繪製：每個 <code>&lt;&lt;choice&gt;&gt;</code> 偽狀態都是一個分支點，而
 <code>Reboot -&gt; ISPLoop</code> 的重新啟動只是一般的回返轉換 —
-實際的 <code>NVIC_SystemReset()</code> 確實會從重置向量重新啟動 MCU，
+實際的 <code>NVIC_SystemReset()</code> 確實會從 reset vector 重新啟動 MCU，
 重新執行 ISP 迴圈以及其後的整個流程。</p>
 <p>注意：在實際程式碼中，<code>Update</code> 是無條件進入的，且在沒有有效的待處理映像檔時
 內部不會做任何事（它會自行重新檢查 <code>fotabank_ready</code> —
@@ -3007,13 +3007,13 @@ dictionary）並直接寫入 <code>target_startaddr</code>；否則會先抹除�
 <ol>
 <li><strong>同步交握</strong>（<code>bootloader_isp_proc</code>，逐 byte 處理）：</li>
 <li>Host 送出 <code>0xAA</code> → bootloader 回覆四個 <code>0x55</code> byte（「wake」探測）。</li>
-<li>Host 送出 <code>0x69</code> → bootloader 重置 watchdog，並回覆四個 <code>0x6A</code> byte。</li>
+<li>Host 送出 <code>0x69</code> → bootloader reset watchdog，並回覆四個 <code>0x6A</code> byte。</li>
 <li>Host 送出 <code>0xC0</code> → 同步建立，watchdog 停止（不再有
-     閒置逾時），且 bootloader 切換進入 SLIP 指令迴圈。</li>
+     閒置逾時），且 bootloader 切換進入 SLIP command 迴圈。</li>
 <li><strong>SLIP 封包框架</strong>（<code>slip.c</code>）：封包以 <code>0xC0</code>
    （<code>SLIP_DELIMITER</code>）作為分隔，並將 <code>0xC0</code>/<code>0xDB</code> byte 以 <code>0xDB</code> + <code>0xDC</code>/<code>0xDD</code>
    （<code>SLIP_ESC</code> + <code>SLIP_ESC_DELIM</code>/<code>SLIP_ESC_ESC</code>）進行跳脫，為標準的 SLIP 編碼。</li>
-<li><strong>指令封包配置</strong>（SLIP 解碼後），除非另有註明，所有欄位皆為
+<li><strong>Command 封包配置</strong>（SLIP 解碼後），除非另有註明，所有欄位皆為
    little-endian：</li>
 </ol>
 <table>
@@ -3053,7 +3053,7 @@ dictionary）並直接寫入 <code>target_startaddr</code>；否則會先抹除�
 <tr>
 <td><code>[6]</code></td>
 <td><code>option</code></td>
-<td>依指令而定</td>
+<td>依 command 而定</td>
 </tr>
 <tr>
 <td><code>[7..]</code></td>
@@ -3067,7 +3067,7 @@ dictionary）並直接寫入 <code>target_startaddr</code>；否則會先抹除�
 </tr>
 </tbody>
 </table>
-<p>會修改 flash 的指令（抹除／寫入）不會立即執行：它們會
+<p>會修改 flash 的 command（抹除／寫入）不會立即執行：它們會
    被放入佇列（<code>bootloader_flash_op_event_trigger</code>，由 64 個 256-byte
    緩衝區組成的資源池），再由 <code>bootloader_check_flash_op_command()</code> 處理，
    該函式會在 SLIP byte 接收迴圈內被輪詢，使 flash 操作
@@ -3162,7 +3162,7 @@ dictionary）並直接寫入 <code>target_startaddr</code>；否則會先抹除�
 </tr>
 <tr>
 <td><code>isp.c</code> / <code>isp.h</code></td>
-<td>ISP 指令解析／分派與回應封包產生</td>
+<td>ISP command 解析／分派與回應封包產生</td>
 </tr>
 <tr>
 <td><code>slip.c</code> / <code>slip.h</code></td>

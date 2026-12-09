@@ -293,7 +293,7 @@
   
     
   
-  VS Code 擴充套件
+  VS Code extension
 
         </a>
       </li>
@@ -764,7 +764,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 擴充套件
+    VS Code extension
     
   </span>
   
@@ -775,7 +775,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 擴充套件
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2322,7 +2322,7 @@
   
   
   <span class="md-ellipsis">
-    指令手冊
+    Command 手冊
     
   </span>
   
@@ -2333,7 +2333,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手冊
+            Command 手冊
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2865,8 +2865,8 @@ openssl<span class="w"> </span>ec<span class="w"> </span>-in<span class="w"> </s
 </code></pre></div>
 <p>請妥善保管私鑰。裝置的 bootloader 必須持有對應的公鑰，才能接受已簽章的映像檔。</p>
 <h2 id="uploading-the-ota-file-to-the-gateway-module">將 OTA 檔案上傳至閘道器模組<a class="headerlink" href="#uploading-the-ota-file-to-the-gateway-module" title="Permanent link">&para;</a></h2>
-<p>閘道器模組擔任 Zigbee OTA server。OTA 檔案會先透過 UART 以閘道器 OTA 命令（<code>0xF000-xxxx</code>）上傳至閘道器，再由閘道器提供給 Zigbee 裝置。</p>
-<p>關於命令協定、上傳流程，以及主機端必須遵守的規則（區塊順序、重傳、CRC32 檢查、裝置下載期間的忙碌狀態），請參閱
+<p>閘道器模組擔任 Zigbee OTA server。OTA 檔案會先透過 UART 以閘道器 OTA command（<code>0xF000-xxxx</code>）上傳至閘道器，再由閘道器提供給 Zigbee 裝置。</p>
+<p>關於 command 協定、上傳流程，以及主機端必須遵守的規則（區塊順序、重傳、CRC32 檢查、裝置下載期間的忙碌狀態），請參閱
 <a href="RT58x_Zigbee_Gateway_Command_Manual.html#5-over-the-airota-upgrade-management">RT58x Zigbee Gateway Command Manual，第 5 節 "Over the Air(OTA) Upgrade Management"</a>。
 簡言之，上傳順序如下：</p>
 <ol>
@@ -2877,7 +2877,7 @@ openssl<span class="w"> </span>ec<span class="w"> </span>-in<span class="w"> </s
 </ol>
 <p>您可以在自己的主機端軟體中實作此順序，或使用 OTA Upload Tool：</p>
 <ol>
-<li>將閘道器模組的命令 UART 連接至 PC。</li>
+<li>將閘道器模組的 command UART 連接至 PC。</li>
 <li>在 <strong>OTA build / upload</strong> 分頁中，可依前述方式從韌體 <code>.bin</code> 建置，或選擇 <strong>Use existing .ota file</strong> 並挑選一個 <code>.ota</code> 檔案。對於既有檔案，file version、manufacturer code 與 image type 會從其 header 讀取。</li>
 <li>在 <strong>Gateway serial port</strong> 下，選擇連接埠與 baudrate（預設 115200）。</li>
 <li>按下 <strong>Create &amp;&amp; Upload</strong>（若為既有 <code>.ota</code> 檔案則按 <strong>Upload</strong>）。</li>

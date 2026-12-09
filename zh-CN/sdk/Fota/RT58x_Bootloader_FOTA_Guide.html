@@ -293,7 +293,7 @@
   
     
   
-  VS Code 扩展
+  VS Code extension
 
         </a>
       </li>
@@ -764,7 +764,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 扩展
+    VS Code extension
     
   </span>
   
@@ -775,7 +775,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 扩展
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1115,7 +1115,7 @@
   
   
   <span class="md-ellipsis">
-    建置系统
+    构建系统
     
   </span>
   
@@ -1126,7 +1126,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_2">
             <span class="md-nav__icon md-icon"></span>
-            建置系统
+            构建系统
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2289,7 +2289,7 @@
   
   
   <span class="md-ellipsis">
-    指令手册
+    Command 手册
     
   </span>
   
@@ -2300,7 +2300,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手册
+            Command 手册
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2836,7 +2836,7 @@ ECDSA 验证失败，而不会被视为「未签章也没问题」。</p>
 <p>这是一个状态机，因此以 Mermaid 状态图而非
 流程图绘制：每个 <code>&lt;&lt;choice&gt;&gt;</code> 伪状态都是一个分支点，而
 <code>Reboot -&gt; ISPLoop</code> 的重新启动只是一般的回返转换 —
-实际的 <code>NVIC_SystemReset()</code> 确实会从重置矢量重新启动 MCU，
+实际的 <code>NVIC_SystemReset()</code> 确实会从 reset vector 重新启动 MCU，
 重新运行 ISP 循环以及其后的整个流程。</p>
 <p>注意：在实际代码中，<code>Update</code> 是无条件进入的，且在没有有效的待处理映像档时
 内部不会做任何事（它会自行重新检查 <code>fotabank_ready</code> —
@@ -3007,13 +3007,13 @@ dictionary）并直接写入 <code>target_startaddr</code>；否则会先抹除�
 <ol>
 <li><strong>同步交握</strong>（<code>bootloader_isp_proc</code>，逐 byte 处理）：</li>
 <li>Host 送出 <code>0xAA</code> → bootloader 回复四个 <code>0x55</code> byte（「wake」探测）。</li>
-<li>Host 送出 <code>0x69</code> → bootloader 重置 watchdog，并回复四个 <code>0x6A</code> byte。</li>
+<li>Host 送出 <code>0x69</code> → bootloader reset watchdog，并回复四个 <code>0x6A</code> byte。</li>
 <li>Host 送出 <code>0xC0</code> → 同步创建，watchdog 停止（不再有
-     闲置逾时），且 bootloader 切换进入 SLIP 指令循环。</li>
-<li><strong>SLIP 封包框架</strong>（<code>slip.c</code>）：封包以 <code>0xC0</code>
+     闲置超时），且 bootloader 切换进入 SLIP command 循环。</li>
+<li><strong>SLIP 数据包框架</strong>（<code>slip.c</code>）：数据包以 <code>0xC0</code>
    （<code>SLIP_DELIMITER</code>）作为分隔，并将 <code>0xC0</code>/<code>0xDB</code> byte 以 <code>0xDB</code> + <code>0xDC</code>/<code>0xDD</code>
    （<code>SLIP_ESC</code> + <code>SLIP_ESC_DELIM</code>/<code>SLIP_ESC_ESC</code>）进行跳脱，为标准的 SLIP 编码。</li>
-<li><strong>指令封包配置</strong>（SLIP 解码后），除非另有注明，所有字段皆为
+<li><strong>Command 数据包配置</strong>（SLIP 解码后），除非另有注明，所有字段皆为
    little-endian：</li>
 </ol>
 <table>
@@ -3053,7 +3053,7 @@ dictionary）并直接写入 <code>target_startaddr</code>；否则会先抹除�
 <tr>
 <td><code>[6]</code></td>
 <td><code>option</code></td>
-<td>依指令而定</td>
+<td>依 command 而定</td>
 </tr>
 <tr>
 <td><code>[7..]</code></td>
@@ -3063,15 +3063,15 @@ dictionary）并直接写入 <code>target_startaddr</code>；否则会先抹除�
 <tr>
 <td>最后 2 bytes</td>
 <td>CRC16-CCITT</td>
-<td>Big-endian，涵盖到此处为止的整个封包</td>
+<td>Big-endian，涵盖到此处为止的整个数据包</td>
 </tr>
 </tbody>
 </table>
-<p>会修改 flash 的指令（抹除／写入）不会立即运行：它们会
+<p>会修改 flash 的 command（抹除／写入）不会立即运行：它们会
    被放入队列（<code>bootloader_flash_op_event_trigger</code>，由 64 个 256-byte
    缓冲区组成的资源池），再由 <code>bootloader_check_flash_op_command()</code> 处理，
    该函数会在 SLIP byte 接收循环内被轮询，使 flash 操作
-   与接收下一个封包得以重叠进行。</p>
+   与接收下一个数据包得以重叠进行。</p>
 <table>
 <thead>
 <tr>
@@ -3162,7 +3162,7 @@ dictionary）并直接写入 <code>target_startaddr</code>；否则会先抹除�
 </tr>
 <tr>
 <td><code>isp.c</code> / <code>isp.h</code></td>
-<td>ISP 指令解析／分派与回应封包产生</td>
+<td>ISP command 解析／分派与回应数据包产生</td>
 </tr>
 <tr>
 <td><code>slip.c</code> / <code>slip.h</code></td>
@@ -3170,7 +3170,7 @@ dictionary）并直接写入 <code>target_startaddr</code>；否则会先抹除�
 </tr>
 <tr>
 <td><code>include/crc.h</code></td>
-<td>CRC16-CCITT 表与辅助函数（ISP 封包完整性）</td>
+<td>CRC16-CCITT 表与辅助函数（ISP 数据包完整性）</td>
 </tr>
 <tr>
 <td><code>include/project_config.h</code></td>

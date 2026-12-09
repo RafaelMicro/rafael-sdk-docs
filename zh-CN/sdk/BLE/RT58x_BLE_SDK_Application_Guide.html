@@ -293,7 +293,7 @@
   
     
   
-  VS Code 扩展
+  VS Code extension
 
         </a>
       </li>
@@ -764,7 +764,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 扩展
+    VS Code extension
     
   </span>
   
@@ -775,7 +775,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 扩展
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1123,7 +1123,7 @@
   
   
   <span class="md-ellipsis">
-    建置系统
+    构建系统
     
   </span>
   
@@ -1134,7 +1134,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_2">
             <span class="md-nav__icon md-icon"></span>
-            建置系统
+            构建系统
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1350,7 +1350,7 @@
         <li class="md-nav__item">
   <a href="#1-building-and-running-a-demo" class="md-nav__link">
     <span class="md-ellipsis">
-      1. 建置与运行示范
+      1. 构建与运行示范
     </span>
   </a>
   
@@ -2378,7 +2378,7 @@
   
   
   <span class="md-ellipsis">
-    指令手册
+    Command 手册
     
   </span>
   
@@ -2389,7 +2389,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手册
+            Command 手册
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2547,7 +2547,7 @@
         <li class="md-nav__item">
   <a href="#1-building-and-running-a-demo" class="md-nav__link">
     <span class="md-ellipsis">
-      1. 建置与运行示范
+      1. 构建与运行示范
     </span>
   </a>
   
@@ -2737,12 +2737,12 @@
 Cortex-M CPU 为内核，能够同时运行多种无线协定，包括 Bluetooth
 LE、Bluetooth Mesh、Zigbee、802.15.4，以及 2.4GHz 专有连接。</p>
 <p>本文档涵盖 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le"><code>examples/bluetooth-le/</code></a> 下的 Bluetooth LE 范例应用程序：peripheral 角色的示范、central 角色的
-示范、central+peripheral 合并示范、iBeacon 广播器，以及 AT 命令主控台
-示范。关于这些示范所建置依据的 BLE stack 架构、应用程序流程与命令 API 参考，请参阅 <code>RT58x_BLE_SDK_User_Guide.md</code>。</p>
+示范、central+peripheral 合并示范、iBeacon 广播器，以及 AT command 主控台
+示范。关于这些示范所构建依据的 BLE stack 架构、应用程序流程与 command API 参考，请参阅 <code>RT58x_BLE_SDK_User_Guide.md</code>。</p>
 <hr />
 <h2 id="table-of-contents">目录<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h2>
 <ol>
-<li><a href="#1-building-and-running-a-demo">建置与运行示范</a></li>
+<li><a href="#1-building-and-running-a-demo">构建与运行示范</a></li>
 <li><a href="#2-ble-peripheral-demo-applications">BLE Peripheral 示范应用程序</a></li>
 <li><a href="#21-periph-hrs--heart-rate-service">periph-hrs — Heart Rate Service</a></li>
 <li><a href="#22-periph-trsp--transparent-service">periph-trsp — Transparent Service</a></li>
@@ -2760,7 +2760,7 @@ LE、Bluetooth Mesh、Zigbee、802.15.4，以及 2.4GHz 专有连接。</p>
 <li><a href="#52-at-command">at-command</a></li>
 </ol>
 <hr />
-<h2 id="1-building-and-running-a-demo">1. 建置与运行示范<a class="headerlink" href="#1-building-and-running-a-demo" title="Permanent link">&para;</a></h2>
+<h2 id="1-building-and-running-a-demo">1. 构建与运行示范<a class="headerlink" href="#1-building-and-running-a-demo" title="Permanent link">&para;</a></h2>
 <p><code>examples/bluetooth-le/</code> 下的每个示范都共用相同的项目骨架：</p>
 <div class="highlight"><pre><span></span><code>&lt;demo-name&gt;/
 ├── CMakeLists.txt, Kconfig
@@ -2773,21 +2773,21 @@ LE、Bluetooth Mesh、Zigbee、802.15.4，以及 2.4GHz 专有连接。</p>
 │   └── src/main.c
 └── rtos/                          # FreeRTOS config/CMakeLists for this project
 </code></pre></div>
-<p>部分示范会在此基础上增加额外的文件夹（<code>control-cmd/</code> UART 命令主控台、<code>cli/</code>
-交互式命令行模块等）——将在下方各示范中个别说明。并非每个芯片型号都
+<p>部分示范会在此基础上增加额外的文件夹（<code>control-cmd/</code> UART command 主控台、<code>cli/</code>
+交互式 command line 模块等）——将在下方各示范中个别说明。并非每个芯片型号都
 受到每个示范支持；请检查您想使用的示范实际存在哪些 <code>default-&lt;CHIP&gt;-EVB.config</code> 文件
 （例如以 PAwR 为基础的示范只提供 RF1301/RT584H/RT584HA4/RT584L 的设置档，因为
 RT581/RT582/RT583 不支持 Periodic Advertising with Responses）。</p>
-<p>若要编译并烧录示范，请使用 Rafael VS Code 扩充功能：选择范例项目、挑选
+<p>若要编译并烧录示范，请使用 Rafael VS Code extension：选择范例项目、挑选
 相符的芯片／开发板类型、编译，然后通过 SWD（CMSIS-DAP 或
 J-Link）将映像档下载至开发板。完整步骤请见
 <a href="../SDK_Setup/sdk_build_examples.html"><code>docs/SDK_Setup/sdk_build_examples.md</code></a>。</p>
 <p><strong>省电注意事项：</strong>大多数示范都保持激活 <code>CONFIG_HOSAL_SOC_IDLE_SLEEP</code>，因此开发板在闲置时会进入睡眠。
-若示范对 UART 命令没有回应，请先送出短暂的 "Break" 信号（约 2ms）将其唤醒，
-再送出命令——
+若示范对 UART command 没有回应，请先送出短暂的 "Break" 信号（约 2ms）将其唤醒，
+再送出 command——
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/tools/Uart_Break_Tool/Uart_Break_Tool.7z"><code>tools/Uart_Break_Tool/Uart_Break_Tool.7z</code></a>
 内含 <code>UART_BREAK_TOOL.exe</code>，它会在每次通过
-UART0 送出命令之前自动运行此动作（COM 连接端口与鲍率于其 <code>config.ini</code> 中设置）。<code>periph-data-rate</code> 是例外——
+UART0 送出 command 之前自动运行此动作（COM 连接端口与波特率于其 <code>config.ini</code> 中设置）。<code>periph-data-rate</code> 是例外——
 它会明确停用闲置睡眠，使传输量量测不会受到唤醒延迟影响。</p>
 <hr />
 <h2 id="2-ble-peripheral-demo-applications">2. BLE Peripheral 示范应用程序<a class="headerlink" href="#2-ble-peripheral-demo-applications" title="Permanent link">&para;</a></h2>
@@ -2833,7 +2833,7 @@ Rate service，激活量测 characteristic 的通知，并观察数值
 <h3 id="22-periph-trsp-transparent-service">2.2 periph-trsp — Transparent Service<a class="headerlink" href="#22-periph-trsp-transparent-service" title="Permanent link">&para;</a></h3>
 <p>路径：<code>examples/bluetooth-le/peripheral/periph-trsp/</code>。使用专有的 Transparent Service（TRSPS）将 UART 串行连接桥接至
 BLE 对端——可作为串流或
-AT 命令类型应用程序的参考起点。</p>
+AT command 类型应用程序的参考起点。</p>
 <p><strong>BLE Services：</strong>GAP、GATT、DIS、TRSPS（<code>ATT_GAPS_SERVICE, ATT_GATTS_SERVICE, ATT_DIS_SERVICE,
 ATT_TRSPS_SERVICE</code>）。</p>
 <table>
@@ -3013,7 +3013,7 @@ ATT_GATTS_SERVICE, ATT_DIS_SERVICE, ATT_HIDS_SERVICE</code>（此版本没有另
 Kconfig 选项。此示范没有另外的 "privacy" 变体：LE Secure Connections
 初始化（<code>ble_cmd_lesc_init()</code>）与 resolvable private address 初始化
 （<code>ble_cmd_resolvable_address_init()</code>）在 <code>ble_init()</code> 中是无条件调用的，因此该
-行为始终存在，而不是另一个独立的建置。</p>
+行为始终存在，而不是另一个独立的构建。</p>
 </blockquote>
 <p><strong>发送 HID report：</strong>一旦 client
 订阅任一 HID input-report CCCD，就会启动一个 50ms 自动重载计时器（<code>g_hids_timer</code>）。<code>APP_REQUEST_HIDS_NTF</code> 处理常式是一个由计数器驱动的
@@ -3109,7 +3109,7 @@ Kconfig 选项。此示范没有另外的 "privacy" 变体：LE Secure Connectio
 service 作为传输信道量测 BLE 传输量，对象可为 <code>central-data-rate</code> 示范，或兼容的行动
 App。</p>
 <p><strong>BLE Services：</strong>GAP、GATT、DIS、TRSPS（与 <code>periph-trsp</code> 相同的组合）。</p>
-<p><strong>命令协定</strong>——写入 TRSPS <code>UDATRW01</code>
+<p><strong>Command 协定</strong>——写入 TRSPS <code>UDATRW01</code>
 characteristic 的纯文本识别字符串可选择测试模式：</p>
 <table>
 <thead>
@@ -3123,7 +3123,7 @@ characteristic 的纯文本识别字符串可选择测试模式：</p>
 <tr>
 <td><code>set_param=&lt;phy&gt;,&lt;packet_len&gt;,&lt;conn_int_min&gt;,&lt;conn_int_max&gt;</code></td>
 <td>central → device</td>
-<td>设置偏好的 PHY、封包数据长度与连接间隔（connection interval）范围。</td>
+<td>设置偏好的 PHY、数据包数据长度与连接间隔（connection interval）范围。</td>
 </tr>
 <tr>
 <td><code>get_param</code></td>
@@ -3246,7 +3246,7 @@ characteristic 的纯文本识别字符串可选择测试模式：</p>
 <code>APP_REQUEST_TX_TEST</code> 处理常式持续发送大小为 <code>packet_data_len</code> 的 notification，直到送出 <code>g_test_length</code> 字节。</p>
 <p><strong>测试：</strong>设备以 <strong><code>DATA_RATE</code></strong>（<code>main.c</code> 中的 <code>DEVICE_NAME</code>）广播。可将此
 示范与 <code>central-data-rate</code> 范例搭配使用（请见
-<a href="#32-central-data-rate--throughput-test-central">3.2</a>），并从其 UART 命令
+<a href="#32-central-data-rate--throughput-test-central">3.2</a>），并从其 UART command
 主控台驱动测试，或使用 "Rafael BLE" 行动 App 的 Throughput 测试页面：</p>
 <ol>
 <li>打开 App，点击 <strong>START SCANNING</strong>，找到以 <code>DATA_RATE</code> 广播的设备并连接，然后
@@ -3262,7 +3262,7 @@ characteristic 的纯文本识别字符串可选择测试模式：</p>
 <p><img src="../../../sdk/BLE/picture/data_rate_peripheral_rafael_app/rafael_ble_menu.jpeg" width="220"> <img src="../../../sdk/BLE/picture/data_rate_peripheral_rafael_app/rafael_ble_select_phy.png" width="220"> <img src="../../../sdk/BLE/picture/data_rate_peripheral_rafael_app/rafael_ble_select_conn_interval.png" width="220"></p>
 <ol>
 <li><strong>示范设置</strong>——设置 <strong>Packet length</strong>（测试期间要传输的总字节数，缺省
-   1048712）与 <strong>MTU Data length (Byte)</strong>（每个封包的 payload，20–244，缺省 244；ATT MTU 会
+   1048712）与 <strong>MTU Data length (Byte)</strong>（每个数据包的 payload，20–244，缺省 244；ATT MTU 会
    设为此值再加上 3 字节的 header），然后以 <strong>pls sel</strong> 选择方向：<code>aT-dR</code>
    （App → Device）或 <code>aR-dT</code>（Device → App）。</li>
 </ol>
@@ -3277,22 +3277,22 @@ RT584HA4、RT584L（不含 RT581/RT582/RT583，它们缺少此示范所需的 PA
 Service，用于影像 blob 下载）、FOTAS（专有的固件无线更新 service）——
 <code>ATT_GAPS_SERVICE, ATT_GATTS_SERVICE, ATT_DIS_SERVICE, ATT_ESLS_SERVICE, ATT_OTS_SERVICE,
 ATT_FOTAS_SERVICE</code>。</p>
-<p><strong>ESL 命令如何抵达——这不是单纯的 GATT 写入。</strong>在由
+<p><strong>ESL command 如何抵达——这不是单纯的 GATT 写入。</strong>在由
 ESL Access Point 完成初始 provisioning 之后（请见 <a href="#33-central-esl-ap--esl-access-point">3.3</a>），标签会通过连接接收其周期性
 广播（periodic advertising）同步信息（<code>BLE_PADV_EVT_PADV_SYNC_TRANSFER_RECEIVED_V2</code>），选择
 其 subevent（<code>ble_cmd_periodic_sync_subevent_set()</code>），激活 periodic-adv 接收
 （<code>ble_cmd_periodic_adv_receive_enable()</code>），并<strong>终止 GATT 连接</strong>——此后它
 只会监听 periodic advertising 广播。每个 <code>BLE_PADV_EVT_PADV_REPORT_V2</code> 都会被扫描
 是否含有 <code>GAP_AD_TYPE_ENCRYPTED_ADVERTISING_DATA</code> AD 结构，以已 provisioning 的同步密钥进行 AES-CCM 解密，
-并传给 <code>app_esl_cmd_parsing()</code>，后者依命令 opcode 进行切换
+并传给 <code>app_esl_cmd_parsing()</code>，后者依 command opcode 进行切换
 （来自 <code>components/network/bluetooth/ble-host/ble-service/esls/include/ble_service_esls.h</code>）：</p>
 <div class="highlight"><pre><span></span><code><span class="n">ESL_CMD_PING</span><span class="p">,</span><span class="w"> </span><span class="n">ESL_CMD_UNASSOCIATE_FROM_AP</span><span class="p">,</span><span class="w"> </span><span class="n">ESL_CMD_SERVICE_RESET</span><span class="p">,</span><span class="w"> </span><span class="n">ESL_CMD_FACTORY_RESET</span><span class="p">,</span>
 <span class="n">ESL_CMD_UPDATE_COMPLETE</span><span class="p">,</span><span class="w"> </span><span class="n">ESL_CMD_READ_SENSOR_DATA</span><span class="p">,</span><span class="w"> </span><span class="n">ESL_CMD_REFRESH_DISPLAY</span><span class="p">,</span>
 <span class="n">ESL_CMD_DISPLAY_IMAGE</span><span class="p">,</span><span class="w"> </span><span class="n">ESL_CMD_DISPLAY_TIMED_IMAGE</span><span class="p">,</span><span class="w"> </span><span class="n">ESL_CMD_LED_CONTROL</span><span class="p">,</span><span class="w"> </span><span class="n">ESL_CMD_LED_TIMED_CONTROL</span>
 </code></pre></div>
-<p>LED 命令直接驱动 GPIO；显示命令会针对暂存于 flash 的影像数据（另外通过 OTS 接收）触发 <code>esl_epd_image_process()</code>；
+<p>LED command 直接驱动 GPIO；显示 command 会针对暂存于 flash 的影像数据（另外通过 OTS 接收）触发 <code>esl_epd_image_process()</code>；
 读取传感器会回传范例传感器
-数据；原厂重设（factory reset）会触发软件重设。任何回应都会重新以 AES-CCM 加密，并通过 <code>ble_cmd_periodic_adv_rsp_data_set()</code> 排入
+数据；factory reset 会触发软件 reset。任何回应都会重新以 AES-CCM 加密，并通过 <code>ble_cmd_periodic_adv_rsp_data_set()</code> 排入
 下一个 periodic-adv 回应时槽——回应是通过
 加密的 periodic advertising 送出，而不是 GATT notification。</p>
 <p>固件更新通过 FOTAS characteristic（<code>ble_fota_data()</code>/<code>ble_fota_cmd()</code>）进行，由
@@ -3414,7 +3414,7 @@ server 的 TRSPS notify/indicate 事件，并将 payload 直接印到主控台�
 <p><strong>测试：</strong>此示范没有可供选择的广播——它是 central，因此会扫描并
 自动连接至以 <code>"TRSP_DEMO"</code> 广播的对端（例如 <code>periph-trsp</code> 开发板）。烧录一块
 <code>periph-trsp</code> 开发板与一块 <code>central-trsp</code> 开发板并将两者上电；central 一看到
-peripheral 的广播就会连接。在两块开发板的 UART0（115200 鲍率）上使用 <code>UART_BREAK_TOOL.exe</code>（请见
+peripheral 的广播就会连接。在两块开发板的 UART0（115200 波特率）上使用 <code>UART_BREAK_TOOL.exe</code>（请见
 <a href="#1-building-and-running-a-demo">1</a>）——在任一块开发板上输入内容，
 并观察数据出现在另一块上。</p>
 <h3 id="32-central-data-rate-throughput-test-central">3.2 central-data-rate — 传输量测试（Central）<a class="headerlink" href="#32-central-data-rate-throughput-test-central" title="Permanent link">&para;</a></h3>
@@ -3422,23 +3422,23 @@ peripheral 的广播就会连接。在两块开发板的 UART0（115200 鲍率�
 模块。</p>
 <p><strong>GATT client services：</strong>与 <code>central-trsp</code> 相同的 GAPS/GATTS/DIS/TRSPS 组合，且连接后串行
 <code>svcs_trspc_multi_cmd_handler()</code> 也相同。连接目标地址缺省为
-固定值，可通过下方的 <code>tAddr</code> 命令覆写。</p>
-<p><strong>UART 命令主控台</strong>（以数据表驱动，位于 <code>control-cmd/include/ctrl_cmd.h</code>）：</p>
+固定值，可通过下方的 <code>tAddr</code> command 覆写。</p>
+<p><strong>UART command 主控台</strong>（以数据表驱动，位于 <code>control-cmd/include/ctrl_cmd.h</code>）：</p>
 <table>
 <thead>
 <tr>
-<th>命令</th>
+<th>Command</th>
 <th>说明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>help</code></td>
-<td>列出所有支持的命令。</td>
+<td>列出所有支持的 command。</td>
 </tr>
 <tr>
 <td><code>param</code></td>
-<td>取得目前的 data-rate 测试参数（MAC 地址、目的 MAC 地址、连接间隔、PHY、封包大小、测试长度、测试模式）。</td>
+<td>取得目前的 data-rate 测试参数（MAC 地址、目的 MAC 地址、连接间隔、PHY、数据包大小、测试长度、测试模式）。</td>
 </tr>
 <tr>
 <td><code>lAddr</code></td>
@@ -3474,7 +3474,7 @@ peripheral 的广播就会连接。在两块开发板的 UART0（115200 鲍率�
 </tr>
 <tr>
 <td><code>dataLen</code></td>
-<td>设置测试的最大封包数据长度。</td>
+<td>设置测试的最大数据包数据长度。</td>
 </tr>
 <tr>
 <td><code>testTxLen</code></td>
@@ -3494,11 +3494,11 @@ peripheral 的广播就会连接。在两块开发板的 UART0（115200 鲍率�
 </tr>
 <tr>
 <td><code>channelmapSet</code></td>
-<td>设置 BLE 信道分类。</td>
+<td>设置 BLE channel 分类。</td>
 </tr>
 <tr>
 <td><code>channelmapRead</code></td>
-<td>读取 BLE 信道对应表（channel map）。</td>
+<td>读取 BLE channel 对应表（channel map）。</td>
 </tr>
 </tbody>
 </table>
@@ -3509,8 +3509,8 @@ peripheral 的广播就会连接。在两块开发板的 UART0（115200 鲍率�
 计算收到的 notification；一旦收到目标长度，就会印出经过时间、总
 字节数，以及计算出的传输量（bps）。</p>
 <p><strong>测试：</strong>将一块 <code>periph-data-rate</code> 开发板与一块 <code>central-data-rate</code> 开发板上电，并使用 <code>UART_BREAK_TOOL.exe</code>
-（请见 <a href="#1-building-and-running-a-demo">1</a>）连接 central 的 UART0（115200 鲍率）。开机时，central 会印出其角色、本机／目标地址，
-以及上表的完整命令清单：</p>
+（请见 <a href="#1-building-and-running-a-demo">1</a>）连接 central 的 UART0（115200 波特率）。开机时，central 会印出其角色、本机／目标地址，
+以及上表的完整 command 清单：</p>
 <p><img src="../../../sdk/BLE/picture/data_rate_central_testing/boot_log_command_list.png" width="500"></p>
 <ol>
 <li><strong>创建连接：</strong>确认目标的 MAC 地址（可用 <code>tAddr</code> 变更），然后运行
@@ -3519,7 +3519,7 @@ peripheral 的广播就会连接。在两块开发板的 UART0（115200 鲍率�
 </ol>
 <p><img src="../../../sdk/BLE/picture/data_rate_central_testing/connect_log.png" width="420"></p>
 <ol>
-<li><strong>设置测试条件：</strong>使用参数命令（<code>conInt</code>、<code>phy</code>、<code>dataLen</code>、<code>testTxLen</code>、
+<li><strong>设置测试条件：</strong>使用参数 command（<code>conInt</code>、<code>phy</code>、<code>dataLen</code>、<code>testTxLen</code>、
    <code>testMode</code> 等）设置测试。</li>
 <li><strong>开始测试：</strong><code>testStart</code>。完成后，传输速率会印在 RX
    端：</li>
@@ -3528,24 +3528,24 @@ peripheral 的广播就会连接。在两块开发板的 UART0（115200 鲍率�
 <h3 id="33-central-esl-ap-esl-access-point">3.3 central-esl-ap — ESL Access Point<a class="headerlink" href="#33-central-esl-ap-esl-access-point" title="Permanent link">&para;</a></h3>
 <p>路径：<code>examples/bluetooth-le/central/central-esl-ap/</code>。芯片型号：仅 RF1301、RT584H、RT584HA4、
 RT584L。作为 ESL 网络的 Access Point：provisioning ESL 标签、传输显示影像，
-并通过 Periodic Advertising with Responses（PAwR）发出 LED／传感器命令。</p>
+并通过 Periodic Advertising with Responses（PAwR）发出 LED／传感器 command。</p>
 <p><strong>GATT client services：</strong>GAPS、GATTS、DIS、ESLS、OTS、FOTAS。</p>
 <p><strong>两种控制接口</strong>，两者都驱动 <code>main.c</code> 中相同的底层辅助函数：
-1. 二进位 UART "gateway" 协定（<code>ble_esl_ap_cmd_handle.c</code> + <code>uart_handler.c</code>），封包格式为
+1. 二进位 UART "gateway" 协定（<code>ble_esl_ap_cmd_handle.c</code> + <code>uart_handler.c</code>），数据包格式为
    <code>Header(FF FC FC FF) | Length(2) | CommandID(1) | Parameters(N) | Checksum(1)</code>——供
    外部主机／网关工具使用。
-2. 交互式文本 CLI（<code>cli/src/cli_cmd_ap.c</code>），在建置时定义
+2. 交互式文本 CLI（<code>cli/src/cli_cmd_ap.c</code>），在构建时定义
    <code>SUPPORT_DEBUG_CONSOLE_CLI=1</code> 时激活。</p>
 <p><strong>Provisioning 新标签：</strong>未 provisioning 的标签会以 ESL service UUID 进行可连接广播。
 AP 扫描后以一般方式连接（CLI <code>connect</code>），并在 GATT discovery 之后运行 15 个步骤的串行：
 MTU 交换、data-length 更新、ESLS/OTS/FOTAS CCCD 订阅、读取显示／影像／
 传感器／LED 能力 handle，然后打开一个 <strong>L2CAP connection-oriented channel</strong>
 （<code>ble_cmd_l2cap_chan_connect()</code>，SPSM <code>0x0025</code>），之后用于大量影像传输。接着 CLI
-<code>config [address]</code> 命令（或 UART 命令 <code>0x21</code>）会写入标签的 ESL 地址、AP
+<code>config [address]</code> command（或 UART command <code>0x21</code>）会写入标签的 ESL 地址、AP
 同步密钥 + nonce、ESL 回应密钥 + nonce，以及目前的绝对时间——之后
 标签即为「已同步」，开始在其指派的 PAwR subevent 上监听，并且通常会停止
 可连接广播（请见 <a href="#25-periph-esl--electronic-shelf-label">2.5</a>）。</p>
-<p><strong>影像保存指派：</strong>CLI <code>updatei [idx] [bw/red]</code> 命令（或 UART <code>0x22</code>/<code>0x23</code>）
+<p><strong>影像保存指派：</strong>CLI <code>updatei [idx] [bw/red]</code> command（或 UART <code>0x22</code>/<code>0x23</code>）
 通过 <strong>OTS</strong> 选择目标影像对象（<code>OLCP_OPCODE_GO_TO</code>，然后以 <code>OACP_OPCODE_WRITE</code> 保留对象长度），
 再通过 provisioning 期间打开的 L2CAP channel 串流发送实际的影像字节，
 并采用 credit-based 流量控制。</p>
@@ -3559,15 +3559,15 @@ UART <code>0x03</code>）会以标签被指派的 PAwR <code>adv_handle</code> �
 <code>ble_cmd_extended_adv_parameter_set()</code> → <code>ble_cmd_adv_set_random_addr_set()</code> →
 <code>ble_cmd_periodic_adv_parameter_set()</code>（间隔、subevent 数量／间隔、回应时槽时序）
 → <code>ble_cmd_periodic_adv_enable_set()</code> → <code>ble_cmd_extended_adv_enable_set()</code>。LED 控制
-（CLI <code>led [esl_addr] [on/off]</code>）与传感器数据读取会创建 ESL Control Point 命令、以 AES-CCM
+（CLI <code>led [esl_addr] [on/off]</code>）与传感器数据读取会创建 ESL Control Point command、以 AES-CCM
 加密，并通过
 <code>ble_cmd_periodic_adv_subevent_data_set()</code> 排入正确的 subevent。回应以 PAwR 回应时槽报告
 （<code>BLE_PADV_EVT_PADV_RESPONSE_REPORT</code>）形式抵达，经解密后，由与以连接为基础的回应相同的
 <code>app_esl_rsp_data_parsing()</code> opcode switch 分派（<code>ESL_RSP_ERROR</code>、
 <code>ESL_RSP_LED_STATE</code>、<code>ESL_RSP_BASIC_STATE</code>、<code>ESL_RSP_DISPLAY_STATE</code>、<code>ESL_RSP_SENSOR_VALUE</code> 等）。
-CLI 的 group 表可让您以单一 LED 或传感器读取命令指定一个或多个标签。</p>
-<p><strong>FOTA：</strong>仅通过 UART gateway 协定提供（没有 CLI 命令）。OTA 控制
-子命令（query/start/erase/apply/...）会写入 FOTAS 命令 characteristic；影像
+CLI 的 group 表可让您以单一 LED 或传感器读取 command 指定一个或多个标签。</p>
+<p><strong>FOTA：</strong>仅通过 UART gateway 协定提供（没有 CLI command）。OTA 控制
+subcommand（query/start/erase/apply/...）会写入 FOTAS command characteristic；影像
 数据则串流写入 FOTAS 数据 characteristic。由于已同步的标签通常只能
 通过 PAwR-subevent 连接到达，FOTA 实际上是通过 enhanced connection 运行。</p>
 <p><strong>测试：</strong>将 <code>periph-esl</code> 烧录到一个或多个标签，并将 <code>central-esl-ap</code> 烧录到 AP 开发板。下方的
@@ -3575,7 +3575,7 @@ CLI 的 group 表可让您以单一 LED 或传感器读取命令指定一个或�
 协定，连接至 AP 的 UART1），而不是 CLI，但两种方式的流程相同。</p>
 <p><strong>准备：</strong>将 ESL Tool 连接至 AP 的 UART1，然后按下 <strong>Start Ap</strong> 以激活 PAwR。</p>
 <p><img src="../../../sdk/BLE/picture/esl_ap_central_testing/esl_tool_connect.png" width="480"></p>
-<p>PAwR 成功启动后，AP 的 UART0 调试记录（115200 鲍率）会显示 periodic-adv
+<p>PAwR 成功启动后，AP 的 UART0 调试记录（115200 波特率）会显示 periodic-adv
 subevent 正在送出：</p>
 <p><img src="../../../sdk/BLE/picture/esl_ap_central_testing/pawr_start_uart_log.png" width="360"></p>
 <ol>
@@ -3624,18 +3624,18 @@ subevent 正在送出：</p>
 host id 1 设为 <code>.gap_role = BLE_GAP_ROLE_PERIPHERAL</code>。它自己的 peripheral 连接以
 <code>"TRSP1C1P"</code> 广播；其 central 连接则寻找以 <code>"TRSP_DEMO"</code> 广播的对端（即
 <code>periph-trsp</code> 类型的 peripheral）。</p>
-<p><strong>UART 命令主控台</strong>（<code>control-cmd/</code>，以数据表驱动）：</p>
+<p><strong>UART command 主控台</strong>（<code>control-cmd/</code>，以数据表驱动）：</p>
 <table>
 <thead>
 <tr>
-<th>命令</th>
+<th>Command</th>
 <th>说明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>Help</code></td>
-<td>列出所有支持的命令。</td>
+<td>列出所有支持的 command。</td>
 </tr>
 <tr>
 <td><code>Send=&lt;host_id&gt;,&lt;len&gt;,&lt;data&gt;</code></td>
@@ -3663,7 +3663,7 @@ host id 1 设为 <code>.gap_role = BLE_GAP_ROLE_PERIPHERAL</code>。它自己的
 </tr>
 </tbody>
 </table>
-<p>没有明确的 "connect" 命令：<code>EnScan</code> 会开始扫描，且设备一看到
+<p>没有明确的 "connect" command：<code>EnScan</code> 会开始扫描，且设备一看到
 本地名称符合 <code>"TRSP_DEMO"</code> 的广播者就会自动连接。</p>
 <p><strong>测试：</strong>将 <code>multi-1c1p</code> 与一块 <code>periph-trsp</code> 开发板（用于 central 连接）一起烧录，并为了
 测试 peripheral 连接，连接一支手机或一块 <code>central-trsp</code> 开发板。
@@ -3679,7 +3679,7 @@ host id 1 设为 <code>.gap_role = BLE_GAP_ROLE_PERIPHERAL</code>。它自己的
 <p>路径：<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/others"><code>examples/bluetooth-le/others/</code></a>。</p>
 <h3 id="51-ibeacon">5.1 ibeacon<a class="headerlink" href="#51-ibeacon" title="Permanent link">&para;</a></h3>
 <p>路径：<code>examples/bluetooth-le/others/ibeacon/</code>。一个最精简的不可连接 beacon 发射器，
-遵循 Apple 的 iBeacon 广播格式。没有 UART 命令接口，也没有用于 beacon 内容的 Kconfig
+遵循 Apple 的 iBeacon 广播格式。没有 UART command 接口，也没有用于 beacon 内容的 Kconfig
 选项——所有内容都是 <code>adv_init()</code>
 （<code>ibeacon/src/main.c</code>）中写死的字节数组：</p>
 <div class="highlight"><pre><span></span><code><span class="kt">uint8_t</span><span class="w"> </span><span class="n">adv_data</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
@@ -3702,38 +3702,38 @@ power，请直接编辑此数组并重新编译。</p>
 <p><strong>测试：</strong>烧录开发板，并使用任何支持 iBeacon 的扫描 App（例如一般的 BLE 扫描仪或
 专用的 beacon 定位 App）观察所广播的 UUID／major／minor 以及估算距离。</p>
 <h3 id="52-at-command">5.2 at-command<a class="headerlink" href="#52-at-command" title="Permanent link">&para;</a></h3>
-<p>路径：<code>examples/bluetooth-le/others/at-command/</code>。将大部分 BLE 命令 API 以 UART
-AT 命令主控台的形式提供，既可作为交互式测试工具，也可作为如何调用
+<p>路径：<code>examples/bluetooth-le/others/at-command/</code>。将大部分 BLE command API 以 UART
+AT command 主控台的形式提供，既可作为交互式测试工具，也可作为如何调用
 底层 <code>ble_cmd_*</code> API 的参考。</p>
 <blockquote>
 <p>另一个相关的示范 <code>examples/bluetooth-le/others/script-test/</code> 包含一个类似但
-<strong>不完全相同</strong>的 AT 命令引擎（有更多偏测试／诊断的命令，在共用命令如 <code>+CRCON</code> 上，部分
-参数数量也不同）。它是独立的命令接口，本文不予涵盖。</p>
+<strong>不完全相同</strong>的 AT command 引擎（有更多偏测试／诊断的 command，在共用 command 如 <code>+CRCON</code> 上，部分
+参数数量也不同）。它是独立的 command 接口，本文不予涵盖。</p>
 </blockquote>
-<p><strong>传输方式：</strong>UART，115200 鲍率，TX/RX 为 GPIO17/GPIO16，通过以前缀 <code>"AT+"</code> 注册的共用 CLI shell
-以行为单位处理。可在同一行中以 <code>;</code> 分隔串接多个命令。</p>
+<p><strong>传输方式：</strong>UART，115200 波特率，TX/RX 为 GPIO17/GPIO16，通过以前缀 <code>"AT+"</code> 注册的共用 CLI shell
+以行为单位处理。可在同一行中以 <code>;</code> 分隔串接多个 command。</p>
 <p><strong>语法：</strong>
 - <code>AT+CMD</code> — 运行／不带参数的设置
 - <code>AT+CMD?</code> — 读取目前的值
 - <code>AT+CMD=&lt;params&gt;</code> — 带参数的设置（以逗号分隔）
-- <code>AT+CMD=?</code> — 印出该命令的用法／说明文本</p>
+- <code>AT+CMD=?</code> — 印出该 command 的用法／说明文本</p>
 <p><strong>回应：</strong>成功时回应 <code>OK</code>；失败时回应 <code>ERROR &lt;REASON&gt;</code>（例如 <code>ERROR BUSY</code>、<code>ERROR
 INVALID_PARAM</code>、<code>ERROR INVALID_STATE</code>、<code>ERROR INVALID_HOST_ID</code>、<code>ERROR INVALID_HANDLE</code>、<code>ERROR
 CMD_NOT_SUPPORTED</code>）。异步的 BLE stack 事件（连接、中断连接、广播报告、RSSI、MTU
 交换、PHY 更新等）会由应用程序的
 事件处理常式以自由格式、人类可读的行印出——没有正式的 <code>+EVENT:</code> 前缀机制。</p>
-<p><code>AT+HELP</code> 会印出每个支持的命令及其单行说明，内容是即时从
-命令表（<code>ble-atcmd/src/atcmd_command_list.c</code>）读取——它永远与实际
-固件同步，是在真实硬件上最适合先运行的命令。</p>
-<p>命令表分为 9 个群组，与原代码的文件夹配置相符：</p>
-<p>下方每个命令的确切参数范围，皆拷贝自该命令自身内置的说明
+<p><code>AT+HELP</code> 会印出每个支持的 command 及其单行说明，内容是即时从
+command 表（<code>ble-atcmd/src/atcmd_command_list.c</code>）读取——它永远与实际
+固件同步，是在真实硬件上最适合先运行的 command。</p>
+<p>Command 表分为 9 个群组，与原代码的文件夹配置相符：</p>
+<p>下方每个 command 的确切参数范围，皆拷贝自该 command 自身内置的说明
 文本（其源文件案位于 <code>ble-atcmd/src/command/</code> 下的 <code>test_cmd()</code>）——可在
 真实硬件上运行 <code>AT+&lt;CMD&gt;=?</code> 即时查看相同的文本。</p>
 <p><strong>Other</strong></p>
 <table>
 <thead>
 <tr>
-<th>命令</th>
+<th>Command</th>
 <th>说明</th>
 <th>参数</th>
 </tr>
@@ -3741,12 +3741,12 @@ CMD_NOT_SUPPORTED</code>）。异步的 BLE stack 事件（连接、中断连接
 <tbody>
 <tr>
 <td><code>+RFRST</code></td>
-<td>RF/SoC 重设。</td>
+<td>RF/SoC reset。</td>
 <td>—</td>
 </tr>
 <tr>
 <td><code>+HELP</code></td>
-<td>印出完整命令清单。</td>
+<td>印出完整 command 清单。</td>
 <td>—</td>
 </tr>
 <tr>
@@ -3795,7 +3795,7 @@ CMD_NOT_SUPPORTED</code>）。异步的 BLE stack 事件（连接、中断连接
 <table>
 <thead>
 <tr>
-<th>命令</th>
+<th>Command</th>
 <th>说明</th>
 <th>参数</th>
 </tr>
@@ -3818,7 +3818,7 @@ CMD_NOT_SUPPORTED</code>）。异步的 BLE stack 事件（连接、中断连接
 </tr>
 <tr>
 <td><code>+ADVCHMAP?</code> / <code>+ADVCHMAP=&lt;num&gt;</code></td>
-<td>取得／设置广播信道对应表。</td>
+<td>取得／设置广播 channel 对应表。</td>
 <td><code>num</code>：<strong>0–7</strong> bitmap（bit0=ch37、bit1=ch38、bit2=ch39）</td>
 </tr>
 <tr>
@@ -3842,7 +3842,7 @@ CMD_NOT_SUPPORTED</code>）。异步的 BLE stack 事件（连接、中断连接
 <table>
 <thead>
 <tr>
-<th>命令</th>
+<th>Command</th>
 <th>说明</th>
 <th>参数</th>
 </tr>
@@ -3875,13 +3875,13 @@ CMD_NOT_SUPPORTED</code>）。异步的 BLE stack 事件（连接、中断连接
 </tr>
 </tbody>
 </table>
-<p>这四个间隔／latency／timeout 命令在其说明文本中共用一项限制：
+<p>这四个间隔／latency／timeout command 在其说明文本中共用一项限制：
 <code>supervision_timeout × 4 &gt; conn_interval_max × (1 + latency)</code>。</p>
 <p><strong>Scanning</strong></p>
 <table>
 <thead>
 <tr>
-<th>命令</th>
+<th>Command</th>
 <th>说明</th>
 <th>参数</th>
 </tr>
@@ -3918,7 +3918,7 @@ CMD_NOT_SUPPORTED</code>）。异步的 BLE stack 事件（连接、中断连接
 <table>
 <thead>
 <tr>
-<th>命令</th>
+<th>Command</th>
 <th>说明</th>
 <th>参数</th>
 </tr>
@@ -3945,7 +3945,7 @@ CMD_NOT_SUPPORTED</code>）。异步的 BLE stack 事件（连接、中断连接
 <table>
 <thead>
 <tr>
-<th>命令</th>
+<th>Command</th>
 <th>说明</th>
 <th>参数</th>
 </tr>
@@ -3954,7 +3954,7 @@ CMD_NOT_SUPPORTED</code>）。异步的 BLE stack 事件（连接、中断连接
 <tr>
 <td><code>+SBOND</code> / <code>+SBOND=&lt;num&gt;</code></td>
 <td>设置 BLE 绑定旗标。</td>
-<td><code>num</code>：旗标（命令自身的说明文本中未公布范围）</td>
+<td><code>num</code>：旗标（command 自身的说明文本中未公布范围）</td>
 </tr>
 <tr>
 <td><code>+PLDATALEN=&lt;host_id&gt;,&lt;octets&gt;</code></td>
@@ -4012,7 +4012,7 @@ CMD_NOT_SUPPORTED</code>）。异步的 BLE stack 事件（连接、中断连接
 <table>
 <thead>
 <tr>
-<th>命令</th>
+<th>Command</th>
 <th>说明</th>
 <th>参数</th>
 </tr>
@@ -4046,7 +4046,7 @@ CMD_NOT_SUPPORTED</code>）。异步的 BLE stack 事件（连接、中断连接
 <tr>
 <td><code>+WRITECCCD=&lt;host_id&gt;,&lt;handle&gt;,&lt;value&gt;</code></td>
 <td>写入 CCCD。</td>
-<td><code>host_id</code>：依此命令自身的说明文本为 <strong>0–0</strong>（此群组中其他每个命令皆允许 0–1——可能是原代码中的文档笔误，而非刻意的限制）；<code>handle</code>：0–65535；<code>value</code>：0=同时停用、1=仅 notify、2=仅 indicate、3=notify+indicate</td>
+<td><code>host_id</code>：依此 command 自身的说明文本为 <strong>0–0</strong>（此群组中其他每个 command 皆允许 0–1——可能是原代码中的文档笔误，而非刻意的限制）；<code>handle</code>：0–65535；<code>value</code>：0=同时停用、1=仅 notify、2=仅 indicate、3=notify+indicate</td>
 </tr>
 </tbody>
 </table>
@@ -4054,7 +4054,7 @@ CMD_NOT_SUPPORTED</code>）。异步的 BLE stack 事件（连接、中断连接
 <table>
 <thead>
 <tr>
-<th>命令</th>
+<th>Command</th>
 <th>说明</th>
 <th>参数</th>
 </tr>
@@ -4091,7 +4091,7 @@ CMD_NOT_SUPPORTED</code>）。异步的 BLE stack 事件（连接、中断连接
 <table>
 <thead>
 <tr>
-<th>命令</th>
+<th>Command</th>
 <th>说明</th>
 <th>参数</th>
 </tr>
@@ -4129,9 +4129,9 @@ CMD_NOT_SUPPORTED</code>）。异步的 BLE stack 事件（连接、中断连接
 </tr>
 </tbody>
 </table>
-<p><strong>已知限制：</strong>较新的 Extended/Periodic Advertising 与 L2CAP 命令群组
+<p><strong>已知限制：</strong>较新的 Extended/Periodic Advertising 与 L2CAP command 群组
 （<code>ble_extended_advertising.h</code>、<code>ble_l2cap.h</code>——请见 User Guide 的 API 参考）在此示范中并未以
-AT 命令提供；它们仍只能直接通过 C API 使用。</p>
+AT command 提供；它们仍只能直接通过 C API 使用。</p>
 
 
 

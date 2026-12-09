@@ -293,7 +293,7 @@
   
     
   
-  VS Code 扩展
+  VS Code extension
 
         </a>
       </li>
@@ -764,7 +764,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 扩展
+    VS Code extension
     
   </span>
   
@@ -775,7 +775,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 扩展
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1123,7 +1123,7 @@
   
   
   <span class="md-ellipsis">
-    建置系统
+    构建系统
     
   </span>
   
@@ -1134,7 +1134,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_2">
             <span class="md-nav__icon md-icon"></span>
-            建置系统
+            构建系统
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2372,7 +2372,7 @@
   
   
   <span class="md-ellipsis">
-    指令手册
+    Command 手册
     
   </span>
   
@@ -2383,7 +2383,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手册
+            Command 手册
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2781,7 +2781,7 @@
 <p>使用 Rafael VS Code Extension（通常位于侧边栏或状态栏），选择 miu-ftd 范例与您的目标 RT58x 开发板。</p>
 </li>
 <li>
-<p>点击扩充功能的「Build」按钮。</p>
+<p>点击 extension 的「Build」按钮。</p>
 </li>
 <li>
 <p>在 VS Code 的 TERMINAL 面板中确认编译顺利完成。编译产生的 .bin 文件（例如 miu-ftd.bin）会位于该范例的 build 文件夹中。</p>
@@ -2810,7 +2810,7 @@
 </ul>
 <h3 id="44-observe-boot-messages">4.4 观察开机消息：<a class="headerlink" href="#44-observe-boot-messages" title="Permanent link">&para;</a></h3>
 <ul>
-<li>开发板重新启动后（或手动重设），您应该会在 UART 终端机中看到 MIU 开机消息与 Thread 网络状态输出。</li>
+<li>开发板重新启动后（或手动 reset），您应该会在 UART 终端机中看到 MIU 开机消息与 Thread 网络状态输出。</li>
 </ul>
 <p>范例输出：</p>
 <div class="highlight"><pre><span></span><code>Mesh It Up FTD
@@ -2868,7 +2868,7 @@ UDP PORT           : 0x162e
 <li><strong>恢复原厂设置（Factory Reset）：</strong> 为确保从干净的状态开始，建议在创建网络之前，先对 FTD 设备（EVK #1 与 EVK #2）运行 factory reset。在每个 FTD 的 CLI 终端机上运行：
     <div class="highlight"><pre><span></span><code>factoryreset
 </code></pre></div>
-    &gt; <strong>注意：</strong> EVK #3（MTD）没有 CLI 接口，无法运行 <code>factoryreset</code>。若要重设其保存的凭证，请重新烧录固件（clean reflash）。</li>
+    &gt; <strong>注意：</strong> EVK #3（MTD）没有 CLI 接口，无法运行 <code>factoryreset</code>。若要 reset 其保存的证书，请重新烧录固件（clean reflash）。</li>
 </ol>
 <h3 id="53-leader-initialization-evk-1">5.3 Leader 初始化（EVK #1）<a class="headerlink" href="#53-leader-initialization-evk-1" title="Permanent link">&para;</a></h3>
 <ol>
@@ -2897,7 +2897,7 @@ UDP PORT           : 0x162e
 </ol>
 <hr />
 <h2 id="6-network-functionality-verification">6. 网络功能验证<a class="headerlink" href="#6-network-functionality-verification" title="Permanent link">&para;</a></h2>
-<p>我们将从 Leader 使用 UDP 与 Ping 指令来验证应用层的连接能力。</p>
+<p>我们将从 Leader 使用 UDP 与 Ping command 来验证应用层的连接能力。</p>
 <ol>
 <li>
 <p><strong>取得 MTD 的 Mesh Local EID：</strong></p>
@@ -2905,14 +2905,14 @@ UDP PORT           : 0x162e
 <li>EVK #3（MTD）没有 CLI。其 Mesh Local EID 会在连接后印在 UART 开机记录中：
     <div class="highlight"><pre><span></span><code>Mesh IPv6 Address  : fd00:db8:0:0:200:0:0:0
 </code></pre></div></li>
-<li>请将此地址作为下列指令的目标。</li>
+<li>请将此地址作为下列 command 的目标。</li>
 </ul>
 </li>
 <li>
-<p><strong>从 Leader 发送 UDP 指令：</strong></p>
+<p><strong>从 Leader 发送 UDP command：</strong></p>
 <ul>
-<li>回到 Leader（EVK #1）的 CLI 终端机，输入 <code>app udp</code> 指令。</li>
-<li><strong>指令格式：</strong> <code>app udp send &lt;Target EID/RLOC IPv6&gt; -x &lt;Hex Data&gt;</code></li>
+<li>回到 Leader（EVK #1）的 CLI 终端机，输入 <code>app udp</code> command。</li>
+<li><strong>Command 格式：</strong> <code>app udp send &lt;Target EID/RLOC IPv6&gt; -x &lt;Hex Data&gt;</code></li>
 <li><strong>范例：</strong>
     <div class="highlight"><pre><span></span><code>app<span class="w"> </span>udp<span class="w"> </span>send<span class="w"> </span>fd00:db8:0:0:a0b4:c3d2:5e67:890a<span class="w"> </span>-x<span class="w"> </span><span class="m">123456</span>
 </code></pre></div></li>
@@ -2921,9 +2921,9 @@ UDP PORT           : 0x162e
 </code></pre></div></li>
 </ul>
 </li>
-<li><strong>从 Leader 发送 ping 指令：</strong><ul>
-<li>回到 Leader（EVK #1）的 CLI 终端机，输入 <code>ping</code> 指令。</li>
-<li><strong>指令格式：</strong> <code>ping &lt;Target EID/RLOC IPv6&gt; &lt;Size&gt; &lt;Count&gt;</code></li>
+<li><strong>从 Leader 发送 ping command：</strong><ul>
+<li>回到 Leader（EVK #1）的 CLI 终端机，输入 <code>ping</code> command。</li>
+<li><strong>Command 格式：</strong> <code>ping &lt;Target EID/RLOC IPv6&gt; &lt;Size&gt; &lt;Count&gt;</code></li>
 <li><strong>范例：</strong>
     <div class="highlight"><pre><span></span><code>ping<span class="w"> </span>fd00:db8:0:0:a0b4:c3d2:5e67:890a<span class="w"> </span><span class="m">64</span><span class="w"> </span><span class="m">1</span>
 </code></pre></div></li>
@@ -2936,7 +2936,7 @@ UDP PORT           : 0x162e
 </ol>
 <hr />
 <h2 id="7-further-steps">7. 后续步骤<a class="headerlink" href="#7-further-steps" title="Permanent link">&para;</a></h2>
-<p>您已成功建置并验证 MIU Mesh 网络。若要了解代码细节与高端功能，请参阅下列指南：</p>
+<p>您已成功构建并验证 MIU Mesh 网络。若要了解代码细节与高端功能，请参阅下列指南：</p>
 <ul>
 <li><strong>代码与功能深入说明：</strong><ul>
 <li><a href="example/miu-ftd-guide.html"><code>miu-ftd 范例指南</code></a></li>

@@ -295,7 +295,7 @@
   
     
   
-  VS Code 扩展
+  VS Code extension
 
         </a>
       </li>
@@ -769,7 +769,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 扩展
+    VS Code extension
     
   </span>
   
@@ -780,7 +780,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 扩展
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1297,7 +1297,7 @@
   
   
   <span class="md-ellipsis">
-    建置系统
+    构建系统
     
   </span>
   
@@ -1308,7 +1308,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_2">
             <span class="md-nav__icon md-icon"></span>
-            建置系统
+            构建系统
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2304,7 +2304,7 @@
   
   
   <span class="md-ellipsis">
-    指令手册
+    Command 手册
     
   </span>
   
@@ -2315,7 +2315,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手册
+            Command 手册
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2615,7 +2615,7 @@
 <li>在开发板上 debug 固件。</li>
 <li>监看来自开发板的消息。</li>
 </ol>
-<p>您不需要输入编译指令，只要在 VS Code 中按一下按钮即可。</p>
+<p>您不需要输入编译 command，只要在 VS Code 中按一下按钮即可。</p>
 <h2 id="contents">目录<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
 <ol>
 <li><a href="#1-key-words">关键词汇</a></li>
@@ -2706,7 +2706,7 @@
 <li><strong>Clean</strong> 只会删除编译输出文件夹。</li>
 <li>展开您项目下的 <strong>Sources</strong> 列。此列会列出目前编译所使用的每一个原代码文件。按一下文件即可打开。此列会在您第一次编译之后出现。</li>
 <li>同一时间只能运行一个编译。整个 SDK 共用同一个 <code>.config</code> 文件。</li>
-<li>编译输出面板会印出它所使用的确切 <code>cmake</code> 与 <code>ninja</code> 指令。您可以拷贝这些指令，在一般终端机或 CI 系统中运行相同的编译。在那里还需要两个额外步骤：先将项目的 defconfig 拷贝到 <code>&lt;sdk&gt;/.config</code>，并将 SDK 的 <code>toolchain/</code> <code>bin</code> 文件夹加入 <code>PATH</code>。</li>
+<li>编译输出面板会印出它所使用的确切 <code>cmake</code> 与 <code>ninja</code> command。您可以拷贝这些 command，在一般终端机或 CI 系统中运行相同的编译。在那里还需要两个额外步骤：先将项目的 defconfig 拷贝到 <code>&lt;sdk&gt;/.config</code>，并将 SDK 的 <code>toolchain/</code> <code>bin</code> 文件夹加入 <code>PATH</code>。</li>
 <li>您也可以在 <code>tasks.json</code> 中，将一个 build configuration 保存为 VS Code task：
   <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rafael-build"</span><span class="p">,</span><span class="w"> </span><span class="nt">"project"</span><span class="p">:</span><span class="w"> </span><span class="s2">"examples/helloworld"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"defconfig"</span><span class="p">:</span><span class="w"> </span><span class="s2">"RT582-EVB"</span><span class="p">,</span><span class="w"> </span><span class="nt">"buildType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Release"</span><span class="p">,</span>
@@ -2738,7 +2738,7 @@
 </table>
 <p>一般的 <strong>Save</strong> 不会永久有效。若您切换项目或芯片，extension 会再次将范本拷贝并覆盖 <code>.config</code>，您的编辑就会消失。</p>
 <p><strong>若要让编辑永久生效</strong>，请使用 <strong>Save ▾ → "Save as this example's
-default"</strong>。此指令会将 <code>.config</code> 拷贝回该范例自己的
+default"</strong>。此 command 会将 <code>.config</code> 拷贝回该范例自己的
 <code>default-*.config</code> 文件。编辑器会先请您确认。此文件由 SDK 的 git 历史记录追踪。</p>
 <p>若编辑器打开时，编译变更了 defconfig，编辑器会自动重新加载。若您有尚未保存的编辑，编辑器会改为发出警告，不会舍弃您的工作。</p>
 <p><strong>两种模式。</strong> 工具列中的标记会随时显示目前的模式。</p>
@@ -2786,8 +2786,8 @@ extension 找不到任何探针，请运行 <strong>Rafael: Probe Diagnostics</s
 <p><strong>若您没有 debug 探针，请使用 ISP Lite。</strong> ISP Lite 会通过开发板的 USB 转串行（UART）连接发送固件。您不需要额外的工具。
 运行 <strong>Rafael: Download via UART (ISP Lite)</strong>。这包含两个步骤：</p>
 <ol>
-<li>选择连接端口。按一下 <strong>Connect</strong>。然后将开发板重新上电（power-cycle）：先关闭电源，再重新打开。ISP 模式在开发板重设之后只会打开约 50 毫秒。状态圆点会变成绿色。面板会显示 flash 大小、芯片 ID 与芯片系列。</li>
-<li>按一下 <strong>Download</strong>。运行期间请勿重设开发板。一次 <strong>Connect</strong> 步骤就能让您多次按下 <strong>Download</strong>。</li>
+<li>选择连接端口。按一下 <strong>Connect</strong>。然后将开发板重新上电（power-cycle）：先关闭电源，再重新打开。ISP 模式在开发板 reset 之后只会打开约 50 毫秒。状态圆点会变成绿色。面板会显示 flash 大小、芯片 ID 与芯片系列。</li>
+<li>按一下 <strong>Download</strong>。运行期间请勿 reset 开发板。一次 <strong>Connect</strong> 步骤就能让您多次按下 <strong>Download</strong>。</li>
 </ol>
 <p>在您连接之前，<strong>Download</strong> 与 <strong>Erase Chip…</strong> 按钮会保持停用。若您按下 <strong>Disconnect</strong>、关闭面板，或某项操作失败，连接就会结束。若要再次连接，请再次将开发板重新上电。<strong>Application image</strong> 列缺省使用您目前的编译结果。<strong>Bootloader image</strong> 列是选用的，缺省为空白。写入新的 bootloader 会取代让开发板得以启动的唯一关键程序，所以 extension 绝不会替您填入这一列。<code>.bin</code> 文件需要地址（<code>.hex</code> 文件已内置地址）。extension 会根据您的 build configuration 或所连接的芯片猜测此地址。您可以变更它。</p>
 <p>若所连接开发板的芯片与您的 build configuration 不符，面板会显示警告与 <code>⚠ Connected</code>。它仍然允许您继续。您的固件是针对所设置的芯片编译的。请将此警告视为检查插着哪一块开发板的提醒。</p>
@@ -2826,7 +2826,7 @@ extension 找不到任何探针，请运行 <strong>Rafael: Probe Diagnostics</s
 <p><code>F5</code> 键也会启动 debug 工作阶段。它使用 SDK 自动写入的范本文件 <code>.vscode/launch.json</code>。但是 <code>F5</code> 不会选择特定的探针。<strong>若连接了多个探针，请使用侧边栏的 Start Debug</strong>，而不要按 <code>F5</code>。</p>
 <h2 id="9-serial-monitor">9. Serial monitor<a class="headerlink" href="#9-serial-monitor" title="Permanent link">&para;</a></h2>
 <p>按一下状态栏中的 <strong>Serial</strong>。或运行 <strong>Rafael: Open Serial Monitor</strong>。
-先选择连接端口，再选择鲍率。会打开一个终端机分页。您可以分割此分页，或同时打开多个连接端口。</p>
+先选择连接端口，再选择波特率。会打开一个终端机分页。您可以分割此分页，或同时打开多个连接端口。</p>
 <ul>
 <li>Enter 键会发送行结尾字符，由设置 <code>rafael.serial.lineEnding</code> 控制使用哪一种。缺省为 CR。</li>
 <li>打开 <code>rafael.serial.localEcho</code> 即可在画面上看到您自己输入的字符。若您的设备不会回传这些字符，请使用此设置。</li>
@@ -2857,7 +2857,7 @@ ARM GCC、CMake 与 Ninja，并将每一个加入 PATH。请参阅
 这在所有平台上都是最可靠的解决方式。</p>
 <p>若只是 CMake 与 Ninja，另一种方式是运行
 <strong>Rafael: Install / Manage Toolchain</strong>。这会通过您电脑自己的套件管理员（winget、Homebrew、apt、dnf、pacman 或
-zypper）安装它们。此指令不会安装 ARM GCC。<strong>CMake 必须是 3.24 至 3.31 版。</strong> CMake 4.x 会破坏 SDK 内置的 mbedTLS。toolchain manager 只会提供支持的版本。若您已安装过新的 CMake，manager 会发出警告。请使用 <strong>Set CMake Path…</strong> 来修正。</p>
+zypper）安装它们。此 command 不会安装 ARM GCC。<strong>CMake 必须是 3.24 至 3.31 版。</strong> CMake 4.x 会破坏 SDK 内置的 mbedTLS。toolchain manager 只会提供支持的版本。若您已安装过新的 CMake，manager 会发出警告。请使用 <strong>Set CMake Path…</strong> 来修正。</p>
 <p><strong>Settings panel</strong> 可在同一页编辑第 13 节的所有设置。请从 <strong>Rafael SDK</strong> 侧边栏群组中的齿轮图标打开，或运行
 <strong>Rafael: Open Settings Panel</strong>。</p>
 <hr />
@@ -2892,11 +2892,11 @@ zypper）安装它们。此指令不会安装 ARM GCC。<strong>CMake 必须是 
 </tr>
 <tr>
 <td><code>flash.openocdArgs</code></td>
-<td>加在 Download 或 Erase 指令之前的额外参数。</td>
+<td>加在 Download 或 Erase command 之前的额外参数。</td>
 </tr>
 <tr>
 <td><code>serial.baudRate</code></td>
-<td><strong>仅限 Serial Monitor</strong> 的缺省鲍率。ISP Lite 会忽略此设置，其 bootloader 一律使用固定的速率。有效范围：1200 至 4000000。</td>
+<td><strong>仅限 Serial Monitor</strong> 的缺省波特率。ISP Lite 会忽略此设置，其 bootloader 一律使用固定的速率。有效范围：1200 至 4000000。</td>
 </tr>
 <tr>
 <td><code>serial.lineEnding</code> / <code>localEcho</code></td>
@@ -2916,11 +2916,11 @@ zypper）安装它们。此指令不会安装 ARM GCC。<strong>CMake 必须是 
 </tr>
 <tr>
 <td><code>debug.interfaceCfg</code> / <code>gdbPort</code> / <code>adapterSpeed</code></td>
-<td>OpenOCD debug 工作阶段的选项。<code>adapterSpeed</code> 设置 SWD 时脉速度，这同样适用于 J-Link。设为 <code>0</code> 则由 target script 决定。<code>gdbPort</code> 接受 1024 至 65535 的值。</td>
+<td>OpenOCD debug 工作阶段的选项。<code>adapterSpeed</code> 设置 SWD 时钟速度，这同样适用于 J-Link。设为 <code>0</code> 则由 target script 决定。<code>gdbPort</code> 接受 1024 至 65535 的值。</td>
 </tr>
 <tr>
 <td><code>debug.probeSerial</code></td>
-<td>以序号指定、可在重新启动后保留的探针选择。适用于总是使用相同探针的工作台。保持空白则使用找到的第一个探针。<strong>Rafael: Select Debug Probe</strong> <strong>不会</strong>变更此设置。该指令的选择仅在单一窗口内有效，且在该窗口打开期间会覆盖此设置。</td>
+<td>以序号指定、可在重新启动后保留的探针选择。适用于总是使用相同探针的工作台。保持空白则使用找到的第一个探针。<strong>Rafael: Select Debug Probe</strong> <strong>不会</strong>变更此设置。该 command 的选择仅在单一窗口内有效，且在该窗口打开期间会覆盖此设置。</td>
 </tr>
 </tbody>
 </table>
@@ -2937,7 +2937,7 @@ zypper）安装它们。此指令不会安装 ARM GCC。<strong>CMake 必须是 
 <tbody>
 <tr>
 <td>运行会进入睡眠的固件后，开发板没有回应（<code>Error connecting DP: cannot read IDR</code>）</td>
-<td>深度睡眠也会关闭 debug port，只有重设才能恢复。Download、Erase 与 Debug 会以 reset-and-connect 步骤自动重试。请在 Output 面板中寻找 <code>woke the target on attempt 1</code>。在多数情况下，您不需要做任何事。若问题持续，请按一下（不要按住）开发板的 <strong>RESET</strong> 按钮，然后立即重试。另一个选择是使用 <strong>ISP Lite</strong>，它完全不使用 debug port。Erase 仍需要 debug port，因此在该动作上 ISP Lite 无法取代。<strong>此问题不影响 J-Link 用户。</strong> SEGGER 自己的工具无需这个变通方式，就能访问处于睡眠中的开发板。</td>
+<td>深度睡眠也会关闭 debug port，只有 reset 才能恢复。Download、Erase 与 Debug 会以 reset-and-connect 步骤自动重试。请在 Output 面板中寻找 <code>woke the target on attempt 1</code>。在多数情况下，您不需要做任何事。若问题持续，请按一下（不要按住）开发板的 <strong>RESET</strong> 按钮，然后立即重试。另一个选择是使用 <strong>ISP Lite</strong>，它完全不使用 debug port。Erase 仍需要 debug port，因此在该动作上 ISP Lite 无法取代。<strong>此问题不影响 J-Link 用户。</strong> SEGGER 自己的工具无需这个变通方式，就能访问处于睡眠中的开发板。</td>
 </tr>
 <tr>
 <td>「No Rafael IoT SDK detected」</td>
@@ -2981,7 +2981,7 @@ zypper）安装它们。此指令不会安装 ARM GCC。<strong>CMake 必须是 
 </tr>
 <tr>
 <td>公司防火墙或 proxy 封锁 SDK 下载</td>
-<td>版本清单会退而使用 <code>git ls-remote</code> 指令，它使用 git 自己的 proxy 与凭证设置。请设置 <code>git config --global http.proxy</code>（若公司的 proxy 会拦截 HTTPS，也请设置 <code>http.sslCAInfo</code>）。若仍然失败，请手动安装 SDK，然后使用 <strong>Open Folder</strong>。</td>
+<td>版本清单会退而使用 <code>git ls-remote</code> command，它使用 git 自己的 proxy 与证书设置。请设置 <code>git config --global http.proxy</code>（若公司的 proxy 会拦截 HTTPS，也请设置 <code>http.sslCAInfo</code>）。若仍然失败，请手动安装 SDK，然后使用 <strong>Open Folder</strong>。</td>
 </tr>
 <tr>
 <td>「SDK is incomplete: its components/ submodule failed to download」</td>

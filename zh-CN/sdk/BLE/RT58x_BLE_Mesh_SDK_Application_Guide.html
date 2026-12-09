@@ -293,7 +293,7 @@
   
     
   
-  VS Code 扩展
+  VS Code extension
 
         </a>
       </li>
@@ -764,7 +764,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 扩展
+    VS Code extension
     
   </span>
   
@@ -775,7 +775,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 扩展
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1123,7 +1123,7 @@
   
   
   <span class="md-ellipsis">
-    建置系统
+    构建系统
     
   </span>
   
@@ -1134,7 +1134,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_2">
             <span class="md-nav__icon md-icon"></span>
-            建置系统
+            构建系统
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1457,7 +1457,7 @@
           <li class="md-nav__item">
   <a href="#21-running-the-demo-with-cli-commands" class="md-nav__link">
     <span class="md-ellipsis">
-      2.1 使用 CLI 命令运行范例
+      2.1 使用 CLI command 运行范例
     </span>
   </a>
   
@@ -1466,7 +1466,7 @@
           <li class="md-nav__item">
   <a href="#22-running-the-demo-with-uart-command" class="md-nav__link">
     <span class="md-ellipsis">
-      2.2 使用 UART 命令运行范例
+      2.2 使用 UART command 运行范例
     </span>
   </a>
   
@@ -2294,7 +2294,7 @@
   
   
   <span class="md-ellipsis">
-    指令手册
+    Command 手册
     
   </span>
   
@@ -2305,7 +2305,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手册
+            Command 手册
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2524,7 +2524,7 @@
           <li class="md-nav__item">
   <a href="#21-running-the-demo-with-cli-commands" class="md-nav__link">
     <span class="md-ellipsis">
-      2.1 使用 CLI 命令运行范例
+      2.1 使用 CLI command 运行范例
     </span>
   </a>
   
@@ -2533,7 +2533,7 @@
           <li class="md-nav__item">
   <a href="#22-running-the-demo-with-uart-command" class="md-nav__link">
     <span class="md-ellipsis">
-      2.2 使用 UART 命令运行范例
+      2.2 使用 UART command 运行范例
     </span>
   </a>
   
@@ -2570,7 +2570,7 @@
 <p>本文档涵盖
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/mesh"><code>examples/bluetooth-le/mesh/</code></a> 底下的 BLE Mesh 范例：<code>lightness-trsp</code> server
 范例（具备 lightness element 与 vendor 透通数据 model 的 mesh 节点），以及
-<code>gateway</code> 范例（provisioner／网络管理者，可由调试主控台 CLI 或二进位 UART 命令集驱动）。gateway 的 UART 线路协定另于
+<code>gateway</code> 范例（provisioner／网络管理者，可由调试主控台 CLI 或二进位 UART command set 驱动）。gateway 的 UART 线路协定另于
 <a href="RT58x_BLE_Mesh_Gateway_Command_Manual.html"><code>RT58x_BLE_Mesh_Gateway_Command_Manual.md</code></a> 中说明。</p>
 <h2 id="1-lightness-trsp-mesh-server-demo">1. lightness-trsp — Mesh Server 范例<a class="headerlink" href="#1-lightness-trsp-mesh-server-demo" title="Permanent link">&para;</a></h2>
 <p>路径：<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/mesh/lightness-trsp"><code>examples/bluetooth-le/mesh/lightness-trsp/</code></a>。
@@ -2581,19 +2581,19 @@
 <li><strong>Element 0</strong>——8 个 model：</li>
 <li>Light Lightness Server</li>
 <li>Light Lightness Setup Server</li>
-<li>Generic Level Server（<code>is_extended = TRUE</code>，扩充 Light Lightness model，通过 <code>mmdl_light_lightness_ex_cb</code>
+<li>Generic Level Server（<code>is_extended = TRUE</code>，扩展 Light Lightness model，通过 <code>mmdl_light_lightness_ex_cb</code>
     共用状态）</li>
-<li>Generic OnOff Server（<code>is_extended = TRUE</code>，使用相同的扩充机制）</li>
+<li>Generic OnOff Server（<code>is_extended = TRUE</code>，使用相同的扩展机制）</li>
 <li>Scene Server</li>
 <li>Scene Setup Server</li>
 <li>Vendor "Rafael TRSP" Server</li>
 <li>Vendor "Rafael TRSP" Client</li>
-<li><strong>Element 1</strong>——3 个 model：一个独立的 Generic OnOff Server（未扩充）、Scene Server 与
+<li><strong>Element 1</strong>——3 个 model：一个独立的 Generic OnOff Server（未扩展）、Scene Server 与
   Scene Setup Server，用来控制第二个独立的开／关输出。</li>
 </ul>
 <h3 id="11-lightness-model">1.1 Lightness Model<a class="headerlink" href="#11-lightness-model" title="Permanent link">&para;</a></h3>
-<p>Element 0 的 Light Lightness server 由 Generic OnOff 与 Generic Level server 扩充——
-设置任一扩充 model 的状态时，都会调用 lightness model 的扩充回呼函数
+<p>Element 0 的 Light Lightness server 由 Generic OnOff 与 Generic Level server 扩展——
+设置任一扩展 model 的状态时，都会调用 lightness model 的扩展回调函数
 （<code>mmdl_light_lightness_ex_cb</code>，<code>ble_mesh_element_def.c:75,96</code>），使这三个 model 共用同一份
 底层状态。</p>
 <h3 id="12-vendor-model-rafael-trsp">1.2 Vendor Model（"Rafael TRSP"）<a class="headerlink" href="#12-vendor-model-rafael-trsp" title="Permanent link">&para;</a></h3>
@@ -2661,11 +2661,11 @@ segment，并重传直到收到确认；实际的延迟公式已于 <code>lib-bl
   <strong>32200 ms</strong></li>
 </ul>
 <h3 id="13-handling-lightnessonoff-data-received-over-ble-mesh">1.3 处理通过 BLE Mesh 接收的 Lightness/OnOff 数据<a class="headerlink" href="#13-handling-lightnessonoff-data-received-over-ble-mesh" title="Permanent link">&para;</a></h3>
-<p>回呼函数的注册位于
+<p>回调函数的注册位于
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/mesh/lightness-trsp/ble-mesh-element/src/ble_mesh_element_def.c"><code>ble-mesh-element/src/ble_mesh_element_def.c</code></a>；
-回呼函数本身则定义于
+回调函数本身则定义于
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/mesh/lightness-trsp/lightness-trsp/src/mesh_mdl_handler.c"><code>lightness-trsp/src/mesh_mdl_handler.c</code></a>。</p>
-<p>Element 0 的 lightness 状态（由 Lightness/Level/OnOff 扩充群组驱动）由下列函数处理：</p>
+<p>Element 0 的 lightness 状态（由 Lightness/Level/OnOff 扩展群组驱动）由下列函数处理：</p>
 <div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">app_process_element_lightness_model_state</span><span class="p">(</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">element_address</span><span class="p">,</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">state</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">element_idx</span><span class="p">,</span><span class="w"> </span><span class="n">duty</span><span class="p">;</span>
@@ -2685,7 +2685,7 @@ segment，并重传直到收到确认；实际的延迟公式已于 <code>lib-bl
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>Element 1 的独立 Generic OnOff 状态则由另一个回呼函数处理：</p>
+<p>Element 1 的独立 Generic OnOff 状态则由另一个回调函数处理：</p>
 <div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">app_process_element_onoff_model_state</span><span class="p">(</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">element_address</span><span class="p">,</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">state</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">element_idx</span><span class="p">;</span>
@@ -2707,7 +2707,7 @@ segment，并重传直到收到确认；实际的延迟公式已于 <code>lib-bl
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>串接这些回呼函数的 element/model 表格（<code>ble_mesh_element_def.c</code>）：</p>
+<p>串接这些回调函数的 element/model 表格（<code>ble_mesh_element_def.c</code>）：</p>
 <div class="highlight"><pre><span></span><code><span class="cm">/* Declare the model list for element 0 */</span>
 <span class="n">ble_mesh_model_param_t</span><span class="w"> </span><span class="o">*</span><span class="n">el0_light_lightness_element_model_list</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
 <span class="p">{</span>
@@ -2756,14 +2756,14 @@ segment，并重传直到收到确认；实际的延迟公式已于 <code>lib-bl
 </code></pre></div>
 <p><code>p_raf_trsp_cb_params</code> 的字段：<code>src_addr</code>/<code>dst_addr</code>（所收到 TRSP 数据的来源／目的地址）、
 <code>appkey_index</code>、<code>is_group</code>（群组或单播发送）、<code>data_len</code>、<code>data</code>。</p>
-<p><strong>在目前的原代码中，vendor Client model 没有状态变更回呼函数</strong>——
-<code>el0_raf_trsp_cl_model</code> 的回呼字段为 <code>NULL</code>（<code>ble_mesh_element_def.c:166</code>）；代码中任何地方都没有
+<p><strong>在目前的原代码中，vendor Client model 没有状态变更回调函数</strong>——
+<code>el0_raf_trsp_cl_model</code> 的回调字段为 <code>NULL</code>（<code>ble_mesh_element_def.c:166</code>）；代码中任何地方都没有
 <code>app_process_element_raf_trsp_cl_model_state()</code> 函数。Client 角色只会发出 Set/Set-Unacknowledged 请求
-（<code>model/vendor/src/mmdl_trsp_cl_main.c</code>）；它不需要应用程序回呼函数来接收 Server 自动回送的 Status。</p>
+（<code>model/vendor/src/mmdl_trsp_cl_main.c</code>）；它不需要应用程序回调函数来接收 Server 自动回送的 Status。</p>
 <h3 id="15-running-the-lightness-trsp-demo">1.5 运行 "lightness-trsp" 范例<a class="headerlink" href="#15-running-the-lightness-trsp-demo" title="Permanent link">&para;</a></h3>
 <ol>
 <li>连接 EVK 板的 USB 连接端口，并以 115200 baud 启动串行终端机（PuTTY 或 Tera Term）。</li>
-<li>通过板上按钮（<code>app_button_handler()</code>，<code>lightness-trsp/src/main.c</code>）将设备重置为出厂状态（factory-new）并开始 provisioning：</li>
+<li>通过板上按钮（<code>app_button_handler()</code>，<code>lightness-trsp/src/main.c</code>）将设备 reset 为出厂状态（factory-new）并开始 provisioning：</li>
 <li><strong>Button 1</strong>——恢复原厂设置 + 开始 BLE Mesh provisioning（<code>APP_MESH_PROVISION_EVT</code>）。</li>
 <li><strong>Button 2</strong>——恢复原厂设置 + 开始 BLE GATT provisioning（<code>APP_GATT_PROVISION_EVT</code>）。</li>
 </ol>
@@ -2773,7 +2773,7 @@ mesh 网络。完成 provisioning 后，App 即可驱动 lightness element 的
 LED，并通过 vendor model 发送数据。</p>
 <p><strong>使用另一台设备测试。</strong> 多块板子完成 provisioning 后，每块板子的 log 都会印出其
 primary address。可使用其中一块板子的 UART 主控台，通过 <code>DstAddr0x&lt;addr&gt;</code> / <code>TxAckEnable&lt;0|1&gt;</code>
-主控台命令（<code>lightness-trsp/src/main.c</code>，<code>g_user_cmd_list[]</code>）直接对另一块板子的 vendor model 下达指令：</p>
+主控台 command（<code>lightness-trsp/src/main.c</code>，<code>g_user_cmd_list[]</code>）直接对另一块板子的 vendor model 下达 command：</p>
 <p>将目的地址设置为 <code>0x0003</code>：</p>
 <div class="highlight"><pre><span></span><code>sysinfo: sys ver 0001
 Device provisioned ... primary address 0x0004
@@ -2813,19 +2813,19 @@ Get Rafael TRSP status from address 0x0003
 <h2 id="2-gateway-mesh-provisionernetwork-manager-demo">2. gateway — Mesh Provisioner/Network Manager 范例<a class="headerlink" href="#2-gateway-mesh-provisionernetwork-manager-demo" title="Permanent link">&para;</a></h2>
 <p>路径：<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/mesh/gateway"><code>examples/bluetooth-le/mesh/gateway/</code></a>。
 gateway 范例提供两个独立的控制接口：调试主控台 CLI（UART0），以及供主机 MCU 使用的二进位
-UART 命令集（UART1）——完整的 UART 线路协定请参阅
+UART command set（UART1）——完整的 UART 线路协定请参阅
 <a href="RT58x_BLE_Mesh_Gateway_Command_Manual.html"><code>RT58x_BLE_Mesh_Gateway_Command_Manual.md</code></a>。</p>
-<h3 id="21-running-the-demo-with-cli-commands">2.1 使用 CLI 命令运行范例<a class="headerlink" href="#21-running-the-demo-with-cli-commands" title="Permanent link">&para;</a></h3>
+<h3 id="21-running-the-demo-with-cli-commands">2.1 使用 CLI command 运行范例<a class="headerlink" href="#21-running-the-demo-with-cli-commands" title="Permanent link">&para;</a></h3>
 <ol>
 <li>连接 EVK 板的 USB 连接端口。</li>
 <li>启动串行终端机（PuTTY 或 Tera Term）。</li>
 <li>将 baud rate 设置为 115200、无同位检查（no parity）、1 个停止比特（stop bit）。</li>
 </ol>
-<p>CLI 命令，取自 <code>examples/bluetooth-le/mesh/gateway/cli/src/cli_cmd_gateway.c</code>：</p>
+<p>CLI command，取自 <code>examples/bluetooth-le/mesh/gateway/cli/src/cli_cmd_gateway.c</code>：</p>
 <table>
 <thead>
 <tr>
-<th>命令</th>
+<th>Command</th>
 <th>用法</th>
 <th>范例</th>
 <th>说明</th>
@@ -2836,7 +2836,7 @@ UART 命令集（UART1）——完整的 UART 线路协定请参阅
 <td><code>help</code></td>
 <td><code>help</code></td>
 <td><code>help</code></td>
-<td>列出命令</td>
+<td>列出 command</td>
 </tr>
 <tr>
 <td><code>provisionall</code></td>
@@ -2878,7 +2878,7 @@ UART 命令集（UART1）——完整的 UART 线路协定请参阅
 <td><code>nodereset</code></td>
 <td><code>nodereset [address]</code></td>
 <td><code>nodereset 0x0123</code></td>
-<td>将设备重置为出厂状态（factory-new）</td>
+<td>将设备 reset 为出厂状态（factory-new）</td>
 </tr>
 <tr>
 <td><code>devkeyset</code></td>
@@ -2904,7 +2904,7 @@ UART 命令集（UART1）——完整的 UART 线路协定请参阅
 <code>prov_device_list[MAX_PROV_DEVICE_NUM]</code> 中，<code>MAX_PROV_DEVICE_NUM = 50</code>
 （<code>cli_cmd_gateway.c</code>）——这是存放于 RAM 的数组，不会持久保存至 flash，因此每次 gateway 重新开机后都会
 清空（先前已 provisioning 的设备之后需要重新设置，但它们在 mesh 网络本身中仍维持已 provisioning 的状态）。</p>
-<p><strong>Provisioning 新设备。</strong> 将 <code>lightness-trsp</code> 设备重置为出厂状态（此时它会开始广播以供 provisioning）后，
+<p><strong>Provisioning 新设备。</strong> 将 <code>lightness-trsp</code> 设备 reset 为出厂状态（此时它会开始广播以供 provisioning）后，
 运行 <code>provisionall 1</code> 即可扫描并 provisioning 范围内每一台未 provisioning 的设备：</p>
 <div class="highlight"><pre><span></span><code>~# RT58x SDK for BLE Mesh ...
 BLE Mesh Client Stack initial ...
@@ -2951,9 +2951,9 @@ set onoff status 1 to node 0x0100
 App key index: 0
 present onoff: 1
 </code></pre></div>
-<h3 id="22-running-the-demo-with-uart-command">2.2 使用 UART 命令运行范例<a class="headerlink" href="#22-running-the-demo-with-uart-command" title="Permanent link">&para;</a></h3>
-<p>将 UART 转 USB 转接器连接至 EVK 板的 UART1 连接端口，并从主机应用程序发送二进位命令 frame。
-完整的命令／事件参考请参阅
+<h3 id="22-running-the-demo-with-uart-command">2.2 使用 UART command 运行范例<a class="headerlink" href="#22-running-the-demo-with-uart-command" title="Permanent link">&para;</a></h3>
+<p>将 UART 转 USB 转接器连接至 EVK 板的 UART1 连接端口，并从主机应用程序发送二进位 command frame。
+完整的 command／事件参考请参阅
 <a href="RT58x_BLE_Mesh_Gateway_Command_Manual.html"><code>RT58x_BLE_Mesh_Gateway_Command_Manual.md</code></a>。</p>
 
 

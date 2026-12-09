@@ -293,7 +293,7 @@
   
     
   
-  VS Code 扩展
+  VS Code extension
 
         </a>
       </li>
@@ -764,7 +764,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 扩展
+    VS Code extension
     
   </span>
   
@@ -775,7 +775,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 扩展
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1123,7 +1123,7 @@
   
   
   <span class="md-ellipsis">
-    建置系统
+    构建系统
     
   </span>
   
@@ -1134,7 +1134,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_2">
             <span class="md-nav__icon md-icon"></span>
-            建置系统
+            构建系统
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2312,7 +2312,7 @@
   
   
   <span class="md-ellipsis">
-    指令手册
+    Command 手册
     
   </span>
   
@@ -2323,7 +2323,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手册
+            Command 手册
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2602,7 +2602,7 @@
 <h1 id="mesh-topology-and-ping-guide">Mesh 拓扑与 Ping 指南<a class="headerlink" href="#mesh-topology-and-ping-guide" title="Permanent link">&para;</a></h1>
 <p>MiuTool 的 <strong>Topology</strong> 分页会绘制运行中 MIU mesh 的即时样貌：
 每一台设备、其 parent 是谁、哪些 router 彼此能够收到对方，以及
-每条链接的品质如何。在进行 <a href="OTA-guide.html">OTA 作业</a>之前或之后，这是回答下列问题最快的方式：
+每条链接的质量如何。在进行 <a href="OTA-guide.html">OTA 作业</a>之前或之后，这是回答下列问题最快的方式：
 <em>「我的节点是否全部都加入了？」</em>、<em>「哪个
 节点是薄弱环节？」</em>，以及<em>「Leader 是否仍能连到那个远程角落？」</em></p>
 <p>此操作不会对网络写入任何数据。扫描只会读取：在正式运作的 mesh 上随时运行都很安全。</p>
@@ -2613,7 +2613,7 @@
 <hr />
 <h2 id="1-prerequisites">1. 先决条件<a class="headerlink" href="#1-prerequisites" title="Permanent link">&para;</a></h2>
 <p><strong>所连接的设备必须是 Leader 或 Router。</strong> 扫描会使用 Thread
-mesh-diagnostic 指令，而只有完整的 router 才能运行这些指令。睡眠中的 child
+mesh-diagnostic command，而只有完整的 router 才能运行这些 command。睡眠中的 child
 （MTD）无法运行——请将工具连接到 FTD。</p>
 <p><strong>固件必须包含 mesh diagnostics。</strong> 下列两个宏在随附的范例中都已激活，
 因此未修改的 <code>miu-ftd</code> 编译结果可直接使用：</p>
@@ -2661,7 +2661,7 @@ Log 会显示此消息：</p>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>phase 1</strong></td>
-<td style="text-align: left;">整体拓扑：每个 router、每条 router 对 router 的链接，以及每条 parent-child 链接及其链接品质。</td>
+<td style="text-align: left;">整体拓扑：每个 router、每条 router 对 router 的链接，以及每条 parent-child 链接及其链接质量。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>phase 2</strong></td>
@@ -2675,7 +2675,7 @@ Log 会显示此消息：</p>
 <h2 id="3-reading-the-graph">3. 阅读图形<a class="headerlink" href="#3-reading-the-graph" title="Permanent link">&para;</a></h2>
 <h3 id="31-legend">3.1 图例<a class="headerlink" href="#31-legend" title="Permanent link">&para;</a></h3>
 <p>图例位于图形的左下角。它包含各角色的颜色
-<strong>以及每个角色的即时台数</strong>、链接品质对照，以及设备总数，
+<strong>以及每个角色的即时台数</strong>、链接质量对照，以及设备总数，
 因此导出的图片本身就能自我说明。</p>
 <div align="center">
 <img src="../../../../sdk/SubG/mesh-it-up/picture/topology-legend.jpg" width="260" alt="Topology 图例">
@@ -2708,13 +2708,13 @@ Log 会显示此消息：</p>
 </tbody>
 </table>
 <p><strong>链接。</strong> <strong>实线</strong>代表 router 对 router 的链接；<strong>虚线</strong>代表
-parent-child 链接。颜色为 OpenThread 的链接品质，也就是接收端
+parent-child 链接。颜色为 OpenThread 的链接质量，也就是接收端
 对链接余裕（link margin）所做的分级（0–3）：</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">颜色</th>
-<th style="text-align: left;">链接品质</th>
+<th style="text-align: left;">链接质量</th>
 <th style="text-align: left;">意义</th>
 </tr>
 </thead>
@@ -2774,7 +2774,7 @@ parent-child 链接。颜色为 OpenThread 的链接品质，也就是接收端
 </tr>
 <tr>
 <td style="text-align: left;">将光标移到链接上</td>
-<td style="text-align: left;">显示提示框，包含两端各自的链接品质，若有收集则含 RSSI</td>
+<td style="text-align: left;">显示提示框，包含两端各自的链接质量，若有收集则含 RSSI</td>
 </tr>
 <tr>
 <td style="text-align: left;">点击节点</td>
@@ -2828,7 +2828,7 @@ parent-child 链接。颜色为 OpenThread 的链接品质，也就是接收端
 <tr>
 <td style="text-align: left;"><strong>link signal</strong></td>
 <td style="text-align: left;"><strong>关</strong></td>
-<td style="text-align: left;">在每条链接上印出链接品质与 RSSI。在数百条链接上各显示一个数字，是造成画面杂乱最大的单一来源，因此缺省为关闭——提示框中已有这些信息。</td>
+<td style="text-align: left;">在每条链接上印出链接质量与 RSSI。在数百条链接上各显示一个数字，是造成画面杂乱最大的单一来源，因此缺省为关闭——提示框中已有这些信息。</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>focus links</strong></td>
@@ -2860,7 +2860,7 @@ parent-child 链接。颜色为 OpenThread 的链接品质，也就是接收端
 <hr />
 <h2 id="5-ping">5. Ping<a class="headerlink" href="#5-ping" title="Permanent link">&para;</a></h2>
 <p><strong>Ping</strong> 面板用来量测设备是否真的可连接，以及
-封包在 mesh 中往返所需的时间。</p>
+数据包在 mesh 中往返所需的时间。</p>
 <p><strong>单一设备。</strong> 从 <strong>Target</strong> 清单中选择该设备（或在图形中点击它，这会
 在清单中选取该设备），设置参数，然后点击 <strong>Ping</strong>。</p>
 <table>
@@ -2875,7 +2875,7 @@ parent-child 链接。颜色为 OpenThread 的链接品质，也就是接收端
 <tr>
 <td style="text-align: left;"><strong>count</strong></td>
 <td style="text-align: left;">5</td>
-<td style="text-align: left;">封包数量</td>
+<td style="text-align: left;">数据包数量</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>size</strong></td>
@@ -2885,7 +2885,7 @@ parent-child 链接。颜色为 OpenThread 的链接品质，也就是接收端
 <tr>
 <td style="text-align: left;"><strong>interval</strong></td>
 <td style="text-align: left;">1.0</td>
-<td style="text-align: left;">封包之间的间隔秒数</td>
+<td style="text-align: left;">数据包之间的间隔秒数</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>timeout</strong></td>
@@ -2895,7 +2895,7 @@ parent-child 链接。颜色为 OpenThread 的链接品质，也就是接收端
 </tbody>
 </table>
 <p>大的百分比数字为成功率。旁边的长条会即时为每个
-封包显示一格，下方一行则列出已发送／已接收／遗失数量，
+数据包显示一格，下方一行则列出已发送／已接收／遗失数量，
 以及最小／平均／最大往返时间。</p>
 <div align="center">
 <img src="../../../../sdk/SubG/mesh-it-up/picture/topology-ping.jpg" width="460" alt="单一设备的 Ping 结果">
@@ -2905,18 +2905,18 @@ parent-child 链接。颜色为 OpenThread 的链接品质，也就是接收端
 
 <p><strong>所有设备。</strong> 将目标选为 <strong>all devices</strong> 并点击 <strong>Ping</strong>。
 工具会扫描目前 Role/Search 筛选条件所显示的每台设备，每轮对每台
-设备各送一个封包，<strong>count</strong> 则变成轮数。结果会以 <code>received/sent</code> 的形式
+设备各送一个数据包，<strong>count</strong> 则变成轮数。结果会以 <code>received/sent</code> 的形式
 填入 <strong>Devices</strong> 表格的 <strong>Ping</strong> 栏，因此您可以依该栏排序，
 一眼找出无法连接的节点。</p>
 <p>所连接的设备本身永远不会纳入扫描——ping 自己没有任何意义。</p>
-<p>大型 mesh 的扫描需要一段时间：每轮对每台设备各送一个封包，
-因此 65 台设备的网络以缺省 5 轮计算就是 325 个封包。若您只想知道
+<p>大型 mesh 的扫描需要一段时间：每轮对每台设备各送一个数据包，
+因此 65 台设备的网络以缺省 5 轮计算就是 325 个数据包。若您只想知道
 究竟有哪些设备会回应，请先以
 <strong>Role</strong> 或 <strong>Search</strong> 缩小范围，或将 <strong>count</strong> 降为 1。</p>
 <blockquote>
 <p>睡眠中的 child 会在其自己的 poll 周期回应，因此其往返时间
 主要取决于 poll 周期，而非 mesh。MTD 上时间偏长但一致是正常的；
-真正重要的是 <strong>lost</strong> 封包。</p>
+真正重要的是 <strong>lost</strong> 数据包。</p>
 </blockquote>
 <hr />
 <h2 id="6-export">6. 导出<a class="headerlink" href="#6-export" title="Permanent link">&para;</a></h2>
@@ -2935,7 +2935,7 @@ parent-child 链接。颜色为 OpenThread 的链接品质，也就是接收端
 </tr>
 <tr>
 <td style="text-align: left;"><code>&lt;name&gt;_links.csv</code></td>
-<td style="text-align: left;">每条链接一列：类型、两端、两端各自的链接品质、两端各自的 RSSI</td>
+<td style="text-align: left;">每条链接一列：类型、两端、两端各自的链接质量、两端各自的 RSSI</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>&lt;name&gt;.png</code></td>

@@ -293,7 +293,7 @@
   
     
   
-  VS Code 擴充套件
+  VS Code extension
 
         </a>
       </li>
@@ -764,7 +764,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 擴充套件
+    VS Code extension
     
   </span>
   
@@ -775,7 +775,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 擴充套件
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2573,7 +2573,7 @@
   
   
   <span class="md-ellipsis">
-    指令手冊
+    Command 手冊
     
   </span>
   
@@ -2584,7 +2584,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手冊
+            Command 手冊
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -3162,7 +3162,7 @@
 </ol>
 <hr />
 <h2 id="1-ble-sdk-architecture">1. BLE SDK 架構<a class="headerlink" href="#1-ble-sdk-architecture" title="Permanent link">&para;</a></h2>
-<p>BLE 上層——BLE application 與 BLE Host——透過 HCI 層中的 HCI 命令與 BLE Controller 通訊：</p>
+<p>BLE 上層——BLE application 與 BLE Host——透過 HCI 層中的 HCI command 與 BLE Controller 通訊：</p>
 <div class="highlight"><pre><span></span><code> ┌─────────────────────────────┐
  │      BLE Application        │   examples/bluetooth-le/**
  ├─────────────────────────────┤
@@ -3261,7 +3261,7 @@ BLE Host core 以此預先編譯的函式庫形式提供——其原始碼不包
 <code>RT58x_BLE_SDK_Application_Guide.md</code>（見 <code>docs/BLE/RT58x_BLE_SDK_Application_Guide.md</code>）。</p>
 <h3 id="12-ble-system-architecture">1.2 BLE 系統架構<a class="headerlink" href="#12-ble-system-architecture" title="Permanent link">&para;</a></h3>
 <p>BLE SDK 會建立數個 FreeRTOS task，用來處理 RF/HCI 處理、BLE host 處理、
-命令傳輸，以及應用程式本身。</p>
+command 傳輸，以及應用程式本身。</p>
 <h4 id="121-ble-task-definition-and-priority">1.2.1 BLE Task 定義與優先權<a class="headerlink" href="#121-ble-task-definition-and-priority" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
@@ -3285,7 +3285,7 @@ BLE Host core 以此預先編譯的函式庫形式提供——其原始碼不包
 <tr>
 <td><code>"Host_TX"</code></td>
 <td>BLE Host core 內部，位於 <code>task_host_tx_init()</code> 中（由 <code>ble_host_subsystem_init()</code> 呼叫；預先編譯的函式庫）</td>
-<td>優先權由 <code>p_priority-&gt;hci_tx_level</code> 傳入。負責將命令／ACL 資料從 host 傳送至 HCI。</td>
+<td>優先權由 <code>p_priority-&gt;hci_tx_level</code> 傳入。負責將 command／ACL 資料從 host 傳送至 HCI。</td>
 </tr>
 <tr>
 <td>名為 <code>"main"</code> 的 task，執行 <code>app_main_task()</code></td>
@@ -3305,11 +3305,11 @@ BLE Host core 以此預先編譯的函式庫形式提供——其原始碼不包
 <p>（<code>ble_task_priority_t</code> 定義於
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/bluetooth/ble-host/ble-cmd-api/include/ble_api.h"><code>ble-host/ble-cmd-api/include/ble_api.h</code></a>。）</p>
 <h5 id="1211-rf-hci-processing-hoasl-rf">1.2.1.1 RF / HCI 處理（<code>hoasl-rf</code>）<a class="headerlink" href="#1211-rf-hci-processing-hoasl-rf" title="Permanent link">&para;</a></h5>
-<p>在平台 HAL 層級處理 RF/Link-Layer 中斷、HCI 命令、ACL 資料與事件。</p>
+<p>在平台 HAL 層級處理 RF/Link-Layer 中斷、HCI command、ACL 資料與事件。</p>
 <h5 id="1212-ble-host-task-host_subsystem">1.2.1.2 BLE Host Task（<code>HOST_SUBSYSTEM</code>）<a class="headerlink" href="#1212-ble-host-task-host_subsystem" title="Permanent link">&para;</a></h5>
 <p>BLE Host 子系統：GAP/L2CAP/ATT/GATT/SMP 處理（<code>ble_host_subsystem_handle</code>）。</p>
 <h5 id="1213-ble-cmd-transport-task-host_tx">1.2.1.3 BLE cmd transport Task（<code>Host_TX</code>）<a class="headerlink" href="#1213-ble-cmd-transport-task-host_tx" title="Permanent link">&para;</a></h5>
-<p>將應用程式的命令／ACL 資料從 host 傳送至 HCI 層（<code>task_tx_handle</code>）。</p>
+<p>將應用程式的 command／ACL 資料從 host 傳送至 HCI 層（<code>task_tx_handle</code>）。</p>
 <h5 id="1214-ble-application-task-main-running-app_main_task">1.2.1.4 BLE Application Task（執行 <code>app_main_task()</code> 的 <code>"main"</code>）<a class="headerlink" href="#1214-ble-application-task-main-running-app_main_task" title="Permanent link">&para;</a></h5>
 <p>同時處理應用程式請求（<code>APP_REQUEST_*</code>）與 BLE general/service/L2CAP 事件，透過
 同一個訊息佇列分派——請參閱 <a href="#23-ble-main-loop">2.3</a>。</p>
@@ -3332,7 +3332,7 @@ BLE Host core 以此預先編譯的函式庫形式提供——其原始碼不包
      • QUEUE_TYPE_OTHERS/APP_SERVICE_EVENT → per-service att_handler() via att_db_link[]
      • QUEUE_TYPE_OTHERS/APP_L2CAP_DATA_EVENT
 </code></pre></div>
-<p>傳送路徑——應用程式發出命令，並向下流向 RF controller：</p>
+<p>傳送路徑——應用程式發出 command，並向下流向 RF controller：</p>
 <div class="highlight"><pre><span></span><code> app_main_task()  (task "main")
      │  app_&lt;role&gt;_handler() calls a command API, e.g. ble_cmd_adv_enable()
      ▼
@@ -4373,7 +4373,7 @@ Bluetooth 5 Extended/Periodic Advertising 介面。</p>
 </table>
 <blockquote>
 <p>Isochronous Channels（CIS/BIS）目前僅以位元遮罩／事件碼的樁（stub）形式存在
-（<code>ble_common.h</code>、<code>ble_hci_event.h</code>）——尚無專屬的 <code>ble_cmd_iso*</code> 命令群組，因此
+（<code>ble_common.h</code>、<code>ble_hci_event.h</code>）——尚無專屬的 <code>ble_cmd_iso*</code> command 群組，因此
 在應用程式設計文件中不應宣稱已完整支援 ISO channel。</p>
 </blockquote>
 <h3 id="410-ble-l2cap-apis">4.10 BLE L2CAP API<a class="headerlink" href="#410-ble-l2cap-apis" title="Permanent link">&para;</a></h3>

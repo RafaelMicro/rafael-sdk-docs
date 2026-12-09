@@ -295,7 +295,7 @@
   
     
   
-  VS Code 扩展
+  VS Code extension
 
         </a>
       </li>
@@ -769,7 +769,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 扩展
+    VS Code extension
     
   </span>
   
@@ -780,7 +780,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 扩展
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1252,7 +1252,7 @@
   
   
   <span class="md-ellipsis">
-    建置系统
+    构建系统
     
   </span>
   
@@ -1263,7 +1263,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_2">
             <span class="md-nav__icon md-icon"></span>
-            建置系统
+            构建系统
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2259,7 +2259,7 @@
   
   
   <span class="md-ellipsis">
-    指令手册
+    Command 手册
     
   </span>
   
@@ -2270,7 +2270,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手册
+            Command 手册
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2518,12 +2518,12 @@
 
 <h1 id="rafael-extension">Rafael Extension<a class="headerlink" href="#rafael-extension" title="Permanent link">&para;</a></h1>
 <p>此 extension 为 VS Code 加入适用于 Rafael Micro <strong>RT58x / RT584 /
-RF1301</strong> 芯片的完整工作环境。您可以选择范例、编译、烧录到开发板，并进行 debug。这些都在侧边栏中完成，不需要输入编译指令。</p>
+RF1301</strong> 芯片的完整工作环境。您可以选择范例、编译、烧录到开发板，并进行 debug。这些都在侧边栏中完成，不需要输入编译 command。</p>
 <h2 id="install">安装<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
 <ol>
 <li>在 SDK checkout 中找到 <code>.vsix</code> 文件，路径为
    <code>tools/rafael_extension/rafael-iot-&lt;version&gt;.vsix</code>。</li>
-<li>在 SDK 根目录运行以下指令来安装该文件：
+<li>在 SDK 根目录运行以下 command 来安装该文件：
    <div class="highlight"><pre><span></span><code>code<span class="w"> </span>--install-extension<span class="w"> </span>tools/rafael_extension/rafael-iot-&lt;version&gt;.vsix
 </code></pre></div></li>
 <li>VS Code 会同时安装 <code>cortex-debug</code> debugger extension。
@@ -2600,7 +2600,7 @@ RF1301</strong> 芯片的完整工作环境。您可以选择范例、编译、�
   <code>&lt;project&gt;/build/&lt;name&gt;_&lt;CHIP&gt;.{elf,bin,hex,map}</code>。每次编译成功后，侧边栏的 <strong>Output</strong> 列会显示 Flash 与 RAM 使用量。</li>
 <li><strong>Rebuild</strong> 会从头运行干净编译。<strong>Clean</strong> 会删除编译输出目录。</li>
 <li>展开您项目下的 <strong>Sources</strong> 列。此列会列出目前设置实际编译了哪些原代码文件。extension 是从 <code>compile_commands.json</code> 读取这份清单，不会用猜的。按一下文件即可打开。此列会在您第一次编译或 configure 步骤之后出现。</li>
-<li>编译输出面板会印出它所运行的确切 <code>cmake</code> 与 <code>ninja</code> 指令。您可以拷贝这些指令，在一般终端机或 CI 中重现相同的编译。</li>
+<li>编译输出面板会印出它所运行的确切 <code>cmake</code> 与 <code>ninja</code> command。您可以拷贝这些 command，在一般终端机或 CI 中重现相同的编译。</li>
 </ul>
 <h2 id="download-flash-the-board">Download (Flash the Board)<a class="headerlink" href="#download-flash-the-board" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2623,8 +2623,8 @@ OpenOCD 访问探针。在 Linux 上，J-Link Software Pack 是选用的。没�
 下载工具，不需要外部工具。运行
 <strong>Rafael: Download via UART (ISP Lite)</strong>：</p>
 <ol>
-<li>选取连接端口，然后按一下 <strong>Connect</strong>。之后请将开发板重新上电（power-cycle）。ISP 模式在重设之后只会维持打开约 50 毫秒，所以请在重设开发板之前先连接。extension 连接成功后，状态圆点会变成绿色。</li>
-<li>按一下 <strong>Download</strong>。运行期间请勿重设开发板。一次 <strong>Connect</strong> 工作阶段可支持多次下载。</li>
+<li>选取连接端口，然后按一下 <strong>Connect</strong>。之后请将开发板重新上电（power-cycle）。ISP 模式在 reset 之后只会维持打开约 50 毫秒，所以请在 reset 开发板之前先连接。extension 连接成功后，状态圆点会变成绿色。</li>
+<li>按一下 <strong>Download</strong>。运行期间请勿 reset 开发板。一次 <strong>Connect</strong> 工作阶段可支持多次下载。</li>
 </ol>
 <h2 id="debug">Debug<a class="headerlink" href="#debug" title="Permanent link">&para;</a></h2>
 <p>按一下侧边栏中的 <strong>Debug</strong>。您也可以运行 <strong>Rafael: Start Debug</strong>：</p>
@@ -2640,7 +2640,7 @@ OpenOCD 访问探针。在 Linux 上，J-Link Software Pack 是选用的。没�
 <code>launch.json</code> 文件，SDK 会在每次 configure 步骤时重新产生它。若连接了多个探针，请改用侧边栏的 <strong>Start Debug</strong>，而不要按 <code>F5</code>。<strong>Start Debug</strong> 一律会正确选到所选的探针。</p>
 <h2 id="serial-monitor">Serial Monitor<a class="headerlink" href="#serial-monitor" title="Permanent link">&para;</a></h2>
 <p>按一下状态栏中的 <strong>Serial</strong>。您也可以运行
-<strong>Rafael: Open Serial Monitor</strong>。先选择连接端口，再选择鲍率。监视器会以使用 <code>xterm.js</code> 的终端机分页打开。您可以分割此分页，也可以同时打开多个连接端口。</p>
+<strong>Rafael: Open Serial Monitor</strong>。先选择连接端口，再选择波特率。监视器会以使用 <code>xterm.js</code> 的终端机分页打开。您可以分割此分页，也可以同时打开多个连接端口。</p>
 <ul>
 <li><strong>Disconnect</strong> 会释放连接端口，面板仍保持打开。<strong>Reconnect</strong>
   会再次打开连接端口。</li>
@@ -2654,7 +2654,7 @@ OpenOCD 访问探针。在 Linux 上，J-Link Software Pack 是选用的。没�
 <h2 id="the-kconfig-editor">The Kconfig Editor<a class="headerlink" href="#the-kconfig-editor" title="Permanent link">&para;</a></h2>
 <p>运行 <strong>Rafael: Open Kconfig Editor</strong>。您也可以从侧边栏的 <strong>Project</strong> 区域打开。此编辑器会变更 SDK 根目录的 <code>.config</code>
 文件，这是编译唯一会读取的文件。一般的 <strong>Save</strong> 只会在您编译<em>同一个</em>项目时保留您的变更。若您切换项目或芯片，extension 会重新套用该项目的范本，您的变更就会遗失。若要让变更永久生效，请使用
-<strong>Save ▾ → "Save as this example's default"</strong>。此指令会将您的变更写回该范例自己的 <code>default-*.config</code> 文件。</p>
+<strong>Save ▾ → "Save as this example's default"</strong>。此 command 会将您的变更写回该范例自己的 <code>default-*.config</code> 文件。</p>
 <p>编辑器有两种模式。工具列中的标记会随时显示目前的模式：</p>
 <ul>
 <li><strong><code>menuconfig</code></strong> — 完整编辑器。它会即时检查选项的相依性、将无法使用的选项反灰，并显示说明文本。此模式需要
@@ -2671,7 +2671,7 @@ GCC、CMake 与 Ninja，并将每一个加入 PATH。请参阅
 <a href="sdk_setup.html#3-install-the-arm-toolchain-and-add-it-to-the-path">设置指南，「Install the ARM toolchain」</a>。
 若只是 CMake 与 Ninja，另一种方式是运行
 <strong>Rafael: Install / Manage Toolchain</strong>。这会通过您系统自己的套件管理员（winget、Homebrew、apt、dnf、pacman 或
-zypper）安装它们。此指令不会安装 ARM GCC。</p>
+zypper）安装它们。此 command 不会安装 ARM GCC。</p>
 <p><strong>Settings Panel</strong> 可在同一页编辑所有 <code>rafael.*</code> 设置。请从侧边栏的齿轮图标打开，或运行 <strong>Rafael: Open Settings Panel</strong>。</p>
 <hr />
 <p>完整的设置参考与疑难排解指南，请参阅

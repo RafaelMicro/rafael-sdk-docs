@@ -295,7 +295,7 @@
   
     
   
-  VS Code 扩展
+  VS Code extension
 
         </a>
       </li>
@@ -615,7 +615,7 @@
         <li class="md-nav__item">
   <a href="#building-from-the-command-line" class="md-nav__link">
     <span class="md-ellipsis">
-      从命令行编译
+      从 command line 编译
     </span>
   </a>
   
@@ -823,7 +823,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 扩展
+    VS Code extension
     
   </span>
   
@@ -834,7 +834,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 扩展
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1174,7 +1174,7 @@
   
   
   <span class="md-ellipsis">
-    建置系统
+    构建系统
     
   </span>
   
@@ -1185,7 +1185,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_2">
             <span class="md-nav__icon md-icon"></span>
-            建置系统
+            构建系统
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2181,7 +2181,7 @@
   
   
   <span class="md-ellipsis">
-    指令手册
+    Command 手册
     
   </span>
   
@@ -2192,7 +2192,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手册
+            Command 手册
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2332,7 +2332,7 @@
         <li class="md-nav__item">
   <a href="#building-from-the-command-line" class="md-nav__link">
     <span class="md-ellipsis">
-      从命令行编译
+      从 command line 编译
     </span>
   </a>
   
@@ -2357,7 +2357,7 @@
   
 
 
-<h1 id="build-your-first-example-hello-world">建置您的第一个范例（Hello World）<a class="headerlink" href="#build-your-first-example-hello-world" title="Permanent link">&para;</a></h1>
+<h1 id="build-your-first-example-hello-world">构建您的第一个范例（Hello World）<a class="headerlink" href="#build-your-first-example-hello-world" title="Permanent link">&para;</a></h1>
 <p>本页说明如何在 RT582 EVB 上编译并烧录 <code>helloworld</code> 范例。过程使用 Rafael VS Code extension。各按钮的说明请参阅 <a href="sdk_extension.html">Rafael Extension</a>。</p>
 <ol>
 <li>安装 VS Code 与 Rafael extension。请参阅<a href="sdk_setup.html">设置指南</a>。</li>
@@ -2369,11 +2369,11 @@
 <li>按一下 <strong>Build</strong>。第一次编译时，请改按 <strong>Rebuild</strong>。编译完成后，侧边栏的 <strong>Output</strong> 列会显示 Flash 与 RAM 使用量，以及编译产生的 <code>.bin</code> 与 <code>.hex</code> 文件。</li>
 <li>将 EVK 的 SWD 排针连接到 CMSIS-DAP 探针或 J-Link 探针。</li>
 <li>按一下 <strong>Download</strong> 烧录开发板。</li>
-<li>打开 <strong>Serial Monitor</strong>。选取开发板的 COM port，并将鲍率（baud rate）设为 115200。</li>
-<li>重设开发板。Hello World 范例会将输出打印到主控台。</li>
+<li>打开 <strong>Serial Monitor</strong>。选取开发板的 COM port，并将波特率（baud rate）设为 115200。</li>
+<li>Reset 开发板。Hello World 范例会将输出打印到主控台。</li>
 </ol>
 <p>若您没有 debug 探针，请改用 <strong>Rafael: Download via UART (ISP Lite)</strong>。请参阅 <a href="sdk_extension.html#download-flash-the-board">Rafael Extension，「Download」</a>。</p>
-<h2 id="building-from-the-command-line">从命令行编译<a class="headerlink" href="#building-from-the-command-line" title="Permanent link">&para;</a></h2>
+<h2 id="building-from-the-command-line">从 command line 编译<a class="headerlink" href="#building-from-the-command-line" title="Permanent link">&para;</a></h2>
 <p>编译时不需要 extension 或 VS Code。每次编译都会运行一般的 CMake configure 步骤。此步骤会读取一个由 Kconfig 产生的 <code>.config</code> 文件。请使用 <code>-DCUSTOM_CONFIG_DIR</code> 选项来选择这个文件。每个范例针对每个支持的芯片，在范例自己的文件夹中各有一个 <code>default-&lt;CHIP&gt;-&lt;BOARD&gt;.config</code> 文件。请将 <code>-DCUSTOM_CONFIG_DIR</code> 指向该文件：</p>
 <div class="highlight"><pre><span></span><code>cmake<span class="w"> </span>-DCUSTOM_CONFIG_DIR<span class="o">=</span><span class="s2">"examples/helloworld/default-RT582-EVB.config"</span><span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-G<span class="w"> </span>Ninja
 cmake<span class="w"> </span>--build<span class="w"> </span>build

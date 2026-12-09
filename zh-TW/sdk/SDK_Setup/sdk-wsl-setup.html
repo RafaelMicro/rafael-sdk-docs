@@ -295,7 +295,7 @@
   
     
   
-  VS Code 擴充套件
+  VS Code extension
 
         </a>
       </li>
@@ -915,7 +915,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 擴充套件
+    VS Code extension
     
   </span>
   
@@ -926,7 +926,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 擴充套件
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2273,7 +2273,7 @@
   
   
   <span class="md-ellipsis">
-    指令手冊
+    Command 手冊
     
   </span>
   
@@ -2284,7 +2284,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手冊
+            Command 手冊
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2555,7 +2555,7 @@
 </ol>
 <p><img src="../../../sdk/SDK_Setup/picture/wsl/wsl-win-r.jpg" alt="drawing" style="width:200px  height=200"/></p>
 <h2 id="2-check-your-wsl-version">2. 檢查您的 WSL 版本<a class="headerlink" href="#2-check-your-wsl-version" title="Permanent link">&para;</a></h2>
-<p>執行以下指令：</p>
+<p>執行以下 command：</p>
 <div class="highlight"><pre><span></span><code>wsl --version
 </code></pre></div>
 <p><img src="../../../sdk/SDK_Setup/picture/wsl/wsl-version.jpg" alt="drawing" style="width:200px  height=200"/></p>
@@ -2584,11 +2584,11 @@
 </ol>
 <p><img src="../../../sdk/SDK_Setup/picture/wsl/wsl-open-folder-wsl.jpg" alt="drawing" style="width:200px  height=200"/></p>
 <h2 id="6-install-the-rafael-extension">6. 安裝 Rafael extension<a class="headerlink" href="#6-install-the-rafael-extension" title="Permanent link">&para;</a></h2>
-<p>執行以下指令：</p>
+<p>執行以下 command：</p>
 <div class="highlight"><pre><span></span><code>code<span class="w"> </span>--install-extension<span class="w"> </span>tools/rafael_extension/rafael-iot-&lt;version&gt;.vsix
 </code></pre></div>
 <p><img src="../../../sdk/SDK_Setup/picture/wsl/wsl-install-rafael-extension-v2.jpg" alt="drawing" style="width:200px  height=200"/></p>
-<p>若看到錯誤訊息，請先執行 <code>sudo apt update</code>，然後再執行一次安裝指令。</p>
+<p>若看到錯誤訊息，請先執行 <code>sudo apt update</code>，然後再執行一次安裝 command。</p>
 <p><img src="../../../sdk/SDK_Setup/picture/wsl/wsl-install-rafaelextension-error.jpg" alt="drawing" style="width:200px  height=200"/></p>
 <h2 id="7-install-packages-in-ubuntu">7. 在 Ubuntu 中安裝套件<a class="headerlink" href="#7-install-packages-in-ubuntu" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
@@ -2598,7 +2598,7 @@ sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> <
 <h2 id="8-install-the-arm-toolchain-and-add-it-to-the-path">8. 安裝 ARM toolchain 並加入 PATH<a class="headerlink" href="#8-install-the-arm-toolchain-and-add-it-to-the-path" title="Permanent link">&para;</a></h2>
 <p>WSL 有自己的 PATH，與 Windows 的 PATH 是分開的。若您將 toolchain 安裝在 Windows 端，WSL 內將看不到它。</p>
 <p>請下載 ARM GNU Toolchain、CMake 與 Ninja。下載連結請參閱 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/toolchain/README.md">toolchain/README.md</a>。請將它們安裝在您的 WSL 檔案系統內，並將每個工具的 <code>bin</code> 目錄加入 PATH，例如加入 <code>~/.bashrc</code> 中。</p>
-<p>要確認安裝是否成功，請執行以下指令：</p>
+<p>要確認安裝是否成功，請執行以下 command：</p>
 <div class="highlight"><pre><span></span><code>arm-none-eabi-gcc<span class="w"> </span>--version
 cmake<span class="w"> </span>--version
 ninja<span class="w"> </span>--version

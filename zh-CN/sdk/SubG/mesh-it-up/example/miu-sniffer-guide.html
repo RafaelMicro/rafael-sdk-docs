@@ -293,7 +293,7 @@
   
     
   
-  VS Code 扩展
+  VS Code extension
 
         </a>
       </li>
@@ -764,7 +764,7 @@
   
   
   <span class="md-ellipsis">
-    VS Code 扩展
+    VS Code extension
     
   </span>
   
@@ -775,7 +775,7 @@
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
-            VS Code 扩展
+            VS Code extension
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1123,7 +1123,7 @@
   
   
   <span class="md-ellipsis">
-    建置系统
+    构建系统
     
   </span>
   
@@ -1134,7 +1134,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5_2">
             <span class="md-nav__icon md-icon"></span>
-            建置系统
+            构建系统
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -1877,7 +1877,7 @@
           <li class="md-nav__item">
   <a href="#figure-3-channel" class="md-nav__link">
     <span class="md-ellipsis">
-      图 3：频道
+      图 3：channel
     </span>
   </a>
   
@@ -2354,7 +2354,7 @@
   
   
   <span class="md-ellipsis">
-    指令手册
+    Command 手册
     
   </span>
   
@@ -2365,7 +2365,7 @@
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7_1">
             <span class="md-nav__icon md-icon"></span>
-            指令手册
+            Command 手册
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
@@ -2575,7 +2575,7 @@
           <li class="md-nav__item">
   <a href="#figure-3-channel" class="md-nav__link">
     <span class="md-ellipsis">
-      图 3：频道
+      图 3：channel
     </span>
   </a>
   
@@ -2685,7 +2685,7 @@
 
 <h1 id="miu-sniffer-example">miu-sniffer 范例<a class="headerlink" href="#miu-sniffer-example" title="Permanent link">&para;</a></h1>
 <h2 id="1-what-is-the-miu-sniffer-example">1. 什么是 miu-sniffer 范例？<a class="headerlink" href="#1-what-is-the-miu-sniffer-example" title="Permanent link">&para;</a></h2>
-<p><code>miu-sniffer</code> 范例是以 OpenThread RCP（Radio Co-Processor）为基础。在此范例中，它被用作 sniffer，用来截取 Thread 网络封包并显示于 Wireshark。以下章节将说明如何设置与使用此架构。</p>
+<p><code>miu-sniffer</code> 范例是以 OpenThread RCP（Radio Co-Processor）为基础。在此范例中，它被用作 sniffer，用来截取 Thread 网络数据包并显示于 Wireshark。以下章节将说明如何设置与使用此架构。</p>
 <p>在 <code>ncp.c</code> 文件中，您会看到以下设置：</p>
 <div class="highlight"><pre><span></span><code><span class="n">CONFIG_APP_OT_NCP_OPERATION_UART_PORT</span>
 </code></pre></div>
@@ -2736,7 +2736,7 @@
 <p>您可以使用提供的自动化脚本，而不必手动安装相依套件并拷贝文件：</p>
 <ol>
 <li>从 <a href="https://github.com/RafaelMicro/pyspinel.git">https://github.com/RafaelMicro/pyspinel.git</a> 拷贝（clone）或下载此保存库。</li>
-<li>在拷贝下来的保存库中，运行 <code>install_sniffer.bat</code>（Windows）。您可以连按两下该文件，或在命令提示字符中运行。此脚本会自动：<ul>
+<li>在拷贝下来的保存库中，运行 <code>install_sniffer.bat</code>（Windows）。您可以连按两下该文件，或在命令提示符中运行。此脚本会自动：<ul>
 <li>检查您的 Python 与 Wireshark 环境。</li>
 <li>安装 <code>pyspinel</code> 函数库。</li>
 <li>将 <code>extcap_ot.py</code> 及其他必要文件部署到正确的 Wireshark <code>extcap</code> 文件夹。</li>
@@ -2759,9 +2759,9 @@
 <p>点击「OpenThread Sniffer」接口旁的<strong>齿轮图标</strong>，打开设置菜单：</p>
 <ol>
 <li><strong>Min/Max Channel</strong>：依照您编译时所用的 Sub-GHz 频段设置边界（例如 915MHz 时，Min 设为 <code>1</code>、Max 设为 <code>10</code>）。</li>
-<li><strong>Channel</strong>：选择您要截取的频道，并确保其落在 Min/Max 范围之内。</li>
-<li><strong>Baudrate</strong>：接口会自动侦测鲍率（缺省为 2Mbps）。若您的固件使用不同的速率，可以通过下拉列表手动覆写。</li>
-<li>勾选 <strong>IEEE 802.15.4 TAP</strong>，以确保频道信息会包含在 pcap 输出中，并显示于 Wireshark 图形接口。</li>
+<li><strong>Channel</strong>：选择您要截取的 channel，并确保其落在 Min/Max 范围之内。</li>
+<li><strong>Baudrate</strong>：接口会自动侦测波特率（缺省为 2Mbps）。若您的固件使用不同的速率，可以通过下拉列表手动覆写。</li>
+<li>勾选 <strong>IEEE 802.15.4 TAP</strong>，以确保 channel 信息会包含在 pcap 输出中，并显示于 Wireshark 图形接口。</li>
 <li>勾选 <strong>Save parameters on capture start</strong>，以保留这些设置供日后使用。</li>
 <li>点击 <strong>Start</strong> 开始截取。</li>
 </ol>
@@ -2769,9 +2769,9 @@
 <p><strong>疑难排解：</strong>
 若出现错误弹出窗口 <code>[ERROR] Channel X is out of range!</code>，请确认您所选的 Channel 严格落在已定义的 Min Channel 与 Max Channel 范围之内。</p>
 </blockquote>
-<h3 id="figure-3-channel">图 3：频道<a class="headerlink" href="#figure-3-channel" title="Permanent link">&para;</a></h3>
+<h3 id="figure-3-channel">图 3：channel<a class="headerlink" href="#figure-3-channel" title="Permanent link">&para;</a></h3>
 <p align="center">
-    <img src="../../../../../sdk/SubG/mesh-it-up/picture/miu-sniffer-channel.jpg" alt="MIU Sniffer 频道" width="600"/>
+    <img src="../../../../../sdk/SubG/mesh-it-up/picture/miu-sniffer-channel.jpg" alt="MIU Sniffer channel" width="600"/>
   </p>
 
 <hr />
@@ -2810,7 +2810,7 @@
     <img src="../../../../../sdk/SubG/mesh-it-up/picture/miu-sniffer-coap.jpg" alt="MIU Sniffer CoAP" width="600"/>
   </p>
 
-<p>完成上述步骤后，您就能在 Wireshark 中查看 Thread 网络封包。</p>
+<p>完成上述步骤后，您就能在 Wireshark 中查看 Thread 网络数据包。</p>
 <p>这些设置通常只需设置一次。不过，若某些参数变更（例如 IEEE 802.15.4 网络密钥），您需要再次更新对应的设置。</p>
 <hr />
 <h2 id="6-next-steps">6. 后续步骤<a class="headerlink" href="#6-next-steps" title="Permanent link">&para;</a></h2>
