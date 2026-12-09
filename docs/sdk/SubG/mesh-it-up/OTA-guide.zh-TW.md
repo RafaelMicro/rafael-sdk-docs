@@ -103,7 +103,7 @@ Compress 與「Output bin For ISP Tool」屬於 ISP/BLE 流程。</em>
 
 在此階段，工具會透過 UART 將韌體 image 傳輸到 Leader 節點的 OTA
 flash。工具會自動處理所有協定切換——傳輸期間您
-不需要輸入任何 CLI 指令。
+不需要輸入任何 CLI command。
 
 ### 2.1 SOP { #21-sop }
 
@@ -190,7 +190,7 @@ mesh。
 > 然後逐一走訪網路中的每個**節點以補齊任何缺少的
 > 片段**。只有 bin_type 與 image 相符的裝置才會參與。當節點
 > 取得完整的 image 後，會驗證 CRC 並**自行重新開機**——您
-> 永遠不需要傳送重新開機指令。
+> 永遠不需要傳送重新開機 command。
 
 ```mermaid
 flowchart TD
@@ -274,7 +274,7 @@ flowchart TD
 按鈕會變成 **■ Stop Unicast**。
 
 這就是完整的流程——**不需要手動重新開機**，也**不需要手動喚醒**
-的步驟。開始新的工作階段前，可使用 **Clear Table** 重設檢視。
+的步驟。開始新的工作階段前，可使用 **Clear Table** reset 檢視。
 
 > 若之後要確認每個節點都已改用新韌體，請使用
 > **Topology** 分頁：先掃描，再將舊版本輸入 **Search**，即可看出哪些
@@ -283,12 +283,12 @@ flowchart TD
 
 ---
 
-## 4. CLI 指令參考 { #4-cli-command-reference }
+## 4. CLI command 參考 { #4-cli-command-reference }
 
-這些指令由工具代您發出；列出它們僅供參考與手動
+這些 command 由工具代您發出；列出它們僅供參考與手動
 診斷之用。
 
-| 指令 | 說明 |
+| Command | 說明 |
 | :--- | :--- |
 | `ota` | 列印已儲存的 OTA image 資訊與目前狀態。 |
 | `ota erase` | 手動清除 OTA flash 分割區。 |
@@ -313,10 +313,10 @@ flowchart TD
 | :--- | :--- | :--- |
 | Preamble | 4 bytes | `FF FC FC FF`（固定） |
 | Length | 1 byte | 從 Cmd ID 到 Payload 結尾的位元組數（不含 Preamble 與 Checksum） |
-| Cmd ID | 4 bytes | 指令識別碼 |
+| Cmd ID | 4 bytes | Command 識別碼 |
 | Address | 2 bytes | `00 00`（host → device） |
 | Mode | 1 byte | `00` |
-| Payload | N bytes | 指令專屬資料 |
+| Payload | N bytes | Command 專屬資料 |
 | Checksum | 1 byte | 從 Length 到 Payload 結尾所有位元組總和的 1 的補數 |
 
 **Flash Erase Request**
@@ -480,16 +480,16 @@ REPORT（回覆）：
 | `dst_ipv6` | 路由目的位址 |
 | `src_mleid` | 傳送端的 Mesh-Local EID：穩定的裝置鍵值 |
 | `state_remain_ms` | 目前狀態的計時器觸發前所剩的時間（0 = 沒有計時器） |
-| `state_enter_tick` | 進入目前狀態時的 tick（原始的 `xTaskGetTickCount()`）；工具會乘以 `portTICK_PERIOD_MS` 並將相鄰樣本相減，以得到前一個狀態的停留時間。重新開機時會重置，因此負的差值代表曾發生重新開機。 |
+| `state_enter_tick` | 進入目前狀態時的 tick（原始的 `xTaskGetTickCount()`）；工具會乘以 `portTICK_PERIOD_MS` 並將相鄰樣本相減，以得到前一個狀態的停留時間。重新開機時會 reset，因此負的差值代表曾發生重新開機。 |
 | `rloc16` | RLOC16：高 6 位元 = router id，低 10 位元 = child id——可用來重建 parent/child 拓撲。 |
 
-**`ota/execute` — EXECUTE（指令）**
+**`ota/execute` — EXECUTE（command）**
 
 | `flag` | `time` | `bin_type` | `img_bin_type` |
 | :-: | :-: | :-: | :-: |
 | 1 B | 2 B (ms) | 12 B | 12 B |
 
-| `flag` | 指令 |
+| `flag` | Command |
 | :--- | :--- |
 | `0x61` | REBOOT |
 | `0x62` | STOP |
@@ -530,9 +530,9 @@ REPORT（回覆）：
 | `OTA_IDLE` | 初始狀態／OTA 結束。 |
 | `OTA_PHASE1_RECEIVING` | 接收 multicast；每個封包寫入 flash 並更新 bitmap。 |
 | `OTA_PHASE1_FILLING` | 用於手動 `ota send` 單一裝置補齊流程。 |
-| `OTA_PHASE2_CONFIRMING` | **僅限 Leader：** 逐一對每個 Router 傳送 confirm 指令、檢查 bitmap 是否為 100%、補齊缺口；主迴圈結束後會再重新掃描所有 Router 一次（grace re-scan）。 |
-| `OTA_PHASE2_FILLING` | **僅限 Router：** 收到 confirm 指令後，將其 bitmap 傳送給 Leader，並被批次推送缺少的片段。 |
-| `OTA_PHASE3_CONFIRMING` | 逐一對每個 child 傳送 per-child 指令並等待 bitmap；約 10 秒後重送，3 次無回應後略過。 |
+| `OTA_PHASE2_CONFIRMING` | **僅限 Leader：** 逐一對每個 Router 傳送 confirm command、檢查 bitmap 是否為 100%、補齊缺口；主迴圈結束後會再重新掃描所有 Router 一次（grace re-scan）。 |
+| `OTA_PHASE2_FILLING` | **僅限 Router：** 收到 confirm command 後，將其 bitmap 傳送給 Leader，並被批次推送缺少的片段。 |
+| `OTA_PHASE3_CONFIRMING` | 逐一對每個 child 傳送 per-child command 並等待 bitmap；約 10 秒後重送，3 次無回應後略過。 |
 | `OTA_PHASE3_REPAIRING` | 收到 child 的 bitmap 後，批次推送缺少的片段，再重新檢查 bitmap 並補齊差異，直到 child 回報 100%。 |
 | `OTA_PHASE3_WAITING` | bitmap 未滿且沒有計時器——為**終端閒置狀態**：不 poll、不自動復原、保留 bitmap。只有外部觸發才會離開（見 C.4）。 |
 | `OTA_UNICAST_RECEIVING` | 接收手動 `ota send` 的 unicast 資料。 |
@@ -546,10 +546,10 @@ REPORT（回覆）：
 | `OTA_IDLE` | 初始狀態／OTA 結束；維持 SED 睡眠。 |
 | `OTA_PHASE0_PREWAKE` | 收到 RXMODE ON 且 `bin_type` 相符後短暫進入；切換為 rx-on 以等待第一個 DATA 封包；wake watchdog 逾時時，保留 bitmap 並回到 `OTA_PHASE3_WAITING` 與睡眠。 |
 | `OTA_PHASE1_RECEIVING` | 與 Router 一同接收 multicast；視窗到期（或提早達 100%）時回到 sleepy；若 bitmap 未滿則移到 `OTA_PHASE3_WAITING`。 |
-| `OTA_PHASE3_FILLING` | 被 per-child 指令喚醒後：將其 bitmap 傳送給 Router，被批次推送補齊資料，寫入 flash 與 bitmap 直到 100%。 |
+| `OTA_PHASE3_FILLING` | 被 per-child command 喚醒後：將其 bitmap 傳送給 Router，被批次推送補齊資料，寫入 flash 與 bitmap 直到 100%。 |
 | `OTA_PHASE3_WAITING` | 與 FTD 相同：終端閒置，回到睡眠，不 poll，保留 bitmap。 |
 | `OTA_UNICAST_RECEIVING` | 接收手動 `ota send` 的 unicast 資料。 |
-| `OTA_DONE` | 資料完整（CRC 通過），已寫入開機資訊；等待 per-child 指令，或在 fallback 逾時後自行重新開機。 |
+| `OTA_DONE` | 資料完整（CRC 通過），已寫入開機資訊；等待 per-child command，或在 fallback 逾時後自行重新開機。 |
 | `OTA_REBOOT` | 重新開機進入新韌體。 |
 
 ### C.4 階段流程 { #c4-stage-flow }

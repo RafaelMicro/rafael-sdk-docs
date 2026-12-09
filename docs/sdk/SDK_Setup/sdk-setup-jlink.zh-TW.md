@@ -23,13 +23,13 @@ J-Link 網站：https://www.segger.com/downloads/jlink
 ### 確認已安裝的版本（Windows 或 Linux） { #verify-the-installed-version-windows-or-linux }
 
 1. 開啟終端機。在 Windows 上請使用命令提示字元（Command Prompt）；在 Linux 上請使用 Terminal。
-2. 執行以下指令：
+2. 執行以下 command：
 
    ```
    JLinkExe
    ```
 
-   指令會印出以下輸出：
+   command 會印出以下輸出：
 
    ```
    SEGGER J-Link Commander Vx.xx (Compiled Sep xx xx:xx:xx)

@@ -5,7 +5,7 @@
 * Rafael Zigbee 應用程式軟體流程
 * Zigbee 範例原始碼檔案結構說明
 * SDK 所提供的 Zigbee 裝置範例
-* RT58x 評估板的操作方式
+* RT58x 開發板的操作方式
 * Zigbee 範例的編譯方式
 
 本說明涵蓋 [`examples/zigbee/`](https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee) 下的 Zigbee 裝置範例——
@@ -71,7 +71,7 @@ Zigbee Stack 包含 Zigbee 3.0 與網路協定堆疊，負責處理來自上層�
 
 此外，app_main_loop、ZCL 訊息處理常式以及應用程式的軟體計時器 callback，會透過 HOSAL 周邊驅動程式存取硬體資源，管理 GPIO、UART、PWM、Flash 及其他硬體功能。在 `lighting-app` 中，這些計時器 callback 負責產生識別閃爍（`t_id`，200 ms）、調光漸變（`t_lv`）、帶效果的關閉淡出（`t_off`）以及開啟後定時關閉的倒數（`t_ow`）；它們最終都會呼叫 `pwm_ctl_set_level()`。
 
-應用程式事件路徑僅從兩處進入：範例本身的輸入處理，以及 `zboss_signal_handler()` 回報網路狀態變更。ZCL 訊息處理常式直接對命令作出動作——更新屬性、驅動硬體並透過無線方式回應——而不是發出應用程式事件。
+應用程式事件路徑僅從兩處進入：範例本身的輸入處理，以及 `zboss_signal_handler()` 回報網路狀態變更。ZCL 訊息處理常式直接對 command 作出動作——更新屬性、驅動硬體並透過無線方式回應——而不是發出應用程式事件。
 
 最底層標示為 RT58X 硬體平台，代表依上述軟體 task 的指示，實際執行訊號傳輸、周邊運作與 RF 通訊的實體硬體元件與積體電路。
 
@@ -137,7 +137,7 @@ examples/zigbee/lighting-app/
 定義 Zigbee 專用的 API 函式，負責管理網路啟動（zigbee_app_nwk_start）、OTA 更新檢查、處理 scene 資料庫、啟動設定，以及回應 Zigbee stack 訊號。此檔案包含 Zigbee 運作所需的事件處理機制，以及與硬體元件的互動。
 
 * zigbee_zcl_msg_handler.c
-此檔案處理從其他 Zigbee 裝置收到的 ZCL 訊息，處理用於管理裝置狀態、scene、group 與 on/off 操作的命令。它包含計時器的詳細實作，用以管理裝置狀態轉換、調光效果，以及各種 ZCL 命令的處理，例如新增、移除、儲存或回復 scene​。
+此檔案處理從其他 Zigbee 裝置收到的 ZCL 訊息，處理用於管理裝置狀態、scene、group 與 on/off 操作的 command。它包含計時器的詳細實作，用以管理裝置狀態轉換、調光效果，以及各種 ZCL command 的處理，例如新增、移除、儲存或回復 scene​。
 
 * device_api.h
 標頭檔，定義裝置特定控制函式的原型，主要用於 PWM 控制（pwm_ctl_init、pwm_ctl_set_level）。它作為對應 ```.c``` 實作的介面，用於裝置層級的硬體控制。
@@ -146,7 +146,7 @@ examples/zigbee/lighting-app/
 標頭檔，提供重要資料結構（scene_entry_t、startup_entry_t）的宣告，以及與 Zigbee 網路管理、事件處理、scene 管理與啟動設定介接的函式原型。此標頭檔是 Zigbee 相關應用程式邏輯與互動的重要參考。
 
 * zigbee_zcl_msg_handler.h
-宣告處理 Zigbee Cluster Library（ZCL）訊息的函式原型（zigbee_zcl_msg_handler）。此處理常式負責處理來自 Zigbee stack 的 ZCL 命令，並確保在應用程式情境中作出適當的反應或動作。
+宣告處理 Zigbee Cluster Library（ZCL）訊息的函式原型（zigbee_zcl_msg_handler）。此處理常式負責處理來自 Zigbee stack 的 ZCL command，並確保在應用程式情境中作出適當的反應或動作。
 
 * CMakeLists.txt
 範例的建置描述：要編譯的原始檔、應用程式專用的編譯選項、EnhancedFlashDataset 所使用的 flash 位址、Zigbee 角色巨集（`ZB_ED_ROLE` /
@@ -187,9 +187,9 @@ OTA Upgrade cluster，並支援全部五種 EVB 目標。Role 欄為所發布的
 | [`thermostat`](https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee/thermostat) | 0x0301 Thermostat | Basic, Identify, Groups, Thermostat | Sleepy end device |
 
 若要建立新的裝置類型，請從 cluster 組合最接近目標裝置的範例開始，並修改 `zcl_construction.c`（屬性、cluster、endpoint）、`zigbee_zcl_msg_handler.c`
-（命令處理）與 `device_api.c`（硬體控制）。
+（command 處理）與 `device_api.c`（硬體控制）。
 
-## RT58x 評估板操作 { #rt58x-evaluation-board-operation }
+## RT58x 開發板操作 { #rt58x-evaluation-board-operation }
 * 各晶片可用的 GPIO 列於
   [GPIO pinout 表](../SDK_Overview/pin_out.md)。範例所驅動的腳位是其 `device_api.c` 中編譯時的
   預設值——`lighting-app` 在 `CONFIG_APP_LIGHTING_PWM_PIN`（GPIO20）上驅動其 PWM 輸出，並使用 `CONFIG_APP_LIGHTING_PWM_ID`（PWM0），兩者皆以
@@ -209,7 +209,7 @@ cmake --build build_zigbee -j16
 ```
 
 請確認 `arm-none-eabi-gcc`、`cmake` 與 `ninja` 已在 PATH 中。請參閱
-[Setup guide](../SDK_Setup/sdk_setup.md)。CMake 會在第一次建立 build 目錄時設定 generator。若之後要變更 generator，請刪除 build 目錄，然後再次執行 cmake 命令。
+[Setup guide](../SDK_Setup/sdk_setup.md)。CMake 會在第一次建立 build 目錄時設定 generator。若之後要變更 generator，請刪除 build 目錄，然後再次執行 cmake command。
 
 映像檔會產生於 build 目錄中，檔名為 `<CONFIG_BUILD_PROJECT>_<CHIP>.elf/.bin/.hex`。若要
 變更設定，請在儲存庫根目錄執行 `python3 -m menuconfig`，並將結果儲存回
@@ -217,8 +217,8 @@ cmake --build build_zigbee -j16
 `CONFIG_ZIGBEE_EXAMPLE` 搭配各範例專屬的符號（例如
 `CONFIG_ZIGBEE_LIGHTING_APP`）選取，而 Zigbee stack 本身則由 `CONFIG_BUILD_COMPONENT_ZIGBEE` 選取。
 
-關於 toolchain 設定、VS Code Rafael 擴充功能的建置流程，以及映像檔更新（燒錄）
+關於 toolchain 設定、VS Code Rafael extension 的建置流程，以及映像檔更新（燒錄）
 程序，請參閱：
 * [Setup guide](../SDK_Setup/sdk_setup.md)：toolchain、建置、燒錄、UART 與 JLink 除錯
-* [Build Examples](../SDK_Setup/sdk_build_examples.md) — 從 VS Code Rafael 擴充功能建置與燒錄
+* [Build Examples](../SDK_Setup/sdk_build_examples.md) — 從 VS Code Rafael extension 建置與燒錄
 * [SDK Configuration System (Kconfig)](<../SDK_Development/SDK_ConfigurationSystem(Kconfig).md>) — `.config` 檔案如何產生與使用

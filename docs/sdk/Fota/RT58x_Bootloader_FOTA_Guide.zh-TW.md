@@ -92,7 +92,7 @@ ECDSA 驗證失敗，而不會被視為「未簽章也沒問題」。
 這是一個狀態機，因此以 Mermaid 狀態圖而非
 流程圖繪製：每個 `<<choice>>` 偽狀態都是一個分支點，而
 `Reboot -> ISPLoop` 的重新啟動只是一般的回返轉換 —
-實際的 `NVIC_SystemReset()` 確實會從重置向量重新啟動 MCU，
+實際的 `NVIC_SystemReset()` 確實會從 reset vector 重新啟動 MCU，
 重新執行 ISP 迴圈以及其後的整個流程。
 
 注意：在實際程式碼中，`Update` 是無條件進入的，且在沒有有效的待處理映像檔時
@@ -231,13 +231,13 @@ dictionary）並直接寫入 `target_startaddr`；否則會先抹除，
 
 1. **同步交握**（`bootloader_isp_proc`，逐 byte 處理）：
    - Host 送出 `0xAA` → bootloader 回覆四個 `0x55` byte（「wake」探測）。
-   - Host 送出 `0x69` → bootloader 重置 watchdog，並回覆四個 `0x6A` byte。
+   - Host 送出 `0x69` → bootloader reset watchdog，並回覆四個 `0x6A` byte。
    - Host 送出 `0xC0` → 同步建立，watchdog 停止（不再有
-     閒置逾時），且 bootloader 切換進入 SLIP 指令迴圈。
+     閒置逾時），且 bootloader 切換進入 SLIP command 迴圈。
 2. **SLIP 封包框架**（`slip.c`）：封包以 `0xC0`
    （`SLIP_DELIMITER`）作為分隔，並將 `0xC0`/`0xDB` byte 以 `0xDB` + `0xDC`/`0xDD`
    （`SLIP_ESC` + `SLIP_ESC_DELIM`/`SLIP_ESC_ESC`）進行跳脫，為標準的 SLIP 編碼。
-3. **指令封包配置**（SLIP 解碼後），除非另有註明，所有欄位皆為
+3. **Command 封包配置**（SLIP 解碼後），除非另有註明，所有欄位皆為
    little-endian：
 
    | Bytes | 欄位 | 備註 |
@@ -247,11 +247,11 @@ dictionary）並直接寫入 `target_startaddr`；否則會先抹除，
    | `[2..3]` | `length` | Big-endian；`command + option + payload` 的長度 |
    | `[4]` | `checksum` | `~(byte1 + byte2 + byte3) & 0xFF` |
    | `[5]` | `command` | 操作碼，見下表 |
-   | `[6]` | `option` | 依指令而定 |
+   | `[6]` | `option` | 依 command 而定 |
    | `[7..]` | payload | `length - 2` 個 byte |
    | 最後 2 bytes | CRC16-CCITT | Big-endian，涵蓋到此處為止的整個封包 |
 
-   會修改 flash 的指令（抹除／寫入）不會立即執行：它們會
+   會修改 flash 的 command（抹除／寫入）不會立即執行：它們會
    被放入佇列（`bootloader_flash_op_event_trigger`，由 64 個 256-byte
    緩衝區組成的資源池），再由 `bootloader_check_flash_op_command()` 處理，
    該函式會在 SLIP byte 接收迴圈內被輪詢，使 flash 操作
@@ -278,7 +278,7 @@ dictionary）並直接寫入 `target_startaddr`；否則會先抹除，
 |---|---|
 | `main.c` | 進入點；secure-boot 偵測、FOTA 驗證／更新、應用程式移交 |
 | `bootloader.c` / `bootloader.h` | UART 驅動程式銜接層、事件佇列、由 watchdog 控制的 ISP 主迴圈 |
-| `isp.c` / `isp.h` | ISP 指令解析／分派與回應封包產生 |
+| `isp.c` / `isp.h` | ISP command 解析／分派與回應封包產生 |
 | `slip.c` / `slip.h` | SLIP 編碼／解碼 |
 | `include/crc.h` | CRC16-CCITT 表與輔助函式（ISP 封包完整性） |
 | `include/project_config.h` | 此範例的電路板／周邊功能開關 |

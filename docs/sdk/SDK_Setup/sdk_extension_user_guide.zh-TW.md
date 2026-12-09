@@ -9,7 +9,7 @@ Rafael IoT SDK Extension 是一個在 VS Code 內執行的工具。
 3. 在開發板上 debug 韌體。
 4. 監看來自開發板的訊息。
 
-您不需要輸入編譯指令，只要在 VS Code 中按一下按鈕即可。
+您不需要輸入編譯 command，只要在 VS Code 中按一下按鈕即可。
 
 ## 目錄 { #contents }
 
@@ -77,7 +77,7 @@ Rafael IoT SDK Extension 是一個在 VS Code 內執行的工具。
 - **Clean** 只會刪除編譯輸出資料夾。
 - 展開您專案下的 **Sources** 列。此列會列出目前編譯所使用的每一個原始碼檔案。按一下檔案即可開啟。此列會在您第一次編譯之後出現。
 - 同一時間只能執行一個編譯。整個 SDK 共用同一個 `.config` 檔案。
-- 編譯輸出面板會印出它所使用的確切 `cmake` 與 `ninja` 指令。您可以複製這些指令，在一般終端機或 CI 系統中執行相同的編譯。在那裡還需要兩個額外步驟：先將專案的 defconfig 複製到 `<sdk>/.config`，並將 SDK 的 `toolchain/` `bin` 資料夾加入 `PATH`。
+- 編譯輸出面板會印出它所使用的確切 `cmake` 與 `ninja` command。您可以複製這些 command，在一般終端機或 CI 系統中執行相同的編譯。在那裡還需要兩個額外步驟：先將專案的 defconfig 複製到 `<sdk>/.config`，並將 SDK 的 `toolchain/` `bin` 資料夾加入 `PATH`。
 - 您也可以在 `tasks.json` 中，將一個 build configuration 儲存為 VS Code task：
   ```json
   { "type": "rafael-build", "project": "examples/helloworld",
@@ -103,7 +103,7 @@ Rafael IoT SDK Extension 是一個在 VS Code 內執行的工具。
 一般的 **Save** 不會永久有效。若您切換專案或晶片，extension 會再次將範本複製並覆蓋 `.config`，您的編輯就會消失。
 
 **若要讓編輯永久生效**，請使用 **Save ▾ → "Save as this example's
-default"**。此指令會將 `.config` 複製回該範例自己的
+default"**。此 command 會將 `.config` 複製回該範例自己的
 `default-*.config` 檔案。編輯器會先請您確認。此檔案由 SDK 的 git 歷史記錄追蹤。
 
 若編輯器開啟時，編譯變更了 defconfig，編輯器會自動重新載入。若您有尚未儲存的編輯，編輯器會改為發出警告，不會捨棄您的工作。
@@ -164,8 +164,8 @@ extension 找不到任何探針，請執行 **Rafael: Probe Diagnostics** 來檢
 **若您沒有 debug 探針，請使用 ISP Lite。** ISP Lite 會透過開發板的 USB 轉序列（UART）連線傳送韌體。您不需要額外的工具。
 執行 **Rafael: Download via UART (ISP Lite)**。這包含兩個步驟：
 
-1. 選擇連接埠。按一下 **Connect**。然後將開發板重新上電（power-cycle）：先關閉電源，再重新開啟。ISP 模式在開發板重設之後只會開啟約 50 毫秒。狀態圓點會變成綠色。面板會顯示 flash 大小、晶片 ID 與晶片系列。
-2. 按一下 **Download**。執行期間請勿重設開發板。一次 **Connect** 步驟就能讓您多次按下 **Download**。
+1. 選擇連接埠。按一下 **Connect**。然後將開發板重新上電（power-cycle）：先關閉電源，再重新開啟。ISP 模式在開發板 reset 之後只會開啟約 50 毫秒。狀態圓點會變成綠色。面板會顯示 flash 大小、晶片 ID 與晶片系列。
+2. 按一下 **Download**。執行期間請勿 reset 開發板。一次 **Connect** 步驟就能讓您多次按下 **Download**。
 
 在您連線之前，**Download** 與 **Erase Chip…** 按鈕會保持停用。若您按下 **Disconnect**、關閉面板，或某項操作失敗，連線就會結束。若要再次連線，請再次將開發板重新上電。**Application image** 列預設使用您目前的編譯結果。**Bootloader image** 列是選用的，預設為空白。寫入新的 bootloader 會取代讓開發板得以啟動的唯一關鍵程式，所以 extension 絕不會替您填入這一列。`.bin` 檔案需要位址（`.hex` 檔案已內建位址）。extension 會根據您的 build configuration 或所連接的晶片猜測此位址。您可以變更它。
 
@@ -235,7 +235,7 @@ ARM GCC、CMake 與 Ninja，並將每一個加入 PATH。請參閱
 
 若只是 CMake 與 Ninja，另一種方式是執行
 **Rafael: Install / Manage Toolchain**。這會透過您電腦自己的套件管理員（winget、Homebrew、apt、dnf、pacman 或
-zypper）安裝它們。此指令不會安裝 ARM GCC。**CMake 必須是 3.24 至 3.31 版。** CMake 4.x 會破壞 SDK 內建的 mbedTLS。toolchain manager 只會提供支援的版本。若您已安裝過新的 CMake，manager 會發出警告。請使用 **Set CMake Path…** 來修正。
+zypper）安裝它們。此 command 不會安裝 ARM GCC。**CMake 必須是 3.24 至 3.31 版。** CMake 4.x 會破壞 SDK 內建的 mbedTLS。toolchain manager 只會提供支援的版本。若您已安裝過新的 CMake，manager 會發出警告。請使用 **Set CMake Path…** 來修正。
 
 **Settings panel** 可在同一頁編輯第 13 節的所有設定。請從 **Rafael SDK** 側邊欄群組中的齒輪圖示開啟，或執行
 **Rafael: Open Settings Panel**。
@@ -251,14 +251,14 @@ zypper）安裝它們。此指令不會安裝 ARM GCC。**CMake 必須是 3.24 �
 | `tools.gccPath` / `cmakePath` / `ninjaPath` / `openocdPath` | 手動設定的工具路徑。extension 依此順序檢查：此設定、SDK 內附的副本，然後是 `PATH`。 |
 | `tools.jlinkPath` | SEGGER J-Link 的安裝**資料夾**（不是程式檔案本身）。只有使用 J-Link 探針時才需要。CMSIS-DAP 不需要安裝任何東西。保持空白則自動偵測找到的最新安裝。 |
 | `build.configureOnSelect` | 在您選擇專案、晶片或編譯類型之後，執行一次快速的 CMake configure 步驟（約 1 秒）。這會立即填入 **Sources** 清單。若您手動編輯 `.vscode/launch.json`，請將此項關閉。configure 步驟會重寫該檔案。 |
-| `flash.openocdArgs` | 加在 Download 或 Erase 指令之前的額外參數。 |
+| `flash.openocdArgs` | 加在 Download 或 Erase command 之前的額外參數。 |
 | `serial.baudRate` | **僅限 Serial Monitor** 的預設鮑率。ISP Lite 會忽略此設定，其 bootloader 一律使用固定的速率。有效範圍：1200 至 4000000。 |
 | `serial.lineEnding` / `localEcho` | Serial Monitor 的行為，說明於第 9 節。 |
 | `debug.gdbPath` | 預設值為 `arm-none-eabi-gdb`，意思是：使用已解析出的 ARM GCC 旁邊的 `gdb` 程式；若找不到，則使用 `PATH`。任何其他值都會原樣使用。 |
 | `debug.svdPath` | 覆蓋 extension 自動選取的 SVD 檔案。 |
 | `debug.openocdArgs` | debug 工作階段的 OpenOCD 額外參數（與 `flash.openocdArgs` 分開）。 |
 | `debug.interfaceCfg` / `gdbPort` / `adapterSpeed` | OpenOCD debug 工作階段的選項。`adapterSpeed` 設定 SWD 時脈速度，這同樣適用於 J-Link。設為 `0` 則由 target script 決定。`gdbPort` 接受 1024 至 65535 的值。 |
-| `debug.probeSerial` | 以序號指定、可在重新啟動後保留的探針選擇。適用於總是使用相同探針的工作台。保持空白則使用找到的第一個探針。**Rafael: Select Debug Probe** **不會**變更此設定。該指令的選擇僅在單一視窗內有效，且在該視窗開啟期間會覆蓋此設定。 |
+| `debug.probeSerial` | 以序號指定、可在重新啟動後保留的探針選擇。適用於總是使用相同探針的工作台。保持空白則使用找到的第一個探針。**Rafael: Select Debug Probe** **不會**變更此設定。該 command 的選擇僅在單一視窗內有效，且在該視窗開啟期間會覆蓋此設定。 |
 
 **Settings panel**（第 12 節）可在同一頁編輯所有這些設定。extension 仍會讀取舊的 `mcuBuild.*` 名稱下的舊設定（來自 extension 更名之前）。舊設定仍可繼續運作。
 
@@ -268,7 +268,7 @@ zypper）安裝它們。此指令不會安裝 ARM GCC。**CMake 必須是 3.24 �
 
 | 問題 | 解決方式 |
 |---|---|
-| 執行會進入睡眠的韌體後，開發板沒有回應（`Error connecting DP: cannot read IDR`） | 深度睡眠也會關閉 debug port，只有重設才能恢復。Download、Erase 與 Debug 會以 reset-and-connect 步驟自動重試。請在 Output 面板中尋找 `woke the target on attempt 1`。在多數情況下，您不需要做任何事。若問題持續，請按一下（不要按住）開發板的 **RESET** 按鈕，然後立即重試。另一個選擇是使用 **ISP Lite**，它完全不使用 debug port。Erase 仍需要 debug port，因此在該動作上 ISP Lite 無法取代。**此問題不影響 J-Link 使用者。** SEGGER 自己的工具無需這個變通方式，就能存取處於睡眠中的開發板。 |
+| 執行會進入睡眠的韌體後，開發板沒有回應（`Error connecting DP: cannot read IDR`） | 深度睡眠也會關閉 debug port，只有 reset 才能恢復。Download、Erase 與 Debug 會以 reset-and-connect 步驟自動重試。請在 Output 面板中尋找 `woke the target on attempt 1`。在多數情況下，您不需要做任何事。若問題持續，請按一下（不要按住）開發板的 **RESET** 按鈕，然後立即重試。另一個選擇是使用 **ISP Lite**，它完全不使用 debug port。Erase 仍需要 debug port，因此在該動作上 ISP Lite 無法取代。**此問題不影響 J-Link 使用者。** SEGGER 自己的工具無需這個變通方式，就能存取處於睡眠中的開發板。 |
 | 「No Rafael IoT SDK detected」 | 您的工作區資料夾內需要有 `cmake/entry.cmake` 檔案。或手動設定 `rafael.sdk.path`。 |
 | 因缺少工具而編譯失敗，或 **Tools** 區段（第 12 節）沒有顯示 ARM GCC、CMake 或 Ninja 的版本 | 請自行安裝該工具並加入 PATH。請參閱[設定指南，「Install the ARM toolchain」](sdk_setup.md#3-install-the-arm-toolchain-and-add-it-to-the-path)。若只是 CMake 與 Ninja，您也可以改為執行 **Rafael: Install / Manage Toolchain**。 |
 | 工具版本錯誤，或您想使用不同的編譯器 | 開啟 **Tools** 區段（第 12 節）。它會顯示每個工具的版本與來源。在工具上按一下滑鼠右鍵，然後選擇 **Change path…** 或 **Reset to auto**。 |
@@ -279,7 +279,7 @@ zypper）安裝它們。此指令不會安裝 ARM GCC。**CMake 必須是 3.24 �
 | 「我儲存了變更，但它消失了」 | **Save** 會寫入 `.config`。下次您切換專案或晶片時，範例自己的 `default-*.config` 檔案會再次覆蓋 `.config`。請使用 **Save ▾ → "Save as this example's default"** 來保留您的變更（請參閱第 4 節）。 |
 | Download 顯示「No OpenOCD target script known」 | defconfig 的 `CONFIG_CHIP` 值不是 extension 所認得的值。extension 預期的是 RT58x、RT584 或 RF1301。 |
 | extension 找不到 J-Link，或使用 J-Link 時 Download/Debug 失敗 | 請確認已安裝 J-Link Software Pack。若它不在一般位置，請將 `rafael.tools.jlinkPath` 設為指向其安裝**資料夾**。執行 **Rafael: Probe Diagnostics** 來檢查您的電腦能看到什麼。 |
-| 公司防火牆或 proxy 封鎖 SDK 下載 | 版本清單會退而使用 `git ls-remote` 指令，它使用 git 自己的 proxy 與憑證設定。請設定 `git config --global http.proxy`（若公司的 proxy 會攔截 HTTPS，也請設定 `http.sslCAInfo`）。若仍然失敗，請手動安裝 SDK，然後使用 **Open Folder**。 |
+| 公司防火牆或 proxy 封鎖 SDK 下載 | 版本清單會退而使用 `git ls-remote` command，它使用 git 自己的 proxy 與憑證設定。請設定 `git config --global http.proxy`（若公司的 proxy 會攔截 HTTPS，也請設定 `http.sslCAInfo`）。若仍然失敗，請手動安裝 SDK，然後使用 **Open Folder**。 |
 | 「SDK is incomplete: its components/ submodule failed to download」 | 請在該訊息上按一下 **Retry Submodules**。或在 **SDK Manager** 中對該版本按一下滑鼠右鍵，然後選擇 **Update Submodules**。 |
 | 序列埠忙碌中 | 同一時間只有一個程式可以使用 COM port。若此 extension 的 Serial Monitor 正在使用它，請先按一下 **Disconnect**。 |
 | 在 Linux 上：開啟連接埠時出現「Permission denied」，或 OpenOCD 看不到探針 | 您的 `udev` 規則或 `dialout` 群組尚未設定。請參閱 SDK 的 Linux 設定指南，或詢問已設定過的同事。 |

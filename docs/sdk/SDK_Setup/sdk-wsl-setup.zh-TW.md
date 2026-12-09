@@ -19,7 +19,7 @@
 
 ## 2. 檢查您的 WSL 版本 { #2-check-your-wsl-version }
 
-執行以下指令：
+執行以下 command：
 
 ```
 wsl --version
@@ -64,7 +64,7 @@ wsl --install -d Ubuntu-22.04
 
 ## 6. 安裝 Rafael extension { #6-install-the-rafael-extension }
 
-執行以下指令：
+執行以下 command：
 
 ```sh
 code --install-extension tools/rafael_extension/rafael-iot-<version>.vsix
@@ -72,7 +72,7 @@ code --install-extension tools/rafael_extension/rafael-iot-<version>.vsix
 
 <img src="../SDK_Setup/picture/wsl/wsl-install-rafael-extension-v2.jpg" alt="drawing" style="width:200px  height=200"/>
 
-若看到錯誤訊息，請先執行 `sudo apt update`，然後再執行一次安裝指令。
+若看到錯誤訊息，請先執行 `sudo apt update`，然後再執行一次安裝 command。
 
 <img src="../SDK_Setup/picture/wsl/wsl-install-rafaelextension-error.jpg" alt="drawing" style="width:200px  height=200"/>
 
@@ -91,7 +91,7 @@ WSL 有自己的 PATH，與 Windows 的 PATH 是分開的。若您將 toolchain 
 
 請下載 ARM GNU Toolchain、CMake 與 Ninja。下載連結請參閱 [toolchain/README.md](https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/toolchain/README.md)。請將它們安裝在您的 WSL 檔案系統內，並將每個工具的 `bin` 目錄加入 PATH，例如加入 `~/.bashrc` 中。
 
-要確認安裝是否成功，請執行以下指令：
+要確認安裝是否成功，請執行以下 command：
 
 ```sh
 arm-none-eabi-gcc --version

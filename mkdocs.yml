@@ -67,7 +67,7 @@ plugins:
             Develop on WSL: 在 WSL 上開發
             WSL Setup: WSL 設定
             WSL Debugging: WSL 除錯
-            VS Code Extension: VS Code 擴充套件
+            VS Code Extension: VS Code extension
             Overview: 總覽
             User Guide: 使用手冊
             Hardware: 硬體
@@ -101,7 +101,7 @@ plugins:
             Bootloader & FOTA (RT58x): Bootloader 與 FOTA（RT58x）
             Secure Boot (RT584): Secure Boot（RT584）
             Reference: 參考
-            Command Manuals: 指令手冊
+            Command Manuals: Command 手冊
             ESL AP (RT584): ESL AP（RT584）
             Release Notes: 版本說明
         - locale: zh-CN
@@ -112,6 +112,7 @@ plugins:
 
 hooks:
   - hooks/drop_missing_nav.py
+  - hooks/zh_terms.py
   - hooks/zh_cn.py
   - hooks/stale_translation.py
   - hooks/i18n_assets.py

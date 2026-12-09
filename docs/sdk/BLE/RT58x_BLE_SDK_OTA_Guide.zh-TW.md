@@ -92,7 +92,7 @@ const sys_information_t systeminfo =
 
 自 SDK v1.3.0 起，建議勾選「Compress(LZMA)」選項。
 
-#### 1.2.2 安全開機模式（Security Boot Mode） { #122-security-boot-mode }
+#### 1.2.2 Secure Boot（Security Boot Mode） { #122-security-boot-mode }
 
 Security Boot Mode 封裝了 [OpenSSL](http://slproweb.com/products/Win32OpenSSL.html)，用來產生
 ECDSA（SHA-256）金鑰對並對韌體映像檔簽章，讓 bootloader 能在接受更新之前驗證簽章。此處選用 ECDSA 而非 RSA，
@@ -159,8 +159,8 @@ Octet: 0               4               8               12  13           16
 
 1. 使用 ISP 工具將 `bootloader_Signature.bin` 與 `TRSP_FOTA_Periph_0001_Signature_ISP.bin` 燒錄至 DUT——
    步驟與一般 ISP 下載相同，只是改用已簽章的二進位檔。
-2. 將 `public.pem` 寫入 DUT 的 security page。這個步驟才是真正讓裝置切換為安全模式的動作：此後裝置在每次重置時
-   都會檢查公鑰。按下「Write」時，請在 7 秒內重置 DUT 以進入 ISP 連線模式；成功時會印出
+2. 將 `public.pem` 寫入 DUT 的 security page。這個步驟才是真正讓裝置切換為安全模式的動作：此後裝置在每次 reset 時
+   都會檢查公鑰。按下「Write」時，請在 7 秒內 reset DUT 以進入 ISP 連線模式；成功時會印出
    「write MAC address and public key OK」。
 
 進入安全模式後，使用手機 App 的 FOTA 功能將
@@ -177,7 +177,7 @@ Octet: 0               4               8               12  13           16
    - **Step 1**——選擇 FOTA bin 檔案。
    - **Step 2**——App 解析 FOTA bin 檔案的系統資訊，並查詢裝置目前的系統資訊。
    - **Step 3**——App 檢查裝置的 FW 更新緩衝區，並判斷這是續傳還是全新傳輸。若在緩衝區中發現先前未完成的更新，
-     且與新的 FW 不相符，App 會傳送 Erase 命令（參閱 §3.1）——之後請從掃描頁面重新連線，並從 Step 1 重新開始。
+     且與新的 FW 不相符，App 會傳送 Erase command（參閱 §3.1）——之後請從掃描頁面重新連線，並從 Step 1 重新開始。
      否則，App 會從上次中止的位址繼續。
    - **Step 4**——開始以無線方式傳輸 FW；App 會顯示進度與 log 資訊。
    - **Step 5**——裝置確認已完整收到 FW 後，會重新開機以套用新的 FW。
@@ -236,20 +236,20 @@ void ble_fota_cmd(uint8_t host_id, uint8_t length, uint8_t *p_data);
 void ble_fota_data(uint8_t host_id, uint8_t length, uint8_t *p_data);
 ```
 
-### 2.1 FOTA 命令 { #21-fota-command }
+### 2.1 FOTA command { #21-fota-command }
 
-`ble_fota_cmd()` 每次呼叫解析一個命令。payload 的第一個位元組為命令 ID
+`ble_fota_cmd()` 每次呼叫解析一個 command。payload 的第一個位元組為 command ID
 （`fota_cmd_t`，`ble_fota.h`）；每個 ID 後面接的資料各不相同。
 
-| 命令 | ID | 參數 | 備註 |
+| Command | ID | 參數 | 備註 |
 |---|---|---|---|
 | Query | `0x00` | — | 查詢目前的系統資訊 |
 | Start | `0x01` | FW length:4, FW CRC:4, Notify interval:4, FW info:1, Signature length:3 | 詳見下文 |
 | Erase | `0x02` | — | 中斷連線並清除舊有 FW 與 FW 資訊；僅在裝置回報 Bank 1 中有殘留且與即將進行的更新不相符的 FW 時才會傳送 |
-| Apply | `0x03` | Bank0 address:4 | 當新 FW 的長度／CRC 與 Start 命令相符後，套用新的 FW |
+| Apply | `0x03` | Bank0 address:4 | 當新 FW 的長度／CRC 與 Start command 相符後，套用新的 FW |
 
-**Start 命令詳細說明**——`fota_cmd_start_t` 將 `fw_info`（1 位元組）與 `signature_len`（3
-位元組）打包成一個 4 位元組欄位，因此完整的 Start payload（1 位元組命令 ID 之後）為 16
+**Start command 詳細說明**——`fota_cmd_start_t` 將 `fw_info`（1 位元組）與 `signature_len`（3
+位元組）打包成一個 4 位元組欄位，因此完整的 Start payload（1 位元組 command ID 之後）為 16
 位元組：
 
 ```
@@ -265,16 +265,16 @@ parameter | CommandID | FW     | FW  | Notify   | FW   | Signature |
 `fw_info`/`signature_len`）——而 13 位元組的 payload（只含 `fw_info` 而沒有簽章
 欄位）並不屬於目前接受的兩種大小。
 
-若在 FOTA 更新已進行中時又收到 Start 命令，裝置不會重新開始——而是回覆「Already start」indication（見下文），
+若在 FOTA 更新已進行中時又收到 Start command，裝置不會重新開始——而是回覆「Already start」indication（見下文），
 手機會從回報的位址續傳。
 
-**Indication**——每個命令都會得到一個 indication 作為回應，內含 1 位元組的錯誤碼
+**Indication**——每個 command 都會得到一個 indication 作為回應，內含 1 位元組的錯誤碼
 （`fota_errcode_t`，`ble_fota.h`），部分錯誤碼還會附帶額外參數：
 
 | 錯誤碼 | 值 | 額外參數 | 備註 |
 |---|---|---|---|
 | No error | `0x00` | 無，**但** Query 成功的回應例外，會附加完整的系統資訊：Info:16, Feature list:1 | |
-| Command error | `0x01` | — | 不支援的命令 ID |
+| Command error | `0x01` | — | 不支援的 command ID |
 | Already start | `0x02` | Updating FW length:4, Updating FW CRC:4, Updating FW next-expect address:3 | FOTA 程序已經開始；第三個欄位是已緩衝的長度，同時也是續傳位址（原始碼中稱為 `stored_fw_len`） |
 | Update not started | `0x03` | — | 在 Start 之前就收到 Apply |
 | Flash erase error | `0x04` | — | Bank flash 清除失敗 |
@@ -292,12 +292,12 @@ parameter | CommandID | FW     | FW  | Notify   | FW   | Signature |
 | Data programming length | 1 | |
 | Data | 可變 | |
 
-若標頭無效，裝置會以 notification 回覆（見下表）；否則除非手機透過 Start 命令的 notify interval 設定了
+若標頭無效，裝置會以 notification 回覆（見下表）；否則除非手機透過 Start command 的 notify interval 設定了
 週期性通知，否則不會有任何回覆。
 
 | Notify 原因 | 值 | 額外參數 | 備註 |
 |---|---|---|---|
-| Periodic | `0x00` | Updating FW next-expect address:3 | 依 Start 命令，每 `notify_interval` 位元組傳送一次 |
+| Periodic | `0x00` | Updating FW next-expect address:3 | 依 Start command，每 `notify_interval` 位元組傳送一次 |
 | Timeout | `0x01` | — | 於 `ble_fota.h` 中定義，但目前在 `ble_fota.c` 中沒有任何地方觸發——沒有任何程式路徑會設定此 notify 原因 |
 | Address unexpected | `0x02` | Updating FW next-expect address:3 | 收到的資料位址並非預期的下一個位址 |
 | Length error | `0x03` | Received FOTA data length:1 | |

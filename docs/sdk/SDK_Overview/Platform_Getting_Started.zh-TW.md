@@ -18,7 +18,7 @@ SDK 支援下列協定：BLE、BLE Mesh、Zigbee、OpenThread、Sub-G 與多協�
 
 - 一支 debug probe。可使用 SEGGER J-Link 轉接器，或 Rafael CMSIS-DAP probe。
 - 一片對應您目標晶片的 EVK。請使用 20-pin SWD 連接器將 EVK 連接到 probe。
-- VS Code，並已安裝 Rafael VS Code 擴充套件。
+- VS Code，並已安裝 Rafael VS Code extension。
 - ARM toolchain、CMake 與 Ninja，且需位於 PATH 中。Windows、原生 Linux 與 WSL 各自擁有
   獨立的 PATH，請在您使用的每個系統中設定 PATH。
 
@@ -59,17 +59,17 @@ Rafael-IoT-SDK-Internal/
 
 ## 3. 編譯、燒錄與除錯 { #3-build-flash-and-debug }
 
-請在 Rafael 擴充套件的側邊欄中執行下列步驟：
+請在 Rafael extension 的側邊欄中執行下列步驟：
 
 1. 在 **Build Configuration** 中，選擇您的專案、晶片與電路板。
 2. 按下 **Build**。
 3. 按下 **Download** 將韌體燒錄到電路板。
 4. 按下 **Debug** 啟動除錯工作階段。
 
-完整細節請參閱 [Rafael 擴充套件](../SDK_Setup/sdk_extension.md)。日常工作中，您
-不需要手動輸入編譯指令，擴充套件會為您執行相同的 CMake configure 步驟與
-Ninja 編譯。您也可以不使用擴充套件，直接從命令列編譯。請參閱
-[編譯範例，「從命令列編譯」](../SDK_Setup/sdk_build_examples.md#building-from-the-command-line)。
+完整細節請參閱 [Rafael extension](../SDK_Setup/sdk_extension.md)。日常工作中，您
+不需要手動輸入編譯 command，extension 會為您執行相同的 CMake configure 步驟與
+Ninja 編譯。您也可以不使用 extension，直接從 command line 編譯。請參閱
+[編譯範例，「從 command line 編譯」](../SDK_Setup/sdk_build_examples.md#building-from-the-command-line)。
 
 範例請參閱[編譯範例](../SDK_Setup/sdk_build_examples.md)，其中示範如何
 編譯並燒錄 `helloworld` 範例。
@@ -83,18 +83,18 @@ Ninja 編譯。您也可以不使用擴充套件，直接從命令列編譯。�
    （`main.c`、`bootloader.c`、`isp.c`、`slip.c`）。
    `components/platform/soc/<family>/<family>_bootloader/` 僅存放其 linker script 與
    startup 程式碼。
-2. 在 Rafael 擴充套件中，開啟 **Download** 面板。
+2. 在 Rafael extension 中，開啟 **Download** 面板。
 3. 在 **Bootloader image** 欄位中輸入 bootloader 映像檔。
 4. 按下 **Download**。
 
 若要建立您自己的專案：
 
-1. 執行指令 **Rafael: Create / Copy Project**。
+1. 執行 command **Rafael: Create / Copy Project**。
 2. 選擇空白範本，或選擇複製一個既有範例。
 3. 選擇您的晶片。
 
-擴充套件會在 `user_project/<name>` 中建立專案，並同時設定好編譯環境。詳細資訊請參閱
-[Rafael 擴充套件，「建立新專案」](../SDK_Setup/sdk_extension.md#create-a-new-project)。
+Extension 會在 `user_project/<name>` 中建立專案，並同時設定好編譯環境。詳細資訊請參閱
+[Rafael extension，「建立新專案」](../SDK_Setup/sdk_extension.md#create-a-new-project)。
 
 在 SDK 本身的 `examples/` 目錄中新增範例，與在 `user_project/` 中建立您自己的專案是不同的工作，
 只有 SDK 維護人員才會進行前者。

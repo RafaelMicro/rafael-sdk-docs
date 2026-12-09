@@ -78,18 +78,18 @@ MIU SDK 運用 Rafael RT58x 的 Sub-GHz 功能，可彈性設定頻段與資料�
 點選「OpenThread Sniffer」介面旁的**齒輪圖示**，開啟設定選單：
 
 1. **Min/Max Channel**：依照您編譯時所用的 Sub-GHz 頻段設定邊界（例如 915MHz 時，Min 設為 `1`、Max 設為 `10`）。
-2. **Channel**：選擇您要擷取的頻道，並確保其落在 Min/Max 範圍之內。
+2. **Channel**：選擇您要擷取的 channel，並確保其落在 Min/Max 範圍之內。
 3. **Baudrate**：介面會自動偵測鮑率（預設為 2Mbps）。若您的韌體使用不同的速率，可以透過下拉選單手動覆寫。
-4. 勾選 **IEEE 802.15.4 TAP**，以確保頻道資訊會包含在 pcap 輸出中，並顯示於 Wireshark 圖形介面。
+4. 勾選 **IEEE 802.15.4 TAP**，以確保 channel 資訊會包含在 pcap 輸出中，並顯示於 Wireshark 圖形介面。
 5. 勾選 **Save parameters on capture start**，以保留這些設定供日後使用。
 6. 點選 **Start** 開始擷取。
 
 > **疑難排解：**
 > 若出現錯誤彈出視窗 `[ERROR] Channel X is out of range!`，請確認您所選的 Channel 嚴格落在已定義的 Min Channel 與 Max Channel 範圍之內。
 
-### 圖 3：頻道 { #figure-3-channel }
+### 圖 3：channel { #figure-3-channel }
   <p align="center">
-    <img src="../picture/miu-sniffer-channel.jpg" alt="MIU Sniffer 頻道" width="600"/>
+    <img src="../picture/miu-sniffer-channel.jpg" alt="MIU Sniffer channel" width="600"/>
   </p>
 
 ---

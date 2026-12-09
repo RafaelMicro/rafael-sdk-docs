@@ -11,7 +11,7 @@
 - RT582：rt569 韌體更新至 **v2.2.2**（Pure-MAC、Pure-BLE、Multi-protocol、MP FW）
 - SQC 韌體：在 PDU 問題釐清之前，還原 scheduler 的變更
 - host 與 RF MCU 之間的系統睡眠通知（LPM）
-- 供 RF 測試使用的 RF Sleep 指令
+- 供 RF 測試使用的 RF Sleep command
 
 ### 平台／驅動程式 { #platform-drivers }
 - 支援 OTA 映像檔簽章，並更新映像檔簽章 GUI
@@ -28,7 +28,7 @@
 - 移除 BLE host 與 Mesh 中的低功耗管理 mask/unmask 呼叫
 
 ### Sub-G / Mesh-It-Up (MIU) { #sub-g-mesh-it-up-miu }
-- MIU 支援 FSK 150K / 75K 資料速率，以及 868 MHz 250k 頻道間隔
+- MIU 支援 FSK 150K / 75K 資料速率，以及 868 MHz 250k channel 間隔
 - MIU 在 OTA 中支援 ECDSA-P256 簽章映像檔
 - MIU 針對 190 節點 Sub-G mesh 調校（MLE 與 MAC）
 - MIU TX 功率設定，以及 sniffer TX 功率／RX 靈敏度
@@ -44,7 +44,7 @@
 - 自動偵測預先編譯的函式庫（於 configure 時選擇原始碼編譯或預先編譯的 `.a`）
 - 針對 SDK 函式庫採用嚴格的 include 相依性，並清除無用的 `#include`
 - 支援含有空白字元的 SDK 路徑編譯
-- Rafael IoT 擴充套件 v0.3.51 與擴充套件使用者指南
+- Rafael IoT extension v0.3.51 與 extension 使用者指南
 - MP Tool（RT58x v1.11.3、RT584 v2.1.8），ISP 工具更新
 - OpenOCD 執行檔（Windows / Linux / macOS）更新以支援新的 RF1301 chip ID
 - 更新 IOT Evaluation Tool、rf-labtest-tool 與 bootloader 預先編譯的執行檔（新增 RT584L 10 dBm rf-labtest 與 RT583 bootloader）
@@ -58,14 +58,14 @@
 - 啟用 bonding 時 BLE host service 被解析兩次
 - L2CAP SDU 重組的錯誤處理
 - BLE Mesh scene store、configure model 與 lightness callback 的問題
-- HCI 指令 queue 大小餘裕
+- HCI command queue 大小餘裕
 - Bootloader flash 覆寫／過度抹除，以及壓縮簽章映像檔的大小檢查
 - Crypto API 缺少 clock enable、FreeRTOS mutex 錯誤，以及 curve25519 資源釋放
 - AES-CCM 長度限制
 - RT584 deep sleep（RF 未進入 deep sleep）與睡眠前的 system tick
 - RF MCU 中斷啟用與低功耗模式處理
 - GPIO 驅動程式 capture 問題、RT58x PWM 參數錯誤
-- Zigbee gateway OTA 逾時與 OTA 指令
+- Zigbee gateway OTA 逾時與 OTA command
 - MIU OTA 下載停滯與 OTA payload 對齊
 - MIU OTA 在啟動 self-update 之前重建 bootinfo（正確讀取簽章長度）
 - I2C slave 資料緩衝區改以 `pvPortMalloc` 配置
@@ -75,10 +75,10 @@
 ---
 
 ## 📖 文件 { #documentation }
-- FOTA 指南、RF SubG 使用者指南、Multi-Protocol 應用指南、Zigbee gateway 指令手冊、Platform Getting Started、SDK Application Overview 與 SDK Quick Started 已由 PDF 轉換為 Markdown
+- FOTA 指南、RF SubG 使用者指南、Multi-Protocol 應用指南、Zigbee gateway command 手冊、Platform Getting Started、SDK Application Overview 與 SDK Quick Started 已由 PDF 轉換為 Markdown
 - 新增 Zigbee OTA 指南
 - 新增 BLE 範例測試圖片（資料速率、ESL AP、HOGP）
-- Rafael IoT SDK 擴充套件使用者指南與設定文件
+- Rafael IoT SDK extension 使用者指南與設定文件
 
 ---
 
