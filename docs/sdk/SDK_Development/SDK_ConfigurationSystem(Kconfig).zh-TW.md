@@ -33,7 +33,7 @@ Symbol 可以歸入 menu 與 sub-menu，有助於維持井然有序且對使用�
 
 3. 使用 KConfig（在 SDK 根目錄）
 
-    - 命令列 UI
+    - Command line UI
 
     ```powershell
     python3 -m menuconfig

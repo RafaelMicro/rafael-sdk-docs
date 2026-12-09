@@ -20,7 +20,7 @@
 
 <img src="../SDK_Setup/picture/tool/VsCodeDownloadPage.jpg" alt="drawing" style="width:200px  height=200"/>
 
-要確認已安裝的版本，請在終端機中執行以下指令：
+要確認已安裝的版本，請在終端機中執行以下 command：
 
 ```bash
 code -v
@@ -34,7 +34,7 @@ code -v
 
 <img src="../SDK_Setup/picture/tool/GitDownloadPage.jpg" alt="drawing" style="width:200px  height=200"/>
 
-請使用以下指令 clone SDK：
+請使用以下 command clone SDK：
 
 ```sh
 git clone --recursive https://github.com/RafaelMicro/Rafael-IoT-SDK.git
@@ -54,11 +54,11 @@ git submodule update --init --recursive
 
 **ARM GCC** 沒有自動安裝程式，請手動下載。下載連結請參閱 [toolchain/README.md](https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/toolchain/README.md)。請將它解壓縮到固定的資料夾，而不是 SDK 資料夾內，並將其 `bin` 目錄加入 PATH。
 
-**CMake 與 Ninja** 有兩種安裝方式。您可以像 ARM GCC 一樣手動下載。或者先安裝 Rafael extension（見下方步驟 4），再執行 **Rafael: Install / Manage Toolchain**。此指令會透過您系統的套件管理員（winget、Homebrew、apt、dnf、pacman 或 zypper）安裝這兩個工具。這是永久性的、整台機器通用的安裝。我們建議使用自動方式，它所需的設定較少，且在新的 clone 之後不需要重新安裝。
+**CMake 與 Ninja** 有兩種安裝方式。您可以像 ARM GCC 一樣手動下載。或者先安裝 Rafael extension（見下方步驟 4），再執行 **Rafael: Install / Manage Toolchain**。此 command 會透過您系統的套件管理員（winget、Homebrew、apt、dnf、pacman 或 zypper）安裝這兩個工具。這是永久性的、整台機器通用的安裝。我們建議使用自動方式，它所需的設定較少，且在新的 clone 之後不需要重新安裝。
 
 請在每個用來編譯 SDK 的環境中執行此步驟。Windows、原生 Linux 與 WSL 各有獨立的 PATH。若您將 toolchain 安裝在 Windows，WSL 內將看不到它。請分別設定每個環境。
 
-要確認安裝是否成功，請執行以下指令：
+要確認安裝是否成功，請執行以下 command：
 
 ```sh
 arm-none-eabi-gcc --version
@@ -72,7 +72,7 @@ ninja --version
 
 ## 4. 安裝 Rafael VS Code extension { #4-install-the-rafael-vs-code-extension }
 
-`.vsix` 檔案位於 SDK checkout 中的 `tools/rafael_extension/rafael-iot-<version>.vsix`。請在 SDK 根目錄執行以下指令來安裝：
+`.vsix` 檔案位於 SDK checkout 中的 `tools/rafael_extension/rafael-iot-<version>.vsix`。請在 SDK 根目錄執行以下 command 來安裝：
 
 ```sh
 code --install-extension tools/rafael_extension/rafael-iot-<version>.vsix

@@ -12,11 +12,11 @@
 5. 將 EVK 的 SWD 排針連接到 CMSIS-DAP 探針或 J-Link 探針。
 6. 按一下 **Download** 燒錄開發板。
 7. 開啟 **Serial Monitor**。選取開發板的 COM port，並將鮑率（baud rate）設為 115200。
-8. 重設開發板。Hello World 範例會將輸出列印到主控台。
+8. Reset 開發板。Hello World 範例會將輸出列印到主控台。
 
 若您沒有 debug 探針，請改用 **Rafael: Download via UART (ISP Lite)**。請參閱 [Rafael Extension，「Download」](sdk_extension.md#download-flash-the-board)。
 
-## 從命令列編譯 { #building-from-the-command-line }
+## 從 command line 編譯 { #building-from-the-command-line }
 
 編譯時不需要 extension 或 VS Code。每次編譯都會執行一般的 CMake configure 步驟。此步驟會讀取一個由 Kconfig 產生的 `.config` 檔案。請使用 `-DCUSTOM_CONFIG_DIR` 選項來選擇這個檔案。每個範例針對每個支援的晶片，在範例自己的資料夾中各有一個 `default-<CHIP>-<BOARD>.config` 檔案。請將 `-DCUSTOM_CONFIG_DIR` 指向該檔案：
 

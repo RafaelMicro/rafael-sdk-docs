@@ -1,13 +1,13 @@
 # Rafael Extension { #rafael-extension }
 
 此 extension 為 VS Code 加入適用於 Rafael Micro **RT58x / RT584 /
-RF1301** 晶片的完整工作環境。您可以選擇範例、編譯、燒錄到開發板，並進行 debug。這些都在側邊欄中完成，不需要輸入編譯指令。
+RF1301** 晶片的完整工作環境。您可以選擇範例、編譯、燒錄到開發板，並進行 debug。這些都在側邊欄中完成，不需要輸入編譯 command。
 
 ## 安裝 { #install }
 
 1. 在 SDK checkout 中找到 `.vsix` 檔案，路徑為
    `tools/rafael_extension/rafael-iot-<version>.vsix`。
-2. 在 SDK 根目錄執行以下指令來安裝該檔案：
+2. 在 SDK 根目錄執行以下 command 來安裝該檔案：
    ```sh
    code --install-extension tools/rafael_extension/rafael-iot-<version>.vsix
    ```
@@ -67,7 +67,7 @@ Activity Bar 中的 Rafael 圖示會開啟一個側邊欄。側邊欄包含以�
   `<project>/build/<name>_<CHIP>.{elf,bin,hex,map}`。每次編譯成功後，側邊欄的 **Output** 列會顯示 Flash 與 RAM 使用量。
 - **Rebuild** 會從頭執行乾淨編譯。**Clean** 會刪除編譯輸出目錄。
 - 展開您專案下的 **Sources** 列。此列會列出目前設定實際編譯了哪些原始碼檔案。extension 是從 `compile_commands.json` 讀取這份清單，不會用猜的。按一下檔案即可開啟。此列會在您第一次編譯或 configure 步驟之後出現。
-- 編譯輸出面板會印出它所執行的確切 `cmake` 與 `ninja` 指令。您可以複製這些指令，在一般終端機或 CI 中重現相同的編譯。
+- 編譯輸出面板會印出它所執行的確切 `cmake` 與 `ninja` command。您可以複製這些 command，在一般終端機或 CI 中重現相同的編譯。
 
 ## Download (Flash the Board) { #download-flash-the-board }
 
@@ -92,8 +92,8 @@ OpenOCD 存取探針。在 Linux 上，J-Link Software Pack 是選用的。沒�
 下載工具，不需要外部工具。執行
 **Rafael: Download via UART (ISP Lite)**：
 
-1. 選取連接埠，然後按一下 **Connect**。之後請將開發板重新上電（power-cycle）。ISP 模式在重設之後只會維持開啟約 50 毫秒，所以請在重設開發板之前先連線。extension 連線成功後，狀態圓點會變成綠色。
-2. 按一下 **Download**。執行期間請勿重設開發板。一次 **Connect** 工作階段可支援多次下載。
+1. 選取連接埠，然後按一下 **Connect**。之後請將開發板重新上電（power-cycle）。ISP 模式在 reset 之後只會維持開啟約 50 毫秒，所以請在 reset 開發板之前先連線。extension 連線成功後，狀態圓點會變成綠色。
+2. 按一下 **Download**。執行期間請勿 reset 開發板。一次 **Connect** 工作階段可支援多次下載。
 
 ## Debug { #debug }
 
@@ -130,7 +130,7 @@ extension 會在 `user_project/<name>` 底下建立專案。這是自訂專案�
 
 執行 **Rafael: Open Kconfig Editor**。您也可以從側邊欄的 **Project** 區域開啟。此編輯器會變更 SDK 根目錄的 `.config`
 檔案，這是編譯唯一會讀取的檔案。一般的 **Save** 只會在您編譯*同一個*專案時保留您的變更。若您切換專案或晶片，extension 會重新套用該專案的範本，您的變更就會遺失。若要讓變更永久生效，請使用
-**Save ▾ → "Save as this example's default"**。此指令會將您的變更寫回該範例自己的 `default-*.config` 檔案。
+**Save ▾ → "Save as this example's default"**。此 command 會將您的變更寫回該範例自己的 `default-*.config` 檔案。
 
 編輯器有兩種模式。工具列中的標記會隨時顯示目前的模式：
 
@@ -150,7 +150,7 @@ GCC、CMake 與 Ninja，並將每一個加入 PATH。請參閱
 [設定指南，「Install the ARM toolchain」](sdk_setup.md#3-install-the-arm-toolchain-and-add-it-to-the-path)。
 若只是 CMake 與 Ninja，另一種方式是執行
 **Rafael: Install / Manage Toolchain**。這會透過您系統自己的套件管理員（winget、Homebrew、apt、dnf、pacman 或
-zypper）安裝它們。此指令不會安裝 ARM GCC。
+zypper）安裝它們。此 command 不會安裝 ARM GCC。
 
 **Settings Panel** 可在同一頁編輯所有 `rafael.*` 設定。請從側邊欄的齒輪圖示開啟，或執行 **Rafael: Open Settings Panel**。
 

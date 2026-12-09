@@ -8,7 +8,7 @@ RT58x 系列以 ARM Cortex-M CPU 為核心，可同時執行多種無線協定�
 本文件涵蓋
 [`examples/bluetooth-le/mesh/`](https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/mesh) 底下的 BLE Mesh 範例：`lightness-trsp` server
 範例（具備 lightness element 與 vendor 透通資料 model 的 mesh 節點），以及
-`gateway` 範例（provisioner／網路管理者，可由除錯主控台 CLI 或二進位 UART 命令集驅動）。gateway 的 UART 線路協定另於
+`gateway` 範例（provisioner／網路管理者，可由除錯主控台 CLI 或二進位 UART command set 驅動）。gateway 的 UART 線路協定另於
 [`RT58x_BLE_Mesh_Gateway_Command_Manual.md`](RT58x_BLE_Mesh_Gateway_Command_Manual.md) 中說明。
 
 ## 1. lightness-trsp — Mesh Server 範例 { #1-lightness-trsp-mesh-server-demo }
@@ -213,7 +213,7 @@ void app_process_element_raf_trsp_sr_model_state(raf_trsp_cb_params_t *p_raf_trs
 ### 1.5 執行 "lightness-trsp" 範例 { #15-running-the-lightness-trsp-demo }
 
 1. 連接 EVK 板的 USB 連接埠，並以 115200 baud 啟動序列終端機（PuTTY 或 Tera Term）。
-2. 透過板上按鈕（`app_button_handler()`，`lightness-trsp/src/main.c`）將裝置重置為出廠狀態（factory-new）並開始 provisioning：
+2. 透過板上按鈕（`app_button_handler()`，`lightness-trsp/src/main.c`）將裝置 reset 為出廠狀態（factory-new）並開始 provisioning：
    - **Button 1**——恢復原廠設定 + 開始 BLE Mesh provisioning（`APP_MESH_PROVISION_EVT`）。
    - **Button 2**——恢復原廠設定 + 開始 BLE GATT provisioning（`APP_GATT_PROVISION_EVT`）。
 
@@ -224,7 +224,7 @@ LED，並透過 vendor model 傳送資料。
 
 **使用另一台裝置測試。** 多塊板子完成 provisioning 後，每塊板子的 log 都會印出其
 primary address。可使用其中一塊板子的 UART 主控台，透過 `DstAddr0x<addr>` / `TxAckEnable<0|1>`
-主控台命令（`lightness-trsp/src/main.c`，`g_user_cmd_list[]`）直接對另一塊板子的 vendor model 下達指令：
+主控台 command（`lightness-trsp/src/main.c`，`g_user_cmd_list[]`）直接對另一塊板子的 vendor model 下達 command：
 
 將目的位址設定為 `0x0003`：
 
@@ -278,27 +278,27 @@ Get Rafael TRSP status from address 0x0003
 
 路徑：[`examples/bluetooth-le/mesh/gateway/`](https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/mesh/gateway)。
 gateway 範例提供兩個獨立的控制介面：除錯主控台 CLI（UART0），以及供主機 MCU 使用的二進位
-UART 命令集（UART1）——完整的 UART 線路協定請參閱
+UART command set（UART1）——完整的 UART 線路協定請參閱
 [`RT58x_BLE_Mesh_Gateway_Command_Manual.md`](RT58x_BLE_Mesh_Gateway_Command_Manual.md)。
 
-### 2.1 使用 CLI 命令執行範例 { #21-running-the-demo-with-cli-commands }
+### 2.1 使用 CLI command 執行範例 { #21-running-the-demo-with-cli-commands }
 
 1. 連接 EVK 板的 USB 連接埠。
 2. 啟動序列終端機（PuTTY 或 Tera Term）。
 3. 將 baud rate 設定為 115200、無同位檢查（no parity）、1 個停止位元（stop bit）。
 
-CLI 命令，取自 `examples/bluetooth-le/mesh/gateway/cli/src/cli_cmd_gateway.c`：
+CLI command，取自 `examples/bluetooth-le/mesh/gateway/cli/src/cli_cmd_gateway.c`：
 
-| 命令 | 用法 | 範例 | 說明 |
+| Command | 用法 | 範例 | 說明 |
 |---|---|---|---|
-| `help` | `help` | `help` | 列出命令 |
+| `help` | `help` | `help` | 列出 command |
 | `provisionall` | `provisionall [start]` | `provisionall 1` | 開始／停止 provisioning 所有未 provisioning 的裝置 |
 | `compget` | `compget [address] [page num]` | `compget 0x0123 0` | 取得裝置的 Composition Data |
 | `appkeyadd` | `appkeyadd [address]` | `appkeyadd 0x0123` | 將 App key 加入裝置（index 0） |
 | `modelappbind` | `modelappbind [address] [model id]` | `modelappbind 0x0123 0x1000` | 將 App key index 0 綁定至特定 model |
 | `onoff` | `onoff [address] [onoffstatus]` | `onoff 0x0123 0` | 設定裝置的 Generic OnOff 狀態 |
 | `level` | `level [address] [levelstatus]` | `level 0x0123 0x8000` | 設定裝置的 Generic Level 狀態 |
-| `nodereset` | `nodereset [address]` | `nodereset 0x0123` | 將裝置重置為出廠狀態（factory-new） |
+| `nodereset` | `nodereset [address]` | `nodereset 0x0123` | 將裝置 reset 為出廠狀態（factory-new） |
 | `devkeyset` | `devkeyset [address] [key] [key] [key] [key]` | — | 手動將 device key 注入 gateway |
 | `subadd` | `subadd [dst address] [element address] [address] [model ID]` | — | 新增 model 訂閱（subscription） |
 | `subdel` | `subdel [dst address] [element address] [address] [model ID]` | — | 刪除 model 訂閱（subscription） |
@@ -308,7 +308,7 @@ CLI 命令，取自 `examples/bluetooth-le/mesh/gateway/cli/src/cli_cmd_gateway.
 （`cli_cmd_gateway.c`）——這是存放於 RAM 的陣列，不會持久儲存至 flash，因此每次 gateway 重新開機後都會
 清空（先前已 provisioning 的裝置之後需要重新設定，但它們在 mesh 網路本身中仍維持已 provisioning 的狀態）。
 
-**Provisioning 新裝置。** 將 `lightness-trsp` 裝置重置為出廠狀態（此時它會開始廣播以供 provisioning）後，
+**Provisioning 新裝置。** 將 `lightness-trsp` 裝置 reset 為出廠狀態（此時它會開始廣播以供 provisioning）後，
 執行 `provisionall 1` 即可掃描並 provisioning 範圍內每一台未 provisioning 的裝置：
 
 ```
@@ -364,8 +364,8 @@ App key index: 0
 present onoff: 1
 ```
 
-### 2.2 使用 UART 命令執行範例 { #22-running-the-demo-with-uart-command }
+### 2.2 使用 UART command 執行範例 { #22-running-the-demo-with-uart-command }
 
-將 UART 轉 USB 轉接器連接至 EVK 板的 UART1 連接埠，並從主機應用程式傳送二進位命令 frame。
-完整的命令／事件參考請參閱
+將 UART 轉 USB 轉接器連接至 EVK 板的 UART1 連接埠，並從主機應用程式傳送二進位 command frame。
+完整的 command／事件參考請參閱
 [`RT58x_BLE_Mesh_Gateway_Command_Manual.md`](RT58x_BLE_Mesh_Gateway_Command_Manual.md)。

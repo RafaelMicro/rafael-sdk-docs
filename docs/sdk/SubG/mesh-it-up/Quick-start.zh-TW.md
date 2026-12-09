@@ -12,7 +12,7 @@
 
 * USB 線：用於將開發板連接至電腦。
 
-* J-Link 或 CMSIS-DAP 偵錯器：程式燒錄與偵錯時需要，特別是使用 VS Code Extension 時。
+* J-Link 或 CMSIS-DAP 除錯器：程式燒錄與除錯時需要，特別是使用 VS Code Extension 時。
  
 ### 圖 1：RT58X 開發 EVK 板 { #figure-1-rt58x-development-evk-board }
   <p align="center">
@@ -65,27 +65,27 @@ CONFIG_SUBG_FREQUENCY_BAND_915=y
 
 * 使用 Rafael VS Code Extension（通常位於側邊欄或狀態列），選擇 miu-ftd 範例與您的目標 RT58x 開發板。
 
-* 點擊擴充功能的「Build」按鈕。
+* 點擊 extension 的「Build」按鈕。
 
 * 在 VS Code 的 TERMINAL 面板中確認編譯順利完成。編譯產生的 .bin 檔案（例如 miu-ftd.bin）會位於該範例的 build 資料夾中。
 
 ### 4.2 將 miu-ftd 範例燒錄至開發板： { #42-flash-miu-ftd-example-to-board }
 
-* 確認您的 J-Link 或 CMSIS-DAP 偵錯器已正確連接至開發板。
+* 確認您的 J-Link 或 CMSIS-DAP 除錯器已正確連接至開發板。
 
 * 在 Rafael MIU VS Code Extension 中，針對 miu-ftd 範例點擊「Download」按鈕。
 
 * 在 VS Code 的 TERMINAL 面板中監看燒錄過程。
 
-### 4.3 連接 UART 偵錯工具： { #43-connect-uart-debug-tool }
+### 4.3 連接 UART 除錯工具： { #43-connect-uart-debug-tool }
 
-* 使用 USB 轉 UART 線，將開發板的偵錯 UART 介面連接至電腦。
+* 使用 USB 轉 UART 線，將開發板的除錯 UART 介面連接至電腦。
 
 * 開啟 Tera Term 或 PuTTY 等終端機程式，設定正確的 COM Port 與 baud rate（例如 115200 bps）。
 
 ### 4.4 觀察開機訊息： { #44-observe-boot-messages }
 
-* 開發板重新啟動後（或手動重設），您應該會在 UART 終端機中看到 MIU 開機訊息與 Thread 網路狀態輸出。
+* 開發板重新啟動後（或手動 reset），您應該會在 UART 終端機中看到 MIU 開機訊息與 Thread 網路狀態輸出。
 
 範例輸出：
 
@@ -129,7 +129,7 @@ UDP PORT           : 0x162e
     ```bash
     factoryreset
     ```
-    > **注意：** EVK #3（MTD）沒有 CLI 介面，無法執行 `factoryreset`。若要重設其儲存的憑證，請重新燒錄韌體（clean reflash）。
+    > **注意：** EVK #3（MTD）沒有 CLI 介面，無法執行 `factoryreset`。若要 reset 其儲存的憑證，請重新燒錄韌體（clean reflash）。
 ### 5.3 Leader 初始化（EVK #1） { #53-leader-initialization-evk-1 }
 1.  **Leader（EVK #1）上電：**
     當偵測不到既有的 Thread 網路時，EVK #1 會自動建立新網路並將自己升級為 Leader。這可能需要最多 1 分鐘。
@@ -155,18 +155,18 @@ UDP PORT           : 0x162e
 
 ## 6. 網路功能驗證 { #6-network-functionality-verification }
 
-我們將從 Leader 使用 UDP 與 Ping 指令來驗證應用層的連線能力。
+我們將從 Leader 使用 UDP 與 Ping command 來驗證應用層的連線能力。
 
 1.  **取得 MTD 的 Mesh Local EID：**
     * EVK #3（MTD）沒有 CLI。其 Mesh Local EID 會在連接後印在 UART 開機記錄中：
         ```
         Mesh IPv6 Address  : fd00:db8:0:0:200:0:0:0
         ```
-    * 請將此位址作為下列指令的目標。
+    * 請將此位址作為下列 command 的目標。
 
-2.  **從 Leader 傳送 UDP 指令：**
-    * 回到 Leader（EVK #1）的 CLI 終端機，輸入 `app udp` 指令。
-    * **指令格式：** `app udp send <Target EID/RLOC IPv6> -x <Hex Data>`
+2.  **從 Leader 傳送 UDP command：**
+    * 回到 Leader（EVK #1）的 CLI 終端機，輸入 `app udp` command。
+    * **Command 格式：** `app udp send <Target EID/RLOC IPv6> -x <Hex Data>`
     * **範例：**
         ```bash
         app udp send fd00:db8:0:0:a0b4:c3d2:5e67:890a -x 123456
@@ -175,9 +175,9 @@ UDP PORT           : 0x162e
         ```bash
         123456
         ```
-3.  **從 Leader 傳送 ping 指令：**
-    * 回到 Leader（EVK #1）的 CLI 終端機，輸入 `ping` 指令。
-    * **指令格式：** `ping <Target EID/RLOC IPv6> <Size> <Count>`
+3.  **從 Leader 傳送 ping command：**
+    * 回到 Leader（EVK #1）的 CLI 終端機，輸入 `ping` command。
+    * **Command 格式：** `ping <Target EID/RLOC IPv6> <Size> <Count>`
     * **範例：**
         ```bash
         ping fd00:db8:0:0:a0b4:c3d2:5e67:890a 64 1
@@ -197,7 +197,7 @@ UDP PORT           : 0x162e
 * **程式碼與功能深入說明：**
     * [`miu-ftd 範例指南`](example/miu-ftd-guide.md)
     * [`miu-mtd 範例指南`](example/miu-mtd-guide.md)
-* **診斷與偵錯：**
+* **診斷與除錯：**
     * [`Mesh 拓樸與 Ping 指南`](topology-guide.md) — 與上述相同的 `state` 與
       `ping` 檢查，改由 PC 工具一次對整個網路執行
     * [`miu-sniffer 範例指南`](example/miu-sniffer-guide.md)

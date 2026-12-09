@@ -144,9 +144,9 @@ openssl ec -in private.pem -pubout -out public.pem
 
 ## 將 OTA 檔案上傳至閘道器模組 { #uploading-the-ota-file-to-the-gateway-module }
 
-閘道器模組擔任 Zigbee OTA server。OTA 檔案會先透過 UART 以閘道器 OTA 命令（`0xF000-xxxx`）上傳至閘道器，再由閘道器提供給 Zigbee 裝置。
+閘道器模組擔任 Zigbee OTA server。OTA 檔案會先透過 UART 以閘道器 OTA command（`0xF000-xxxx`）上傳至閘道器，再由閘道器提供給 Zigbee 裝置。
 
-關於命令協定、上傳流程，以及主機端必須遵守的規則（區塊順序、重傳、CRC32 檢查、裝置下載期間的忙碌狀態），請參閱
+關於 command 協定、上傳流程，以及主機端必須遵守的規則（區塊順序、重傳、CRC32 檢查、裝置下載期間的忙碌狀態），請參閱
 [RT58x Zigbee Gateway Command Manual，第 5 節 "Over the Air(OTA) Upgrade Management"](RT58x_Zigbee_Gateway_Command_Manual.md#5-over-the-airota-upgrade-management)。
 簡言之，上傳順序如下：
 
@@ -157,7 +157,7 @@ openssl ec -in private.pem -pubout -out public.pem
 
 您可以在自己的主機端軟體中實作此順序，或使用 OTA Upload Tool：
 
-1. 將閘道器模組的命令 UART 連接至 PC。
+1. 將閘道器模組的 command UART 連接至 PC。
 2. 在 **OTA build / upload** 分頁中，可依前述方式從韌體 `.bin` 建置，或選擇 **Use existing .ota file** 並挑選一個 `.ota` 檔案。對於既有檔案，file version、manufacturer code 與 image type 會從其 header 讀取。
 3. 在 **Gateway serial port** 下，選擇連接埠與 baudrate（預設 115200）。
 4. 按下 **Create && Upload**（若為既有 `.ota` 檔案則按 **Upload**）。

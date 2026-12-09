@@ -161,7 +161,7 @@ winget install usbipd
 2. 下載最新的 `.msi` 安裝程式
 3. 以系統管理員身分執行安裝程式
 
-安裝完成後，請**重新啟動 PowerShell** 讓指令生效。
+安裝完成後，請**重新啟動 PowerShell** 讓 command 生效。
 
 ### 3.3 設定 USB 裝置共用 { #33-configure-usb-device-sharing }
 
@@ -342,7 +342,7 @@ Licensed under GNU GPL v2
 
 ## 6. 韌體燒錄 { #6-firmware-flashing }
 
-### 6.1 燒錄指令 { #61-flash-command }
+### 6.1 燒錄 command { #61-flash-command }
 
 在 Rafael-IoT-SDK 目錄中執行：
 
@@ -356,7 +356,7 @@ Licensed under GNU GPL v2
   -c "shutdown"
 ```
 
-### 6.2 指令說明 { #62-command-explanation }
+### 6.2 Command 說明 { #62-command-explanation }
 
 | 參數                         | 說明                                |
 | ---------------------------- | ----------------------------------- |
@@ -364,7 +364,7 @@ Licensed under GNU GPL v2
 | `-f target/rt58x.cfg`        | 指定目標晶片設定                    |
 | `-s <path>`                  | 腳本搜尋路徑                        |
 | `-c "program <file> <addr>"` | 將韌體燒錄到指定位址                |
-| `-c "reset run"`             | 重設並執行                          |
+| `-c "reset run"`             | Reset 並執行                          |
 | `-c "shutdown"`              | 燒錄完成後關閉 OpenOCD              |
 
 ### 6.3 常見的燒錄位址 { #63-common-flash-addresses }
@@ -524,7 +524,7 @@ adapter speed 50
 | `gdbPath`                | arm-none-eabi-gdb 的完整路徑                  |
 | `executable`             | 含有 debug 符號的 .out 檔案                   |
 | `servertype: "external"` | 使用外部 GDB Server（OpenOCD）                |
-| `postAttachCommands`     | 連線後自動執行的 GDB 指令                     |
+| `postAttachCommands`     | 連線後自動執行的 GDB command                     |
 
 ### 9.3 開始 Debug { #93-start-debugging }
 
@@ -793,7 +793,7 @@ Error: Error connecting DP: cannot read IDR
    - 確認目標板已開機
    - 檢查 LED 指示燈是否亮起
 
-4. **嘗試重設：**
+4. **嘗試 reset：**
    ```bash
    # While OpenOCD is running, execute in another terminal
    telnet localhost 50002
@@ -829,7 +829,7 @@ Error: timed out while waiting for target halted
 
 3. **檢查目標板狀態：**
    - 目標板可能處於低功耗模式
-   - 嘗試手動重設目標板
+   - 嘗試手動 reset 目標板
 
 ### 12.3 GDB 連線問題 { #123-gdb-connection-issues }
 
@@ -933,7 +933,7 @@ Breakpoint 顯示為灰色圓圈或警告符號
    - 在 VS Code 中開啟的檔案路徑必須與編譯時使用的路徑一致
 
 3. **使用 `set breakpoint pending on`：**
-   此指令已包含在 `launch.json` 的 `postAttachCommands` 中
+   此 command 已包含在 `launch.json` 的 `postAttachCommands` 中
 
 ### 12.5 Rafael-IoT SDK 特有問題 { #125-rafael-iot-sdk-specific-issues }
 
@@ -962,7 +962,7 @@ pip3 install --user click pyserial cryptography cbor2 coloredlogs
 | -------------------------------------- | ----------------------------------------------- | ----------------------------------------- | ----------------- |
 | `cannot read IDR`                      | SWD 時脈太快 / VTref 問題 / 接線錯誤            | 將 adapter speed 降低到 100 或 50         | 8.2, 12.2         |
 | `timed out while waiting`              | 目標未就緒 / 時脈太快                           | 降低時脈速度 / 增加逾時時間               | 12.2              |
-| `CMSIS-DAP not found`                  | 未執行 usbipd attach                            | 重新執行 attach 指令                      | 3.3.3, 12.1       |
+| `CMSIS-DAP not found`                  | 未執行 usbipd attach                            | 重新執行 attach command                      | 3.3.3, 12.1       |
 | `Connection refused (50000)`           | OpenOCD 未執行                                  | 啟動 OpenOCD                              | 7.3, 12.3         |
 | `GDB encodings error`                  | Python 編碼設定問題                             | 設定 LC_ALL 與 LANG 環境變數              | 12.3              |
 | `No such file openocd`                 | 未複製 OpenOCD 或權限不足                       | 重新複製並設定執行權限                    | 5.3, 12.5         |
@@ -994,7 +994,7 @@ pip3 install --user click pyserial cryptography cbor2 coloredlogs
 | ------ | -------- | ------------- | ----------------------------- |
 | 50000  | TCP      | GDB Server    | GDB 連線連接埠                |
 | 50001  | TCP      | TCL Server    | OpenOCD 腳本介面              |
-| 50002  | TCP      | Telnet Server | 互動式指令介面                |
+| 50002  | TCP      | Telnet Server | 互動式 command 介面                |
 
 ### 14.3 檔案路徑速查 { #143-file-path-quick-reference }
 
@@ -1021,7 +1021,7 @@ Rafael-IoT-SDK/
 └──
 ```
 
-### 14.4 常用指令速查 { #144-common-commands-quick-reference }
+### 14.4 常用 command 速查 { #144-common-commands-quick-reference }
 
 #### Windows（PowerShell，系統管理員） { #windows-powershell-administrator }
 
@@ -1058,7 +1058,7 @@ ps aux | grep openocd
 netstat -tuln | grep 5000
 ```
 
-#### OpenOCD Telnet 指令 { #openocd-telnet-commands }
+#### OpenOCD Telnet command { #openocd-telnet-commands }
 
 ```bash
 # Connect to OpenOCD
@@ -1084,7 +1084,7 @@ telnet localhost 50002
 | SWDIO            | SWDIO        | 資料線                                               |
 | SWCLK            | SWCLK        | 時脈線                                               |
 | GND              | GND          | 接地（必須連接）                                     |
-| RESET (optional) | RESET / nRST | 硬體重設（建議連接）                                 |
+| RESET (optional) | RESET / nRST | 硬體 reset（建議連接）                                 |
 
 ⚠️ **重要注意事項：**
 - VTref 僅用於電壓偵測。請勿用它來為開發板供電。

@@ -20,7 +20,7 @@ flowchart LR
 ## 1. 先決條件 { #1-prerequisites }
 
 **所連接的裝置必須是 Leader 或 Router。** 掃描會使用 Thread
-mesh-diagnostic 指令，而只有完整的 router 才能執行這些指令。睡眠中的 child
+mesh-diagnostic command，而只有完整的 router 才能執行這些 command。睡眠中的 child
 （MTD）無法執行——請將工具連接到 FTD。
 
 **韌體必須包含 mesh diagnostics。** 下列兩個巨集在隨附的範例中都已啟用，

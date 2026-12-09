@@ -66,7 +66,7 @@ void app_task(void) {
 
 ## 4. 無 CLI 介面 { #4-no-cli-interface }
 
-`miu-mtd` 範例**不會**提供 CLI 介面。所有行為皆由編譯／燒錄時儲存在 flash 中的 dataset 驅動。沒有任何執行時期的指令可供輸入——裝置開機後會讀取其設定，並立即自主開始網路運作。
+`miu-mtd` 範例**不會**提供 CLI 介面。所有行為皆由編譯／燒錄時儲存在 flash 中的 dataset 驅動。沒有任何執行時期的 command 可供輸入——裝置開機後會讀取其設定，並立即自主開始網路運作。
 
 若要變更網路參數（例如 channel、PAN ID、network key），請更新 `app_task.c` 中的值並重新燒錄韌體。
 
@@ -101,7 +101,7 @@ MIU SDK 運用 Rafael RT58x 的 Sub-GHz 功能，可彈性設定頻段與資料�
 
 ## 6. 網路連接流程 { #6-network-attach-flow }
 
-MTD 不接受以 CLI 輸入來控制網路。開機時，它會讀取儲存在 flash 中的 Thread dataset（網路名稱、PAN ID、network key、channel 等），並立即開始掃描可連接的 parent FTD。不需要任何手動指令。
+MTD 不接受以 CLI 輸入來控制網路。開機時，它會讀取儲存在 flash 中的 Thread dataset（網路名稱、PAN ID、network key、channel 等），並立即開始掃描可連接的 parent FTD。不需要任何手動 command。
 
 > 首次開機（或乾淨燒錄後），MTD 會使用編譯時內建的預設 dataset 並開始掃描。在開啟 MTD 電源之前，請確保網路上至少已有一台使用相同 dataset 的 FTD（Leader/Router）正在執行。
 

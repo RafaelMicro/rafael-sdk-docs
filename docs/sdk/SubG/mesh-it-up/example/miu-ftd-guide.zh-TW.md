@@ -2,7 +2,7 @@
 
 ## 1. 什麼是 miu-ftd 範例？ { #1-what-is-the-miu-ftd-example }
 
-`miu-ftd` 範例是 Mesh It Up（MIU）SDK 中 **OpenThread FTD（Full Thread Device）** 的參考實作。它整合 Sub-GHz 連線能力，提供穩健且自動化的 mesh 網路功能。此範例示範如何設定核心網路參數、使用 OpenThread CLI 指令，以及在裝置之間建立應用層通訊。
+`miu-ftd` 範例是 Mesh It Up（MIU）SDK 中 **OpenThread FTD（Full Thread Device）** 的參考實作。它整合 Sub-GHz 連線能力，提供穩健且自動化的 mesh 網路功能。此範例示範如何設定核心網路參數、使用 OpenThread CLI command，以及在裝置之間建立應用層通訊。
 
 ---
 
@@ -58,14 +58,14 @@ void app_task(void) {
 
 ---
 
-## 4. 常用 OpenThread 與 MIU CLI 指令 { #4-common-openthread-and-miu-cli-commands }
+## 4. 常用 OpenThread 與 MIU CLI command { #4-common-openthread-and-miu-cli-commands }
 
-裝置同時支援標準 OpenThread CLI 與自訂的 MIU 應用程式指令，皆可透過序列埠存取。
+裝置同時支援標準 OpenThread CLI 與自訂的 MIU 應用程式 command，皆可透過序列埠存取。
 
-### 4.1 標準 OpenThread 指令 { #41-standard-openthread-commands }
-裝置支援標準 OpenThread 指令與自訂的 MIU 應用程式指令。
+### 4.1 標準 OpenThread command { #41-standard-openthread-commands }
+裝置支援標準 OpenThread command 與自訂的 MIU 應用程式 command。
 
-| 指令 | 用途 | 範例 |
+| Command | 用途 | 範例 |
 | :--- | :--- | :--- |
 | `state` | 回傳裝置目前的 Thread 角色（例如 leader、router）。 | `state` |
 | `dataset` | 管理 Active 或 Pending Operational Dataset（網路參數）。 | `dataset panid 0x1234` |
@@ -73,10 +73,10 @@ void app_task(void) {
 | `ping` | 對其他節點傳送 ICMPv6 Echo Request（ping）。 | `ping fd00::xxxx` |
 | `factoryreset` | 清除儲存在 flash 記憶體中的所有 Thread 網路憑證。 | `factoryreset` |
 
-### 4.2 MIU 應用程式指令（專有） { #42-miu-application-commands-proprietary }
-專有指令位於 `app` 命名空間下，由 `app_task.c` 中的 `_cli_cmd_miu_app` 函式實作。這些指令對於運用 MIU 專有服務至關重要。
+### 4.2 MIU 應用程式 command（專有） { #42-miu-application-commands-proprietary }
+專有 command 位於 `app` 命名空間下，由 `app_task.c` 中的 `_cli_cmd_miu_app` 函式實作。這些 command 對於運用 MIU 專有服務至關重要。
 
-| 指令 | 用途 |
+| Command | 用途 |
 | :--- | :--- |
 | `app udp send <Target IPv6> -x <Hex data>` | 傳送 UDP 十六進位資料到目標節點。 |
 | `app udp send <Target IPv6> -c <String data>` | 傳送 UDP 字串資料到目標節點。 |
@@ -104,7 +104,7 @@ AppNetworkConfig netconfig = {
 };
 ```
 
-若這是您第一次執行此裝置，或想重設所有已儲存的網路參數，強烈建議在將裝置升級為 leader 之前，先使用下列指令重設 flash 記憶體：
+若這是您第一次執行此裝置，或想 reset 所有已儲存的網路參數，強烈建議在將裝置升級為 leader 之前，先使用下列 command  reset flash 記憶體：
 
 ```bash
 factoryreset
@@ -170,7 +170,7 @@ UDP PORT         : 0x162e
 Current role     : detached
 ```
 
-若要建立 mesh 網路，請使用下列 OpenThread CLI 指令將裝置 1 升級為 **Leader**：
+若要建立 mesh 網路，請使用下列 OpenThread CLI command 將裝置 1 升級為 **Leader**：
 
 ```bash
 state leader
@@ -222,9 +222,9 @@ local IPv6 Address : fe80:0:0:0:0:0:0:0
 
 -----
 
-## 8. UDP 通訊與應用程式控制指令 { #8-udp-communication-and-application-control-commands }
+## 8. UDP 通訊與應用程式控制 command { #8-udp-communication-and-application-control-commands }
 
-`miu-ftd` 範例包含基本的 UDP 通訊功能，讓裝置能傳送與接收資料，包括應用程式專屬的控制指令。MIU SDK 提供專用的 CLI 指令，用來操作這些應用層功能。
+`miu-ftd` 範例包含基本的 UDP 通訊功能，讓裝置能傳送與接收資料，包括應用程式專屬的控制 command。MIU SDK 提供專用的 CLI command，用來操作這些應用層功能。
 
 ### 8.1 傳送原始 UDP 資料（`app udp send`） { #81-sending-raw-udp-data-app-udp-send }
 
@@ -241,9 +241,9 @@ local IPv6 Address : fe80:0:0:0:0:0:0:0
     app udp send fd00:db8:0:0:200:0:0:0 -x 123456
     ```
 
-### 8.2 其他應用程式指令（`app help`） { #82-other-application-commands-app-help }
+### 8.2 其他應用程式 command（`app help`） { #82-other-application-commands-app-help }
 
-若要查看其他基本的應用層 CLI 指令，請輸入 `app help`：
+若要查看其他基本的應用層 CLI command，請輸入 `app help`：
 
 ```bash
 app help
@@ -273,10 +273,10 @@ dataset commit active
 這些設定會儲存在 flash 記憶體中，並在重新開機後自動載入。您可以使用 `dataset active` 確認變更結果。
 
 > 📚 **更進階的 dataset 用法：**
-> 請參閱完整的 OpenThread [dataset CLI 文件](https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/mesh-it-up/miu_openthread/src/cli/README_DATASET.md)，以了解 `networkkey`、`channel`、`panid` 等其他指令。
+> 請參閱完整的 OpenThread [dataset CLI 文件](https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/mesh-it-up/miu_openthread/src/cli/README_DATASET.md)，以了解 `networkkey`、`channel`、`panid` 等其他 command。
 
 > ❗ **提醒：**
-> 如需完整的 OpenThread CLI 指令清單，請參閱 [OpenThread CLI README](https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/mesh-it-up/miu_openthread/src/cli#readme)。
+> 如需完整的 OpenThread CLI command 清單，請參閱 [OpenThread CLI README](https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/mesh-it-up/miu_openthread/src/cli#readme)。
 > 常見範例：`state`、`dataset`、`factoryreset`。
 
 -----

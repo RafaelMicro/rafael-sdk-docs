@@ -41,7 +41,7 @@
 
 ## 1. BLE SDK 架構 { #1-ble-sdk-architecture }
 
-BLE 上層——BLE application 與 BLE Host——透過 HCI 層中的 HCI 命令與 BLE Controller 通訊：
+BLE 上層——BLE application 與 BLE Host——透過 HCI 層中的 HCI command 與 BLE Controller 通訊：
 
 ```
  ┌─────────────────────────────┐
@@ -162,7 +162,7 @@ periph-trsp/
 ### 1.2 BLE 系統架構 { #12-ble-system-architecture }
 
 BLE SDK 會建立數個 FreeRTOS task，用來處理 RF/HCI 處理、BLE host 處理、
-命令傳輸，以及應用程式本身。
+command 傳輸，以及應用程式本身。
 
 #### 1.2.1 BLE Task 定義與優先權 { #121-ble-task-definition-and-priority }
 
@@ -170,7 +170,7 @@ BLE SDK 會建立數個 FreeRTOS task，用來處理 RF/HCI 處理、BLE host �
 |---|---|---|
 | `"hoasl-rf"`（RF/controller 由 ISR 驅動的處理 task） | `components/platform/hosal/<chip>_hosal/Src/hosal_rf.c`（`hosal_rf_init()` → `xTaskCreate(__rf_proc, "hoasl-rf", ..., E_TASK_PRIORITY_HOSAL, ...)`） | 位於平台 HAL 層。處理 RF/Link-Layer 中斷，並將 HCI 事件往上傳遞給 host。 |
 | `"HOST_SUBSYSTEM"` | BLE Host core 內部，位於 `ble_host_subsystem_init()` 中（預先編譯的函式庫） | 優先權由 `p_priority->ble_host_level` 傳入。 |
-| `"Host_TX"` | BLE Host core 內部，位於 `task_host_tx_init()` 中（由 `ble_host_subsystem_init()` 呼叫；預先編譯的函式庫） | 優先權由 `p_priority->hci_tx_level` 傳入。負責將命令／ACL 資料從 host 傳送至 HCI。 |
+| `"Host_TX"` | BLE Host core 內部，位於 `task_host_tx_init()` 中（由 `ble_host_subsystem_init()` 呼叫；預先編譯的函式庫） | 優先權由 `p_priority->hci_tx_level` 傳入。負責將 command／ACL 資料從 host 傳送至 HCI。 |
 | 名為 `"main"` 的 task，執行 `app_main_task()` | 範例自己的 `main.c`，例如 `examples/bluetooth-le/peripheral/periph-trsp/periph-trsp/src/main.c:1401`（`xTaskCreate(app_main_entry, "main", ..., E_TASK_PRIORITY_APP, NULL)`） | 每個範例的 `main()` 都會建立一個名為 `"main"` 的 task；BLE 專用的迴圈為 `app_main_task()`，由 `app_main_entry()` 呼叫。它同時處理應用程式請求與 BLE general/service/L2CAP 事件，透過同一個訊息佇列分派——`ble_app_event_cb()` / `ble_service_data_cb()` / `ble_l2cap_data_cb()` 是 host 回呼函式，會將 TLV 訊息推入應用程式 task 所讀取的同一個佇列（`g_app_msg_q`）。 |
 
 兩個 BLE 內部 task 的優先權，是由應用程式以 `ble_task_priority_t`（`ble_host_level`、`hci_tx_level`）的形式
@@ -189,7 +189,7 @@ ble_host_stack_init(&ble_task_level);
 
 ##### 1.2.1.1 RF / HCI 處理（`hoasl-rf`） { #1211-rf-hci-processing-hoasl-rf }
 
-在平台 HAL 層級處理 RF/Link-Layer 中斷、HCI 命令、ACL 資料與事件。
+在平台 HAL 層級處理 RF/Link-Layer 中斷、HCI command、ACL 資料與事件。
 
 ##### 1.2.1.2 BLE Host Task（`HOST_SUBSYSTEM`） { #1212-ble-host-task-host_subsystem }
 
@@ -197,7 +197,7 @@ BLE Host 子系統：GAP/L2CAP/ATT/GATT/SMP 處理（`ble_host_subsystem_handle`
 
 ##### 1.2.1.3 BLE cmd transport Task（`Host_TX`） { #1213-ble-cmd-transport-task-host_tx }
 
-將應用程式的命令／ACL 資料從 host 傳送至 HCI 層（`task_tx_handle`）。
+將應用程式的 command／ACL 資料從 host 傳送至 HCI 層（`task_tx_handle`）。
 
 ##### 1.2.1.4 BLE Application Task（執行 `app_main_task()` 的 `"main"`） { #1214-ble-application-task-main-running-app_main_task }
 
@@ -227,7 +227,7 @@ BLE Host 子系統：GAP/L2CAP/ATT/GATT/SMP 處理（`ble_host_subsystem_handle`
      • QUEUE_TYPE_OTHERS/APP_L2CAP_DATA_EVENT
 ```
 
-傳送路徑——應用程式發出命令，並向下流向 RF controller：
+傳送路徑——應用程式發出 command，並向下流向 RF controller：
 
 ```
  app_main_task()  (task "main")
@@ -903,7 +903,7 @@ Bluetooth 5 Extended/Periodic Advertising 介面。
 | `ble_err_t ble_cmd_default_periodic_adv_sync_transfer_param_set(ble_default_periodic_adv_sync_transfer_param_t *p_param)` | 設定預設的 periodic advertising sync transfer 參數。 | `BLE_PADV_EVT_SET_DEFAULT_PADV_SYNC_TRANSFER_PARAM` |
 
 > Isochronous Channels（CIS/BIS）目前僅以位元遮罩／事件碼的樁（stub）形式存在
-> （`ble_common.h`、`ble_hci_event.h`）——尚無專屬的 `ble_cmd_iso*` 命令群組，因此
+> （`ble_common.h`、`ble_hci_event.h`）——尚無專屬的 `ble_cmd_iso*` command 群組，因此
 > 在應用程式設計文件中不應宣稱已完整支援 ISO channel。
 
 ### 4.10 BLE L2CAP API { #410-ble-l2cap-apis }
