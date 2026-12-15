@@ -4,84 +4,35 @@ hide:
   - toc
 ---
 
-<div class="rafael-hero" markdown>
+<div class="va-hero" markdown>
 
 # Rafael IoT SDK
 
-Rafael Micro RT58x、RT584、RF1301 無線 SoC 開發套件 — BLE、BLE Mesh、Zigbee、Thread、Sub-GHz 與多協定。
-
-[開始使用](sdk/SDK_Setup/sdk_setup.md){ .md-button .md-button--primary }
-[下載 SDK](https://github.com/RafaelMicro/Rafael-IoT-SDK){ .md-button }
-
-<small>本文件對應 SDK **{{ sdk_version }}** 與最新 `main` · [版本說明](sdk/RELEASE_NOTES.md) · 要看舊版文件：到 GitHub 開啟該版的 [release tag](https://github.com/RafaelMicro/Rafael-IoT-SDK/tags)，瀏覽 `docs/` 資料夾。</small>
+Rafael Micro RT58x、RT584、RF1301 無線 SoC 開發套件。
 
 </div>
 
-<div class="grid cards" markdown>
+<p class="va-label">從安裝開始</p>
 
--   :material-rocket-launch: **開始使用**
+<div class="va-grid" markdown>
 
-    ---
-
-    安裝 toolchain、編譯範例、燒錄與除錯。
-
-    [:octicons-arrow-right-24: 安裝 SDK](sdk/SDK_Setup/sdk_setup.md)
-
--   :material-microsoft-visual-studio-code: **VS Code extension**
-
-    ---
-
-    在 Rafael extension 裡編譯、燒錄、除錯與看 log。
-
-    [:octicons-arrow-right-24: 使用手冊](sdk/SDK_Setup/sdk_extension_user_guide.md)
-
--   :material-chip: **硬體**
-
-    ---
-
-    各晶片的 RAM / Flash、時脈、GPIO 與 Flash 配置。
-
-    [:octicons-arrow-right-24: 晶片總覽](hardware/index.md)
-
--   :material-access-point: **開發指南**
-
-    ---
-
-    BLE、BLE Mesh、Zigbee、Thread、Sub-GHz、Mesh It Up 與多協定。
-
-    [:octicons-arrow-right-24: SDK 架構](sdk/SDK_Overview/SDK_Application_Overview.md)
-
--   :material-shield-lock: **OTA 與安全**
-
-    ---
-
-    Bootloader、無線更新韌體與 Secure Boot。
-
-    [:octicons-arrow-right-24: Bootloader 與 FOTA](sdk/Fota/RT58x_Bootloader_FOTA_Guide.md)
-
--   :material-book-open-variant: **參考**
-
-    ---
-
-    Gateway command 手冊與版本說明。
-
-    [:octicons-arrow-right-24: 版本說明](sdk/RELEASE_NOTES.md)
+<a class="va-card" href="sdk/SDK_Setup/sdk_setup.html"><span class="va-ic twemoji">:material-download:</span><b>安裝 SDK</b><small>Toolchain、CMake 與 Ninja</small></a>
+<a class="va-card" href="sdk/SDK_Setup/sdk_build_examples.html"><span class="va-ic twemoji">:material-play-circle-outline:</span><b>編譯並燒錄 Hello World</b><small>跑起第一個範例</small></a>
+<a class="va-card" href="sdk/SDK_Setup/sdk_extension_user_guide.html"><span class="va-ic twemoji">:material-microsoft-visual-studio-code:</span><b>VS Code extension</b><small>在 VS Code 編譯、燒錄與除錯</small></a>
 
 </div>
 
-## 三步完成第一次編譯
+<p class="va-label">依技術開始</p>
 
-1. **安裝** VS Code、ARM toolchain 與 Rafael extension — [安裝 SDK](sdk/SDK_Setup/sdk_setup.md)。
-2. **編譯**範例 — [編譯第一個範例](sdk/SDK_Setup/sdk_build_examples.md)。
-3. **燒錄與除錯** — [extension 使用手冊](sdk/SDK_Setup/sdk_extension_user_guide.md)。
+<div class="va-grid" markdown>
 
-## 我想要…
+<a class="va-card" href="hardware/index.html#tech=ble"><span class="va-ic twemoji">:material-bluetooth:</span><b>Bluetooth LE</b><small>周邊、中央與 OTA 範例</small></a>
+<a class="va-card" href="hardware/index.html#tech=mesh"><span class="va-ic twemoji">:material-lightbulb-group:</span><b>Bluetooth Mesh</b><small>燈控與大量節點</small></a>
+<a class="va-card" href="hardware/index.html#tech=zigbee"><span class="va-ic twemoji">:material-zigbee:</span><b>Zigbee</b><small>Coordinator、Router、End Device</small></a>
+<a class="va-card" href="hardware/index.html#tech=thread"><span class="va-ic twemoji">:material-hexagon-multiple-outline:</span><b>Thread</b><small>OpenThread、CLI 與 RCP</small></a>
+<a class="va-card" href="hardware/index.html#tech=subg"><span class="va-ic twemoji">:material-radio-tower:</span><b>Sub-GHz</b><small>長距離、低功耗與 Mesh It Up</small></a>
+<a class="va-card" href="https://github.com/RafaelMicro/Rafael_Matter_SDK"><span class="va-ic twemoji">:material-home-automation:</span><b>Matter</b><small>另一套 SDK：Rafael Matter SDK ↗</small></a>
 
-| 我想要… | 前往 |
-|---|---|
-| 知道晶片有多少 RAM / Flash | [晶片總覽](hardware/index.md) |
-| 知道我的封裝有哪些 GPIO | [GPIO 可用腳位](sdk/SDK_Overview/pin_out.md) |
-| 知道 App、OTA bank、NVM 在 Flash 的哪裡 | [Flash 配置](sdk/SDK_Overview/Flash_Layout_Overview.md) |
-| 無線更新韌體 | [Bootloader 與 FOTA](sdk/Fota/RT58x_Bootloader_FOTA_Guide.md) |
-| 修改編譯選項 | [Kconfig](sdk/SDK_Development/SDK_ConfigurationSystem(Kconfig).md) |
-| 建 Sub-GHz mesh 網路 | [Mesh It Up 快速開始](sdk/SubG/mesh-it-up/Quick-start.md) |
+</div>
+
+<p class="va-quick"><a href="hardware/index.html">晶片選擇</a><a href="sdk/RELEASE_NOTES.html">版本說明 · SDK {{ sdk_version }}</a></p>

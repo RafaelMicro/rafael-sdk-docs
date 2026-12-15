@@ -10,13 +10,10 @@
 | Bootloader | 32 KB | 32 KB | 32 KB |
 | RAM | 144 KB | 144 KB | 144 KB |
 | System clock | 32 / 48 / 64 MHz, default 48 MHz | same | same |
-| Package | TODO | QFN 5x5 40-pin | TODO |
 | Linker script | `rt582.ld` | `rt582.ld` | `rt583.ld` |
 
-!!! warning "TODO — needs input"
-    - Package of RT581 and RT583.
-    - Operating voltage, current consumption, RF TX power and sensitivity (datasheet).
-    - Datasheet download link.
+RT582 package: QFN 5x5 40-pin.
+
 
 ## GPIO and pin functions
 
