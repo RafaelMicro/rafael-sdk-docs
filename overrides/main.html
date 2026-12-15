@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+{% if page and nav.homepage and not page.is_homepage and page.url != nav.homepage.url %}
+<nav class="crumbs" aria-label="breadcrumb">
+  <a href="{{ nav.homepage.url | url }}">{{ nav.homepage.title }}</a>
+  {% for a in page.ancestors | reverse %}<span class="sep">›</span><span>{{ a.title }}</span>{% endfor %}
+  <span class="sep">›</span><span class="here">{{ page.title }}</span>
+</nav>
+{% endif %}
+{{ super() }}
+{% endblock %}
