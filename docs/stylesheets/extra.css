@@ -166,3 +166,9 @@ html[lang="zh"] body, html[lang="zh-CN"] body {
 @media screen and (max-width: 60em) {
   .va-grid .va-card { flex-basis: calc((100% - 1rem) / 2); }
 }
+
+/* breadcrumb above page content */
+.md-typeset .crumbs, .crumbs { font-size: .68rem; color: var(--md-default-fg-color--light); margin: 0 0 .6rem; }
+.crumbs a { color: var(--md-accent-fg-color); font-weight: 600; }
+.crumbs .sep { margin: 0 .4em; }
+.crumbs .here { color: var(--md-default-fg-color); }

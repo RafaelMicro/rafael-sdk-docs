@@ -19,7 +19,7 @@ What are you building? Pick one or more technologies. The chips that support all
   <a class="chip-card" href="rt58x.html" data-tech="ble mesh zigbee thread subg">
     <span class="core">M3</span><span class="name">RT581</span>
     <span class="mem">1 MB flash · 144 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="subg">Sub-GHz</span></span>
+    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="subg">Sub-GHz</span><span data-tech="subg">Thread (Sub-GHz)</span></span>
     <span class="note">2.4 GHz multiprotocol plus Sub-GHz</span>
   </a>
   <a class="chip-card" href="rt58x.html" data-tech="ble mesh zigbee thread">
@@ -61,8 +61,8 @@ What are you building? Pick one or more technologies. The chips that support all
   <a class="chip-card" href="rt584.html" data-tech="subg">
     <span class="core m33">M33</span><span class="name">RF1301</span>
     <span class="mem">1 MB flash · 192 KB RAM</span>
-    <span class="tags"><span data-tech="subg">Sub-GHz</span></span>
-    <span class="note">Sub-GHz only</span>
+    <span class="tags"><span data-tech="subg">Sub-GHz</span><span data-tech="subg">Thread (Sub-GHz)</span></span>
+    <span class="note">Sub-GHz only: point to point, or Thread mesh (Mesh It Up)</span>
   </a>
 </div>
 
@@ -110,9 +110,11 @@ Example: `examples/zigbee/lighting-app`
 
 :material-hexagon-multiple-outline: Thread
 
-IPv6 mesh networks for smart home devices.
+IPv6 mesh networks for smart home devices, on 2.4 GHz.
 
 Example: `examples/thread/ot-cli-ftd`
+
+Thread over Sub-GHz (RT581, RF1301): see [Mesh It Up](../sdk/SubG/mesh-it-up/README.md).
 
 [Open the Thread User Guide →](../sdk/Thread/Thread_User_Guid.md){ .md-button .md-button--primary }
 
@@ -124,7 +126,9 @@ Example: `examples/thread/ot-cli-ftd`
 
 Long range and through floors: building networks, metering, alarms.
 
-Example: `examples/sub-g/subg-trx` (point to point) or `examples/sub-g/mesh-it-up/miu-ftd` (mesh)
+Example: `examples/sub-g/subg-trx` (point to point) or `examples/sub-g/mesh-it-up/miu-ftd` (Thread mesh)
+
+Mesh It Up is Rafael's Thread mesh on Sub-GHz, based on OpenThread.
 
 [Open the Sub-GHz Overview →](../sdk/SubG/README.md){ .md-button .md-button--primary }
 

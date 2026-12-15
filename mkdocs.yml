@@ -7,6 +7,7 @@ use_directory_urls: false
 
 theme:
   name: material
+  custom_dir: overrides
   language: en
   logo: assets/logo-w.png
   favicon: assets/favicon.png

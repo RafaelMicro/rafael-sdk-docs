@@ -19,7 +19,7 @@
   <a class="chip-card" href="rt58x.html" data-tech="ble mesh zigbee thread subg">
     <span class="core">M3</span><span class="name">RT581</span>
     <span class="mem">1 MB flash · 144 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="subg">Sub-GHz</span></span>
+    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="subg">Sub-GHz</span><span data-tech="subg">Thread（Sub-GHz）</span></span>
     <span class="note">2.4 GHz 多協定加 Sub-GHz</span>
   </a>
   <a class="chip-card" href="rt58x.html" data-tech="ble mesh zigbee thread">
@@ -61,8 +61,8 @@
   <a class="chip-card" href="rt584.html" data-tech="subg">
     <span class="core m33">M33</span><span class="name">RF1301</span>
     <span class="mem">1 MB flash · 192 KB RAM</span>
-    <span class="tags"><span data-tech="subg">Sub-GHz</span></span>
-    <span class="note">Sub-GHz 專用</span>
+    <span class="tags"><span data-tech="subg">Sub-GHz</span><span data-tech="subg">Thread（Sub-GHz）</span></span>
+    <span class="note">Sub-GHz 專用：點對點，或 Thread mesh（Mesh It Up）</span>
   </a>
 </div>
 
@@ -110,9 +110,11 @@
 
 :material-hexagon-multiple-outline: Thread
 
-智慧家庭裝置用的 IPv6 mesh 網路。
+智慧家庭裝置用的 IPv6 mesh 網路，使用 2.4 GHz。
 
 範例：`examples/thread/ot-cli-ftd`
+
+Sub-GHz 上的 Thread（RT581、RF1301）：請看 [Mesh It Up](../sdk/SubG/mesh-it-up/README.md)。
 
 [開啟 Thread 使用手冊 →](../sdk/Thread/Thread_User_Guid.md){ .md-button .md-button--primary }
 
@@ -124,7 +126,9 @@
 
 長距離、可穿樓層：建築物網路、表計、警報。
 
-範例：`examples/sub-g/subg-trx`（點對點）或 `examples/sub-g/mesh-it-up/miu-ftd`（mesh）
+範例：`examples/sub-g/subg-trx`（點對點）或 `examples/sub-g/mesh-it-up/miu-ftd`（Thread mesh）
+
+Mesh It Up 是 Rafael 以 OpenThread 為基礎、跑在 Sub-GHz 的 Thread mesh。
 
 [開啟 Sub-GHz 總覽 →](../sdk/SubG/README.md){ .md-button .md-button--primary }
 
