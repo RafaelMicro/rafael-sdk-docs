@@ -4,84 +4,35 @@ hide:
   - toc
 ---
 
-<div class="rafael-hero" markdown>
+<div class="va-hero" markdown>
 
 # Rafael IoT SDK
 
-SDK for Rafael Micro RT58x, RT584 and RF1301 wireless SoCs — BLE, BLE Mesh, Zigbee, Thread, Sub-GHz and multi-protocol.
-
-[Get started](sdk/SDK_Setup/sdk_setup.md){ .md-button .md-button--primary }
-[Download the SDK](https://github.com/RafaelMicro/Rafael-IoT-SDK){ .md-button }
-
-<small>These docs follow SDK **{{ sdk_version }}** and the latest `main` · [What's new](sdk/RELEASE_NOTES.md) · Docs for an older release: open that [release tag](https://github.com/RafaelMicro/Rafael-IoT-SDK/tags) on GitHub and browse `docs/`.</small>
+SDK for Rafael Micro RT58x, RT584 and RF1301 wireless SoCs.
 
 </div>
 
-<div class="grid cards" markdown>
+<p class="va-label">Start with setup</p>
 
--   :material-rocket-launch: **Get Started**
+<div class="va-grid" markdown>
 
-    ---
-
-    Install the toolchain, build an example, flash and debug it.
-
-    [:octicons-arrow-right-24: Set up the SDK](sdk/SDK_Setup/sdk_setup.md)
-
--   :material-microsoft-visual-studio-code: **VS Code Extension**
-
-    ---
-
-    Build, flash, debug and monitor from the Rafael extension.
-
-    [:octicons-arrow-right-24: User guide](sdk/SDK_Setup/sdk_extension_user_guide.md)
-
--   :material-chip: **Hardware**
-
-    ---
-
-    RAM / flash, clocks, GPIO and flash layout of each chip.
-
-    [:octicons-arrow-right-24: Chip overview](hardware/index.md)
-
--   :material-access-point: **Development Guides**
-
-    ---
-
-    BLE, BLE Mesh, Zigbee, Thread, Sub-GHz, Mesh It Up and multi-protocol.
-
-    [:octicons-arrow-right-24: SDK architecture](sdk/SDK_Overview/SDK_Application_Overview.md)
-
--   :material-shield-lock: **OTA & Security**
-
-    ---
-
-    Bootloader, firmware update over the air and Secure Boot.
-
-    [:octicons-arrow-right-24: Bootloader & FOTA](sdk/Fota/RT58x_Bootloader_FOTA_Guide.md)
-
--   :material-book-open-variant: **Reference**
-
-    ---
-
-    Gateway command manuals and release notes.
-
-    [:octicons-arrow-right-24: Release notes](sdk/RELEASE_NOTES.md)
+<a class="va-card" href="sdk/SDK_Setup/sdk_setup.html"><span class="va-ic twemoji">:material-download:</span><b>Set up the SDK</b><small>Toolchain, CMake and Ninja</small></a>
+<a class="va-card" href="sdk/SDK_Setup/sdk_build_examples.html"><span class="va-ic twemoji">:material-play-circle-outline:</span><b>Build and flash Hello World</b><small>Run your first example</small></a>
+<a class="va-card" href="sdk/SDK_Setup/sdk_extension_user_guide.html"><span class="va-ic twemoji">:material-microsoft-visual-studio-code:</span><b>VS Code extension</b><small>Build, flash and debug in VS Code</small></a>
 
 </div>
 
-## Three steps to your first build
+<p class="va-label">Start by technology</p>
 
-1. **Install** VS Code, the ARM toolchain and the Rafael extension — [Set up the SDK](sdk/SDK_Setup/sdk_setup.md).
-2. **Build** an example — [Build your first example](sdk/SDK_Setup/sdk_build_examples.md).
-3. **Flash and debug** — [Extension user guide](sdk/SDK_Setup/sdk_extension_user_guide.md).
+<div class="va-grid" markdown>
 
-## I want to…
+<a class="va-card" href="hardware/index.html#tech=ble"><span class="va-ic twemoji">:material-bluetooth:</span><b>Bluetooth LE</b><small>Peripheral, central and OTA examples</small></a>
+<a class="va-card" href="hardware/index.html#tech=mesh"><span class="va-ic twemoji">:material-lightbulb-group:</span><b>Bluetooth Mesh</b><small>Lighting and large node counts</small></a>
+<a class="va-card" href="hardware/index.html#tech=zigbee"><span class="va-ic twemoji">:material-zigbee:</span><b>Zigbee</b><small>Coordinator, router, end device</small></a>
+<a class="va-card" href="hardware/index.html#tech=thread"><span class="va-ic twemoji">:material-hexagon-multiple-outline:</span><b>Thread</b><small>OpenThread, CLI and RCP</small></a>
+<a class="va-card" href="hardware/index.html#tech=subg"><span class="va-ic twemoji">:material-radio-tower:</span><b>Sub-GHz</b><small>Long range, low power, Mesh It Up</small></a>
+<a class="va-card" href="https://github.com/RafaelMicro/Rafael_Matter_SDK"><span class="va-ic twemoji">:material-home-automation:</span><b>Matter</b><small>Separate SDK: Rafael Matter SDK ↗</small></a>
 
-| I want to… | Go to |
-|---|---|
-| Know how much RAM / flash my chip has | [Chip overview](hardware/index.md) |
-| Know which GPIOs exist on my package | [GPIO availability](sdk/SDK_Overview/pin_out.md) |
-| Know where my app, OTA bank and NVM live in flash | [Flash layout](sdk/SDK_Overview/Flash_Layout_Overview.md) |
-| Update firmware over the air | [Bootloader & FOTA](sdk/Fota/RT58x_Bootloader_FOTA_Guide.md) |
-| Change a build option | [Kconfig](sdk/SDK_Development/SDK_ConfigurationSystem(Kconfig).md) |
-| Build a Sub-GHz mesh | [Mesh It Up quick start](sdk/SubG/mesh-it-up/Quick-start.md) |
+</div>
+
+<p class="va-quick"><a href="hardware/index.html">Choose a chip</a><a href="sdk/RELEASE_NOTES.html">What's new · SDK {{ sdk_version }}</a></p>

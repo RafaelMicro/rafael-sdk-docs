@@ -10,13 +10,10 @@
 | Bootloader | 32 KB | 32 KB | 32 KB |
 | RAM | 144 KB | 144 KB | 144 KB |
 | 系統時脈 | 32 / 48 / 64 MHz，預設 48 MHz | 同左 | 同左 |
-| 封裝 | 待補 | QFN 5x5 40-pin | 待補 |
 | Linker script | `rt582.ld` | `rt582.ld` | `rt583.ld` |
 
-!!! warning "待補"
-    - RT581、RT583 的封裝。
-    - 工作電壓、電流、RF 發射功率與接收靈敏度（datasheet）。
-    - Datasheet 下載連結。
+RT582 封裝：QFN 5x5 40-pin。
+
 
 ## GPIO 與腳位功能
 

@@ -38,6 +38,8 @@ theme:
         icon: material/brightness-4
         name: Light mode
 
+extra_javascript:
+  - javascripts/chip-selector.js
 extra_css:
   - stylesheets/extra.css
 
@@ -61,8 +63,8 @@ plugins:
             Home: 首頁
             Get Started: 開始使用
             Set Up the SDK: 安裝 SDK
-            Build Your First Example: 編譯第一個範例
-            Flash and Debug: 燒錄與除錯
+            Build and Flash Hello World: 編譯並燒錄 Hello World
+            Debug in VS Code: 在 VS Code 除錯
             J-Link Setup: J-Link 設定
             Develop on WSL: 在 WSL 上開發
             WSL Setup: WSL 設定
@@ -71,7 +73,7 @@ plugins:
             Overview: 總覽
             User Guide: 使用手冊
             Hardware: 硬體
-            Chip Overview: 晶片總覽
+            Choose a Chip: 晶片選擇
             GPIO Availability: GPIO 可用腳位
             Flash Layout: Flash 配置
             Development Guides: 開發指南
@@ -124,7 +126,7 @@ markdown_extensions:
   - md_in_html
   - tables
   - toc:
-      permalink: true
+      permalink: "#"
   - pymdownx.details
   - pymdownx.superfences:
       custom_fences:
@@ -145,8 +147,8 @@ nav:
   - Home: index.md
   - Get Started:
       - Set Up the SDK: sdk/SDK_Setup/sdk_setup.md
-      - Build Your First Example: sdk/SDK_Setup/sdk_build_examples.md
-      - Flash and Debug: sdk/SDK_Setup/sdk_debug.md
+      - Build and Flash Hello World: sdk/SDK_Setup/sdk_build_examples.md
+      - Debug in VS Code: sdk/SDK_Setup/sdk_debug.md
       - J-Link Setup: sdk/SDK_Setup/sdk-setup-jlink.md
       - Develop on WSL:
           - WSL Setup: sdk/SDK_Setup/sdk-wsl-setup.md
@@ -155,9 +157,9 @@ nav:
       - Overview: sdk/SDK_Setup/sdk_extension.md
       - User Guide: sdk/SDK_Setup/sdk_extension_user_guide.md
   - Hardware:
-      - Chip Overview: hardware/index.md
+      - Choose a Chip: hardware/index.md
       - RT58x (RT581 / RT582 / RT583): hardware/rt58x.md
-      - RT584 (RT584H / RT584L / RT584HA4 / RF1301): hardware/rt584.md
+      - RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301): hardware/rt584.md
       - GPIO Availability: sdk/SDK_Overview/pin_out.md
       - Flash Layout: sdk/SDK_Overview/Flash_Layout_Overview.md
   - Development Guides:
