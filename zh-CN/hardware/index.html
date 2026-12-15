@@ -118,7 +118,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
@@ -128,7 +128,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
@@ -2341,63 +2341,68 @@
 <h1 id="_1">芯片选择<a class="headerlink" href="#_1" title="Permanent link">#</a></h1>
 <p>你要做什么产品？选一个或多个技术，同时支持的芯片会亮起来。</p>
 <div class="tech-picker" data-interactive="data-interactive">
+<div class="tech-row" data-band="2.4 GHz">
 <p><a class="tech" data-tech="ble" href="#" role="button"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.88 16.29 13 18.17v-3.76m0-8.58 1.88 1.88L13 9.58m4.71-1.87L12 2h-1v7.58L6.41 5 5 6.41 10.59 12 5 17.58 6.41 19 11 14.41V22h1l5.71-5.71-4.3-4.29z"/></svg></span> Bluetooth LE</a>
 <a class="tech" data-tech="mesh" href="#" role="button"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 14v2a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-2a5 5 0 1 1 6 0m-1 4h-4v1a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1m-7 0v-1H5v1a1 1 0 0 0 1 1h1.17A2.9 2.9 0 0 1 7 19m-2-9a6.8 6.8 0 0 1 .68-3A4 4 0 0 0 4 14.45V16a1 1 0 0 0 1 1h2v-2.12A6.92 6.92 0 0 1 5 10m12 8v1a2.9 2.9 0 0 1-.17 1H18a1 1 0 0 0 1-1v-1m-.68-11a6.8 6.8 0 0 1 .68 3 6.92 6.92 0 0 1-2 4.88V17h2a1 1 0 0 0 1-1v-1.55A4 4 0 0 0 18.32 7"/></svg></span> Bluetooth Mesh</a>
 <a class="tech" data-tech="zigbee" href="#" role="button"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4.06 6.15c-.09.02-.18.07-.26.13A9.9 9.9 0 0 0 2 12a10 10 0 0 0 10 10c3 0 5.68-1.32 7.5-3.4l-2.5.25c-2.75.3-5.55.34-8.34.11-.71-.02-1.42-.2-2.07-.51a2.62 2.62 0 0 1-1.52-2.16c-.01-.16.05-.29.16-.42l2.19-2.27 7.61-7.9v-.1h-4.19c-2.27.04-4.53.22-6.78.55M20.17 17.5c.09-.03.18-.06.26-.11A10 10 0 0 0 22 12 10 10 0 0 0 12 2C9.22 2 6.7 3.13 4.89 4.97h.28c3.11-.4 6.26-.5 9.39-.32.94-.01 1.89.17 2.77.52A2.67 2.67 0 0 1 19 7.37c0 .16-.07.33-.18.45l-9.11 9.37-.71.76v.11h4.14c2.36-.06 4.7-.25 7.03-.56"/></svg></span> Zigbee</a>
 <a class="tech" data-tech="thread" href="#" role="button"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m9.37 4 1.41 2.5L9.37 9H6.63l-1.4-2.5L6.63 4zm.88-2h-4.5c-.19 0-.36.11-.44.26L3.09 6.22 3 6.5l.09.28 2.22 3.96c.08.15.25.26.44.26h4.5c.19 0 .36-.11.44-.26l2.22-3.96.09-.28-.09-.28-2.22-3.96a.5.5 0 0 0-.44-.26m8.37 7.5L20 12l-1.38 2.5h-2.74L14.5 12l1.38-2.5zm.88-2H15c-.19 0-.36.11-.44.26l-2.22 3.96-.09.28.09.28 2.22 3.96c.08.15.25.26.44.26h4.5c.19 0 .36-.11.44-.26l2.22-3.96.09-.28-.09-.28-2.22-3.96a.5.5 0 0 0-.44-.26M9.37 15l1.41 2.5L9.37 20H6.63l-1.4-2.5 1.4-2.5zm.88-2h-4.5c-.19 0-.36.11-.44.26l-2.22 3.96-.09.28.09.28 2.22 3.96c.08.15.25.26.44.26h4.5c.19 0 .36-.11.44-.26l2.22-3.96.09-.28-.09-.28-2.22-3.96a.5.5 0 0 0-.44-.26"/></svg></span> Thread</a>
-<a class="tech" data-tech="subg" href="#" role="button"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 1 2 2 2 2 0 0 1-.47 1.29L16.7 22h-2.13L12 14.93 9.43 22H7.3l3.17-8.71A2 2 0 0 1 10 12a2 2 0 0 1 2-2m0-2a4 4 0 0 0-4 4c0 .5.1 1 .28 1.46l-.88 2.4A6.03 6.03 0 0 1 6 12a6 6 0 0 1 6-6 6 6 0 0 1 6 6c0 1.47-.53 2.81-1.4 3.86l-.88-2.4C15.9 13 16 12.5 16 12a4 4 0 0 0-4-4m0-4a8 8 0 0 0-8 8c0 2.36 1 4.5 2.64 5.94l-.72 2A10 10 0 0 1 2 12 10 10 0 0 1 12 2a10 10 0 0 1 10 10c0 3.23-1.54 6.11-3.92 7.94l-.72-2C19 16.5 20 14.36 20 12a8 8 0 0 0-8-8"/></svg></span> Sub-GHz</a>
 <a class="tech" data-tech="matter" href="#" role="button"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h14v-8h3zm0 5.5c2.34 0 4.46.93 6 2.44l-1.2 1.18a6.79 6.79 0 0 0-4.8-1.95c-1.88 0-3.58.74-4.8 1.95L6 10.94a8.54 8.54 0 0 1 6-2.44m0 3.33c1.4 0 2.67.56 3.6 1.47l-1.2 1.17a3.4 3.4 0 0 0-2.4-.97c-.94 0-1.79.37-2.4.97L8.4 13.3a5.13 5.13 0 0 1 3.6-1.47m0 3.34c.94 0 1.7.74 1.7 1.66s-.76 1.67-1.7 1.67-1.7-.75-1.7-1.67.76-1.66 1.7-1.66"/></svg></span> Matter</a></p>
+</div>
+<div class="tech-row" data-band="Sub-GHz">
+<p><a class="tech" data-tech="subg" href="#" role="button"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 1 2 2 2 2 0 0 1-.47 1.29L16.7 22h-2.13L12 14.93 9.43 22H7.3l3.17-8.71A2 2 0 0 1 10 12a2 2 0 0 1 2-2m0-2a4 4 0 0 0-4 4c0 .5.1 1 .28 1.46l-.88 2.4A6.03 6.03 0 0 1 6 12a6 6 0 0 1 6-6 6 6 0 0 1 6 6c0 1.47-.53 2.81-1.4 3.86l-.88-2.4C15.9 13 16 12.5 16 12a4 4 0 0 0-4-4m0-4a8 8 0 0 0-8 8c0 2.36 1 4.5 2.64 5.94l-.72 2A10 10 0 0 1 2 12 10 10 0 0 1 12 2a10 10 0 0 1 10 10c0 3.23-1.54 6.11-3.92 7.94l-.72-2C19 16.5 20 14.36 20 12a8 8 0 0 0-8-8"/></svg></span> 自订协定</a>
+<a class="tech" data-tech="miu" href="#" role="button"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m9.37 4 1.41 2.5L9.37 9H6.63l-1.4-2.5L6.63 4zm.88-2h-4.5c-.19 0-.36.11-.44.26L3.09 6.22 3 6.5l.09.28 2.22 3.96c.08.15.25.26.44.26h4.5c.19 0 .36-.11.44-.26l2.22-3.96.09-.28-.09-.28-2.22-3.96a.5.5 0 0 0-.44-.26m8.37 7.5L20 12l-1.38 2.5h-2.74L14.5 12l1.38-2.5zm.88-2H15c-.19 0-.36.11-.44.26l-2.22 3.96-.09.28.09.28 2.22 3.96c.08.15.25.26.44.26h4.5c.19 0 .36-.11.44-.26l2.22-3.96.09-.28-.09-.28-2.22-3.96a.5.5 0 0 0-.44-.26M9.37 15l1.41 2.5L9.37 20H6.63l-1.4-2.5 1.4-2.5zm.88-2h-4.5c-.19 0-.36.11-.44.26l-2.22 3.96-.09.28.09.28 2.22 3.96c.08.15.25.26.44.26h4.5c.19 0 .36-.11.44-.26l2.22-3.96.09-.28-.09-.28-2.22-3.96a.5.5 0 0 0-.44-.26"/></svg></span> Thread mesh（Mesh It Up）</a></p>
+</div>
 </div>
 <p class="chip-status" data-none="共 {total} 颗芯片，选技术来缩小范围。" data-some="符合 {n} / {total} 颗。" data-zero="没有一颗芯片同时支持这些技术。"></p>
 
 <div class="chip-grid">
-  <a class="chip-card" href="rt58x.html" data-tech="ble mesh zigbee thread subg">
+  <a class="chip-card" href="rt58x.html" data-tech="ble mesh zigbee thread subg miu">
     <span class="core">M3</span><span class="name">RT581</span>
     <span class="mem">1 MB flash · 144 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="subg">Sub-GHz</span><span data-tech="subg">Thread（Sub-GHz）</span></span>
+    <span class="tags"><span class="band">2.4 GHz</span><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span></span><span class="tags"><span class="band">Sub-GHz</span><span data-tech="subg">自订协定</span><span data-tech="miu">Mesh It Up</span></span>
     <span class="note">2.4 GHz 多协定加 Sub-GHz</span>
   </a>
   <a class="chip-card" href="rt58x.html" data-tech="ble mesh zigbee thread">
     <span class="core">M3</span><span class="name">RT582</span>
     <span class="mem">1 MB flash · 144 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span></span>
+    <span class="tags"><span class="band">2.4 GHz</span><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span></span>
     <span class="note">2.4 GHz 多协定</span>
   </a>
   <a class="chip-card" href="rt58x.html" data-tech="ble mesh zigbee thread matter">
     <span class="core">M3</span><span class="name">RT583</span>
     <span class="mem">2 MB flash · 144 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
+    <span class="tags"><span class="band">2.4 GHz</span><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
     <span class="note">RT582 的 2 MB 版</span>
   </a>
   <a class="chip-card" href="rt584.html" data-tech="ble mesh zigbee thread matter">
     <span class="core m33">M33</span><span class="name">RT584H</span>
     <span class="mem">2 MB flash · 192 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
+    <span class="tags"><span class="band">2.4 GHz</span><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
     <span class="note">5x5 封装 · Secure Boot</span>
   </a>
   <a class="chip-card" href="rt584.html" data-tech="ble mesh zigbee thread matter">
     <span class="core m33">M33</span><span class="name">RT584L</span>
     <span class="mem">2 MB flash · 192 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
+    <span class="tags"><span class="band">2.4 GHz</span><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
     <span class="note">4x4 封装 · Secure Boot</span>
   </a>
   <a class="chip-card" href="rt584.html" data-tech="ble mesh zigbee thread matter">
     <span class="core m33">M33</span><span class="name">RT584HA4</span>
     <span class="mem">4 MB flash · 192 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
+    <span class="tags"><span class="band">2.4 GHz</span><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
     <span class="note">RT584H 的 4 MB 版</span>
   </a>
   <a class="chip-card" href="rt584.html" data-tech="ble mesh zigbee thread matter">
     <span class="core m33">M33</span><span class="name">RT584LC4</span>
     <span class="mem">4 MB flash · 192 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
+    <span class="tags"><span class="band">2.4 GHz</span><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
     <span class="note">RT584L 的 4 MB 版</span>
   </a>
-  <a class="chip-card" href="rt584.html" data-tech="subg">
+  <a class="chip-card" href="rt584.html" data-tech="subg miu">
     <span class="core m33">M33</span><span class="name">RF1301</span>
     <span class="mem">1 MB flash · 192 KB RAM</span>
-    <span class="tags"><span data-tech="subg">Sub-GHz</span><span data-tech="subg">Thread（Sub-GHz）</span></span>
-    <span class="note">Sub-GHz 专用：点对点，或 Thread mesh（Mesh It Up）</span>
+    <span class="tags"><span class="band">Sub-GHz</span><span data-tech="subg">自订协定</span><span data-tech="miu">Mesh It Up</span></span>
+    <span class="note">Sub-GHz 专用：自订协定，或 Thread mesh（Mesh It Up）</span>
   </a>
 </div>
 
@@ -2424,17 +2429,22 @@
 </div>
 <div class="tech-start" data-tech="thread">
 <p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m9.37 4 1.41 2.5L9.37 9H6.63l-1.4-2.5L6.63 4zm.88-2h-4.5c-.19 0-.36.11-.44.26L3.09 6.22 3 6.5l.09.28 2.22 3.96c.08.15.25.26.44.26h4.5c.19 0 .36-.11.44-.26l2.22-3.96.09-.28-.09-.28-2.22-3.96a.5.5 0 0 0-.44-.26m8.37 7.5L20 12l-1.38 2.5h-2.74L14.5 12l1.38-2.5zm.88-2H15c-.19 0-.36.11-.44.26l-2.22 3.96-.09.28.09.28 2.22 3.96c.08.15.25.26.44.26h4.5c.19 0 .36-.11.44-.26l2.22-3.96.09-.28-.09-.28-2.22-3.96a.5.5 0 0 0-.44-.26M9.37 15l1.41 2.5L9.37 20H6.63l-1.4-2.5 1.4-2.5zm.88-2h-4.5c-.19 0-.36.11-.44.26l-2.22 3.96-.09.28.09.28 2.22 3.96c.08.15.25.26.44.26h4.5c.19 0 .36-.11.44-.26l2.22-3.96.09-.28-.09-.28-2.22-3.96a.5.5 0 0 0-.44-.26"/></svg></span> Thread</p>
-<p>智能家庭设备用的 IPv6 mesh 网络，使用 2.4 GHz。</p>
-<p>范例：<code>examples/thread/ot-cli-ftd</code></p>
-<p>Sub-GHz 上的 Thread（RT581、RF1301）：请看 <a href="../sdk/SubG/mesh-it-up/index.html">Mesh It Up</a>。</p>
+<p>2.4 GHz 的 Thread。SDK 只提供 CLI 范例，给 Matter 与 OTBR（OpenThread Border Router）使用。</p>
+<p>范例：<code>examples/thread/ot-cli-ftd</code>、<code>examples/thread/ot-cli-ncp</code></p>
+<p>Sub-GHz 的 Thread mesh 请选下排的 Mesh It Up。</p>
 <p><a class="md-button md-button--primary" href="../sdk/Thread/Thread_User_Guid.html">打开 Thread 使用手册 →</a></p>
 </div>
 <div class="tech-start" data-tech="subg">
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 1 2 2 2 2 0 0 1-.47 1.29L16.7 22h-2.13L12 14.93 9.43 22H7.3l3.17-8.71A2 2 0 0 1 10 12a2 2 0 0 1 2-2m0-2a4 4 0 0 0-4 4c0 .5.1 1 .28 1.46l-.88 2.4A6.03 6.03 0 0 1 6 12a6 6 0 0 1 6-6 6 6 0 0 1 6 6c0 1.47-.53 2.81-1.4 3.86l-.88-2.4C15.9 13 16 12.5 16 12a4 4 0 0 0-4-4m0-4a8 8 0 0 0-8 8c0 2.36 1 4.5 2.64 5.94l-.72 2A10 10 0 0 1 2 12 10 10 0 0 1 12 2a10 10 0 0 1 10 10c0 3.23-1.54 6.11-3.92 7.94l-.72-2C19 16.5 20 14.36 20 12a8 8 0 0 0-8-8"/></svg></span> Sub-GHz</p>
-<p>长距离、可穿楼层：建筑物网络、表计、警报。</p>
-<p>范例：<code>examples/sub-g/subg-trx</code>（点对点）或 <code>examples/sub-g/mesh-it-up/miu-ftd</code>（Thread mesh）</p>
-<p>Mesh It Up 是 Rafael 以 OpenThread 为基础、跑在 Sub-GHz 的 Thread mesh。</p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 1 2 2 2 2 0 0 1-.47 1.29L16.7 22h-2.13L12 14.93 9.43 22H7.3l3.17-8.71A2 2 0 0 1 10 12a2 2 0 0 1 2-2m0-2a4 4 0 0 0-4 4c0 .5.1 1 .28 1.46l-.88 2.4A6.03 6.03 0 0 1 6 12a6 6 0 0 1 6-6 6 6 0 0 1 6 6c0 1.47-.53 2.81-1.4 3.86l-.88-2.4C15.9 13 16 12.5 16 12a4 4 0 0 0-4-4m0-4a8 8 0 0 0-8 8c0 2.36 1 4.5 2.64 5.94l-.72 2A10 10 0 0 1 2 12 10 10 0 0 1 12 2a10 10 0 0 1 10 10c0 3.23-1.54 6.11-3.92 7.94l-.72-2C19 16.5 20 14.36 20 12a8 8 0 0 0-8-8"/></svg></span> Sub-GHz 自订协定</p>
+<p>长距离、可穿楼层：表计、警报、遥控。</p>
+<p>范例：<code>examples/sub-g/subg-trx</code></p>
 <p><a class="md-button md-button--primary" href="../sdk/SubG/index.html">打开 Sub-GHz 总览 →</a></p>
+</div>
+<div class="tech-start" data-tech="miu">
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m9.37 4 1.41 2.5L9.37 9H6.63l-1.4-2.5L6.63 4zm.88-2h-4.5c-.19 0-.36.11-.44.26L3.09 6.22 3 6.5l.09.28 2.22 3.96c.08.15.25.26.44.26h4.5c.19 0 .36-.11.44-.26l2.22-3.96.09-.28-.09-.28-2.22-3.96a.5.5 0 0 0-.44-.26m8.37 7.5L20 12l-1.38 2.5h-2.74L14.5 12l1.38-2.5zm.88-2H15c-.19 0-.36.11-.44.26l-2.22 3.96-.09.28.09.28 2.22 3.96c.08.15.25.26.44.26h4.5c.19 0 .36-.11.44-.26l2.22-3.96.09-.28-.09-.28-2.22-3.96a.5.5 0 0 0-.44-.26M9.37 15l1.41 2.5L9.37 20H6.63l-1.4-2.5 1.4-2.5zm.88-2h-4.5c-.19 0-.36.11-.44.26l-2.22 3.96-.09.28.09.28 2.22 3.96c.08.15.25.26.44.26h4.5c.19 0 .36-.11.44-.26l2.22-3.96.09-.28-.09-.28-2.22-3.96a.5.5 0 0 0-.44-.26"/></svg></span> Mesh It Up（Sub-GHz Thread）</p>
+<p>Rafael 客制化的 Sub-GHz Thread，以 OpenThread 为基础，跑在 RT581、RF1301。</p>
+<p>范例：<code>examples/sub-g/mesh-it-up/miu-ftd</code>（router）、<code>examples/sub-g/mesh-it-up/miu-mtd</code>（低功耗终端）</p>
+<p><a class="md-button md-button--primary" href="../sdk/SubG/mesh-it-up/index.html">打开 Mesh It Up 总览 →</a></p>
 </div>
 <div class="tech-start" data-tech="matter">
 <p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h14v-8h3zm0 5.5c2.34 0 4.46.93 6 2.44l-1.2 1.18a6.79 6.79 0 0 0-4.8-1.95c-1.88 0-3.58.74-4.8 1.95L6 10.94a8.54 8.54 0 0 1 6-2.44m0 3.33c1.4 0 2.67.56 3.6 1.47l-1.2 1.17a3.4 3.4 0 0 0-2.4-.97c-.94 0-1.79.37-2.4.97L8.4 13.3a5.13 5.13 0 0 1 3.6-1.47m0 3.34c.94 0 1.7.74 1.7 1.66s-.76 1.67-1.7 1.67-1.7-.75-1.7-1.67.76-1.66 1.7-1.66"/></svg></span> Matter</p>
@@ -2487,7 +2497,7 @@
 <td style="text-align: center;">—</td>
 </tr>
 <tr>
-<td>Thread</td>
+<td>Thread（2.4 GHz）</td>
 <td style="text-align: center;">✓</td>
 <td style="text-align: center;">✓</td>
 <td style="text-align: center;">✓</td>
@@ -2496,7 +2506,16 @@
 <td style="text-align: center;">—</td>
 </tr>
 <tr>
-<td>Sub-GHz（含 Mesh It Up）</td>
+<td>Mesh It Up（客制化 Sub-GHz Thread）</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>Sub-GHz 自订协定</td>
 <td style="text-align: center;">✓</td>
 <td style="text-align: center;">—</td>
 <td style="text-align: center;">—</td>
