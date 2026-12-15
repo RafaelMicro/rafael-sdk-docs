@@ -25,7 +25,7 @@
         var ok = s.every(function (x) { return t.indexOf(x) >= 0; });
         c.classList.toggle("match", ok && s.length > 0);
         if (ok) n++;
-        [].forEach.call(c.querySelectorAll(".tags span"), function (sp) {
+        [].forEach.call(c.querySelectorAll(".tags span[data-tech]"), function (sp) {
           sp.classList.toggle("hit", s.indexOf(sp.dataset.tech) >= 0);
         });
       });

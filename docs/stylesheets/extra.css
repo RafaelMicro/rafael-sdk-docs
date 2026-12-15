@@ -89,6 +89,10 @@ html[lang="zh"] body, html[lang="zh-CN"] body {
 
 /* technology pills (home page links and chip selector toggles) */
 .tech-picker > p { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0 1rem; }
+.tech-row { display: flex; align-items: center; gap: .8rem; border-top: 1px solid var(--md-default-fg-color--lightest); }
+.tech-row:first-child { border-top: 0; }
+.tech-row::before { content: attr(data-band); flex: 0 0 4.2rem; font-weight: 700; font-size: .72rem; color: var(--md-default-fg-color--light); }
+.tech-row > p { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0; }
 .md-typeset a.tech {
   display: inline-flex; align-items: center; gap: .4em;
   padding: .45em 1em; border: 1px solid var(--md-default-fg-color--lighter); border-radius: 999px;
@@ -127,6 +131,8 @@ html[lang="zh"] body, html[lang="zh-CN"] body {
   background: var(--md-default-fg-color--lightest); color: var(--md-default-fg-color--light);
   transition: background-color .15s, color .15s;
 }
+.chip-card .tags + .tags { margin-top: .25rem; }
+.md-typeset .chip-card .tags span.band { flex-basis: 100%; background: none; padding: 0; font-size: .52rem; letter-spacing: .04em; }
 .chip-card .tags span.hit { background: var(--rafael-gold); color: #2b2b2b; }
 .chip-card .note { display: block; font-size: .6rem; color: var(--md-default-fg-color--light); margin-top: .5rem; }
 .chip-grid.filtering a.chip-card:not(.match) { opacity: .3; filter: grayscale(1); }

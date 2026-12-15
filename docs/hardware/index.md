@@ -4,65 +4,75 @@ What are you building? Pick one or more technologies. The chips that support all
 
 <div class="tech-picker" data-interactive markdown>
 
+<div class="tech-row" data-band="2.4 GHz" markdown>
+
 [:material-bluetooth: Bluetooth LE](#){ .tech data-tech="ble" role="button" }
 [:material-lightbulb-group: Bluetooth Mesh](#){ .tech data-tech="mesh" role="button" }
 [:material-zigbee: Zigbee](#){ .tech data-tech="zigbee" role="button" }
 [:material-hexagon-multiple-outline: Thread](#){ .tech data-tech="thread" role="button" }
-[:material-radio-tower: Sub-GHz](#){ .tech data-tech="subg" role="button" }
 [:material-home-automation: Matter](#){ .tech data-tech="matter" role="button" }
+
+</div>
+
+<div class="tech-row" data-band="Sub-GHz" markdown>
+
+[:material-radio-tower: Custom protocol](#){ .tech data-tech="subg" role="button" }
+[:material-hexagon-multiple-outline: Thread mesh (Mesh It Up)](#){ .tech data-tech="miu" role="button" }
+
+</div>
 
 </div>
 
 <p class="chip-status" data-none="All {total} chips. Pick a technology to narrow down." data-some="{n} of {total} chips match." data-zero="No single chip supports all of these."></p>
 
 <div class="chip-grid">
-  <a class="chip-card" href="rt58x.html" data-tech="ble mesh zigbee thread subg">
+  <a class="chip-card" href="rt58x.html" data-tech="ble mesh zigbee thread subg miu">
     <span class="core">M3</span><span class="name">RT581</span>
     <span class="mem">1 MB flash · 144 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="subg">Sub-GHz</span><span data-tech="subg">Thread (Sub-GHz)</span></span>
+    <span class="tags"><span class="band">2.4 GHz</span><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span></span><span class="tags"><span class="band">Sub-GHz</span><span data-tech="subg">Custom protocol</span><span data-tech="miu">Mesh It Up</span></span>
     <span class="note">2.4 GHz multiprotocol plus Sub-GHz</span>
   </a>
   <a class="chip-card" href="rt58x.html" data-tech="ble mesh zigbee thread">
     <span class="core">M3</span><span class="name">RT582</span>
     <span class="mem">1 MB flash · 144 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span></span>
+    <span class="tags"><span class="band">2.4 GHz</span><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span></span>
     <span class="note">2.4 GHz multi-protocol</span>
   </a>
   <a class="chip-card" href="rt58x.html" data-tech="ble mesh zigbee thread matter">
     <span class="core">M3</span><span class="name">RT583</span>
     <span class="mem">2 MB flash · 144 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
+    <span class="tags"><span class="band">2.4 GHz</span><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
     <span class="note">RT582 with 2 MB flash</span>
   </a>
   <a class="chip-card" href="rt584.html" data-tech="ble mesh zigbee thread matter">
     <span class="core m33">M33</span><span class="name">RT584H</span>
     <span class="mem">2 MB flash · 192 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
+    <span class="tags"><span class="band">2.4 GHz</span><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
     <span class="note">5x5 package · Secure Boot</span>
   </a>
   <a class="chip-card" href="rt584.html" data-tech="ble mesh zigbee thread matter">
     <span class="core m33">M33</span><span class="name">RT584L</span>
     <span class="mem">2 MB flash · 192 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
+    <span class="tags"><span class="band">2.4 GHz</span><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
     <span class="note">4x4 package · Secure Boot</span>
   </a>
   <a class="chip-card" href="rt584.html" data-tech="ble mesh zigbee thread matter">
     <span class="core m33">M33</span><span class="name">RT584HA4</span>
     <span class="mem">4 MB flash · 192 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
+    <span class="tags"><span class="band">2.4 GHz</span><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
     <span class="note">RT584H with 4 MB flash</span>
   </a>
   <a class="chip-card" href="rt584.html" data-tech="ble mesh zigbee thread matter">
     <span class="core m33">M33</span><span class="name">RT584LC4</span>
     <span class="mem">4 MB flash · 192 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
+    <span class="tags"><span class="band">2.4 GHz</span><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
     <span class="note">RT584L with 4 MB flash</span>
   </a>
-  <a class="chip-card" href="rt584.html" data-tech="subg">
+  <a class="chip-card" href="rt584.html" data-tech="subg miu">
     <span class="core m33">M33</span><span class="name">RF1301</span>
     <span class="mem">1 MB flash · 192 KB RAM</span>
-    <span class="tags"><span data-tech="subg">Sub-GHz</span><span data-tech="subg">Thread (Sub-GHz)</span></span>
-    <span class="note">Sub-GHz only: point to point, or Thread mesh (Mesh It Up)</span>
+    <span class="tags"><span class="band">Sub-GHz</span><span data-tech="subg">Custom protocol</span><span data-tech="miu">Mesh It Up</span></span>
+    <span class="note">Sub-GHz only: custom protocol, or Thread mesh (Mesh It Up)</span>
   </a>
 </div>
 
@@ -110,11 +120,11 @@ Example: `examples/zigbee/lighting-app`
 
 :material-hexagon-multiple-outline: Thread
 
-IPv6 mesh networks for smart home devices, on 2.4 GHz.
+Thread on 2.4 GHz. The SDK provides CLI examples only, for use with Matter and OTBR (OpenThread Border Router).
 
-Example: `examples/thread/ot-cli-ftd`
+Examples: `examples/thread/ot-cli-ftd`, `examples/thread/ot-cli-ncp`
 
-Thread over Sub-GHz (RT581, RF1301): see [Mesh It Up](../sdk/SubG/mesh-it-up/README.md).
+For a Sub-GHz Thread mesh, pick Mesh It Up in the Sub-GHz row.
 
 [Open the Thread User Guide →](../sdk/Thread/Thread_User_Guid.md){ .md-button .md-button--primary }
 
@@ -122,15 +132,25 @@ Thread over Sub-GHz (RT581, RF1301): see [Mesh It Up](../sdk/SubG/mesh-it-up/REA
 
 <div class="tech-start" data-tech="subg" markdown>
 
-:material-radio-tower: Sub-GHz
+:material-radio-tower: Sub-GHz custom protocol
 
-Long range and through floors: building networks, metering, alarms.
+Long range and through floors: metering, alarms, remote control.
 
-Example: `examples/sub-g/subg-trx` (point to point) or `examples/sub-g/mesh-it-up/miu-ftd` (Thread mesh)
-
-Mesh It Up is Rafael's Thread mesh on Sub-GHz, based on OpenThread.
+Example: `examples/sub-g/subg-trx`
 
 [Open the Sub-GHz Overview →](../sdk/SubG/README.md){ .md-button .md-button--primary }
+
+</div>
+
+<div class="tech-start" data-tech="miu" markdown>
+
+:material-hexagon-multiple-outline: Mesh It Up (Sub-GHz Thread)
+
+Rafael's customized Sub-GHz Thread, based on OpenThread, on RT581 and RF1301.
+
+Example: `examples/sub-g/mesh-it-up/miu-ftd` (router) or `examples/sub-g/mesh-it-up/miu-mtd` (low-power end device)
+
+[Open the Mesh It Up Overview →](../sdk/SubG/mesh-it-up/README.md){ .md-button .md-button--primary }
 
 </div>
 
@@ -157,8 +177,9 @@ New to the SDK? Start with [Set up the SDK](../sdk/SDK_Setup/sdk_setup.md) and [
     | Bluetooth LE | ✓ | ✓ | ✓ | ✓ | ✓ | — |
     | Bluetooth Mesh | ✓ | ✓ | ✓ | ✓ | ✓ | — |
     | Zigbee | ✓ | ✓ | ✓ | ✓ | ✓ | — |
-    | Thread | ✓ | ✓ | ✓ | ✓ | ✓ | — |
-    | Sub-GHz (incl. Mesh It Up) | ✓ | — | — | — | — | ✓ |
+    | Thread (2.4 GHz) | ✓ | ✓ | ✓ | ✓ | ✓ | — |
+    | Mesh It Up (customized Sub-GHz Thread) | ✓ | — | — | — | — | ✓ |
+    | Sub-GHz custom protocol | ✓ | — | — | — | — | ✓ |
     | Matter ([separate SDK](https://github.com/RafaelMicro/Rafael_Matter_SDK)) | — | — | ✓ | ✓ | ✓ | — |
 
     ✓ means the chip supports it.
