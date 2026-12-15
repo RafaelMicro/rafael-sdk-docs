@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2642,8 +2642,8 @@
   
 
 
-<h1 id="zigbee-ota-upgrade-guide">Zigbee OTA Upgrade Guide<a class="headerlink" href="#zigbee-ota-upgrade-guide" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<h1 id="zigbee-ota-upgrade-guide">Zigbee OTA Upgrade Guide<a class="headerlink" href="#zigbee-ota-upgrade-guide" title="Permanent link">#</a></h1>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">#</a></h2>
 <p>This document describes how to upgrade the firmware of an RT58x Zigbee device over the air (OTA)
 through the Rafael Zigbee gateway module. It covers:</p>
 <ul>
@@ -2669,7 +2669,7 @@ through the Rafael Zigbee gateway module. It covers:</p>
                                                                - reboots, bootloader verifies,
                                                                  decompresses and installs it
 </code></pre></div>
-<h2 id="ota-file-format">OTA File Format<a class="headerlink" href="#ota-file-format" title="Permanent link">&para;</a></h2>
+<h2 id="ota-file-format">OTA File Format<a class="headerlink" href="#ota-file-format" title="Permanent link">#</a></h2>
 <p>The OTA file follows the Zigbee OTA File Format (Zigbee document 095264, section 6.3). All
 multi-byte fields are little endian.</p>
 <div class="highlight"><pre><span></span><code> offset 0    +-------------------------------------------+
@@ -2687,7 +2687,7 @@ multi-byte fields are little endian.</p>
              |   AES-MMO hash (16 B)                     |
              +-------------------------------------------+
 </code></pre></div>
-<h3 id="zigbee-ota-header-56-bytes">Zigbee OTA header (56 bytes)<a class="headerlink" href="#zigbee-ota-header-56-bytes" title="Permanent link">&para;</a></h3>
+<h3 id="zigbee-ota-header-56-bytes">Zigbee OTA header (56 bytes)<a class="headerlink" href="#zigbee-ota-header-56-bytes" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -2749,10 +2749,10 @@ multi-byte fields are little endian.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="upgrade-image-sub-element">Upgrade image sub-element<a class="headerlink" href="#upgrade-image-sub-element" title="Permanent link">&para;</a></h3>
+<h3 id="upgrade-image-sub-element">Upgrade image sub-element<a class="headerlink" href="#upgrade-image-sub-element" title="Permanent link">#</a></h3>
 <p>Tag <code>0x0000</code>, followed by a 4-byte length, then the Rafael image header and the payload. The
 device stores everything from file offset 62 (the Rafael image header) onwards.</p>
-<h3 id="rafael-image-header-16-bytes">Rafael image header (16 bytes)<a class="headerlink" href="#rafael-image-header-16-bytes" title="Permanent link">&para;</a></h3>
+<h3 id="rafael-image-header-16-bytes">Rafael image header (16 bytes)<a class="headerlink" href="#rafael-image-header-16-bytes" title="Permanent link">#</a></h3>
 <p>The Rafael image header tells the device how the payload was built, so the bootloader knows
 whether it must verify a signature and decompress the image.</p>
 <table>
@@ -2809,7 +2809,7 @@ whether it must verify a signature and decompress the image.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="payload">Payload<a class="headerlink" href="#payload" title="Permanent link">&para;</a></h3>
+<h3 id="payload">Payload<a class="headerlink" href="#payload" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -2839,13 +2839,13 @@ whether it must verify a signature and decompress the image.</p>
 <li>The firmware (after signing, if enabled) must not exceed 1984 KB, and the payload must fit in the
   device's FOTA bank.</li>
 </ul>
-<h3 id="hash-sub-element">Hash sub-element<a class="headerlink" href="#hash-sub-element" title="Permanent link">&para;</a></h3>
+<h3 id="hash-sub-element">Hash sub-element<a class="headerlink" href="#hash-sub-element" title="Permanent link">#</a></h3>
 <p>Tag <code>0x0003</code>, length 16, followed by the AES-MMO hash (Zigbee spec B.6) of everything from the
 first byte of the OTA header to the end of the upgrade image sub-element.</p>
-<h2 id="creating-the-ota-file">Creating the OTA File<a class="headerlink" href="#creating-the-ota-file" title="Permanent link">&para;</a></h2>
+<h2 id="creating-the-ota-file">Creating the OTA File<a class="headerlink" href="#creating-the-ota-file" title="Permanent link">#</a></h2>
 <p>Use the OTA Upload Tool to create the OTA file. It compresses the firmware, optionally signs it,
 and builds all the headers above.</p>
-<h3 id="getting-the-tool">Getting the tool<a class="headerlink" href="#getting-the-tool" title="Permanent link">&para;</a></h3>
+<h3 id="getting-the-tool">Getting the tool<a class="headerlink" href="#getting-the-tool" title="Permanent link">#</a></h3>
 <p>Extract <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/tools/Zigbee_Tool/ota_upload_tool.7z"><code>tools/Zigbee_Tool/ota_upload_tool.7z</code></a> and
 launch the tool. It opens the <strong>Zigbee OTA Upload Tool</strong> window, which has two tabs:</p>
 <ul>
@@ -2857,7 +2857,7 @@ launch the tool. It opens the <strong>Zigbee OTA Upload Tool</strong> window, wh
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee/gateway-module/ota_upload_tool_src"><code>examples/zigbee/gateway-module/ota_upload_tool_src/</code></a>.
 To run it from source, install Python 3 with <code>pyserial</code> (and <code>cryptography</code> if you need signing),
 then run <code>start_gui.bat</code> or <code>python ota_gui.py</code>.</p>
-<h3 id="building-an-ota-file-in-the-gui">Building an OTA file in the GUI<a class="headerlink" href="#building-an-ota-file-in-the-gui" title="Permanent link">&para;</a></h3>
+<h3 id="building-an-ota-file-in-the-gui">Building an OTA file in the GUI<a class="headerlink" href="#building-an-ota-file-in-the-gui" title="Permanent link">#</a></h3>
 <p>The numbers in the screenshot match the steps below.</p>
 <p><img alt="Zigbee OTA Upload Tool" src="images/ota_gui_tool.png" /></p>
 <ol>
@@ -2886,7 +2886,7 @@ openssl<span class="w"> </span>ec<span class="w"> </span>-in<span class="w"> </s
 </code></pre></div>
 <p>Keep the private key secret. The device's bootloader must hold the matching public key to accept
 signed images.</p>
-<h2 id="uploading-the-ota-file-to-the-gateway-module">Uploading the OTA File to the Gateway Module<a class="headerlink" href="#uploading-the-ota-file-to-the-gateway-module" title="Permanent link">&para;</a></h2>
+<h2 id="uploading-the-ota-file-to-the-gateway-module">Uploading the OTA File to the Gateway Module<a class="headerlink" href="#uploading-the-ota-file-to-the-gateway-module" title="Permanent link">#</a></h2>
 <p>The gateway module acts as the Zigbee OTA server. The OTA file is first uploaded to it over UART
 with the gateway OTA commands (<code>0xF000-xxxx</code>), then the gateway serves it to the Zigbee devices.</p>
 <p>For the command protocol, the upload flow and the rules the host must follow (block order,
@@ -2914,10 +2914,10 @@ In short, the upload sequence is:</p>
 files made by older tools must be rebuilt from the firmware <code>.bin</code>.</p>
 <p>After the image is inserted, the gateway notifies the devices (Image Notify), and every device
 whose manufacturer code and image type match downloads it.</p>
-<h2 id="device-side-behavior">Device-Side Behavior<a class="headerlink" href="#device-side-behavior" title="Permanent link">&para;</a></h2>
+<h2 id="device-side-behavior">Device-Side Behavior<a class="headerlink" href="#device-side-behavior" title="Permanent link">#</a></h2>
 <p>The OTA client handling is implemented in <code>raf_device_cb()</code> in
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/zigbee/zboss_port/src/zb_freertos.c"><code>components/network/zigbee/zboss_port/src/zb_freertos.c</code></a>.</p>
-<h3 id="requirements-on-the-device-application">Requirements on the device application<a class="headerlink" href="#requirements-on-the-device-application" title="Permanent link">&para;</a></h3>
+<h3 id="requirements-on-the-device-application">Requirements on the device application<a class="headerlink" href="#requirements-on-the-device-application" title="Permanent link">#</a></h3>
 <ul>
 <li>The device must declare the OTA Upgrade cluster in the client role (see
   <code>ota_upgrade_cli_attr_list</code> in the example <code>zcl_construction.c</code> files).</li>
@@ -2931,7 +2931,7 @@ whose manufacturer code and image type match downloads it.</p>
 </ul>
 <p>If the manufacturer code or the image type does not match, the device rejects the image at the
 start of the download.</p>
-<h3 id="download-and-upgrade">Download and upgrade<a class="headerlink" href="#download-and-upgrade" title="Permanent link">&para;</a></h3>
+<h3 id="download-and-upgrade">Download and upgrade<a class="headerlink" href="#download-and-upgrade" title="Permanent link">#</a></h3>
 <ol>
 <li><strong>Start</strong>: the device checks the manufacturer code and image type and erases its FOTA bank.</li>
 <li><strong>Receive</strong>: blocks must arrive in order. The device skips the 62-byte Zigbee OTA header,
@@ -2948,7 +2948,7 @@ start of the download.</p>
 </ol>
 <p>If any check fails, the device reports an error to the OTA server and does not mark the image as
 ready, so the current firmware keeps running.</p>
-<h3 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h3>
+<h3 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">#</a></h3>
 <p>The device prints these messages on its debug UART:</p>
 <table>
 <thead>
@@ -3090,6 +3090,8 @@ ready, so the current firmware keeps running.</p>
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

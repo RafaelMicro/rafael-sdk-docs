@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2465,16 +2465,16 @@
   
 
 
-<h1 id="sdk-application-overview">SDK Application Overview<a class="headerlink" href="#sdk-application-overview" title="Permanent link">&para;</a></h1>
+<h1 id="sdk-application-overview">SDK Application Overview<a class="headerlink" href="#sdk-application-overview" title="Permanent link">#</a></h1>
 <p>This page explains the software layers of a Rafael IoT SDK application. It also explains how an
 application talks to a protocol stack, and where to find flash and pin information.</p>
-<h2 id="1-introduction">1. Introduction<a class="headerlink" href="#1-introduction" title="Permanent link">&para;</a></h2>
+<h2 id="1-introduction">1. Introduction<a class="headerlink" href="#1-introduction" title="Permanent link">#</a></h2>
 <p>The SDK gives you protocol libraries and application examples. You can use them to build
 products with BLE, BLE Mesh, Zigbee, OpenThread, Sub-G, or multi-protocol RCP. All applications
 run on FreeRTOS. An application can use one task or many tasks.</p>
 <p>Flash the bootloader to your EVK before you run an example. See
 <a href="Platform_Getting_Started.html#4-start-your-own-application">Platform_Getting_Started.md, "Start your own application"</a>.</p>
-<h2 id="2-application-architecture">2. Application architecture<a class="headerlink" href="#2-application-architecture" title="Permanent link">&para;</a></h2>
+<h2 id="2-application-architecture">2. Application architecture<a class="headerlink" href="#2-application-architecture" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code>Application            your example or project code
         |
 Protocol Stack API      BLE Host / BLE Mesh / Zigbee / OpenThread / Sub-G / 802.15.4 MAC
@@ -2485,7 +2485,7 @@ Hardware Peripheral Driver    register-level driver for your specific chip
 </code></pre></div>
 <p>FreeRTOS runs below the whole stack. The same FreeRTOS instance schedules your application task
 and each protocol stack task. There are no separate "OS" and "middleware" layers.</p>
-<h2 id="3-how-the-application-and-a-protocol-stack-talk-to-each-other">3. How the application and a protocol stack talk to each other<a class="headerlink" href="#3-how-the-application-and-a-protocol-stack-talk-to-each-other" title="Permanent link">&para;</a></h2>
+<h2 id="3-how-the-application-and-a-protocol-stack-talk-to-each-other">3. How the application and a protocol stack talk to each other<a class="headerlink" href="#3-how-the-application-and-a-protocol-stack-talk-to-each-other" title="Permanent link">#</a></h2>
 <p>The application and a protocol stack, for example the BLE host, each run in their own FreeRTOS
 task. The application creates a FreeRTOS queue. The application and the protocol stack use this
 queue to send events to each other. A typical application does this at startup:</p>
@@ -2496,14 +2496,14 @@ queue to send events to each other. A typical application does this at startup:<
 <code>xQueueReceive</code>, then reacts to them. This is plain FreeRTOS. The SDK does not add its own queue
 or task wrapper. See <code>examples/bluetooth-le/peripheral/periph-hrs/</code> for a full, working example
 of this pattern.</p>
-<h2 id="4-flash-memory-map">4. Flash memory map<a class="headerlink" href="#4-flash-memory-map" title="Permanent link">&para;</a></h2>
+<h2 id="4-flash-memory-map">4. Flash memory map<a class="headerlink" href="#4-flash-memory-map" title="Permanent link">#</a></h2>
 <p>Bootloader size is different for each chip. The application area can hold one application image,
 or a Primary/Secondary pair for OTA updates. This also depends on your chip and board. See
 <a href="Flash_Layout_Overview.html">Flash_Layout_Overview.md</a> for the address ranges and sizes for each
 chip, and for the MP Sector layout.</p>
-<h2 id="5-gpio-pinout">5. GPIO pinout<a class="headerlink" href="#5-gpio-pinout" title="Permanent link">&para;</a></h2>
+<h2 id="5-gpio-pinout">5. GPIO pinout<a class="headerlink" href="#5-gpio-pinout" title="Permanent link">#</a></h2>
 <p>See <a href="pin_out.html">pin_out.md</a> for the GPIO numbers available on each chip.</p>
-<h2 id="6-rtos-and-memory-api">6. RTOS and memory API<a class="headerlink" href="#6-rtos-and-memory-api" title="Permanent link">&para;</a></h2>
+<h2 id="6-rtos-and-memory-api">6. RTOS and memory API<a class="headerlink" href="#6-rtos-and-memory-api" title="Permanent link">#</a></h2>
 <p>Use the FreeRTOS API directly for tasks, queues, and memory:</p>
 <table>
 <thead>
@@ -2638,6 +2638,8 @@ malloc failure, tick, or idle. This file implements FreeRTOS's standard weak hoo
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

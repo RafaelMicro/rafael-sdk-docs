@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    編譯第一個範例
+    編譯並燒錄 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    燒錄與除錯
+    在 VS Code 除錯
     
   </span>
   
@@ -1007,7 +1007,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2390,8 +2390,8 @@
   
 
 
-<h1 id="rt58xrt581-rt582-rt583">RT58x（RT581 / RT582 / RT583）<a class="headerlink" href="#rt58xrt581-rt582-rt583" title="Permanent link">&para;</a></h1>
-<h2 id="_1">主要規格<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h1 id="rt58xrt581-rt582-rt583">RT58x（RT581 / RT582 / RT583）<a class="headerlink" href="#rt58xrt581-rt582-rt583" title="Permanent link">#</a></h1>
+<h2 id="_1">主要規格<a class="headerlink" href="#_1" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -2439,12 +2439,6 @@
 <td>同左</td>
 </tr>
 <tr>
-<td>封裝</td>
-<td>待補</td>
-<td>QFN 5x5 40-pin</td>
-<td>待補</td>
-</tr>
-<tr>
 <td>Linker script</td>
 <td><code>rt582.ld</code></td>
 <td><code>rt582.ld</code></td>
@@ -2452,17 +2446,10 @@
 </tr>
 </tbody>
 </table>
-<div class="admonition warning">
-<p class="admonition-title">待補</p>
-<ul>
-<li>RT581、RT583 的封裝。</li>
-<li>工作電壓、電流、RF 發射功率與接收靈敏度（datasheet）。</li>
-<li>Datasheet 下載連結。</li>
-</ul>
-</div>
-<h2 id="gpio">GPIO 與腳位功能<a class="headerlink" href="#gpio" title="Permanent link">&para;</a></h2>
+<p>RT582 封裝：QFN 5x5 40-pin。</p>
+<h2 id="gpio">GPIO 與腳位功能<a class="headerlink" href="#gpio" title="Permanent link">#</a></h2>
 <p>腳位多工表、console UART 與 SWD 腳位見 <a href="../sdk/SDK_Overview/pin_out.html#rt582-pin-functions">RT582 腳位功能</a>。</p>
-<h2 id="_2">相關文件<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_2">相關文件<a class="headerlink" href="#_2" title="Permanent link">#</a></h2>
 <ul>
 <li><a href="../sdk/SDK_Overview/Flash_Layout_Overview.html">Flash 配置</a></li>
 <li><a href="../sdk/Fota/RT58x_Bootloader_FOTA_Guide.html">Bootloader 與 FOTA</a></li>
@@ -2502,7 +2489,7 @@
       <nav class="md-footer__inner md-grid" aria-label="頁腳" >
         
           
-          <a href="index.html" class="md-footer__link md-footer__link--prev" aria-label="上一頁: 晶片總覽">
+          <a href="index.html" class="md-footer__link md-footer__link--prev" aria-label="上一頁: 晶片選擇">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2512,20 +2499,20 @@
                 上一頁
               </span>
               <div class="md-ellipsis">
-                晶片總覽
+                晶片選擇
               </div>
             </div>
           </a>
         
         
           
-          <a href="rt584.html" class="md-footer__link md-footer__link--next" aria-label="下一頁: RT584 (RT584H / RT584L / RT584HA4 / RF1301)">
+          <a href="rt584.html" class="md-footer__link md-footer__link--next" aria-label="下一頁: RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一頁
               </span>
               <div class="md-ellipsis">
-                RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+                RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -2569,6 +2556,8 @@
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

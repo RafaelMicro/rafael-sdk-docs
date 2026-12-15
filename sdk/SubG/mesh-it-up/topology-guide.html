@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2599,7 +2599,7 @@
   
 
 
-<h1 id="mesh-topology-and-ping-guide">Mesh Topology and Ping Guide<a class="headerlink" href="#mesh-topology-and-ping-guide" title="Permanent link">&para;</a></h1>
+<h1 id="mesh-topology-and-ping-guide">Mesh Topology and Ping Guide<a class="headerlink" href="#mesh-topology-and-ping-guide" title="Permanent link">#</a></h1>
 <p>The <strong>Topology</strong> tab of the MiuTool draws the live shape of a running MIU mesh:
 every device, who its parent is, which routers can hear each other, and how good
 each link is. It is the fastest way to answer <em>"did all my nodes join?"</em>, <em>"which
@@ -2612,7 +2612,7 @@ time on a production mesh.</p>
     B --&gt;|"Thread diagnostics"| C["Every router&lt;br/&gt;and every child"]
     C --&gt; D["Topology graph&lt;br/&gt;+ device table"]</code></pre>
 <hr />
-<h2 id="1-prerequisites">1. Prerequisites<a class="headerlink" href="#1-prerequisites" title="Permanent link">&para;</a></h2>
+<h2 id="1-prerequisites">1. Prerequisites<a class="headerlink" href="#1-prerequisites" title="Permanent link">#</a></h2>
 <p><strong>The attached device must be a Leader or a Router.</strong> The scan uses the Thread
 mesh-diagnostic commands, and only a full router can run them. A sleepy child
 (MTD) cannot — connect the tool to an FTD.</p>
@@ -2627,7 +2627,7 @@ Log says so:</p>
 <div class="highlight"><pre><span></span><code>[!!] this firmware has no 'meshdiag' command — rebuild the FTD with OPENTHREAD_CONFIG_MESH_DIAG_ENABLE=1
 </code></pre></div>
 <hr />
-<h2 id="2-running-a-scan">2. Running a Scan<a class="headerlink" href="#2-running-a-scan" title="Permanent link">&para;</a></h2>
+<h2 id="2-running-a-scan">2. Running a Scan<a class="headerlink" href="#2-running-a-scan" title="Permanent link">#</a></h2>
 <div align="center">
 <img src="picture/topology-overview.jpg" width="800" alt="Topology tab">
 
@@ -2674,8 +2674,8 @@ Figure 3 shows the same tab once a 65-device mesh has been scanned.</p>
 network, turn <strong>router details</strong> off in the <strong>Options</strong> menu — the scan then
 finishes in a fraction of the time.</p>
 <hr />
-<h2 id="3-reading-the-graph">3. Reading the Graph<a class="headerlink" href="#3-reading-the-graph" title="Permanent link">&para;</a></h2>
-<h3 id="31-legend">3.1 Legend<a class="headerlink" href="#31-legend" title="Permanent link">&para;</a></h3>
+<h2 id="3-reading-the-graph">3. Reading the Graph<a class="headerlink" href="#3-reading-the-graph" title="Permanent link">#</a></h2>
+<h3 id="31-legend">3.1 Legend<a class="headerlink" href="#31-legend" title="Permanent link">#</a></h3>
 <p>The legend sits in the bottom-left corner of the graph. It carries the role
 colours <strong>with a live head count per role</strong>, the link-quality key, and the total
 device count, so an exported picture explains itself.</p>
@@ -2750,7 +2750,7 @@ to investigate.</p>
 gradings are often different. Hover the link to see both, plus RSSI when it
 was collected.</p>
 </blockquote>
-<h3 id="32-moving-around">3.2 Moving around<a class="headerlink" href="#32-moving-around" title="Permanent link">&para;</a></h3>
+<h3 id="32-moving-around">3.2 Moving around<a class="headerlink" href="#32-moving-around" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -2800,8 +2800,8 @@ while the rest dims, and Node details fills in on the right</em>
 </div>
 
 <hr />
-<h2 id="4-toolbar">4. Toolbar<a class="headerlink" href="#4-toolbar" title="Permanent link">&para;</a></h2>
-<h3 id="41-options">4.1 Options<a class="headerlink" href="#41-options" title="Permanent link">&para;</a></h3>
+<h2 id="4-toolbar">4. Toolbar<a class="headerlink" href="#4-toolbar" title="Permanent link">#</a></h2>
+<h3 id="41-options">4.1 Options<a class="headerlink" href="#41-options" title="Permanent link">#</a></h3>
 <p>Six switches, all optional. The first three make the scan collect more and
 therefore take longer; the last three are display only and cost nothing.</p>
 <table>
@@ -2851,7 +2851,7 @@ therefore take longer; the last three are display only and cost nothing.</p>
 <em>Figure 4: The Options menu</em>
 </div>
 
-<h3 id="42-role-and-search">4.2 Role and Search<a class="headerlink" href="#42-role-and-search" title="Permanent link">&para;</a></h3>
+<h3 id="42-role-and-search">4.2 Role and Search<a class="headerlink" href="#42-role-and-search" title="Permanent link">#</a></h3>
 <p><strong>Role</strong> narrows the view to one role (<code>leader</code>, <code>router</code>, <code>child</code>,
 <code>sleepy-child</code>). <strong>Search</strong> matches RLOC16, extended MAC, bin type or firmware
 version; press Enter to jump the view to the first match. The count of matches
@@ -2861,7 +2861,7 @@ appears next to the box.</p>
 <p>A common use: after an OTA, type the old firmware version into <strong>Search</strong> to see
 exactly which devices did not take the update, and where they sit in the mesh.</p>
 <hr />
-<h2 id="5-ping">5. Ping<a class="headerlink" href="#5-ping" title="Permanent link">&para;</a></h2>
+<h2 id="5-ping">5. Ping<a class="headerlink" href="#5-ping" title="Permanent link">#</a></h2>
 <p>The <strong>Ping</strong> panel measures whether a device is actually reachable, and how long
 the round trip takes across the mesh.</p>
 <p><strong>One device.</strong> Pick it from the <strong>Target</strong> list (or click it in the graph, which
@@ -2923,7 +2923,7 @@ dominated by the poll period, not by the mesh. Long but consistent times on
 MTDs are normal; <strong>lost</strong> packets are what matters.</p>
 </blockquote>
 <hr />
-<h2 id="6-export">6. Export<a class="headerlink" href="#6-export" title="Permanent link">&para;</a></h2>
+<h2 id="6-export">6. Export<a class="headerlink" href="#6-export" title="Permanent link">#</a></h2>
 <p><strong>Export</strong> asks for one file name and writes three files beside it:</p>
 <table>
 <thead>
@@ -2950,7 +2950,7 @@ MTDs are normal; <strong>lost</strong> packets are what matters.</p>
 <p>The CSVs are UTF-8 with BOM, so Excel opens them directly. This is the usual way
 to attach a network's state to a test report.</p>
 <hr />
-<h2 id="7-troubleshooting">7. Troubleshooting<a class="headerlink" href="#7-troubleshooting" title="Permanent link">&para;</a></h2>
+<h2 id="7-troubleshooting">7. Troubleshooting<a class="headerlink" href="#7-troubleshooting" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -2990,7 +2990,7 @@ to attach a network's state to a test report.</p>
 </tbody>
 </table>
 <hr />
-<h2 id="8-related-documents">8. Related Documents<a class="headerlink" href="#8-related-documents" title="Permanent link">&para;</a></h2>
+<h2 id="8-related-documents">8. Related Documents<a class="headerlink" href="#8-related-documents" title="Permanent link">#</a></h2>
 <ul>
 <li><a href="OTA-guide.html"><code>OTA-guide.md</code></a> — updating the firmware of the whole mesh</li>
 <li><a href="example/miu-ftd-guide.html"><code>miu-ftd-guide.md</code></a> — building and running the FTD example</li>
@@ -3098,6 +3098,8 @@ to attach a network's state to a test report.</p>
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

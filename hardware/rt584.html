@@ -22,7 +22,7 @@
     
     
       
-        <title>RT584 (RT584H / RT584L / RT584HA4 / RF1301) - Rafael IoT SDK</title>
+        <title>RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301) - Rafael IoT SDK</title>
       
     
     
@@ -70,7 +70,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#rt584-rt584h-rt584l-rt584ha4-rf1301" class="md-skip">
+        <a href="#rt584-rt584h-rt584l-rt584ha4-rt584lc4-rf1301" class="md-skip">
           Skip to content
         </a>
       
@@ -105,7 +105,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+              RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
             
           </span>
         </div>
@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -947,7 +947,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -960,7 +960,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2390,9 +2390,9 @@
   
 
 
-<h1 id="rt584-rt584h-rt584l-rt584ha4-rf1301">RT584 (RT584H / RT584L / RT584HA4 / RF1301)<a class="headerlink" href="#rt584-rt584h-rt584l-rt584ha4-rf1301" title="Permanent link">&para;</a></h1>
-<p>RF1301 uses the RT584 platform code (same driver, SVD and OpenOCD target) with its own linker script and flash size.</p>
-<h2 id="key-specs">Key specs<a class="headerlink" href="#key-specs" title="Permanent link">&para;</a></h2>
+<h1 id="rt584-rt584h-rt584l-rt584ha4-rt584lc4-rf1301">RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)<a class="headerlink" href="#rt584-rt584h-rt584l-rt584ha4-rt584lc4-rf1301" title="Permanent link">#</a></h1>
+<p>RF1301 uses the RT584 platform code (same drivers) with its own linker script, flash size, SVD and OpenOCD target.</p>
+<h2 id="key-specs">Key specs<a class="headerlink" href="#key-specs" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -2400,6 +2400,7 @@
 <th>RT584H</th>
 <th>RT584L</th>
 <th>RT584HA4</th>
+<th>RT584LC4</th>
 <th>RF1301</th>
 </tr>
 </thead>
@@ -2410,11 +2411,13 @@
 <td>Cortex-M33</td>
 <td>Cortex-M33</td>
 <td>Cortex-M33</td>
+<td>Cortex-M33</td>
 </tr>
 <tr>
 <td>Flash</td>
 <td>2 MB</td>
 <td>2 MB</td>
+<td>4 MB</td>
 <td>4 MB</td>
 <td>1 MB</td>
 </tr>
@@ -2423,10 +2426,12 @@
 <td>1920 KB</td>
 <td>1920 KB</td>
 <td>1984 KB</td>
+<td>1984 KB</td>
 <td>896 KB</td>
 </tr>
 <tr>
 <td>Bootloader</td>
+<td>64 KB</td>
 <td>64 KB</td>
 <td>64 KB</td>
 <td>64 KB</td>
@@ -2438,23 +2443,19 @@
 <td>192 KB</td>
 <td>192 KB</td>
 <td>192 KB</td>
+<td>192 KB</td>
 </tr>
 <tr>
 <td>System clock</td>
-<td>32 / 48 / 64 MHz, default 48 MHz</td>
+<td>32 / 48 / 64 MHz, 32 MHz unless the app sets <code>SET_SYS_CLK</code></td>
 <td>same</td>
 <td>same</td>
 <td>same</td>
-</tr>
-<tr>
-<td>Package</td>
-<td>5x5</td>
-<td>4x4</td>
-<td>TODO</td>
-<td>TODO</td>
+<td>same</td>
 </tr>
 <tr>
 <td>Secure Boot</td>
+<td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
 <td>Yes</td>
@@ -2465,27 +2466,20 @@
 <td><code>rt584H.ld</code></td>
 <td><code>rt584L.ld</code></td>
 <td><code>rt584HA4.ld</code></td>
+<td><code>rt584LC4.ld</code></td>
 <td><code>rf1301.ld</code></td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>RT584HA4: code above <code>0x10200000</code> (2 MB) cannot run reliably, so the app area stops at 1984 KB. The upper flash holds the OTA bank. See <a href="../sdk/SDK_Overview/Flash_Layout_Overview.html">Flash layout</a>.</li>
+<li>RT584HA4 and RT584LC4: code above <code>0x10200000</code> (2 MB) cannot run reliably, so the app area stops at 1984 KB. The upper flash holds the OTA bank. See <a href="../sdk/SDK_Overview/Flash_Layout_Overview.html">Flash layout</a>.</li>
+<li>Package: RT584H 5x5, RT584L 4x4.</li>
+<li>RT584LC4: the RT584L die with 4 MB flash. Its flash layout is the same as RT584HA4.</li>
 <li>RF1301: Sub-GHz radio. Available GPIOs: 0, 1, 4–11, 14–17, 20–23, 28–31 (22 pins).</li>
 </ul>
-<div class="admonition warning">
-<p class="admonition-title">TODO — needs input</p>
-<ul>
-<li>RT584HA4 package and GPIO availability.</li>
-<li>RT584HA4 extra RAM: the linker script reserves a 16 KB communication-subsystem region at the top of RAM — confirm the total RAM.</li>
-<li>RF1301 package and supported Sub-GHz bands.</li>
-<li>Operating voltage, current consumption, RF TX power and sensitivity (datasheet).</li>
-<li>Datasheet download link.</li>
-</ul>
-</div>
-<h2 id="gpio-and-pin-functions">GPIO and pin functions<a class="headerlink" href="#gpio-and-pin-functions" title="Permanent link">&para;</a></h2>
+<h2 id="gpio-and-pin-functions">GPIO and pin functions<a class="headerlink" href="#gpio-and-pin-functions" title="Permanent link">#</a></h2>
 <p>See <a href="../sdk/SDK_Overview/pin_out.html#rt584-rf1301-pin-functions">RT584 / RF1301 pin functions</a> for the pins on each package, boot-strap pins, AIO and default functions.</p>
-<h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">&para;</a></h2>
+<h2 id="related">Related<a class="headerlink" href="#related" title="Permanent link">#</a></h2>
 <ul>
 <li><a href="../sdk/SDK_Overview/Flash_Layout_Overview.html">Flash layout</a></li>
 <li><a href="../sdk/SDK_Overview/pin_out.html">GPIO availability</a></li>
@@ -2594,6 +2588,8 @@
     
     
       <script src="../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../javascripts/chip-selector.js"></script>
       
     
   </body>

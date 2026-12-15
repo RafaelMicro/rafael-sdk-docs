@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2731,8 +2731,8 @@
   
 
 
-<h1 id="rt58x-ble-sdk-application-guide">RT58x BLE SDK Application Guide<a class="headerlink" href="#rt58x-ble-sdk-application-guide" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<h1 id="rt58x-ble-sdk-application-guide">RT58x BLE SDK Application Guide<a class="headerlink" href="#rt58x-ble-sdk-application-guide" title="Permanent link">#</a></h1>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">#</a></h2>
 <p>The RT58x family (RT581, RT582, RT583, RT584L, RT584H, RF1301) is built around an ARM
 Cortex-M CPU capable of running multiple wireless protocols concurrently, including Bluetooth
 LE, Bluetooth Mesh, Zigbee, 802.15.4, and 2.4GHz proprietary links.</p>
@@ -2742,7 +2742,7 @@ demos, a combined central+peripheral demo, an iBeacon broadcaster, and an AT-com
 demo. For the BLE stack architecture, application flow, and command API reference these demos are
 built against, see <code>RT58x_BLE_SDK_User_Guide.md</code>.</p>
 <hr />
-<h2 id="table-of-contents">Table of Contents<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h2>
+<h2 id="table-of-contents">Table of Contents<a class="headerlink" href="#table-of-contents" title="Permanent link">#</a></h2>
 <ol>
 <li><a href="#1-building-and-running-a-demo">Building and Running a Demo</a></li>
 <li><a href="#2-ble-peripheral-demo-applications">BLE Peripheral Demo Applications</a></li>
@@ -2762,7 +2762,7 @@ built against, see <code>RT58x_BLE_SDK_User_Guide.md</code>.</p>
 <li><a href="#52-at-command">at-command</a></li>
 </ol>
 <hr />
-<h2 id="1-building-and-running-a-demo">1. Building and Running a Demo<a class="headerlink" href="#1-building-and-running-a-demo" title="Permanent link">&para;</a></h2>
+<h2 id="1-building-and-running-a-demo">1. Building and Running a Demo<a class="headerlink" href="#1-building-and-running-a-demo" title="Permanent link">#</a></h2>
 <p>Every demo under <code>examples/bluetooth-le/</code> shares the same project skeleton:</p>
 <div class="highlight"><pre><span></span><code>&lt;demo-name&gt;/
 ├── CMakeLists.txt, Kconfig
@@ -2792,10 +2792,10 @@ contains <code>UART_BREAK_TOOL.exe</code>, which does this automatically before 
 UART0 (COM port and baud rate are set in its <code>config.ini</code>). <code>periph-data-rate</code> is an exception —
 it explicitly disables idle sleep so throughput measurements aren't skewed by wake latency.</p>
 <hr />
-<h2 id="2-ble-peripheral-demo-applications">2. BLE Peripheral Demo Applications<a class="headerlink" href="#2-ble-peripheral-demo-applications" title="Permanent link">&para;</a></h2>
+<h2 id="2-ble-peripheral-demo-applications">2. BLE Peripheral Demo Applications<a class="headerlink" href="#2-ble-peripheral-demo-applications" title="Permanent link">#</a></h2>
 <p>Path: <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/peripheral"><code>examples/bluetooth-le/peripheral/</code></a>. Every demo
 here is a single-link peripheral (<code>BLE_SUPPORT_NUM_CONN_MAX=1</code>, host id 0).</p>
-<h3 id="21-periph-hrs-heart-rate-service">2.1 periph-hrs — Heart Rate Service<a class="headerlink" href="#21-periph-hrs-heart-rate-service" title="Permanent link">&para;</a></h3>
+<h3 id="21-periph-hrs-heart-rate-service">2.1 periph-hrs — Heart Rate Service<a class="headerlink" href="#21-periph-hrs-heart-rate-service" title="Permanent link">#</a></h3>
 <p>Path: <code>examples/bluetooth-le/peripheral/periph-hrs/</code>. Demonstrates transmitting heart-rate sensor
 data over the standard BLE Heart Rate Service.</p>
 <p><strong>BLE Services:</strong> GAP, GATT, DIS (Device Information Service), HRS (Heart Rate Service) —
@@ -2833,7 +2833,7 @@ measurement:</p>
 device advertising as <strong><code>HRS_DEMO</code></strong> (<code>DEVICE_NAME</code> in <code>main.c</code>) to connect, then open the Heart
 Rate service, enable notifications on the measurement characteristic, and observe the value
 incrementing roughly once per second.</p>
-<h3 id="22-periph-trsp-transparent-service">2.2 periph-trsp — Transparent Service<a class="headerlink" href="#22-periph-trsp-transparent-service" title="Permanent link">&para;</a></h3>
+<h3 id="22-periph-trsp-transparent-service">2.2 periph-trsp — Transparent Service<a class="headerlink" href="#22-periph-trsp-transparent-service" title="Permanent link">#</a></h3>
 <p>Path: <code>examples/bluetooth-le/peripheral/periph-trsp/</code>. Bridges a UART serial link to a peer over
 BLE using the proprietary Transparent Service (TRSPS) — a reference point for streaming or
 AT-command style applications.</p>
@@ -2996,7 +2996,7 @@ and watch it print on the UART.</p>
 <p>To drive the board's UART0 from a PC, use <code>UART_BREAK_TOOL.exe</code> (see
 <a href="#1-building-and-running-a-demo">1</a>); point its <code>config.ini</code> <code>[COM Port]</code> at the board's serial
 port and set <code>[Baud Rate]</code> to match <code>CONFIG_UART_STDIO_BAUDRATE</code> (115200 by default).</p>
-<h3 id="23-periph-hogp-hid-over-gatt">2.3 periph-hogp — HID over GATT<a class="headerlink" href="#23-periph-hogp-hid-over-gatt" title="Permanent link">&para;</a></h3>
+<h3 id="23-periph-hogp-hid-over-gatt">2.3 periph-hogp — HID over GATT<a class="headerlink" href="#23-periph-hogp-hid-over-gatt" title="Permanent link">#</a></h3>
 <p>Path: <code>examples/bluetooth-le/peripheral/periph-hogp/</code>. Implements a HID-over-GATT peripheral that
 demonstrates mouse, keyboard, and consumer-control (volume) input reports.</p>
 <p><strong>BLE Services:</strong> GAP, GATT, DIS, HIDS — <code>att_service_comb00[]</code> = <code>ATT_GAPS_SERVICE,
@@ -3111,7 +3111,7 @@ press/release pair, then repeat.</p>
 <li>Turning the phone's Bluetooth off/on reconnects automatically — bonding is enabled, so the
    security key is stored in MCU flash.</li>
 </ol>
-<h3 id="24-periph-data-rate-throughput-test-peripheral">2.4 periph-data-rate — Throughput Test (Peripheral)<a class="headerlink" href="#24-periph-data-rate-throughput-test-peripheral" title="Permanent link">&para;</a></h3>
+<h3 id="24-periph-data-rate-throughput-test-peripheral">2.4 periph-data-rate — Throughput Test (Peripheral)<a class="headerlink" href="#24-periph-data-rate-throughput-test-peripheral" title="Permanent link">#</a></h3>
 <p>Path: <code>examples/bluetooth-le/peripheral/periph-data-rate/</code>. Measures BLE throughput using the
 TRSP service as a transport, either against the <code>central-data-rate</code> demo or a compatible mobile
 app.</p>
@@ -3275,7 +3275,7 @@ console, or use the "Rafael BLE" mobile app's Throughput test page:</p>
 </ol>
 <p><img src="picture/data_rate_peripheral_rafael_app/rafael_ble_packet_length.jpeg" width="260"> <img src="picture/data_rate_peripheral_rafael_app/rafael_ble_pls_sel.png" width="260"></p>
 <p>Tap <strong>RUN</strong> to start the test and watch the throughput log.</p>
-<h3 id="25-periph-esl-electronic-shelf-label">2.5 periph-esl — Electronic Shelf Label<a class="headerlink" href="#25-periph-esl-electronic-shelf-label" title="Permanent link">&para;</a></h3>
+<h3 id="25-periph-esl-electronic-shelf-label">2.5 periph-esl — Electronic Shelf Label<a class="headerlink" href="#25-periph-esl-electronic-shelf-label" title="Permanent link">#</a></h3>
 <p>Path: <code>examples/bluetooth-le/peripheral/periph-esl/</code>. Available chip variants: RF1301, RT584H,
 RT584HA4, RT584L only (not RT581/RT582/RT583, which lack the PAwR/encrypted-advertising support
 this demo needs). Drives a black/white/red (BWR) e-paper display; the panel driver lives in
@@ -3309,9 +3309,9 @@ by a periodic FOTA timer.</p>
 provisioned, the tag advertises connectably as <strong><code>ESL_DEMO</code></strong> (<code>DEVICE_NAME</code> in <code>main.c</code>), which is
 what <code>central-esl-ap</code> scans for when configuring unassociated tags onto the network.</p>
 <hr />
-<h2 id="3-ble-central-demo-applications">3. BLE Central Demo Applications<a class="headerlink" href="#3-ble-central-demo-applications" title="Permanent link">&para;</a></h2>
+<h2 id="3-ble-central-demo-applications">3. BLE Central Demo Applications<a class="headerlink" href="#3-ble-central-demo-applications" title="Permanent link">#</a></h2>
 <p>Path: <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/central"><code>examples/bluetooth-le/central/</code></a>.</p>
-<h3 id="31-central-trsp-transparent-service">3.1 central-trsp — Transparent Service<a class="headerlink" href="#31-central-trsp-transparent-service" title="Permanent link">&para;</a></h3>
+<h3 id="31-central-trsp-transparent-service">3.1 central-trsp — Transparent Service<a class="headerlink" href="#31-central-trsp-transparent-service" title="Permanent link">#</a></h3>
 <p>Path: <code>examples/bluetooth-le/central/central-trsp/</code>. The central-role counterpart to
 <code>periph-trsp</code>, bridging a UART link to a TRSP peripheral over BLE.</p>
 <p><strong>GATT client services:</strong> GAPS, GATTS, DIS, TRSPS (same set as the peripheral side).
@@ -3426,7 +3426,7 @@ auto-connects to a peer advertising as <code>"TRSP_DEMO"</code> (e.g. a <code>pe
 it sees the peripheral's advertisement. Use <code>UART_BREAK_TOOL.exe</code> (see
 <a href="#1-building-and-running-a-demo">1</a>) on both boards' UART0 (115200 baud) — type on either board
 and watch the data appear on the other.</p>
-<h3 id="32-central-data-rate-throughput-test-central">3.2 central-data-rate — Throughput Test (Central)<a class="headerlink" href="#32-central-data-rate-throughput-test-central" title="Permanent link">&para;</a></h3>
+<h3 id="32-central-data-rate-throughput-test-central">3.2 central-data-rate — Throughput Test (Central)<a class="headerlink" href="#32-central-data-rate-throughput-test-central" title="Permanent link">#</a></h3>
 <p>Path: <code>examples/bluetooth-le/central/central-data-rate/</code>. Adds a <code>control-cmd/</code> UART text-console
 module on top of the shared skeleton.</p>
 <p><strong>GATT client services:</strong> same GAPS/GATTS/DIS/TRSPS combination as <code>central-trsp</code>, with the same
@@ -3535,7 +3535,7 @@ and the full command list from the table above:</p>
    side:</li>
 </ol>
 <p><img src="picture/data_rate_central_testing/test_result_log.png" width="420"></p>
-<h3 id="33-central-esl-ap-esl-access-point">3.3 central-esl-ap — ESL Access Point<a class="headerlink" href="#33-central-esl-ap-esl-access-point" title="Permanent link">&para;</a></h3>
+<h3 id="33-central-esl-ap-esl-access-point">3.3 central-esl-ap — ESL Access Point<a class="headerlink" href="#33-central-esl-ap-esl-access-point" title="Permanent link">#</a></h3>
 <p>Path: <code>examples/bluetooth-le/central/central-esl-ap/</code>. Chip variants: RF1301, RT584H, RT584HA4,
 RT584L only. Acts as the ESL network's Access Point: provisions ESL tags, transfers display images,
 and issues LED/sensor commands over Periodic Advertising with Responses (PAwR).</p>
@@ -3622,8 +3622,8 @@ subevents going out:</p>
 </ol>
 <p><img src="picture/esl_ap_central_testing/ota_panel.png" width="480"></p>
 <hr />
-<h2 id="4-ble-central-peripheral-demo-application">4. BLE Central + Peripheral Demo Application<a class="headerlink" href="#4-ble-central-peripheral-demo-application" title="Permanent link">&para;</a></h2>
-<h3 id="41-multi-1c1p">4.1 multi-1c1p<a class="headerlink" href="#41-multi-1c1p" title="Permanent link">&para;</a></h3>
+<h2 id="4-ble-central-peripheral-demo-application">4. BLE Central + Peripheral Demo Application<a class="headerlink" href="#4-ble-central-peripheral-demo-application" title="Permanent link">#</a></h2>
+<h3 id="41-multi-1c1p">4.1 multi-1c1p<a class="headerlink" href="#41-multi-1c1p" title="Permanent link">#</a></h3>
 <p>Path: <code>examples/bluetooth-le/multi-link/multi-1c1p/</code>. Runs both a central role and a peripheral
 role simultaneously on one device, each speaking TRSP — it can connect out to a TRSP peripheral
 while also accepting a connection from some other TRSP central:</p>
@@ -3687,9 +3687,9 @@ exercise the peripheral link, connect a phone or a <code>central-trsp</code> boa
    BLE scanner app, enable notify on the TRSP service, then use <code>Send=1,...</code> to send data to the
    phone and write from the phone to see it printed on the UART.</p>
 <hr />
-<h2 id="5-other-demo-applications">5. Other Demo Applications<a class="headerlink" href="#5-other-demo-applications" title="Permanent link">&para;</a></h2>
+<h2 id="5-other-demo-applications">5. Other Demo Applications<a class="headerlink" href="#5-other-demo-applications" title="Permanent link">#</a></h2>
 <p>Path: <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/others"><code>examples/bluetooth-le/others/</code></a>.</p>
-<h3 id="51-ibeacon">5.1 ibeacon<a class="headerlink" href="#51-ibeacon" title="Permanent link">&para;</a></h3>
+<h3 id="51-ibeacon">5.1 ibeacon<a class="headerlink" href="#51-ibeacon" title="Permanent link">#</a></h3>
 <p>Path: <code>examples/bluetooth-le/others/ibeacon/</code>. A minimal non-connectable beacon transmitter
 following Apple's iBeacon advertising format. There is no UART command interface and no Kconfig
 options for the beacon's contents — everything is a hardcoded byte array in <code>adv_init()</code>
@@ -3713,7 +3713,7 @@ connect to this device; it broadcasts forever after boot. To customize the UUID/
 power, edit this array directly and rebuild.</p>
 <p><strong>Testing:</strong> flash the board and use any iBeacon-aware scanner app (e.g. a generic BLE scanner or
 a dedicated beacon-locator app) to observe the advertised UUID/major/minor and estimated distance.</p>
-<h3 id="52-at-command">5.2 at-command<a class="headerlink" href="#52-at-command" title="Permanent link">&para;</a></h3>
+<h3 id="52-at-command">5.2 at-command<a class="headerlink" href="#52-at-command" title="Permanent link">#</a></h3>
 <p>Path: <code>examples/bluetooth-le/others/at-command/</code>. Exposes most of the BLE command API as a UART
 AT-command console, useful both as an interactive test tool and as a reference for how to call
 the underlying <code>ble_cmd_*</code> APIs.</p>
@@ -4247,6 +4247,8 @@ as AT commands in this demo; they remain reachable only through the C API direct
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

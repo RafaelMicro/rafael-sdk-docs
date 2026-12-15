@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2569,11 +2569,11 @@
   
 
 
-<h1 id="miu-mtd-example-guide">miu-mtd Example Guide<a class="headerlink" href="#miu-mtd-example-guide" title="Permanent link">&para;</a></h1>
-<h2 id="1-what-is-the-miu-mtd-example">1. What is the miu-mtd Example?<a class="headerlink" href="#1-what-is-the-miu-mtd-example" title="Permanent link">&para;</a></h2>
+<h1 id="miu-mtd-example-guide">miu-mtd Example Guide<a class="headerlink" href="#miu-mtd-example-guide" title="Permanent link">#</a></h1>
+<h2 id="1-what-is-the-miu-mtd-example">1. What is the miu-mtd Example?<a class="headerlink" href="#1-what-is-the-miu-mtd-example" title="Permanent link">#</a></h2>
 <p>The 'miu-mtd' example demonstrates a Minimal Thread Device (MTD) implementation. It is specifically optimized for battery-powered devices that remain in a low-power sleep state most of the time. The device periodically wakes up to "poll" its parent (FTD) for messages, ensuring extreme energy efficiency while staying part of the mesh network.</p>
 <hr />
-<h2 id="2-configuration-options">2. Configuration Options<a class="headerlink" href="#2-configuration-options" title="Permanent link">&para;</a></h2>
+<h2 id="2-configuration-options">2. Configuration Options<a class="headerlink" href="#2-configuration-options" title="Permanent link">#</a></h2>
 <p>The <code>miu-mtd</code> example behavior is controlled by several build-time options:</p>
 <ul>
 <li>
@@ -2593,8 +2593,8 @@
 </li>
 </ul>
 <hr />
-<h2 id="3-application-structure-app_taskc-deep-dive">3. Application Structure (app_task.c Deep Dive)<a class="headerlink" href="#3-application-structure-app_taskc-deep-dive" title="Permanent link">&para;</a></h2>
-<h3 id="31-task-synchronization-and-safety">3.1 Task Synchronization and Safety<a class="headerlink" href="#31-task-synchronization-and-safety" title="Permanent link">&para;</a></h3>
+<h2 id="3-application-structure-app_taskc-deep-dive">3. Application Structure (app_task.c Deep Dive)<a class="headerlink" href="#3-application-structure-app_taskc-deep-dive" title="Permanent link">#</a></h2>
+<h3 id="31-task-synchronization-and-safety">3.1 Task Synchronization and Safety<a class="headerlink" href="#31-task-synchronization-and-safety" title="Permanent link">#</a></h3>
 <p>The application logic runs within the app_task. For MTD, the Notification mechanism is the primary driver for power management.</p>
 <ul>
 <li>
@@ -2627,18 +2627,18 @@ Critical Rule: Always wrap OpenThread API calls in OT_THREAD_SAFE. This is vital
 <ul>
 <li><strong><code>ot_stateChangeCallback</code></strong>: Triggered when the device's Thread role changes. It now directly notifies the app_task to handle state updates.</li>
 </ul>
-<h3 id="32-application-layer-services">3.2 Application Layer Services<a class="headerlink" href="#32-application-layer-services" title="Permanent link">&para;</a></h3>
+<h3 id="32-application-layer-services">3.2 Application Layer Services<a class="headerlink" href="#32-application-layer-services" title="Permanent link">#</a></h3>
 <p>The <code>app_task.c</code> integrates and utilizes the following MIU services (enabled via configuration flags):
 * <strong>Over-the-Air (OTA) (app_ota.h)</strong>: Manages firmware updates.
 * <strong>LED Control (app_led.h)</strong>: Manages application-specific LED behaviors.
 * <strong>UDP Control (app_udp.h)</strong>: Manages application-specific UDP behaviors.
 * <strong>UART Control (app_uart.h)</strong>: Manages application-specific UART behaviors.</p>
 <hr />
-<h2 id="4-no-cli-interface">4. No CLI Interface<a class="headerlink" href="#4-no-cli-interface" title="Permanent link">&para;</a></h2>
+<h2 id="4-no-cli-interface">4. No CLI Interface<a class="headerlink" href="#4-no-cli-interface" title="Permanent link">#</a></h2>
 <p>The <code>miu-mtd</code> example does <strong>not</strong> expose a CLI interface. All behavior is driven by the dataset stored in flash at compile/flash time. There are no runtime commands to enter — the device boots, reads its configuration, and immediately begins network operations autonomously.</p>
 <p>To change network parameters (e.g. channel, PAN ID, network key), update the values in <code>app_task.c</code> and reflash the firmware.</p>
 <hr />
-<h2 id="5-sub-ghz-frequency-data-rate-configuration">5. Sub-GHz Frequency &amp; Data Rate Configuration<a class="headerlink" href="#5-sub-ghz-frequency-data-rate-configuration" title="Permanent link">&para;</a></h2>
+<h2 id="5-sub-ghz-frequency-data-rate-configuration">5. Sub-GHz Frequency &amp; Data Rate Configuration<a class="headerlink" href="#5-sub-ghz-frequency-data-rate-configuration" title="Permanent link">#</a></h2>
 <p>The MIU SDK leverages the Rafael RT58x's Sub-GHz capabilities, allowing flexible configuration of frequency bands and data rates. These are defined at <strong>compile-time</strong> using specific configuration macros, typically found in <code>sdk_config.h</code> or the project's <code>CMakeLists.txt</code>.</p>
 <ul>
 <li>
@@ -2667,7 +2667,7 @@ Critical Rule: Always wrap OpenThread API calls in OT_THREAD_SAFE. This is vital
 </ul>
 <p><strong>Important:</strong> For devices to communicate within the same mesh network, they <strong>must be configured with the same frequency band and data rate</strong> during compilation.</p>
 <hr />
-<h2 id="6-network-attach-flow">6. Network Attach Flow<a class="headerlink" href="#6-network-attach-flow" title="Permanent link">&para;</a></h2>
+<h2 id="6-network-attach-flow">6. Network Attach Flow<a class="headerlink" href="#6-network-attach-flow" title="Permanent link">#</a></h2>
 <p>The MTD does not accept CLI input for network control. On boot, it reads the Thread dataset stored in flash (network name, PAN ID, network key, channel, etc.) and immediately begins scanning for a parent FTD to attach to. No manual commands are needed.</p>
 <blockquote>
 <p>On first boot (or after a clean flash), the MTD will use the compiled-in default dataset and start scanning. Ensure at least one FTD (Leader/Router) using the same dataset is already running on the network before powering on the MTD.</p>
@@ -2701,7 +2701,7 @@ Mesh IPv6 Address  : fd00:db8:0:0:200:0:0:0
 local IPv6 Address : fe80:0:0:0:0:0:0:0
 </code></pre></div>
 <p>If the device does not transition to <code>child</code> within about 1 minute, verify that the FTD parent is running and that both devices are compiled with the same frequency band, data rate, and network parameters.</p>
-<h2 id="7-power-saving-behavior">7. Power Saving Behavior<a class="headerlink" href="#7-power-saving-behavior" title="Permanent link">&para;</a></h2>
+<h2 id="7-power-saving-behavior">7. Power Saving Behavior<a class="headerlink" href="#7-power-saving-behavior" title="Permanent link">#</a></h2>
 <p>The MTD example prioritizes low power operation.
 When idle, the system enters deep sleep through hosal_soc_sleep() while maintaining accurate time using CONFIG_HOSAL_SOC_SLEEP_TIMER_ID.</p>
 <p>After wake-up:</p>
@@ -2713,14 +2713,14 @@ When idle, the system enters deep sleep through hosal_soc_sleep() while maintain
 <p>Pending events such as join retries or network messages resume seamlessly.</p>
 </li>
 </ul>
-<h2 id="8-changing-network-parameters">8. Changing Network Parameters<a class="headerlink" href="#8-changing-network-parameters" title="Permanent link">&para;</a></h2>
+<h2 id="8-changing-network-parameters">8. Changing Network Parameters<a class="headerlink" href="#8-changing-network-parameters" title="Permanent link">#</a></h2>
 <p>Because the MTD has no CLI, network parameters cannot be changed at runtime. To use a different network configuration:</p>
 <ol>
 <li>Update the <code>AppNetworkConfig</code> struct in <code>app_task.c</code> with the desired values (channel, PAN ID, network key, etc.).</li>
 <li>Rebuild and reflash the firmware.</li>
 </ol>
 <hr />
-<h2 id="9-next-steps">9. Next Steps<a class="headerlink" href="#9-next-steps" title="Permanent link">&para;</a></h2>
+<h2 id="9-next-steps">9. Next Steps<a class="headerlink" href="#9-next-steps" title="Permanent link">#</a></h2>
 <p>Now that you've successfully created a basic Mesh network with <code>miu-mtd</code> devices, you can explore more advanced functionalities:</p>
 <ul>
 <li><strong>Explore other examples:</strong> Learn to run <code>miu-ftd</code> or <code>miu-sniffer</code> to understand different MIU example.<ul>
@@ -2835,6 +2835,8 @@ When idle, the system enters deep sleep through hosal_soc_sleep() while maintain
     
     
       <script src="../../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../../javascripts/chip-selector.js"></script>
       
     
   </body>

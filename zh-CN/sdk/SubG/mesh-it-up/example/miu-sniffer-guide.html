@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    编译第一个范例
+    编译并烧录 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    烧录与调试
+    在 VS Code 调试
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2683,15 +2683,15 @@
   
 
 
-<h1 id="miu-sniffer-example">miu-sniffer 范例<a class="headerlink" href="#miu-sniffer-example" title="Permanent link">&para;</a></h1>
-<h2 id="1-what-is-the-miu-sniffer-example">1. 什么是 miu-sniffer 范例？<a class="headerlink" href="#1-what-is-the-miu-sniffer-example" title="Permanent link">&para;</a></h2>
+<h1 id="miu-sniffer-example">miu-sniffer 范例<a class="headerlink" href="#miu-sniffer-example" title="Permanent link">#</a></h1>
+<h2 id="1-what-is-the-miu-sniffer-example">1. 什么是 miu-sniffer 范例？<a class="headerlink" href="#1-what-is-the-miu-sniffer-example" title="Permanent link">#</a></h2>
 <p><code>miu-sniffer</code> 范例是以 OpenThread RCP（Radio Co-Processor）为基础。在此范例中，它被用作 sniffer，用来截取 Thread 网络数据包并显示于 Wireshark。以下章节将说明如何设置与使用此架构。</p>
 <p>在 <code>ncp.c</code> 文件中，您会看到以下设置：</p>
 <div class="highlight"><pre><span></span><code><span class="n">CONFIG_APP_OT_NCP_OPERATION_UART_PORT</span>
 </code></pre></div>
 <p>缺省为 UART0。不过，用户可以将其改为 <code>1</code>，改用 UART1 与 Wireshark 通信。</p>
 <hr />
-<h2 id="2-sub-ghz-frequency-data-rate-configuration">2. Sub-GHz 频段与数据速率设置<a class="headerlink" href="#2-sub-ghz-frequency-data-rate-configuration" title="Permanent link">&para;</a></h2>
+<h2 id="2-sub-ghz-frequency-data-rate-configuration">2. Sub-GHz 频段与数据速率设置<a class="headerlink" href="#2-sub-ghz-frequency-data-rate-configuration" title="Permanent link">#</a></h2>
 <p>MIU SDK 运用 Rafael RT58x 的 Sub-GHz 功能，可弹性设置频段与数据速率。这些项目是在<strong>编译时期（compile-time）</strong>通过特定的设置宏来定义，通常位于 <code>sdk_config.h</code> 或项目的 <code>CMakeLists.txt</code> 中。</p>
 <ul>
 <li>
@@ -2720,7 +2720,7 @@
 </ul>
 <p><strong>重要：</strong> 若要让设备在同一个 mesh 网络中通信，它们在编译时<strong>必须设置相同的频段与数据速率</strong>。</p>
 <hr />
-<h2 id="3-required-tools">3. 所需工具<a class="headerlink" href="#3-required-tools" title="Permanent link">&para;</a></h2>
+<h2 id="3-required-tools">3. 所需工具<a class="headerlink" href="#3-required-tools" title="Permanent link">#</a></h2>
 <p>请下载并安装下列工具：</p>
 <ul>
 <li>
@@ -2732,7 +2732,7 @@
   <a href="https://www.wireshark.org/download.html">https://www.wireshark.org/download.html</a></p>
 </li>
 </ul>
-<h3 id="environment-setup">环境设置<a class="headerlink" href="#environment-setup" title="Permanent link">&para;</a></h3>
+<h3 id="environment-setup">环境设置<a class="headerlink" href="#environment-setup" title="Permanent link">#</a></h3>
 <p>您可以使用提供的自动化脚本，而不必手动安装相依套件并拷贝文件：</p>
 <ol>
 <li>从 <a href="https://github.com/RafaelMicro/pyspinel.git">https://github.com/RafaelMicro/pyspinel.git</a> 拷贝（clone）或下载此保存库。</li>
@@ -2743,19 +2743,19 @@
 </ul>
 </li>
 </ol>
-<h3 id="figure-1-extcap-directory">图 1：Extcap 文件夹<a class="headerlink" href="#figure-1-extcap-directory" title="Permanent link">&para;</a></h3>
+<h3 id="figure-1-extcap-directory">图 1：Extcap 文件夹<a class="headerlink" href="#figure-1-extcap-directory" title="Permanent link">#</a></h3>
 <p align="center">
     <img src="../../../../../sdk/SubG/mesh-it-up/picture/miu-sniffer-extcap-directory.jpg" alt="MIU Sniffer Extcap 文件夹" width="600"/>
   </p>
 
 <p>设置完成后，请重新启动 Wireshark，并确认是否出现「sniffer」接口。若未出现，请前往 <strong>Capture → Refresh Interfaces</strong> 重新扫描可用的接口。</p>
-<h3 id="figure-2-capture-interfaces">图 2：截取接口<a class="headerlink" href="#figure-2-capture-interfaces" title="Permanent link">&para;</a></h3>
+<h3 id="figure-2-capture-interfaces">图 2：截取接口<a class="headerlink" href="#figure-2-capture-interfaces" title="Permanent link">#</a></h3>
 <p align="center">
     <img src="../../../../../sdk/SubG/mesh-it-up/picture/miu-sniffer-capture-interfaces.jpg" alt="MIU Sniffer 截取接口" width="600"/>
   </p>
 
 <hr />
-<h2 id="4-wireshark-options-settings">4. Wireshark 选项设置<a class="headerlink" href="#4-wireshark-options-settings" title="Permanent link">&para;</a></h2>
+<h2 id="4-wireshark-options-settings">4. Wireshark 选项设置<a class="headerlink" href="#4-wireshark-options-settings" title="Permanent link">#</a></h2>
 <p>点击「OpenThread Sniffer」接口旁的<strong>齿轮图标</strong>，打开设置菜单：</p>
 <ol>
 <li><strong>Min/Max Channel</strong>：依照您编译时所用的 Sub-GHz 频段设置边界（例如 915MHz 时，Min 设为 <code>1</code>、Max 设为 <code>10</code>）。</li>
@@ -2769,43 +2769,43 @@
 <p><strong>疑难排解：</strong>
 若出现错误弹出窗口 <code>[ERROR] Channel X is out of range!</code>，请确认您所选的 Channel 严格落在已定义的 Min Channel 与 Max Channel 范围之内。</p>
 </blockquote>
-<h3 id="figure-3-channel">图 3：channel<a class="headerlink" href="#figure-3-channel" title="Permanent link">&para;</a></h3>
+<h3 id="figure-3-channel">图 3：channel<a class="headerlink" href="#figure-3-channel" title="Permanent link">#</a></h3>
 <p align="center">
     <img src="../../../../../sdk/SubG/mesh-it-up/picture/miu-sniffer-channel.jpg" alt="MIU Sniffer channel" width="600"/>
   </p>
 
 <hr />
-<h2 id="5-thread-protocol-configuration-in-wireshark">5. 在 Wireshark 中设置 Thread 协定<a class="headerlink" href="#5-thread-protocol-configuration-in-wireshark" title="Permanent link">&para;</a></h2>
+<h2 id="5-thread-protocol-configuration-in-wireshark">5. 在 Wireshark 中设置 Thread 协定<a class="headerlink" href="#5-thread-protocol-configuration-in-wireshark" title="Permanent link">#</a></h2>
 <p>在 Wireshark 中前往 <strong>Preferences → Protocols</strong>，设置协定相关选项。</p>
-<h3 id="51-ieee-802154">5.1 IEEE 802.15.4<a class="headerlink" href="#51-ieee-802154" title="Permanent link">&para;</a></h3>
+<h3 id="51-ieee-802154">5.1 IEEE 802.15.4<a class="headerlink" href="#51-ieee-802154" title="Permanent link">#</a></h3>
 <ol>
 <li>点击 <code>+</code> 按钮添加解密密钥。</li>
 <li>在 <strong>Decryption Key</strong> 字段输入 <strong>Thread Network Master Key</strong>。</li>
 <li>将 <strong>Decryption Key Index</strong> 设为 <code>1</code>。</li>
 <li>将 <strong>Key Hash</strong> 设为 <code>Thread hash</code>。</li>
 </ol>
-<h3 id="figure-4-ieee802154-key">图 4：IEEE802.15.4 密钥<a class="headerlink" href="#figure-4-ieee802154-key" title="Permanent link">&para;</a></h3>
+<h3 id="figure-4-ieee802154-key">图 4：IEEE802.15.4 密钥<a class="headerlink" href="#figure-4-ieee802154-key" title="Permanent link">#</a></h3>
 <p align="center">
     <img src="../../../../../sdk/SubG/mesh-it-up/picture/miu-sniffer-IEEE802.15.4-key.jpg" alt="MIU Sniffer IEEE802.15.4 密钥" width="600"/>
   </p>
 
-<h3 id="52-thread">5.2 Thread<a class="headerlink" href="#52-thread" title="Permanent link">&para;</a></h3>
+<h3 id="52-thread">5.2 Thread<a class="headerlink" href="#52-thread" title="Permanent link">#</a></h3>
 <ol>
 <li>将 <strong>Thread sequence counter</strong> 设为 <code>00000000</code>。</li>
 <li>取消勾选 <strong>Use PAN ID as first two octets of master key</strong>。</li>
 <li>勾选 <strong>Automatically acquire Thread sequence counter</strong>。</li>
 </ol>
-<h3 id="figure-5-thread">图 5：Thread<a class="headerlink" href="#figure-5-thread" title="Permanent link">&para;</a></h3>
+<h3 id="figure-5-thread">图 5：Thread<a class="headerlink" href="#figure-5-thread" title="Permanent link">#</a></h3>
 <p align="center">
     <img src="../../../../../sdk/SubG/mesh-it-up/picture/miu-sniffer-thread.jpg" alt="MIU Sniffer Thread" width="600"/>
   </p>
 
-<h3 id="53-coap">5.3 CoAP<a class="headerlink" href="#53-coap" title="Permanent link">&para;</a></h3>
+<h3 id="53-coap">5.3 CoAP<a class="headerlink" href="#53-coap" title="Permanent link">#</a></h3>
 <ol>
 <li>将 <strong>UDP port</strong> 设为 <code>61631</code>。</li>
 <li>将 <strong>TCP port</strong> 设为 <code>5683</code>。</li>
 </ol>
-<h3 id="figure-6-udp">图 6：UDP<a class="headerlink" href="#figure-6-udp" title="Permanent link">&para;</a></h3>
+<h3 id="figure-6-udp">图 6：UDP<a class="headerlink" href="#figure-6-udp" title="Permanent link">#</a></h3>
 <p align="center">
     <img src="../../../../../sdk/SubG/mesh-it-up/picture/miu-sniffer-coap.jpg" alt="MIU Sniffer CoAP" width="600"/>
   </p>
@@ -2813,7 +2813,7 @@
 <p>完成上述步骤后，您就能在 Wireshark 中查看 Thread 网络数据包。</p>
 <p>这些设置通常只需设置一次。不过，若某些参数变更（例如 IEEE 802.15.4 网络密钥），您需要再次更新对应的设置。</p>
 <hr />
-<h2 id="6-next-steps">6. 后续步骤<a class="headerlink" href="#6-next-steps" title="Permanent link">&para;</a></h2>
+<h2 id="6-next-steps">6. 后续步骤<a class="headerlink" href="#6-next-steps" title="Permanent link">#</a></h2>
 <p>您已成功使用 <code>miu-sniffer</code> 设备创建基本的 Mesh 网络，接下来可以探索更高端的功能：</p>
 <ul>
 <li><strong>探索其他范例：</strong> 学习运行 <code>miu-ftd</code> 或 <code>miu-mtd</code>，以了解不同的 MIU 范例。<ul>
@@ -2928,6 +2928,8 @@
     
     
       <script src="../../../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../../../javascripts/chip-selector.js"></script>
       
     
   </body>

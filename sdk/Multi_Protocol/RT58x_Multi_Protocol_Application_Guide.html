@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -3139,8 +3139,8 @@
   
 
 
-<h1 id="rt58x-zigbeeble-multi-protocol-application-guide">RT58x Zigbee/BLE Multi-Protocol Application Guide<a class="headerlink" href="#rt58x-zigbeeble-multi-protocol-application-guide" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<h1 id="rt58x-zigbeeble-multi-protocol-application-guide">RT58x Zigbee/BLE Multi-Protocol Application Guide<a class="headerlink" href="#rt58x-zigbeeble-multi-protocol-application-guide" title="Permanent link">#</a></h1>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">#</a></h2>
 <p>A multi-protocol application runs two protocol stacks concurrently on a single RT58x SoC: the
 Zigbee stack over IEEE 802.15.4 and the Bluetooth LE host over BLE, sharing one 2.4 GHz radio.
 This lets a product keep its Zigbee functionality while offering a BLE channel for provisioning,
@@ -3158,7 +3158,7 @@ combines:</p>
 <a href="../Zigbee/zigbee_application_note.html">Zigbee Application Note</a> and
 <a href="../BLE/RT58x_BLE_SDK_Application_Guide.html">RT58x BLE SDK Application Guide</a>; this guide focuses on
 what is specific to running both at once.</p>
-<h2 id="table-of-contents">Table of Contents<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h2>
+<h2 id="table-of-contents">Table of Contents<a class="headerlink" href="#table-of-contents" title="Permanent link">#</a></h2>
 <ol>
 <li><a href="#1-system-architecture">System Architecture</a></li>
 <li><a href="#2-application-development">Application Development</a></li>
@@ -3168,8 +3168,8 @@ what is specific to running both at once.</p>
 <li><a href="#references">References</a></li>
 </ol>
 <hr />
-<h2 id="1-system-architecture">1. System Architecture<a class="headerlink" href="#1-system-architecture" title="Permanent link">&para;</a></h2>
-<h3 id="11-multi-protocol-rf-mode">1.1 Multi-Protocol RF Mode<a class="headerlink" href="#11-multi-protocol-rf-mode" title="Permanent link">&para;</a></h3>
+<h2 id="1-system-architecture">1. System Architecture<a class="headerlink" href="#1-system-architecture" title="Permanent link">#</a></h2>
+<h3 id="11-multi-protocol-rf-mode">1.1 Multi-Protocol RF Mode<a class="headerlink" href="#11-multi-protocol-rf-mode" title="Permanent link">#</a></h3>
 <p>Both stacks share one radio, so the RF subsystem must be started in multi-protocol mode and the
 multi-protocol RF firmware must be linked into the image. Three things have to agree:</p>
 <table>
@@ -3209,7 +3209,7 @@ CONFIG_BLUETOOTH_LE_SERVICE_FOTA=y
 CONFIG_BLE_SUPPORT_NUM_CONN_MAX=1
 CONFIG_BUILD_COMPONENT_ZIGBEE=y
 </code></pre></div>
-<h3 id="12-task-architecture">1.2 Task Architecture<a class="headerlink" href="#12-task-architecture" title="Permanent link">&para;</a></h3>
+<h3 id="12-task-architecture">1.2 Task Architecture<a class="headerlink" href="#12-task-architecture" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code>  +---------------------------- User Application ----------------------------+
   |                                                                          |
   |   app_main_loop()  "app-zigbee"          ble_trsp_task()  "app-ble"      |
@@ -3252,7 +3252,7 @@ parameters live in those calls and in
 Zigbee operation (network steering, flash write) cannot stall the BLE connection and vice versa.
 Both stacks run at a higher priority than either application task, so protocol timing is preserved
 even when the application is busy.</p>
-<h3 id="13-concurrency-rules">1.3 Concurrency Rules<a class="headerlink" href="#13-concurrency-rules" title="Permanent link">&para;</a></h3>
+<h3 id="13-concurrency-rules">1.3 Concurrency Rules<a class="headerlink" href="#13-concurrency-rules" title="Permanent link">#</a></h3>
 <p>Because two application tasks now exist alongside two stacks, three rules must be followed.</p>
 <p><strong>1. Wrap every ZBOSS call in <code>ZB_THREAD_SAFE()</code>.</strong> The Zigbee stack runs in <code>zbStackTask</code>, so any
 ZBOSS API invoked from <code>app-zigbee</code>, from <code>app-ble</code> or from a timer callback must take the stack
@@ -3308,7 +3308,7 @@ interchangeable:</p>
 WDT ISR use them (or only raise a flag) and never call a blocking API. The WDT ISR in <code>main.c</code> is a
 worked example: it sets <code>g_wdt_timeout_warn</code> and lets <code>app_main_loop()</code> print the message, because
 <code>log_error()</code> takes a UART semaphore that cannot be taken from an ISR.</p>
-<h3 id="14-file-structure">1.4 File Structure<a class="headerlink" href="#14-file-structure" title="Permanent link">&para;</a></h3>
+<h3 id="14-file-structure">1.4 File Structure<a class="headerlink" href="#14-file-structure" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code>examples/zigbee-ble/zb-ble-lighting-app/
 ├── CMakeLists.txt
 ├── Kconfig
@@ -3341,7 +3341,7 @@ worked example: it sets <code>g_wdt_timeout_warn</code> and lets <code>app_main_
 </code></pre></div>
 <p>The Zigbee-side files play the same roles as in a single-protocol Zigbee example; the four
 <code>ble_*</code> files and the BLE portion of <code>main.c</code> are what the dual-protocol integration adds.</p>
-<h3 id="15-build-configuration">1.5 Build Configuration<a class="headerlink" href="#15-build-configuration" title="Permanent link">&para;</a></h3>
+<h3 id="15-build-configuration">1.5 Build Configuration<a class="headerlink" href="#15-build-configuration" title="Permanent link">#</a></h3>
 <ul>
 <li><strong><code>CMakeLists.txt</code></strong> — lists the sources (including the three <code>ble_*.c</code> files), enables the BLE
   compile options, sets the EnhancedFlashDataset region per chip, selects the Zigbee role macros,
@@ -3432,8 +3432,8 @@ worked example: it sets <code>g_wdt_timeout_warn</code> and lets <code>app_main_
   (<code>CONFIG_UART_STDIO_PORT=0</code>, TX GPIO17, RX GPIO16, 115200).</li>
 </ul>
 <hr />
-<h2 id="2-application-development">2. Application Development<a class="headerlink" href="#2-application-development" title="Permanent link">&para;</a></h2>
-<h3 id="21-application-flow">2.1 Application Flow<a class="headerlink" href="#21-application-flow" title="Permanent link">&para;</a></h3>
+<h2 id="2-application-development">2. Application Development<a class="headerlink" href="#2-application-development" title="Permanent link">#</a></h2>
+<h3 id="21-application-flow">2.1 Application Flow<a class="headerlink" href="#21-application-flow" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code>main()
  ├─ uart_stdio_init() / vHeapRegionsInt() / hosal_flash_init()
  ├─ enhanced_flash_dataset_init() ──► check_reboot_count()
@@ -3459,7 +3459,7 @@ worked example: it sets <code>g_wdt_timeout_warn</code> and lets <code>app_main_
    JOINED    → restore scene/startup state,                                      service handlers
                start the Zigbee OTA client
 </code></pre></div>
-<h3 id="22-initialization">2.2 Initialization<a class="headerlink" href="#22-initialization" title="Permanent link">&para;</a></h3>
+<h3 id="22-initialization">2.2 Initialization<a class="headerlink" href="#22-initialization" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">uart_stdio_init</span><span class="p">();</span>
 <span class="w">    </span><span class="n">vHeapRegionsInt</span><span class="p">();</span>
@@ -3497,7 +3497,7 @@ worked example: it sets <code>g_wdt_timeout_warn</code> and lets <code>app_main_
 </ol>
 <p>Note that <code>vTaskStartScheduler()</code> is what actually starts all of these; nothing runs until then, so
 the two stacks come up in parallel rather than in sequence.</p>
-<h3 id="23-zigbee-application-loop">2.3 Zigbee Application Loop<a class="headerlink" href="#23-zigbee-application-loop" title="Permanent link">&para;</a></h3>
+<h3 id="23-zigbee-application-loop">2.3 Zigbee Application Loop<a class="headerlink" href="#23-zigbee-application-loop" title="Permanent link">#</a></h3>
 <p><code>app_main_loop()</code> in <code>src/main.c</code> is the <code>app-zigbee</code> task. Before entering its loop it registers
 the endpoint definitions with the stack and installs the ZCL handler for every endpoint:</p>
 <div class="highlight"><pre><span></span><code><span class="n">ZB_THREAD_SAFE</span><span class="p">(</span>
@@ -3538,7 +3538,7 @@ the endpoint definitions with the stack and installs the ZCL handler for every e
 defined it instead configures a sleepy end device (<code>zb_set_network_ed_role()</code>,
 <code>ED_AGING_TIMEOUT_64MIN</code>, <code>zb_set_rx_on_when_idle(0)</code>, a 1000 ms keep-alive). The IEEE address comes
 from the OTP MAC address, falling back to the flash unique ID when the OTP field is blank.</p>
-<h3 id="24-zigbee-stack-signal-handler">2.4 Zigbee Stack Signal Handler<a class="headerlink" href="#24-zigbee-stack-signal-handler" title="Permanent link">&para;</a></h3>
+<h3 id="24-zigbee-stack-signal-handler">2.4 Zigbee Stack Signal Handler<a class="headerlink" href="#24-zigbee-stack-signal-handler" title="Permanent link">#</a></h3>
 <p><code>zboss_signal_handler()</code> in <code>src/zigbee_api.c</code> runs in stack context and converts ZBOSS signals into
 application events:</p>
 <table>
@@ -3572,7 +3572,7 @@ application events:</p>
 <span class="n">ZB_SCHEDULE_APP_ALARM</span><span class="p">(</span><span class="n">zb_zcl_ota_upgrade_init_client</span><span class="p">,</span><span class="w"> </span><span class="n">param</span><span class="p">,</span>
 <span class="w">                      </span><span class="n">ZB_MILLISECONDS_TO_BEACON_INTERVAL</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000</span><span class="p">));</span>
 </code></pre></div>
-<h3 id="25-zcl-message-handling">2.5 ZCL Message Handling<a class="headerlink" href="#25-zcl-message-handling" title="Permanent link">&para;</a></h3>
+<h3 id="25-zcl-message-handling">2.5 ZCL Message Handling<a class="headerlink" href="#25-zcl-message-handling" title="Permanent link">#</a></h3>
 <p><code>zigbee_zcl_msg_handler()</code> in <code>src/zigbee_zcl_msg_handler.c</code> receives every ZCL command addressed to
 the application endpoint and implements the light behaviour: attribute reads and writes, Basic
 reset, Identify, Groups (add / remove / remove-all, including add-if-identifying), the full Scenes
@@ -3582,7 +3582,7 @@ Control (move, step, move-to-level, with and without On/Off). Dimming ramps and 
 are driven by software timers, and the resulting brightness is applied through
 <code>pwm_ctl_set_level()</code>.</p>
 <p>Handler code runs in stack context, so it must <strong>not</strong> wrap its ZBOSS calls in <code>ZB_THREAD_SAFE()</code>.</p>
-<h3 id="26-endpoint-and-cluster-definition">2.6 Endpoint and Cluster Definition<a class="headerlink" href="#26-endpoint-and-cluster-definition" title="Permanent link">&para;</a></h3>
+<h3 id="26-endpoint-and-cluster-definition">2.6 Endpoint and Cluster Definition<a class="headerlink" href="#26-endpoint-and-cluster-definition" title="Permanent link">#</a></h3>
 <p><code>src/zcl_construction.c</code> declares the attributes, clusters and endpoints. Two endpoints are defined:</p>
 <table>
 <thead>
@@ -3613,7 +3613,7 @@ are driven by software timers, and the resulting brightness is applied through
 <code>downloaded_file_ver</code>, <code>image_status</code>, <code>manufacturer</code>, <code>image_type</code>, …) are declared here and reached
 from the application through the accessors in <code>zigbee_api.h</code> (<code>z_get_file_version()</code>,
 <code>z_set_file_version()</code>, <code>z_set_OTA_status()</code>, …). The default <code>file_version</code> is <code>0x01010101</code>.</p>
-<h3 id="27-ble-application-task">2.7 BLE Application Task<a class="headerlink" href="#27-ble-application-task" title="Permanent link">&para;</a></h3>
+<h3 id="27-ble-application-task">2.7 BLE Application Task<a class="headerlink" href="#27-ble-application-task" title="Permanent link">#</a></h3>
 <p><code>ble_trsp_app_init()</code> builds the BLE side and creates the <code>app-ble</code> task:</p>
 <div class="highlight"><pre><span></span><code><span class="n">g_app_msg_q</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">xQueueCreate</span><span class="p">(</span><span class="n">APP_QUEUE_SIZE</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">app_queue_t</span><span class="p">));</span>
 <span class="n">semaphore_cb</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">xSemaphoreCreateCounting</span><span class="p">(</span><span class="n">BLE_APP_CB_QUEUE_SIZE</span><span class="p">,</span><span class="w"> </span><span class="n">BLE_APP_CB_QUEUE_SIZE</span><span class="p">);</span>
@@ -3683,7 +3683,7 @@ block an ISR from posting.</p>
 <span class="w">    </span><span class="k">break</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
-<h3 id="28-ble-host-callbacks-and-event-handling">2.8 BLE Host Callbacks and Event Handling<a class="headerlink" href="#28-ble-host-callbacks-and-event-handling" title="Permanent link">&para;</a></h3>
+<h3 id="28-ble-host-callbacks-and-event-handling">2.8 BLE Host Callbacks and Event Handling<a class="headerlink" href="#28-ble-host-callbacks-and-event-handling" title="Permanent link">#</a></h3>
 <p>Three callbacks move host events into the application queue; each allocates a <code>ble_tlv_t</code>, copies
 the event in and posts it, releasing the semaphore and freeing the buffer on failure:</p>
 <table>
@@ -3757,7 +3757,7 @@ the event in and posts it, releasing the semaphore and freeing the buffer on fai
 </table>
 <p>Restarting advertising on disconnection means the device is always reachable over BLE without any
 user action.</p>
-<h3 id="29-ble-application-requests">2.9 BLE Application Requests<a class="headerlink" href="#29-ble-application-requests" title="Permanent link">&para;</a></h3>
+<h3 id="29-ble-application-requests">2.9 BLE Application Requests<a class="headerlink" href="#29-ble-application-requests" title="Permanent link">#</a></h3>
 <p><code>ble_app_request_set()</code> posts a request to the BLE task from either task or interrupt context, and
 <code>app_peripheral_handler()</code> executes it:</p>
 <table>
@@ -3785,7 +3785,7 @@ user action.</p>
 <p>Advertising uses <code>ADV_TYPE_ADV_IND</code> with a 160-unit (100 ms) interval on all channels, an
 advertising payload carrying only the flags, and the device name <code>LIGHTING_TRSP</code> in the scan
 response.</p>
-<h3 id="210-ble-initialization-sequence-and-hci-pacing">2.10 BLE Initialization Sequence and HCI Pacing<a class="headerlink" href="#210-ble-initialization-sequence-and-hci-pacing" title="Permanent link">&para;</a></h3>
+<h3 id="210-ble-initialization-sequence-and-hci-pacing">2.10 BLE Initialization Sequence and HCI Pacing<a class="headerlink" href="#210-ble-initialization-sequence-and-hci-pacing" title="Permanent link">#</a></h3>
 <p><code>ble_init()</code> runs once at the start of <code>ble_trsp_task()</code>:</p>
 <ol>
 <li>register the three host callbacks,</li>
@@ -3819,7 +3819,7 @@ capacity:</p>
 <p>This pacing matters specifically in a multi-protocol build: the radio is shared, so HCI commands
 drain more slowly than in a BLE-only application, and issuing initialization commands back to back
 can overflow the HCI queues. Keep this pacing when adding further initialization steps.</p>
-<h3 id="211-persistence-recovery-and-watchdog">2.11 Persistence, Recovery and Watchdog<a class="headerlink" href="#211-persistence-recovery-and-watchdog" title="Permanent link">&para;</a></h3>
+<h3 id="211-persistence-recovery-and-watchdog">2.11 Persistence, Recovery and Watchdog<a class="headerlink" href="#211-persistence-recovery-and-watchdog" title="Permanent link">#</a></h3>
 <p><strong>Persistent data.</strong> EnhancedFlashDataset stores four keys:</p>
 <table>
 <thead>
@@ -3869,8 +3869,8 @@ flash erase/write, OTA block handling — not the sleep period. <code>hosal_wdt_
 checked at start-up so a previous watchdog reset is reported even if the hang prevented the warning
 from being printed.</p>
 <hr />
-<h2 id="3-ble-transparent-service-trsp">3. BLE Transparent Service (TRSP)<a class="headerlink" href="#3-ble-transparent-service-trsp" title="Permanent link">&para;</a></h2>
-<h3 id="31-service-and-characteristic-uuids">3.1 Service and Characteristic UUIDs<a class="headerlink" href="#31-service-and-characteristic-uuids" title="Permanent link">&para;</a></h3>
+<h2 id="3-ble-transparent-service-trsp">3. BLE Transparent Service (TRSP)<a class="headerlink" href="#3-ble-transparent-service-trsp" title="Permanent link">#</a></h2>
+<h3 id="31-service-and-characteristic-uuids">3.1 Service and Characteristic UUIDs<a class="headerlink" href="#31-service-and-characteristic-uuids" title="Permanent link">#</a></h3>
 <p>The Transparent Service is a Rafael proprietary service that emulates a serial port over BLE. See
 <a href="../BLE/RT58x_BLE_SDK_Service_Profile_Guide.html">RT58x BLE SDK Service &amp; Profile Guide</a> for how such
 a service is defined; the implementation is in
@@ -3921,7 +3921,7 @@ a service is defined; the implementation is in
 </tr>
 </tbody>
 </table>
-<h3 id="32-profile-composition">3.2 Profile Composition<a class="headerlink" href="#32-profile-composition" title="Permanent link">&para;</a></h3>
+<h3 id="32-profile-composition">3.2 Profile Composition<a class="headerlink" href="#32-profile-composition" title="Permanent link">#</a></h3>
 <p><code>include/ble_profile.h</code> declares the per-link service information and the connection limits
 (<code>MAX_NUM_CONN_GAPS</code>, <code>_GATTS</code>, <code>_DIS</code>, <code>_TRSPS</code>, <code>_FOTAS</code>, all 1), and <code>src/ble_profile_def.c</code>
 combines the services into the attribute database for link 0:</p>
@@ -3939,7 +3939,7 @@ combines the services into the attribute database for link 0:</p>
 <code>gap_role = BLE_GAP_ROLE_PERIPHERAL</code>. <code>server_profile_init()</code> initialises each service in turn and
 registers the two application handlers — <code>ble_svcs_trsps_evt_handler</code> and
 <code>ble_svcs_fotas_evt_handler</code>.</p>
-<h3 id="33-ble-to-uart-data-path">3.3 BLE to UART Data Path<a class="headerlink" href="#33-ble-to-uart-data-path" title="Permanent link">&para;</a></h3>
+<h3 id="33-ble-to-uart-data-path">3.3 BLE to UART Data Path<a class="headerlink" href="#33-ble-to-uart-data-path" title="Permanent link">#</a></h3>
 <p>Data written to <code>UDATRW01</code> is first offered to the in-band command parser (§3.5) and otherwise
 forwarded to the TRSP UART:</p>
 <div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">ble_svcs_trsps_evt_handler</span><span class="p">(</span><span class="n">ble_evt_att_param_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_param</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -3965,7 +3965,7 @@ forwarded to the TRSP UART:</p>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<h3 id="34-uart-to-ble-data-path">3.4 UART to BLE Data Path<a class="headerlink" href="#34-uart-to-ble-data-path" title="Permanent link">&para;</a></h3>
+<h3 id="34-uart-to-ble-data-path">3.4 UART to BLE Data Path<a class="headerlink" href="#34-uart-to-ble-data-path" title="Permanent link">#</a></h3>
 <p>The TRSP UART runs in interrupt RX mode. <code>uart_data_handler()</code> accumulates characters and flushes a
 buffer when a line ends (<code>\n</code> or <code>\r</code>) or when the buffer reaches <code>g_trsp_mtu - 3</code> bytes — the
 largest payload that fits in one notification for the negotiated MTU:</p>
@@ -3988,7 +3988,7 @@ largest payload that fits in one notification for the negotiated MTU:</p>
 <p>Two buffers are used in rotation, and <code>g_data_send_pending</code> provides back-pressure: while a send is
 outstanding, new ISR data is dropped rather than overwriting a buffer that has not been transmitted.
 If the send fails the request is re-queued.</p>
-<h3 id="35-in-band-commands">3.5 In-Band Commands<a class="headerlink" href="#35-in-band-commands" title="Permanent link">&para;</a></h3>
+<h3 id="35-in-band-commands">3.5 In-Band Commands<a class="headerlink" href="#35-in-band-commands" title="Permanent link">#</a></h3>
 <p><code>handle_trsp_command()</code> inspects the received TRSP payload before it is forwarded to the UART, which
 lets a BLE client control the Zigbee side without a separate GATT service. The example implements
 one command:</p>
@@ -4009,8 +4009,8 @@ one command:</p>
 function — and remember that it runs in the <code>app-ble</code> task, so every ZBOSS call needs
 <code>ZB_THREAD_SAFE()</code> (§1.3).</p>
 <hr />
-<h2 id="4-running-the-demo">4. Running the Demo<a class="headerlink" href="#4-running-the-demo" title="Permanent link">&para;</a></h2>
-<h3 id="41-prerequisites">4.1 Prerequisites<a class="headerlink" href="#41-prerequisites" title="Permanent link">&para;</a></h3>
+<h2 id="4-running-the-demo">4. Running the Demo<a class="headerlink" href="#4-running-the-demo" title="Permanent link">#</a></h2>
+<h3 id="41-prerequisites">4.1 Prerequisites<a class="headerlink" href="#41-prerequisites" title="Permanent link">#</a></h3>
 <ul>
 <li><strong>One RT58x EVB</strong> flashed with this example. Supported targets: RT582, RT583, RT584H, RT584HA4 and
   RT584L EVB.</li>
@@ -4045,7 +4045,7 @@ function — and remember that it runs in the <code>app-ble</code> task, so ever
 </table>
 <p>The debug console is enough to follow the demo. Connect the TRSP UART to a second terminal only
   when you want to exercise the pass-through in both directions.</p>
-<h3 id="42-build-and-flash">4.2 Build and Flash<a class="headerlink" href="#42-build-and-flash" title="Permanent link">&para;</a></h3>
+<h3 id="42-build-and-flash">4.2 Build and Flash<a class="headerlink" href="#42-build-and-flash" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code>cmake<span class="w"> </span>-DCUSTOM_CONFIG_DIR<span class="o">=</span><span class="s2">"examples/zigbee-ble/zb-ble-lighting-app/default-RT582-EVB.config"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">      </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build_zb_ble<span class="w"> </span>-G<span class="w"> </span>Ninja
 cmake<span class="w"> </span>--build<span class="w"> </span>build_zb_ble<span class="w"> </span>-j16
@@ -4059,7 +4059,7 @@ See the <a href="../SDK_Setup/sdk_setup.html">Setup guide</a> for the toolchain 
 See <a href="../SDK_Setup/sdk_build_examples.html">Build Examples</a> for the flashing procedure.</p>
 <p>To change the configuration, run <code>python3 -m menuconfig</code> from the repository root and save the
 result over the example's <code>.config</code> file.</p>
-<h3 id="43-joining-a-zigbee-network">4.3 Joining a Zigbee Network<a class="headerlink" href="#43-joining-a-zigbee-network" title="Permanent link">&para;</a></h3>
+<h3 id="43-joining-a-zigbee-network">4.3 Joining a Zigbee Network<a class="headerlink" href="#43-joining-a-zigbee-network" title="Permanent link">#</a></h3>
 <p>After reset the device logs its version and MAC address, starts both stacks and begins network
 steering. On success the console reports the network parameters:</p>
 <div class="highlight"><pre><span></span><code>zb-ble-lighting-app version : &lt;version&gt;
@@ -4079,7 +4079,7 @@ coordinator and reset the device to retry immediately. Network parameters persis
 cycle the device rejoins its previous network without commissioning.</p>
 <p>Note that the BLE peripheral is advertising throughout — it does not wait for the Zigbee side to
 join, and joining does not interrupt advertising.</p>
-<h3 id="44-controlling-the-light-over-zigbee">4.4 Controlling the Light over Zigbee<a class="headerlink" href="#44-controlling-the-light-over-zigbee" title="Permanent link">&para;</a></h3>
+<h3 id="44-controlling-the-light-over-zigbee">4.4 Controlling the Light over Zigbee<a class="headerlink" href="#44-controlling-the-light-over-zigbee" title="Permanent link">#</a></h3>
 <p>With the device joined, the light responds to standard ZCL commands on endpoint 1:</p>
 <table>
 <thead>
@@ -4113,7 +4113,7 @@ join, and joining does not interrupt advertising.</p>
 </table>
 <p>Power-on behaviour follows the <code>StartUpOnOff</code> and <code>StartUpCurrentLevel</code> attributes, which are
 restored from <code>startupdb</code> when the device joins.</p>
-<h3 id="45-connecting-over-ble">4.5 Connecting over BLE<a class="headerlink" href="#45-connecting-over-ble" title="Permanent link">&para;</a></h3>
+<h3 id="45-connecting-over-ble">4.5 Connecting over BLE<a class="headerlink" href="#45-connecting-over-ble" title="Permanent link">#</a></h3>
 <p>The device advertises as <strong><code>LIGHTING_TRSP</code></strong> with a 100 ms advertising interval; the complete local
 name is in the scan response. Connect with any BLE client and you should see the console report the
 connection and the negotiated MTU:</p>
@@ -4124,7 +4124,7 @@ BLE conn updated, ID=0
 </code></pre></div>
 <p>The GATT database exposes GAP, GATT, Device Information, TRSP (§3.1) and FOTA. On disconnection the
 device logs the reason and restarts advertising automatically.</p>
-<h3 id="46-transparent-data-transfer">4.6 Transparent Data Transfer<a class="headerlink" href="#46-transparent-data-transfer" title="Permanent link">&para;</a></h3>
+<h3 id="46-transparent-data-transfer">4.6 Transparent Data Transfer<a class="headerlink" href="#46-transparent-data-transfer" title="Permanent link">#</a></h3>
 <p><strong>BLE to UART:</strong> write a payload to the <code>UDATRW01</code> characteristic
 (<code>505152535455565758595A5B5C5D5E5F</code>), using either a write or a write-without-response. Unless it
 matches an in-band command, the bytes appear on the TRSP UART (UART1, 115200 8N1).</p>
@@ -4132,7 +4132,7 @@ matches an in-band command, the bytes appear on the TRSP UART (UART1, 115200 8N1
 (<code>303132333435363738393A3B3C3D3E3F</code>), then type a line into the TRSP UART terminal. The line is sent
 as a notification when you press Enter, or earlier if it reaches <code>MTU - 3</code> bytes. Without the CCCD
 enabled for notification or indication, nothing is sent.</p>
-<h3 id="47-factory-reset-over-ble">4.7 Factory Reset over BLE<a class="headerlink" href="#47-factory-reset-over-ble" title="Permanent link">&para;</a></h3>
+<h3 id="47-factory-reset-over-ble">4.7 Factory Reset over BLE<a class="headerlink" href="#47-factory-reset-over-ble" title="Permanent link">#</a></h3>
 <p>Writing the string <code>Leave</code> to <code>UDATRW01</code> resets the Zigbee side to factory-new:</p>
 <div class="highlight"><pre><span></span><code>TRSP command: Leave -&gt; factory reset
 Device do factory reset
@@ -4145,8 +4145,8 @@ the reboot it advertises again and starts network steering from scratch.</p>
 <p>The same factory reset can be reached without a BLE client by power-cycling the device five times in
 quick succession (§2.11).</p>
 <hr />
-<h2 id="5-firmware-update-ota">5. Firmware Update (OTA)<a class="headerlink" href="#5-firmware-update-ota" title="Permanent link">&para;</a></h2>
-<h3 id="51-overview">5.1 Overview<a class="headerlink" href="#51-overview" title="Permanent link">&para;</a></h3>
+<h2 id="5-firmware-update-ota">5. Firmware Update (OTA)<a class="headerlink" href="#5-firmware-update-ota" title="Permanent link">#</a></h2>
+<h3 id="51-overview">5.1 Overview<a class="headerlink" href="#51-overview" title="Permanent link">#</a></h3>
 <p>This example carries two independent firmware-update paths:</p>
 <table>
 <thead>
@@ -4186,7 +4186,7 @@ quick succession (§2.11).</p>
 </table>
 <p>Both write the new image into the same dual-bank flash layout and are applied by the bootloader on
 the next reset, so <strong>only one update may be in progress at a time</strong>.</p>
-<h3 id="52-firmware-update-over-ble-fota">5.2 Firmware Update over BLE (FOTA)<a class="headerlink" href="#52-firmware-update-over-ble-fota" title="Permanent link">&para;</a></h3>
+<h3 id="52-firmware-update-over-ble-fota">5.2 Firmware Update over BLE (FOTA)<a class="headerlink" href="#52-firmware-update-over-ble-fota" title="Permanent link">#</a></h3>
 <p>The complete BLE FOTA procedure — the dual-bank flash layout, building the BLE <code>.bin</code> with system
 information, producing the FOTA bin file with the PC tool, running the update from the mobile app,
 and the FOTA command/data protocol — is documented in
@@ -4230,7 +4230,7 @@ transfer is abandoned cleanly and the next connection can start over.</p>
 from <code>zigbee_app_init()</code> at start-up) reads the bank information, logs <code>OTA success</code> when
 <code>fotabank_ready == FOTA_IMAGE_READY</code> and <code>fota_result == FOTA_RESULT_SUCCESS</code>, and erases the sector
 so the result is reported once.</p>
-<h3 id="53-firmware-update-over-zigbee-ota-upgrade-cluster">5.3 Firmware Update over Zigbee (OTA Upgrade Cluster)<a class="headerlink" href="#53-firmware-update-over-zigbee-ota-upgrade-cluster" title="Permanent link">&para;</a></h3>
+<h3 id="53-firmware-update-over-zigbee-ota-upgrade-cluster">5.3 Firmware Update over Zigbee (OTA Upgrade Cluster)<a class="headerlink" href="#53-firmware-update-over-zigbee-ota-upgrade-cluster" title="Permanent link">#</a></h3>
 <p>Endpoint 10 carries an OTA Upgrade <strong>client</strong>, so the device can also be updated by a Zigbee OTA
 server. The client is not started at boot but two seconds after the device joins a network, from
 <code>zboss_signal_handler()</code>:</p>
@@ -4271,7 +4271,7 @@ application through <code>zigbee_api.h</code>:</p>
 </table>
 <p>The current file version is logged at start-up by <code>zb_app_ota_status_chk()</code>, which also performs the
 bank-information check described in §5.2 — the same mechanism serves both update paths.</p>
-<h3 id="54-notes-and-limitations">5.4 Notes and Limitations<a class="headerlink" href="#54-notes-and-limitations" title="Permanent link">&para;</a></h3>
+<h3 id="54-notes-and-limitations">5.4 Notes and Limitations<a class="headerlink" href="#54-notes-and-limitations" title="Permanent link">#</a></h3>
 <ul>
 <li><strong>One update at a time.</strong> Both paths target the same update bank. Do not start a Zigbee OTA
   download while a BLE FOTA transfer is in progress, or vice versa.</li>
@@ -4292,7 +4292,7 @@ bank-information check described in §5.2 — the same mechanism serves both upd
   see also <a href="../SDK_Overview/Flash_Layout_Overview.html">Flash Layout Overview</a>.</li>
 </ul>
 <hr />
-<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">#</a></h2>
 <ul>
 <li><a href="../BLE/RT58x_BLE_SDK_OTA_Guide.html">RT58x BLE SDK OTA Guide</a> — the complete BLE FOTA procedure</li>
 <li><a href="../BLE/RT58x_BLE_SDK_Service_Profile_Guide.html">RT58x BLE SDK Service &amp; Profile Guide</a> — creating and combining GATT services</li>
@@ -4405,6 +4405,8 @@ bank-information check described in §5.2 — the same mechanism serves both upd
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

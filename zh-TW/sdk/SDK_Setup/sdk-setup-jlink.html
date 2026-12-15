@@ -568,7 +568,7 @@
   
   
   <span class="md-ellipsis">
-    編譯第一個範例
+    編譯並燒錄 Hello World
     
   </span>
   
@@ -591,7 +591,7 @@
   
   
   <span class="md-ellipsis">
-    燒錄與除錯
+    在 VS Code 除錯
     
   </span>
   
@@ -1043,7 +1043,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2459,8 +2459,8 @@
   
 
 
-<h1 id="j-link-setup-guide">J-Link 設定指南<a class="headerlink" href="#j-link-setup-guide" title="Permanent link">&para;</a></h1>
-<h2 id="recommended-version">建議版本<a class="headerlink" href="#recommended-version" title="Permanent link">&para;</a></h2>
+<h1 id="j-link-setup-guide">J-Link 設定指南<a class="headerlink" href="#j-link-setup-guide" title="Permanent link">#</a></h1>
+<h2 id="recommended-version">建議版本<a class="headerlink" href="#recommended-version" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -2477,10 +2477,10 @@
 </tr>
 </tbody>
 </table>
-<h2 id="download-and-install-j-link">下載並安裝 J-Link<a class="headerlink" href="#download-and-install-j-link" title="Permanent link">&para;</a></h2>
+<h2 id="download-and-install-j-link">下載並安裝 J-Link<a class="headerlink" href="#download-and-install-j-link" title="Permanent link">#</a></h2>
 <p>J-Link 網站：https://www.segger.com/downloads/jlink</p>
 <p><img alt="drawing" src="../../../sdk/SDK_Setup/picture/tool/DownloadJLinkPage.jpg" style="width:700px"/></p>
-<h3 id="installation-steps">安裝步驟<a class="headerlink" href="#installation-steps" title="Permanent link">&para;</a></h3>
+<h3 id="installation-steps">安裝步驟<a class="headerlink" href="#installation-steps" title="Permanent link">#</a></h3>
 <ol>
 <li>執行安裝程式。</li>
 <li>勾選 <strong>Install J-Link Software and Documentation</strong>。</li>
@@ -2488,7 +2488,7 @@
 <li>其他選項皆保持預設值。</li>
 <li>按一下 <strong>Install</strong>。</li>
 </ol>
-<h3 id="verify-the-installed-version-windows-or-linux">確認已安裝的版本（Windows 或 Linux）<a class="headerlink" href="#verify-the-installed-version-windows-or-linux" title="Permanent link">&para;</a></h3>
+<h3 id="verify-the-installed-version-windows-or-linux">確認已安裝的版本（Windows 或 Linux）<a class="headerlink" href="#verify-the-installed-version-windows-or-linux" title="Permanent link">#</a></h3>
 <ol>
 <li>開啟終端機。在 Windows 上請使用命令提示字元（Command Prompt）；在 Linux 上請使用 Terminal。</li>
 <li>執行以下 command：</li>
@@ -2498,7 +2498,7 @@
 <p>command 會印出以下輸出：</p>
 <div class="highlight"><pre><span></span><code>SEGGER J-Link Commander Vx.xx (Compiled Sep xx xx:xx:xx)
 </code></pre></div>
-<h3 id="update-jlinkdevicesxml">更新 JLinkDevices.xml<a class="headerlink" href="#update-jlinkdevicesxml" title="Permanent link">&para;</a></h3>
+<h3 id="update-jlinkdevicesxml">更新 JLinkDevices.xml<a class="headerlink" href="#update-jlinkdevicesxml" title="Permanent link">#</a></h3>
 <p>有兩種方式可以將 SDK 的晶片定義加入 J-Link。</p>
 <p><strong>選項 A：取代檔案</strong></p>
 <p>將 SDK 的 <code>JLinkDevices.xml</code> 檔案複製並覆蓋現有的 J-Link 檔案：</p>
@@ -2516,7 +2516,7 @@
 </ol>
 <p>這樣會保留您其他的裝置，並加入 RT58x 與 RT584 系列的定義。</p>
 <p><img src="../../../sdk/SDK_Setup/picture/tool/jlink_devicexml.jpg" alt="drawing" style="width:700px"/></p>
-<h2 id="set-the-j-link-path-in-vs-code">在 VS Code 中設定 J-Link 路徑<a class="headerlink" href="#set-the-j-link-path-in-vs-code" title="Permanent link">&para;</a></h2>
+<h2 id="set-the-j-link-path-in-vs-code">在 VS Code 中設定 J-Link 路徑<a class="headerlink" href="#set-the-j-link-path-in-vs-code" title="Permanent link">#</a></h2>
 <ol>
 <li>開啟您的 SDK 資料夾。</li>
 <li>開啟檔案 <code>.vscode/settings.json</code>。</li>
@@ -2561,7 +2561,7 @@
       <nav class="md-footer__inner md-grid" aria-label="頁腳" >
         
           
-          <a href="sdk_debug.html" class="md-footer__link md-footer__link--prev" aria-label="上一頁: 燒錄與除錯">
+          <a href="sdk_debug.html" class="md-footer__link md-footer__link--prev" aria-label="上一頁: 在 VS Code 除錯">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2571,7 +2571,7 @@
                 上一頁
               </span>
               <div class="md-ellipsis">
-                燒錄與除錯
+                在 VS Code 除錯
               </div>
             </div>
           </a>
@@ -2628,6 +2628,8 @@
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

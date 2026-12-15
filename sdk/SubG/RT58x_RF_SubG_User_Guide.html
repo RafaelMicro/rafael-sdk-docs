@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -3163,8 +3163,8 @@
   
 
 
-<h1 id="rt58x-rf-sub-g-user-guide">RT58x RF Sub-G User Guide<a class="headerlink" href="#rt58x-rf-sub-g-user-guide" title="Permanent link">&para;</a></h1>
-<h2 id="table-of-contents">Table of Contents<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h2>
+<h1 id="rt58x-rf-sub-g-user-guide">RT58x RF Sub-G User Guide<a class="headerlink" href="#rt58x-rf-sub-g-user-guide" title="Permanent link">#</a></h1>
+<h2 id="table-of-contents">Table of Contents<a class="headerlink" href="#table-of-contents" title="Permanent link">#</a></h2>
 <ul>
 <li><a href="#1-introduction">1. Introduction</a></li>
 <li><a href="#2-apis">2. APIs</a></li>
@@ -3198,16 +3198,16 @@
 <li><a href="#appendix-mapping-to-the-current-sdk">Appendix: Mapping to the Current SDK</a></li>
 </ul>
 <hr />
-<h2 id="1-introduction">1. Introduction<a class="headerlink" href="#1-introduction" title="Permanent link">&para;</a></h2>
+<h2 id="1-introduction">1. Introduction<a class="headerlink" href="#1-introduction" title="Permanent link">#</a></h2>
 <p>This document describes the process to perform transmitting and receiving using Rafael RF with
 or without MAC layer. Users can use provided APIs to set RF parameters and perform transmitting
 or receiving through a series of primitives as defined in following sections.</p>
 <p>In the SubG_TRX project, two modes are provided: <strong>15p4 mode</strong> (pure 802.15.4 RF) and
 <strong>MAC mode</strong> (802.15.4 MAC layer + RF).</p>
 <hr />
-<h2 id="2-apis">2. APIs<a class="headerlink" href="#2-apis" title="Permanent link">&para;</a></h2>
+<h2 id="2-apis">2. APIs<a class="headerlink" href="#2-apis" title="Permanent link">#</a></h2>
 <p>This section provides an overview of the APIs.</p>
-<h3 id="21-sample-initialization">2.1 Sample Initialization<a class="headerlink" href="#21-sample-initialization" title="Permanent link">&para;</a></h3>
+<h3 id="21-sample-initialization">2.1 Sample Initialization<a class="headerlink" href="#21-sample-initialization" title="Permanent link">#</a></h3>
 <p>Sample initialization function.</p>
 <div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">rfb_sample_init</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">RfbPciTestCase</span><span class="p">);</span>
 </code></pre></div>
@@ -3228,7 +3228,7 @@ or receiving through a series of primitives as defined in following sections.</p
 </tr>
 </tbody>
 </table>
-<h3 id="22-rf-control-apis">2.2 RF Control APIs<a class="headerlink" href="#22-rf-control-apis" title="Permanent link">&para;</a></h3>
+<h3 id="22-rf-control-apis">2.2 RF Control APIs<a class="headerlink" href="#22-rf-control-apis" title="Permanent link">#</a></h3>
 <p>For SubG devices, the RF control APIs are as follows. For a simple demo, some of these APIs are
 described in detail below. To see more, you can also find the description of all these APIs in the
 definition of <code>rfb_subg_ctrl_t</code> in the header file <code>rfb.h</code>.</p>
@@ -3271,7 +3271,7 @@ definition of <code>rfb_subg_ctrl_t</code> in the header file <code>rfb.h</code>
 <blockquote>
 <p><strong>Note:</strong> For 15p4 mode, sections 2.2.2 to 2.2.7 can be skipped.</p>
 </blockquote>
-<h4 id="221-register-interrupt-event-initialization">2.2.1 Register Interrupt Event Initialization<a class="headerlink" href="#221-register-interrupt-event-initialization" title="Permanent link">&para;</a></h4>
+<h4 id="221-register-interrupt-event-initialization">2.2.1 Register Interrupt Event Initialization<a class="headerlink" href="#221-register-interrupt-event-initialization" title="Permanent link">#</a></h4>
 <p>The following API initiates the register interrupt event.</p>
 <div class="highlight"><pre><span></span><code><span class="n">RFB_EVENT_STATUS</span><span class="w"> </span><span class="nf">rfb_port_subg_init</span><span class="p">(</span><span class="n">rfb_interrupt_event_t</span><span class="w"> </span><span class="o">*</span><span class="n">_rfb_interrupt_event</span><span class="p">,</span>
 <span class="w">                                    </span><span class="n">rfb_keying_type_t</span><span class="w">      </span><span class="n">keying_mode</span><span class="p">,</span>
@@ -3335,7 +3335,7 @@ definition of <code>rfb_subg_ctrl_t</code> in the header file <code>rfb.h</code>
 <span class="w">    </span><span class="n">BAND_OQPSK_SUBG_315M</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
 <span class="p">}</span><span class="w"> </span><span class="n">oqpsk_band_type_t</span><span class="p">;</span>
 </code></pre></div>
-<h4 id="222-mac-pib-attributes-initialization">2.2.2 MAC PIB Attributes Initialization<a class="headerlink" href="#222-mac-pib-attributes-initialization" title="Permanent link">&para;</a></h4>
+<h4 id="222-mac-pib-attributes-initialization">2.2.2 MAC PIB Attributes Initialization<a class="headerlink" href="#222-mac-pib-attributes-initialization" title="Permanent link">#</a></h4>
 <p>The following API is for MAC PIB attributes setting.</p>
 <div class="highlight"><pre><span></span><code><span class="n">RFB_EVENT_STATUS</span><span class="w"> </span><span class="nf">rfb_port_15p4_mac_pib_set</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">a_unit_backoff_period</span><span class="p">,</span>
 <span class="w">                                           </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">mac_ack_wait_duration</span><span class="p">,</span>
@@ -3392,7 +3392,7 @@ definition of <code>rfb_subg_ctrl_t</code> in the header file <code>rfb.h</code>
 </tr>
 </tbody>
 </table>
-<h4 id="223-phy-pib-attributes-initialization">2.2.3 PHY PIB Attributes Initialization<a class="headerlink" href="#223-phy-pib-attributes-initialization" title="Permanent link">&para;</a></h4>
+<h4 id="223-phy-pib-attributes-initialization">2.2.3 PHY PIB Attributes Initialization<a class="headerlink" href="#223-phy-pib-attributes-initialization" title="Permanent link">#</a></h4>
 <p>The following API is for PHY PIB attributes setting.</p>
 <div class="highlight"><pre><span></span><code><span class="n">RFB_EVENT_STATUS</span><span class="w"> </span><span class="nf">rfb_port_15p4_phy_pib_set</span><span class="p">(</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">a_turnaround_time</span><span class="p">,</span>
 <span class="w">                                           </span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">phy_cca_mode</span><span class="p">,</span>
@@ -3431,7 +3431,7 @@ definition of <code>rfb_subg_ctrl_t</code> in the header file <code>rfb.h</code>
 </tr>
 </tbody>
 </table>
-<h4 id="224-automatic-transmitting-of-acknowledgment-initialization">2.2.4 Automatic Transmitting of Acknowledgment Initialization<a class="headerlink" href="#224-automatic-transmitting-of-acknowledgment-initialization" title="Permanent link">&para;</a></h4>
+<h4 id="224-automatic-transmitting-of-acknowledgment-initialization">2.2.4 Automatic Transmitting of Acknowledgment Initialization<a class="headerlink" href="#224-automatic-transmitting-of-acknowledgment-initialization" title="Permanent link">#</a></h4>
 <p>The following API enables/disables automatic transmitting of the acknowledgment frame.</p>
 <div class="highlight"><pre><span></span><code><span class="n">RFB_EVENT_STATUS</span><span class="w"> </span><span class="nf">rfb_port_15p4_auto_ack_set</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">auto_ack_enable</span><span class="p">);</span>
 </code></pre></div>
@@ -3452,7 +3452,7 @@ definition of <code>rfb_subg_ctrl_t</code> in the header file <code>rfb.h</code>
 </tr>
 </tbody>
 </table>
-<h4 id="225-address-filter-initialization">2.2.5 Address Filter Initialization<a class="headerlink" href="#225-address-filter-initialization" title="Permanent link">&para;</a></h4>
+<h4 id="225-address-filter-initialization">2.2.5 Address Filter Initialization<a class="headerlink" href="#225-address-filter-initialization" title="Permanent link">#</a></h4>
 <p>The following API is for address filter setting.</p>
 <div class="highlight"><pre><span></span><code><span class="n">RFB_EVENT_STATUS</span><span class="w"> </span><span class="nf">rfb_port_15p4_address_filter_set</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w">  </span><span class="n">mac_promiscuous_mode</span><span class="p">,</span>
 <span class="w">                                                  </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">short_source_address</span><span class="p">,</span>
@@ -3503,7 +3503,7 @@ definition of <code>rfb_subg_ctrl_t</code> in the header file <code>rfb.h</code>
 </tr>
 </tbody>
 </table>
-<h4 id="226-frame-pending-flag-initialization">2.2.6 Frame Pending Flag Initialization<a class="headerlink" href="#226-frame-pending-flag-initialization" title="Permanent link">&para;</a></h4>
+<h4 id="226-frame-pending-flag-initialization">2.2.6 Frame Pending Flag Initialization<a class="headerlink" href="#226-frame-pending-flag-initialization" title="Permanent link">#</a></h4>
 <p>The following API is for frame pending bit setting.</p>
 <div class="highlight"><pre><span></span><code><span class="n">RFB_EVENT_STATUS</span><span class="w"> </span><span class="nf">rfb_port_15p4_pending_bit_set</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">pending_bit_enable</span><span class="p">);</span>
 </code></pre></div>
@@ -3524,7 +3524,7 @@ definition of <code>rfb_subg_ctrl_t</code> in the header file <code>rfb.h</code>
 </tr>
 </tbody>
 </table>
-<h4 id="227-automatic-transferring-of-state-initialization">2.2.7 Automatic Transferring of State Initialization<a class="headerlink" href="#227-automatic-transferring-of-state-initialization" title="Permanent link">&para;</a></h4>
+<h4 id="227-automatic-transferring-of-state-initialization">2.2.7 Automatic Transferring of State Initialization<a class="headerlink" href="#227-automatic-transferring-of-state-initialization" title="Permanent link">#</a></h4>
 <p>The following API enables/disables automatic transferring of state when RFB is idle.</p>
 <div class="highlight"><pre><span></span><code><span class="n">RFB_EVENT_STATUS</span><span class="w"> </span><span class="nf">rfb_port_auto_state_set</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">rxOnWhenIdle</span><span class="p">);</span>
 </code></pre></div>
@@ -3545,7 +3545,7 @@ definition of <code>rfb_subg_ctrl_t</code> in the header file <code>rfb.h</code>
 </tr>
 </tbody>
 </table>
-<h4 id="228-frequency-initialization">2.2.8 Frequency Initialization<a class="headerlink" href="#228-frequency-initialization" title="Permanent link">&para;</a></h4>
+<h4 id="228-frequency-initialization">2.2.8 Frequency Initialization<a class="headerlink" href="#228-frequency-initialization" title="Permanent link">#</a></h4>
 <p>The following API is for frequency setting.</p>
 <div class="highlight"><pre><span></span><code><span class="n">RFB_EVENT_STATUS</span><span class="w"> </span><span class="nf">rfb_port_frequency_set</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">rf_frequency</span><span class="p">);</span>
 </code></pre></div>
@@ -3566,7 +3566,7 @@ definition of <code>rfb_subg_ctrl_t</code> in the header file <code>rfb.h</code>
 </tr>
 </tbody>
 </table>
-<h4 id="229-rx-configuration-initialization">2.2.9 RX Configuration Initialization<a class="headerlink" href="#229-rx-configuration-initialization" title="Permanent link">&para;</a></h4>
+<h4 id="229-rx-configuration-initialization">2.2.9 RX Configuration Initialization<a class="headerlink" href="#229-rx-configuration-initialization" title="Permanent link">#</a></h4>
 <p>The following API is for RX configuration setting.</p>
 <div class="highlight"><pre><span></span><code><span class="n">RFB_EVENT_STATUS</span><span class="w"> </span><span class="nf">rfb_port_subg_rx_config_set</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w">         </span><span class="n">data_rate</span><span class="p">,</span>
 <span class="w">                                             </span><span class="kt">uint16_t</span><span class="w">        </span><span class="n">preamble_len</span><span class="p">,</span>
@@ -3629,7 +3629,7 @@ definition of <code>rfb_subg_ctrl_t</code> in the header file <code>rfb.h</code>
 </tr>
 </tbody>
 </table>
-<h4 id="2210-tx-configuration-initialization">2.2.10 TX Configuration Initialization<a class="headerlink" href="#2210-tx-configuration-initialization" title="Permanent link">&para;</a></h4>
+<h4 id="2210-tx-configuration-initialization">2.2.10 TX Configuration Initialization<a class="headerlink" href="#2210-tx-configuration-initialization" title="Permanent link">#</a></h4>
 <p>The following API is for TX configuration setting.</p>
 <div class="highlight"><pre><span></span><code><span class="n">RFB_EVENT_STATUS</span><span class="w"> </span><span class="nf">rfb_port_subg_tx_config_set</span><span class="p">(</span><span class="n">tx_power_level_t</span><span class="w"> </span><span class="n">tx_power</span><span class="p">,</span>
 <span class="w">                                             </span><span class="kt">uint8_t</span><span class="w">          </span><span class="n">data_rate</span><span class="p">,</span>
@@ -3686,7 +3686,7 @@ definition of <code>rfb_subg_ctrl_t</code> in the header file <code>rfb.h</code>
 </tr>
 </tbody>
 </table>
-<h4 id="2211-send-frame-function">2.2.11 Send Frame Function<a class="headerlink" href="#2211-send-frame-function" title="Permanent link">&para;</a></h4>
+<h4 id="2211-send-frame-function">2.2.11 Send Frame Function<a class="headerlink" href="#2211-send-frame-function" title="Permanent link">#</a></h4>
 <p>The following API is for data frame transmitting.</p>
 <div class="highlight"><pre><span></span><code><span class="n">RFB_WRITE_TXQ_STATUS</span><span class="w"> </span><span class="nf">rfb_port_data_send</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w">  </span><span class="o">*</span><span class="n">tx_data_address</span><span class="p">,</span>
 <span class="w">                                        </span><span class="kt">uint16_t</span><span class="w">  </span><span class="n">packet_length</span><span class="p">,</span>
@@ -3725,7 +3725,7 @@ definition of <code>rfb_subg_ctrl_t</code> in the header file <code>rfb.h</code>
 </tr>
 </tbody>
 </table>
-<h3 id="23-data-generation-for-15p4-mode">2.3 Data Generation for 15p4 Mode<a class="headerlink" href="#23-data-generation-for-15p4-mode" title="Permanent link">&para;</a></h3>
+<h3 id="23-data-generation-for-15p4-mode">2.3 Data Generation for 15p4 Mode<a class="headerlink" href="#23-data-generation-for-15p4-mode" title="Permanent link">#</a></h3>
 <p>The following is an example data generation function.</p>
 <div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">data_gen</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">pbuf</span><span class="p">,</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">len</span><span class="p">);</span>
 </code></pre></div>
@@ -3751,7 +3751,7 @@ definition of <code>rfb_subg_ctrl_t</code> in the header file <code>rfb.h</code>
 </tr>
 </tbody>
 </table>
-<h3 id="24-frame-generation-for-mac-mode">2.4 Frame Generation for MAC Mode<a class="headerlink" href="#24-frame-generation-for-mac-mode" title="Permanent link">&para;</a></h3>
+<h3 id="24-frame-generation-for-mac-mode">2.4 Frame Generation for MAC Mode<a class="headerlink" href="#24-frame-generation-for-mac-mode" title="Permanent link">#</a></h3>
 <p>The following is an example frame generation function.</p>
 <div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">Rfb_MacFrameGen</span><span class="p">(</span><span class="n">MacBuffer_t</span><span class="w"> </span><span class="o">*</span><span class="n">pbuf</span><span class="p">,</span>
 <span class="w">                     </span><span class="kt">uint8_t</span><span class="w">     </span><span class="o">*</span><span class="n">InitialCwAckRequest</span><span class="p">,</span>
@@ -3795,14 +3795,14 @@ definition of <code>rfb_subg_ctrl_t</code> in the header file <code>rfb.h</code>
 MAC header. An example code can be found in section 4.</p>
 </blockquote>
 <hr />
-<h2 id="3-setup-procedure">3. Setup Procedure<a class="headerlink" href="#3-setup-procedure" title="Permanent link">&para;</a></h2>
-<h3 id="31-main-flow">3.1 Main Flow<a class="headerlink" href="#31-main-flow" title="Permanent link">&para;</a></h3>
+<h2 id="3-setup-procedure">3. Setup Procedure<a class="headerlink" href="#3-setup-procedure" title="Permanent link">#</a></h2>
+<h3 id="31-main-flow">3.1 Main Flow<a class="headerlink" href="#31-main-flow" title="Permanent link">#</a></h3>
 <pre class="mermaid"><code>flowchart TD
     A[rfb_sample_init] --&gt; B(( ))
     B --&gt; C[rfb_sample_entry]
     C --&gt; D(( ))
     D --&gt; B</code></pre>
-<h3 id="32-initialization-flow-in-rfb_sample_init">3.2 Initialization Flow in rfb_sample_init<a class="headerlink" href="#32-initialization-flow-in-rfb_sample_init" title="Permanent link">&para;</a></h3>
+<h3 id="32-initialization-flow-in-rfb_sample_init">3.2 Initialization Flow in rfb_sample_init<a class="headerlink" href="#32-initialization-flow-in-rfb_sample_init" title="Permanent link">#</a></h3>
 <p>The steps inside the dashed group are executed <strong>only in MAC mode</strong>.</p>
 <pre class="mermaid"><code>flowchart TD
     A[rfb_port_subg_init] --&gt; B
@@ -3818,7 +3818,7 @@ MAC header. An example code can be found in section 4.</p>
     H -- "15p4 mode" --&gt; I[rfb_port_rx_start]
     H -- "MAC mode" --&gt; J["rfb_port_auto_state_set&lt;br/&gt;(only for MAC mode)"]</code></pre>
 <hr />
-<h2 id="4-example-code">4. Example Code<a class="headerlink" href="#4-example-code" title="Permanent link">&para;</a></h2>
+<h2 id="4-example-code">4. Example Code<a class="headerlink" href="#4-example-code" title="Permanent link">#</a></h2>
 <p>The example code in this section can be found in the project at the following path:
 <code>Project\Application\SubG_Demo\SubG_TRX</code>.</p>
 <blockquote>
@@ -3826,10 +3826,10 @@ MAC header. An example code can be found in section 4.</p>
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/sub-g/subg-trx"><code>examples/sub-g/subg-trx/</code></a> — see the
 <a href="#appendix-mapping-to-the-current-sdk">appendix</a> for the API differences.</p>
 </blockquote>
-<h3 id="41-common-setting">4.1 Common Setting<a class="headerlink" href="#41-common-setting" title="Permanent link">&para;</a></h3>
+<h3 id="41-common-setting">4.1 Common Setting<a class="headerlink" href="#41-common-setting" title="Permanent link">#</a></h3>
 <p>The following is some of the setting code that users usually need to modify. These parts of the
 example code are also highlighted in blue in the original document, sections 4.2 to 4.5.</p>
-<h4 id="411-case-setting">4.1.1 Case Setting<a class="headerlink" href="#411-case-setting" title="Permanent link">&para;</a></h4>
+<h4 id="411-case-setting">4.1.1 Case Setting<a class="headerlink" href="#411-case-setting" title="Permanent link">#</a></h4>
 <div class="highlight"><pre><span></span><code><span class="cm">/* Set RFB test case</span>
 <span class="cm">   1. RFB_PCI_BURST_TX_TEST: Tester sends a certain number of packets</span>
 <span class="cm">   2. RFB_PCI_SLEEP_TX_TEST: Tester sends a certain number of packets and</span>
@@ -3838,11 +3838,11 @@ example code are also highlighted in blue in the original document, sections 4.2
 <span class="cm">*/</span>
 <span class="n">rfb_pci_test_case</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RFB_PCI_RX_TEST</span><span class="p">;</span>
 </code></pre></div>
-<h4 id="412-mode-setting">4.1.2 Mode Setting<a class="headerlink" href="#412-mode-setting" title="Permanent link">&para;</a></h4>
+<h4 id="412-mode-setting">4.1.2 Mode Setting<a class="headerlink" href="#412-mode-setting" title="Permanent link">#</a></h4>
 <p>The user should set <code>SUBG_MAC</code> as true for MAC mode, and false for 15p4 mode.</p>
 <div class="highlight"><pre><span></span><code><span class="cp">#define SUBG_MAC (false)</span>
 </code></pre></div>
-<h4 id="413-address-filter-setting">4.1.3 Address Filter Setting<a class="headerlink" href="#413-address-filter-setting" title="Permanent link">&para;</a></h4>
+<h4 id="413-address-filter-setting">4.1.3 Address Filter Setting<a class="headerlink" href="#413-address-filter-setting" title="Permanent link">#</a></h4>
 <p>The setting in this section should be the same as the destination part of section 4.1.4.</p>
 <div class="highlight"><pre><span></span><code><span class="cm">/* Address Filter Set */</span>
 <span class="kt">uint16_t</span><span class="w"> </span><span class="n">short_addr</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x1234</span><span class="p">;</span>
@@ -3850,7 +3850,7 @@ example code are also highlighted in blue in the original document, sections 4.2
 <span class="kt">uint32_t</span><span class="w"> </span><span class="n">long_addr_1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x55667788</span><span class="p">;</span>
 <span class="kt">uint16_t</span><span class="w"> </span><span class="n">pan_id</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mh">0x1AAA</span><span class="p">;</span>
 </code></pre></div>
-<h4 id="414-addressing-field-setting">4.1.4 Addressing Field Setting<a class="headerlink" href="#414-addressing-field-setting" title="Permanent link">&para;</a></h4>
+<h4 id="414-addressing-field-setting">4.1.4 Addressing Field Setting<a class="headerlink" href="#414-addressing-field-setting" title="Permanent link">#</a></h4>
 <p>This section is only effective for the <code>RFB_PCI_BURST_TX_TEST</code> case.</p>
 <div class="highlight"><pre><span></span><code><span class="n">MacHdr</span><span class="p">.</span><span class="n">destPanid</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mh">0x1AAA</span><span class="p">;</span>
 <span class="n">MacHdr</span><span class="p">.</span><span class="n">destAddr</span><span class="p">.</span><span class="n">mode</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="n">SHORT_ADDR</span><span class="p">;</span><span class="w"> </span><span class="c1">//LONG_ADDR;</span>
@@ -3866,7 +3866,7 @@ example code are also highlighted in blue in the original document, sections 4.2
 <span class="n">MacHdr</span><span class="p">.</span><span class="n">srcAddr</span><span class="p">.</span><span class="n">longAddr</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00000001</span><span class="p">;</span>
 <span class="n">MacHdr</span><span class="p">.</span><span class="n">srcAddr</span><span class="p">.</span><span class="n">longAddr</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0xacde4800</span><span class="p">;</span>
 </code></pre></div>
-<h4 id="415-transmitting-configuration">4.1.5 Transmitting Configuration<a class="headerlink" href="#415-transmitting-configuration" title="Permanent link">&para;</a></h4>
+<h4 id="415-transmitting-configuration">4.1.5 Transmitting Configuration<a class="headerlink" href="#415-transmitting-configuration" title="Permanent link">#</a></h4>
 <div class="highlight"><pre><span></span><code><span class="n">g_rfb_ctrl</span><span class="o">-&gt;</span><span class="n">tx_config_set</span><span class="p">(</span><span class="n">TX_POWER_20dBm</span><span class="p">,</span><span class="w"> </span><span class="n">FSK_100K</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">MOD_1</span><span class="p">,</span>
 <span class="w">                          </span><span class="n">CRC_16</span><span class="p">,</span><span class="w"> </span><span class="n">WHITEN_DISABLE</span><span class="p">,</span><span class="w"> </span><span class="n">GFSK</span><span class="p">);</span>
 <span class="p">.</span>
@@ -3874,7 +3874,7 @@ example code are also highlighted in blue in the original document, sections 4.2
 <span class="p">.</span>
 <span class="n">g_rfb_ctrl</span><span class="o">-&gt;</span><span class="n">frequency_set</span><span class="p">(</span><span class="n">g_100k_freq_support</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
 </code></pre></div>
-<h4 id="416-receiving-configuration">4.1.6 Receiving Configuration<a class="headerlink" href="#416-receiving-configuration" title="Permanent link">&para;</a></h4>
+<h4 id="416-receiving-configuration">4.1.6 Receiving Configuration<a class="headerlink" href="#416-receiving-configuration" title="Permanent link">#</a></h4>
 <div class="highlight"><pre><span></span><code><span class="n">g_rfb_ctrl</span><span class="o">-&gt;</span><span class="n">rx_config_set</span><span class="p">(</span><span class="n">FSK_100K</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">MOD_1</span><span class="p">,</span><span class="w"> </span><span class="n">CRC_16</span><span class="p">,</span>
 <span class="w">                          </span><span class="n">WHITEN_DISABLE</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">rx_continuous</span><span class="p">,</span><span class="w"> </span><span class="n">GFSK</span><span class="p">);</span>
 <span class="p">.</span>
@@ -3882,7 +3882,7 @@ example code are also highlighted in blue in the original document, sections 4.2
 <span class="p">.</span>
 <span class="n">g_rfb_ctrl</span><span class="o">-&gt;</span><span class="n">frequency_set</span><span class="p">(</span><span class="n">g_100k_freq_support</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
 </code></pre></div>
-<h3 id="42-main-function">4.2 Main Function<a class="headerlink" href="#42-main-function" title="Permanent link">&para;</a></h3>
+<h3 id="42-main-function">4.2 Main Function<a class="headerlink" href="#42-main-function" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kt">int32_t</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">RFB_PCI_TEST_CASE</span><span class="w"> </span><span class="n">rfb_pci_test_case</span><span class="p">;</span>
@@ -3934,7 +3934,7 @@ example code are also highlighted in blue in the original document, sections 4.2
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<h3 id="43-rfb_sample_init">4.3 rfb_sample_init<a class="headerlink" href="#43-rfb_sample_init" title="Permanent link">&para;</a></h3>
+<h3 id="43-rfb_sample_init">4.3 rfb_sample_init<a class="headerlink" href="#43-rfb_sample_init" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">rfb_sample_init</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">RfbPciTestCase</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">FwVer</span><span class="p">;</span>
@@ -4045,7 +4045,7 @@ example code are also highlighted in blue in the original document, sections 4.2
 <span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"RFB Firmware version: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">FwVer</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
-<h4 id="431-rfb_tx_init">4.3.1 rfb_tx_init<a class="headerlink" href="#431-rfb_tx_init" title="Permanent link">&para;</a></h4>
+<h4 id="431-rfb_tx_init">4.3.1 rfb_tx_init<a class="headerlink" href="#431-rfb_tx_init" title="Permanent link">#</a></h4>
 <div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">rfb_tx_init</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="cm">/* Set RF State to Idle */</span>
@@ -4111,7 +4111,7 @@ example code are also highlighted in blue in the original document, sections 4.2
 <span class="w">    </span><span class="n">g_tx_len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PHY_MIN_LENGTH</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
-<h4 id="432-rfb_rx_init">4.3.2 rfb_rx_init<a class="headerlink" href="#432-rfb_rx_init" title="Permanent link">&para;</a></h4>
+<h4 id="432-rfb_rx_init">4.3.2 rfb_rx_init<a class="headerlink" href="#432-rfb_rx_init" title="Permanent link">#</a></h4>
 <div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">rfb_rx_init</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">rx_timeout_timer</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">rx_continuous</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="cm">/* Set RF State to Idle */</span>
@@ -4187,7 +4187,7 @@ example code are also highlighted in blue in the original document, sections 4.2
 <span class="cp">#endif</span>
 <span class="p">}</span>
 </code></pre></div>
-<h3 id="44-rfb_sample_entry">4.4 rfb_sample_entry<a class="headerlink" href="#44-rfb_sample_entry" title="Permanent link">&para;</a></h3>
+<h3 id="44-rfb_sample_entry">4.4 rfb_sample_entry<a class="headerlink" href="#44-rfb_sample_entry" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">rfb_sample_entry</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">rfb_pci_test_case</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="cp">#if (SUBG_MAC)</span>
@@ -4324,7 +4324,7 @@ example code are also highlighted in blue in the original document, sections 4.2
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<h3 id="45-rfb_macframegen">4.5 Rfb_MacFrameGen<a class="headerlink" href="#45-rfb_macframegen" title="Permanent link">&para;</a></h3>
+<h3 id="45-rfb_macframegen">4.5 Rfb_MacFrameGen<a class="headerlink" href="#45-rfb_macframegen" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">Rfb_MacFrameGen</span><span class="p">(</span><span class="n">MacBuffer_t</span><span class="w"> </span><span class="o">*</span><span class="n">pbuf</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">tx_control</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">Dsn</span><span class="p">,</span>
 <span class="w">                     </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">MacDataLength</span><span class="p">)</span>
 <span class="p">{</span>
@@ -4397,7 +4397,7 @@ example code are also highlighted in blue in the original document, sections 4.2
 <span class="p">}</span>
 </code></pre></div>
 <hr />
-<h2 id="revision-history">Revision History<a class="headerlink" href="#revision-history" title="Permanent link">&para;</a></h2>
+<h2 id="revision-history">Revision History<a class="headerlink" href="#revision-history" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -4429,13 +4429,13 @@ example code are also highlighted in blue in the original document, sections 4.2
 </tbody>
 </table>
 <hr />
-<h2 id="appendix-mapping-to-the-current-sdk">Appendix: Mapping to the Current SDK<a class="headerlink" href="#appendix-mapping-to-the-current-sdk" title="Permanent link">&para;</a></h2>
+<h2 id="appendix-mapping-to-the-current-sdk">Appendix: Mapping to the Current SDK<a class="headerlink" href="#appendix-mapping-to-the-current-sdk" title="Permanent link">#</a></h2>
 <p>This guide corresponds to <code>examples/sub-g/</code>, but the SDK has since been refactored: the
 <code>rfb_subg_ctrl_t</code> / <code>g_rfb_ctrl-&gt;xxx()</code> / <code>rfb_port_*</code> symbols used throughout this document
 <strong>no longer exist anywhere in this repo</strong> (a grep over every <code>.c</code>/<code>.h</code> returns nothing). The
 function names (<code>rfb_sample_init</code>, <code>rfb_sample_entry</code>, <code>data_gen</code>, <code>mac_data_gen</code>) and the overall
 flow are unchanged — only the layer underneath was replaced by three separate APIs.</p>
-<h3 id="corresponding-examples">Corresponding examples<a class="headerlink" href="#corresponding-examples" title="Permanent link">&para;</a></h3>
+<h3 id="corresponding-examples">Corresponding examples<a class="headerlink" href="#corresponding-examples" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -4467,7 +4467,7 @@ flow are unchanged — only the layer underneath was replaced by three separate 
 </tr>
 </tbody>
 </table>
-<h3 id="the-three-current-api-layers">The three current API layers<a class="headerlink" href="#the-three-current-api-layers" title="Permanent link">&para;</a></h3>
+<h3 id="the-three-current-api-layers">The three current API layers<a class="headerlink" href="#the-three-current-api-layers" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -4494,7 +4494,7 @@ flow are unchanged — only the layer underneath was replaced by three separate 
 </tr>
 </tbody>
 </table>
-<h3 id="old-to-new-api-table">Old-to-new API table<a class="headerlink" href="#old-to-new-api-table" title="Permanent link">&para;</a></h3>
+<h3 id="old-to-new-api-table">Old-to-new API table<a class="headerlink" href="#old-to-new-api-table" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -4672,6 +4672,8 @@ permission of Rafael Microelectronics, Inc.</p>
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

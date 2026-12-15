@@ -22,7 +22,7 @@
     
     
       
-        <title>Chip Overview - Rafael IoT SDK</title>
+        <title>Choose a Chip - Rafael IoT SDK</title>
       
     
     
@@ -70,7 +70,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#chip-overview" class="md-skip">
+        <a href="#choose-a-chip" class="md-skip">
           Skip to content
         </a>
       
@@ -105,7 +105,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Chip Overview
+              Choose a Chip
             
           </span>
         </div>
@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -938,7 +938,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2276,6 +2276,24 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#choosing-within-a-family" class="md-nav__link">
+    <span class="md-ellipsis">
+      Choosing within a family
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#specifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      Specifications
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#ram-and-heap" class="md-nav__link">
     <span class="md-ellipsis">
       RAM and heap
@@ -2312,7 +2330,193 @@
   
 
 
-<h1 id="chip-overview">Chip Overview<a class="headerlink" href="#chip-overview" title="Permanent link">&para;</a></h1>
+<h1 id="choose-a-chip">Choose a Chip<a class="headerlink" href="#choose-a-chip" title="Permanent link">#</a></h1>
+<p>What are you building? Pick one or more technologies. The chips that support all of them stay lit.</p>
+<div class="tech-picker" data-interactive="data-interactive">
+<p><a class="tech" data-tech="ble" href="#" role="button"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.88 16.29 13 18.17v-3.76m0-8.58 1.88 1.88L13 9.58m4.71-1.87L12 2h-1v7.58L6.41 5 5 6.41 10.59 12 5 17.58 6.41 19 11 14.41V22h1l5.71-5.71-4.3-4.29z"/></svg></span> Bluetooth LE</a>
+<a class="tech" data-tech="mesh" href="#" role="button"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 14v2a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-2a5 5 0 1 1 6 0m-1 4h-4v1a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1m-7 0v-1H5v1a1 1 0 0 0 1 1h1.17A2.9 2.9 0 0 1 7 19m-2-9a6.8 6.8 0 0 1 .68-3A4 4 0 0 0 4 14.45V16a1 1 0 0 0 1 1h2v-2.12A6.92 6.92 0 0 1 5 10m12 8v1a2.9 2.9 0 0 1-.17 1H18a1 1 0 0 0 1-1v-1m-.68-11a6.8 6.8 0 0 1 .68 3 6.92 6.92 0 0 1-2 4.88V17h2a1 1 0 0 0 1-1v-1.55A4 4 0 0 0 18.32 7"/></svg></span> Bluetooth Mesh</a>
+<a class="tech" data-tech="zigbee" href="#" role="button"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4.06 6.15c-.09.02-.18.07-.26.13A9.9 9.9 0 0 0 2 12a10 10 0 0 0 10 10c3 0 5.68-1.32 7.5-3.4l-2.5.25c-2.75.3-5.55.34-8.34.11-.71-.02-1.42-.2-2.07-.51a2.62 2.62 0 0 1-1.52-2.16c-.01-.16.05-.29.16-.42l2.19-2.27 7.61-7.9v-.1h-4.19c-2.27.04-4.53.22-6.78.55M20.17 17.5c.09-.03.18-.06.26-.11A10 10 0 0 0 22 12 10 10 0 0 0 12 2C9.22 2 6.7 3.13 4.89 4.97h.28c3.11-.4 6.26-.5 9.39-.32.94-.01 1.89.17 2.77.52A2.67 2.67 0 0 1 19 7.37c0 .16-.07.33-.18.45l-9.11 9.37-.71.76v.11h4.14c2.36-.06 4.7-.25 7.03-.56"/></svg></span> Zigbee</a>
+<a class="tech" data-tech="thread" href="#" role="button"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m9.37 4 1.41 2.5L9.37 9H6.63l-1.4-2.5L6.63 4zm.88-2h-4.5c-.19 0-.36.11-.44.26L3.09 6.22 3 6.5l.09.28 2.22 3.96c.08.15.25.26.44.26h4.5c.19 0 .36-.11.44-.26l2.22-3.96.09-.28-.09-.28-2.22-3.96a.5.5 0 0 0-.44-.26m8.37 7.5L20 12l-1.38 2.5h-2.74L14.5 12l1.38-2.5zm.88-2H15c-.19 0-.36.11-.44.26l-2.22 3.96-.09.28.09.28 2.22 3.96c.08.15.25.26.44.26h4.5c.19 0 .36-.11.44-.26l2.22-3.96.09-.28-.09-.28-2.22-3.96a.5.5 0 0 0-.44-.26M9.37 15l1.41 2.5L9.37 20H6.63l-1.4-2.5 1.4-2.5zm.88-2h-4.5c-.19 0-.36.11-.44.26l-2.22 3.96-.09.28.09.28 2.22 3.96c.08.15.25.26.44.26h4.5c.19 0 .36-.11.44-.26l2.22-3.96.09-.28-.09-.28-2.22-3.96a.5.5 0 0 0-.44-.26"/></svg></span> Thread</a>
+<a class="tech" data-tech="subg" href="#" role="button"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 1 2 2 2 2 0 0 1-.47 1.29L16.7 22h-2.13L12 14.93 9.43 22H7.3l3.17-8.71A2 2 0 0 1 10 12a2 2 0 0 1 2-2m0-2a4 4 0 0 0-4 4c0 .5.1 1 .28 1.46l-.88 2.4A6.03 6.03 0 0 1 6 12a6 6 0 0 1 6-6 6 6 0 0 1 6 6c0 1.47-.53 2.81-1.4 3.86l-.88-2.4C15.9 13 16 12.5 16 12a4 4 0 0 0-4-4m0-4a8 8 0 0 0-8 8c0 2.36 1 4.5 2.64 5.94l-.72 2A10 10 0 0 1 2 12 10 10 0 0 1 12 2a10 10 0 0 1 10 10c0 3.23-1.54 6.11-3.92 7.94l-.72-2C19 16.5 20 14.36 20 12a8 8 0 0 0-8-8"/></svg></span> Sub-GHz</a>
+<a class="tech" data-tech="matter" href="#" role="button"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h14v-8h3zm0 5.5c2.34 0 4.46.93 6 2.44l-1.2 1.18a6.79 6.79 0 0 0-4.8-1.95c-1.88 0-3.58.74-4.8 1.95L6 10.94a8.54 8.54 0 0 1 6-2.44m0 3.33c1.4 0 2.67.56 3.6 1.47l-1.2 1.17a3.4 3.4 0 0 0-2.4-.97c-.94 0-1.79.37-2.4.97L8.4 13.3a5.13 5.13 0 0 1 3.6-1.47m0 3.34c.94 0 1.7.74 1.7 1.66s-.76 1.67-1.7 1.67-1.7-.75-1.7-1.67.76-1.66 1.7-1.66"/></svg></span> Matter</a></p>
+</div>
+<p class="chip-status" data-none="All {total} chips. Pick a technology to narrow down." data-some="{n} of {total} chips match." data-zero="No single chip supports all of these."></p>
+
+<div class="chip-grid">
+  <a class="chip-card" href="rt58x.html" data-tech="ble mesh zigbee thread subg">
+    <span class="core">M3</span><span class="name">RT581</span>
+    <span class="mem">1 MB flash · 144 KB RAM</span>
+    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="subg">Sub-GHz</span></span>
+    <span class="note">2.4 GHz multiprotocol plus Sub-GHz</span>
+  </a>
+  <a class="chip-card" href="rt58x.html" data-tech="ble mesh zigbee thread">
+    <span class="core">M3</span><span class="name">RT582</span>
+    <span class="mem">1 MB flash · 144 KB RAM</span>
+    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span></span>
+    <span class="note">2.4 GHz multi-protocol</span>
+  </a>
+  <a class="chip-card" href="rt58x.html" data-tech="ble mesh zigbee thread matter">
+    <span class="core">M3</span><span class="name">RT583</span>
+    <span class="mem">2 MB flash · 144 KB RAM</span>
+    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
+    <span class="note">RT582 with 2 MB flash</span>
+  </a>
+  <a class="chip-card" href="rt584.html" data-tech="ble mesh zigbee thread matter">
+    <span class="core m33">M33</span><span class="name">RT584H</span>
+    <span class="mem">2 MB flash · 192 KB RAM</span>
+    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
+    <span class="note">5x5 package · Secure Boot</span>
+  </a>
+  <a class="chip-card" href="rt584.html" data-tech="ble mesh zigbee thread matter">
+    <span class="core m33">M33</span><span class="name">RT584L</span>
+    <span class="mem">2 MB flash · 192 KB RAM</span>
+    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
+    <span class="note">4x4 package · Secure Boot</span>
+  </a>
+  <a class="chip-card" href="rt584.html" data-tech="ble mesh zigbee thread matter">
+    <span class="core m33">M33</span><span class="name">RT584HA4</span>
+    <span class="mem">4 MB flash · 192 KB RAM</span>
+    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
+    <span class="note">RT584H with 4 MB flash</span>
+  </a>
+  <a class="chip-card" href="rt584.html" data-tech="ble mesh zigbee thread matter">
+    <span class="core m33">M33</span><span class="name">RT584LC4</span>
+    <span class="mem">4 MB flash · 192 KB RAM</span>
+    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
+    <span class="note">RT584L with 4 MB flash</span>
+  </a>
+  <a class="chip-card" href="rt584.html" data-tech="subg">
+    <span class="core m33">M33</span><span class="name">RF1301</span>
+    <span class="mem">1 MB flash · 192 KB RAM</span>
+    <span class="tags"><span data-tech="subg">Sub-GHz</span></span>
+    <span class="note">Sub-GHz only</span>
+  </a>
+</div>
+
+<p class="tech-hint">Pick a technology above to see which example to start from and which guide to read.</p>
+
+<div class="tech-starts">
+<div class="tech-start" data-tech="ble">
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.88 16.29 13 18.17v-3.76m0-8.58 1.88 1.88L13 9.58m4.71-1.87L12 2h-1v7.58L6.41 5 5 6.41 10.59 12 5 17.58 6.41 19 11 14.41V22h1l5.71-5.71-4.3-4.29z"/></svg></span> Bluetooth LE</p>
+<p>Sensors, wearables, remote controls (HID), electronic shelf labels.</p>
+<p>Example: <code>examples/bluetooth-le/peripheral/periph-trsp</code></p>
+<p><a class="md-button md-button--primary" href="../sdk/BLE/RT58x_BLE_SDK_User_Guide.html">Open the BLE User Guide →</a></p>
+</div>
+<div class="tech-start" data-tech="mesh">
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 14v2a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-2a5 5 0 1 1 6 0m-1 4h-4v1a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1m-7 0v-1H5v1a1 1 0 0 0 1 1h1.17A2.9 2.9 0 0 1 7 19m-2-9a6.8 6.8 0 0 1 .68-3A4 4 0 0 0 4 14.45V16a1 1 0 0 0 1 1h2v-2.12A6.92 6.92 0 0 1 5 10m12 8v1a2.9 2.9 0 0 1-.17 1H18a1 1 0 0 0 1-1v-1m-.68-11a6.8 6.8 0 0 1 .68 3 6.92 6.92 0 0 1-2 4.88V17h2a1 1 0 0 0 1-1v-1.55A4 4 0 0 0 18.32 7"/></svg></span> Bluetooth Mesh</p>
+<p>Lighting control and building networks that phones can provision.</p>
+<p>Example: <code>examples/bluetooth-le/mesh/lightness-trsp</code></p>
+<p><a class="md-button md-button--primary" href="../sdk/BLE/RT58x_BLE_Mesh_SDK_Application_Guide.html">Open the BLE Mesh Application Guide →</a></p>
+</div>
+<div class="tech-start" data-tech="zigbee">
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4.06 6.15c-.09.02-.18.07-.26.13A9.9 9.9 0 0 0 2 12a10 10 0 0 0 10 10c3 0 5.68-1.32 7.5-3.4l-2.5.25c-2.75.3-5.55.34-8.34.11-.71-.02-1.42-.2-2.07-.51a2.62 2.62 0 0 1-1.52-2.16c-.01-.16.05-.29.16-.42l2.19-2.27 7.61-7.9v-.1h-4.19c-2.27.04-4.53.22-6.78.55M20.17 17.5c.09-.03.18-.06.26-.11A10 10 0 0 0 22 12 10 10 0 0 0 12 2C9.22 2 6.7 3.13 4.89 4.97h.28c3.11-.4 6.26-.5 9.39-.32.94-.01 1.89.17 2.77.52A2.67 2.67 0 0 1 19 7.37c0 .16-.07.33-.18.45l-9.11 9.37-.71.76v.11h4.14c2.36-.06 4.7-.25 7.03-.56"/></svg></span> Zigbee</p>
+<p>Lights, switches, smart plugs, door locks, sensors, gateways.</p>
+<p>Example: <code>examples/zigbee/lighting-app</code></p>
+<p><a class="md-button md-button--primary" href="../sdk/Zigbee/zigbee_application_note.html">Open the Zigbee Application Note →</a></p>
+</div>
+<div class="tech-start" data-tech="thread">
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m9.37 4 1.41 2.5L9.37 9H6.63l-1.4-2.5L6.63 4zm.88-2h-4.5c-.19 0-.36.11-.44.26L3.09 6.22 3 6.5l.09.28 2.22 3.96c.08.15.25.26.44.26h4.5c.19 0 .36-.11.44-.26l2.22-3.96.09-.28-.09-.28-2.22-3.96a.5.5 0 0 0-.44-.26m8.37 7.5L20 12l-1.38 2.5h-2.74L14.5 12l1.38-2.5zm.88-2H15c-.19 0-.36.11-.44.26l-2.22 3.96-.09.28.09.28 2.22 3.96c.08.15.25.26.44.26h4.5c.19 0 .36-.11.44-.26l2.22-3.96.09-.28-.09-.28-2.22-3.96a.5.5 0 0 0-.44-.26M9.37 15l1.41 2.5L9.37 20H6.63l-1.4-2.5 1.4-2.5zm.88-2h-4.5c-.19 0-.36.11-.44.26l-2.22 3.96-.09.28.09.28 2.22 3.96c.08.15.25.26.44.26h4.5c.19 0 .36-.11.44-.26l2.22-3.96.09-.28-.09-.28-2.22-3.96a.5.5 0 0 0-.44-.26"/></svg></span> Thread</p>
+<p>IPv6 mesh networks for smart home devices.</p>
+<p>Example: <code>examples/thread/ot-cli-ftd</code></p>
+<p><a class="md-button md-button--primary" href="../sdk/Thread/Thread_User_Guid.html">Open the Thread User Guide →</a></p>
+</div>
+<div class="tech-start" data-tech="subg">
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 1 2 2 2 2 0 0 1-.47 1.29L16.7 22h-2.13L12 14.93 9.43 22H7.3l3.17-8.71A2 2 0 0 1 10 12a2 2 0 0 1 2-2m0-2a4 4 0 0 0-4 4c0 .5.1 1 .28 1.46l-.88 2.4A6.03 6.03 0 0 1 6 12a6 6 0 0 1 6-6 6 6 0 0 1 6 6c0 1.47-.53 2.81-1.4 3.86l-.88-2.4C15.9 13 16 12.5 16 12a4 4 0 0 0-4-4m0-4a8 8 0 0 0-8 8c0 2.36 1 4.5 2.64 5.94l-.72 2A10 10 0 0 1 2 12 10 10 0 0 1 12 2a10 10 0 0 1 10 10c0 3.23-1.54 6.11-3.92 7.94l-.72-2C19 16.5 20 14.36 20 12a8 8 0 0 0-8-8"/></svg></span> Sub-GHz</p>
+<p>Long range and through floors: building networks, metering, alarms.</p>
+<p>Example: <code>examples/sub-g/subg-trx</code> (point to point) or <code>examples/sub-g/mesh-it-up/miu-ftd</code> (mesh)</p>
+<p><a class="md-button md-button--primary" href="../sdk/SubG/index.html">Open the Sub-GHz Overview →</a></p>
+</div>
+<div class="tech-start" data-tech="matter">
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h14v-8h3zm0 5.5c2.34 0 4.46.93 6 2.44l-1.2 1.18a6.79 6.79 0 0 0-4.8-1.95c-1.88 0-3.58.74-4.8 1.95L6 10.94a8.54 8.54 0 0 1 6-2.44m0 3.33c1.4 0 2.67.56 3.6 1.47l-1.2 1.17a3.4 3.4 0 0 0-2.4-.97c-.94 0-1.79.37-2.4.97L8.4 13.3a5.13 5.13 0 0 1 3.6-1.47m0 3.34c.94 0 1.7.74 1.7 1.66s-.76 1.67-1.7 1.67-1.7-.75-1.7-1.67.76-1.66 1.7-1.66"/></svg></span> Matter</p>
+<p>Smart home devices that work across ecosystems.</p>
+<p>Matter is not in this SDK. RT583, RT584H, RT584L, RT584HA4 and RT584LC4 use the separate Rafael Matter SDK.</p>
+<p><a class="md-button md-button--primary" href="https://github.com/RafaelMicro/Rafael_Matter_SDK">Go to Rafael Matter SDK ↗</a></p>
+</div>
+</div>
+<p>New to the SDK? Start with <a href="../sdk/SDK_Setup/sdk_setup.html">Set up the SDK</a> and <a href="../sdk/SDK_Setup/sdk_build_examples.html">Build and flash Hello World</a>.</p>
+<details class="info">
+<summary>All technologies by chip (table)</summary>
+<table>
+<thead>
+<tr>
+<th>Technology</th>
+<th style="text-align: center;">RT581</th>
+<th style="text-align: center;">RT582</th>
+<th style="text-align: center;">RT583</th>
+<th style="text-align: center;">RT584H / RT584L</th>
+<th style="text-align: center;">RT584HA4 / RT584LC4</th>
+<th style="text-align: center;">RF1301</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bluetooth LE</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td>Bluetooth Mesh</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td>Zigbee</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td>Thread</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td>Sub-GHz (incl. Mesh It Up)</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">✓</td>
+</tr>
+<tr>
+<td>Matter (<a href="https://github.com/RafaelMicro/Rafael_Matter_SDK">separate SDK</a>)</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">—</td>
+</tr>
+</tbody>
+</table>
+<p>✓ means the chip supports it.</p>
+</details>
+<h2 id="choosing-within-a-family">Choosing within a family<a class="headerlink" href="#choosing-within-a-family" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>RT581 or RT582:</strong> both have 1 MB flash. RT581 adds Sub-GHz.</li>
+<li><strong>RT582 or RT583:</strong> same features. RT583 has 2 MB flash for larger applications.</li>
+<li><strong>RT58x or RT584:</strong> RT584 has a Cortex-M33, 192 KB RAM, 2 MB or 4 MB flash and Secure Boot. Choose it for new designs that need more memory or Secure Boot.</li>
+<li><strong>RT584H or RT584L:</strong> RT584H comes in a 5x5 package, RT584L in a 4x4 package.</li>
+<li><strong>2 MB or 4 MB:</strong> RT584HA4 and RT584LC4 are the 4 MB versions of RT584H and RT584L.</li>
+<li><strong>RF1301:</strong> Sub-GHz only, 1 MB flash.</li>
+</ul>
+<h2 id="specifications">Specifications<a class="headerlink" href="#specifications" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -2381,6 +2585,15 @@
 <td><a href="rt584.html">RT584</a></td>
 </tr>
 <tr>
+<td>RT584LC4</td>
+<td>Cortex-M33</td>
+<td>4 MB</td>
+<td>1984 KB</td>
+<td>192 KB</td>
+<td>32 / 48 / 64 MHz</td>
+<td><a href="rt584.html">RT584</a></td>
+</tr>
+<tr>
 <td>RF1301</td>
 <td>Cortex-M33</td>
 <td>1 MB</td>
@@ -2396,7 +2609,7 @@
 <li><strong>RAM</strong> is the total SRAM the application linker script uses. The FreeRTOS heap is whatever RAM is left after <code>.data</code>, <code>.bss</code> and the 2 KB main stack — see <a href="#ram-and-heap">RAM and heap</a>.</li>
 <li><strong>System clock</strong> is selected with <code>SET_SYS_CLK</code> in <code>system_mcu.c</code>.</li>
 </ul>
-<h2 id="ram-and-heap">RAM and heap<a class="headerlink" href="#ram-and-heap" title="Permanent link">&para;</a></h2>
+<h2 id="ram-and-heap">RAM and heap<a class="headerlink" href="#ram-and-heap" title="Permanent link">#</a></h2>
 <p>The SDK gives all RAM left after static data to the FreeRTOS heap (heap_5):</p>
 <div class="highlight"><pre><span></span><code>heap size = RAM − .data − .bss − main stack
 </code></pre></div>
@@ -2405,7 +2618,7 @@
 <li>A large static buffer makes the heap smaller. The build still succeeds; an allocation fails at run time.</li>
 <li>To check the heap of your build, read <code>_heap_size</code> from the <code>.map</code> file.</li>
 </ul>
-<h2 id="gpio">GPIO<a class="headerlink" href="#gpio" title="Permanent link">&para;</a></h2>
+<h2 id="gpio">GPIO<a class="headerlink" href="#gpio" title="Permanent link">#</a></h2>
 <p>See <a href="../sdk/SDK_Overview/pin_out.html">GPIO availability by chip</a>.</p>
 
 
@@ -2509,6 +2722,8 @@
     
     
       <script src="../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../javascripts/chip-selector.js"></script>
       
     
   </body>

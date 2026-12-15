@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    编译第一个范例
+    编译并烧录 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    烧录与调试
+    在 VS Code 调试
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2719,10 +2719,10 @@
   
 
 
-<h1 id="mesh-it-up-miu-quick-start">Mesh It Up (MIU) 快速入门<a class="headerlink" href="#mesh-it-up-miu-quick-start" title="Permanent link">&para;</a></h1>
+<h1 id="mesh-it-up-miu-quick-start">Mesh It Up (MIU) 快速入门<a class="headerlink" href="#mesh-it-up-miu-quick-start" title="Permanent link">#</a></h1>
 <p>本文档引导您完成必要步骤，快速设置开发环境、编译并烧录基本的 MIU 范例，并验证其是否成功运作。</p>
 <hr />
-<h2 id="1-prerequisites">1. 先决条件<a class="headerlink" href="#1-prerequisites" title="Permanent link">&para;</a></h2>
+<h2 id="1-prerequisites">1. 先决条件<a class="headerlink" href="#1-prerequisites" title="Permanent link">#</a></h2>
 <p>开始之前，请确认您已备妥下列硬件：</p>
 <ul>
 <li>
@@ -2735,12 +2735,12 @@
 <p>J-Link 或 CMSIS-DAP 调试器：程序烧录与调试时需要，特别是使用 VS Code Extension 时。</p>
 </li>
 </ul>
-<h3 id="figure-1-rt58x-development-evk-board">图 1：RT58X 开发 EVK 板<a class="headerlink" href="#figure-1-rt58x-development-evk-board" title="Permanent link">&para;</a></h3>
+<h3 id="figure-1-rt58x-development-evk-board">图 1：RT58X 开发 EVK 板<a class="headerlink" href="#figure-1-rt58x-development-evk-board" title="Permanent link">#</a></h3>
 <p align="center">
     <img src="../../../../sdk/picture/evk.png" alt="RT58X 开发 EVK 板" width="600"/>
   </p>
 
-<h2 id="2-development-environment-setup">2. 开发环境设置<a class="headerlink" href="#2-development-environment-setup" title="Permanent link">&para;</a></h2>
+<h2 id="2-development-environment-setup">2. 开发环境设置<a class="headerlink" href="#2-development-environment-setup" title="Permanent link">#</a></h2>
 <p>开发环境设置所需的所有步骤，包括软件安装、取得 SDK，以及环境变量设置，皆详述于专用的设置指南中。</p>
 <p>详细说明请参阅 <a href="../../SDK_Setup/"><code>Rafael-IoT-SDK 设置指南</code></a>。</p>
 <p>本指南涵盖：</p>
@@ -2755,7 +2755,7 @@
 <p>设置必要的环境变量。</p>
 </li>
 </ul>
-<h2 id="3-configure-frequency-band">3. 设置频段<a class="headerlink" href="#3-configure-frequency-band" title="Permanent link">&para;</a></h2>
+<h2 id="3-configure-frequency-band">3. 设置频段<a class="headerlink" href="#3-configure-frequency-band" title="Permanent link">#</a></h2>
 <p>Sub-GHz 频段是<strong>编译期（compile-time）</strong>的设置。编译前，请编辑与您的开发板相符的 <code>.config</code> 文件：</p>
 <p><strong>文件：</strong> <code>examples/sub-g/mesh-it-up/&lt;example&gt;/default-&lt;board&gt;.config</code></p>
 <p>将所需的频段设为 <code>=y</code>，其余频段则标示为 <code>is not set</code>：</p>
@@ -2768,10 +2768,10 @@
 <p><strong>注意：</strong> 请确认所选的频段符合您当地的无线电法规。</p>
 </blockquote>
 <p>各频段完整的 channel 与频率对应表，请参阅 <a href="frequency-band-reference.html"><code>频段参考</code></a>。</p>
-<h2 id="4-first-build-and-flash-miu-ftd">4. 首次编译与烧录（miu-ftd）<a class="headerlink" href="#4-first-build-and-flash-miu-ftd" title="Permanent link">&para;</a></h2>
+<h2 id="4-first-build-and-flash-miu-ftd">4. 首次编译与烧录（miu-ftd）<a class="headerlink" href="#4-first-build-and-flash-miu-ftd" title="Permanent link">#</a></h2>
 <p>依照 <a href="../../SDK_Setup/"><code>Rafael-IoT-SDK 设置指南</code></a> 完成开发环境设置后，即可编译并烧录您的第一个 MIU FTD 范例。我们的目标是在单一开发板上运行 miu-ftd 范例，以确认设置运作正常。</p>
-<h3 id="41-select-and-build-miu-ftd-example">4.1 选择并编译 miu-ftd 范例：<a class="headerlink" href="#41-select-and-build-miu-ftd-example" title="Permanent link">&para;</a></h3>
-<h3 id="figure-2-rt58x-miu-build-ftd-user-space">图 2：RT58X miu build ftd user space<a class="headerlink" href="#figure-2-rt58x-miu-build-ftd-user-space" title="Permanent link">&para;</a></h3>
+<h3 id="41-select-and-build-miu-ftd-example">4.1 选择并编译 miu-ftd 范例：<a class="headerlink" href="#41-select-and-build-miu-ftd-example" title="Permanent link">#</a></h3>
+<h3 id="figure-2-rt58x-miu-build-ftd-user-space">图 2：RT58X miu build ftd user space<a class="headerlink" href="#figure-2-rt58x-miu-build-ftd-user-space" title="Permanent link">#</a></h3>
 <p align="center">
     <img src="../../../../sdk/SubG/mesh-it-up/picture/miu-build-ftd-user-space.jpg" alt="RT58X miu build ftd user space" width="600"/>
   </p>
@@ -2787,7 +2787,7 @@
 <p>在 VS Code 的 TERMINAL 面板中确认编译顺利完成。编译产生的 .bin 文件（例如 miu-ftd.bin）会位于该范例的 build 文件夹中。</p>
 </li>
 </ul>
-<h3 id="42-flash-miu-ftd-example-to-board">4.2 将 miu-ftd 范例烧录至开发板：<a class="headerlink" href="#42-flash-miu-ftd-example-to-board" title="Permanent link">&para;</a></h3>
+<h3 id="42-flash-miu-ftd-example-to-board">4.2 将 miu-ftd 范例烧录至开发板：<a class="headerlink" href="#42-flash-miu-ftd-example-to-board" title="Permanent link">#</a></h3>
 <ul>
 <li>
 <p>确认您的 J-Link 或 CMSIS-DAP 调试器已正确连接至开发板。</p>
@@ -2799,7 +2799,7 @@
 <p>在 VS Code 的 TERMINAL 面板中监看烧录过程。</p>
 </li>
 </ul>
-<h3 id="43-connect-uart-debug-tool">4.3 连接 UART 调试工具：<a class="headerlink" href="#43-connect-uart-debug-tool" title="Permanent link">&para;</a></h3>
+<h3 id="43-connect-uart-debug-tool">4.3 连接 UART 调试工具：<a class="headerlink" href="#43-connect-uart-debug-tool" title="Permanent link">#</a></h3>
 <ul>
 <li>
 <p>使用 USB 转 UART 线，将开发板的调试 UART 接口连接至电脑。</p>
@@ -2808,7 +2808,7 @@
 <p>打开 Tera Term 或 PuTTY 等终端机程序，设置正确的 COM Port 与 baud rate（例如 115200 bps）。</p>
 </li>
 </ul>
-<h3 id="44-observe-boot-messages">4.4 观察开机消息：<a class="headerlink" href="#44-observe-boot-messages" title="Permanent link">&para;</a></h3>
+<h3 id="44-observe-boot-messages">4.4 观察开机消息：<a class="headerlink" href="#44-observe-boot-messages" title="Permanent link">#</a></h3>
 <ul>
 <li>开发板重新启动后（或手动 reset），您应该会在 UART 终端机中看到 MIU 开机消息与 Thread 网络状态输出。</li>
 </ul>
@@ -2828,10 +2828,10 @@ PAN ID             : 0xabcd
 Extaddr            : 5600000000000000
 UDP PORT           : 0x162e
 </code></pre></div>
-<h3 id="45-verification-if-you-observe-similar-output-congratulations-your-development-environment-is-correctly-set-up-and-your-first-miu-example-is-running-successfully">4.5 验证：若您看到类似的输出，恭喜！您的开发环境已正确设置，且您的第一个 MIU 范例已成功运行。<a class="headerlink" href="#45-verification-if-you-observe-similar-output-congratulations-your-development-environment-is-correctly-set-up-and-your-first-miu-example-is-running-successfully" title="Permanent link">&para;</a></h3>
-<h2 id="5-standard-operating-procedure-sop-for-network-setup">5. 网络设置标准作业进程（SOP）<a class="headerlink" href="#5-standard-operating-procedure-sop-for-network-setup" title="Permanent link">&para;</a></h2>
+<h3 id="45-verification-if-you-observe-similar-output-congratulations-your-development-environment-is-correctly-set-up-and-your-first-miu-example-is-running-successfully">4.5 验证：若您看到类似的输出，恭喜！您的开发环境已正确设置，且您的第一个 MIU 范例已成功运行。<a class="headerlink" href="#45-verification-if-you-observe-similar-output-congratulations-your-development-environment-is-correctly-set-up-and-your-first-miu-example-is-running-successfully" title="Permanent link">#</a></h3>
+<h2 id="5-standard-operating-procedure-sop-for-network-setup">5. 网络设置标准作业进程（SOP）<a class="headerlink" href="#5-standard-operating-procedure-sop-for-network-setup" title="Permanent link">#</a></h2>
 <p>本节引导您使用三片 EVK 开发板，从零开始创建 <strong>Leader-Router-Child</strong> 网络。</p>
-<h3 id="51-device-preparation-and-flashing">5.1 设备准备与烧录<a class="headerlink" href="#51-device-preparation-and-flashing" title="Permanent link">&para;</a></h3>
+<h3 id="51-device-preparation-and-flashing">5.1 设备准备与烧录<a class="headerlink" href="#51-device-preparation-and-flashing" title="Permanent link">#</a></h3>
 <p>准备 3 片 EVK 开发板（假设为 EVK #1、#2、#3）。</p>
 <table>
 <thead>
@@ -2863,14 +2863,14 @@ UDP PORT           : 0x162e
 </tr>
 </tbody>
 </table>
-<h3 id="52-network-formation-and-initialization">5.2 网络创建与初始化<a class="headerlink" href="#52-network-formation-and-initialization" title="Permanent link">&para;</a></h3>
+<h3 id="52-network-formation-and-initialization">5.2 网络创建与初始化<a class="headerlink" href="#52-network-formation-and-initialization" title="Permanent link">#</a></h3>
 <ol>
 <li><strong>恢复原厂设置（Factory Reset）：</strong> 为确保从干净的状态开始，建议在创建网络之前，先对 FTD 设备（EVK #1 与 EVK #2）运行 factory reset。在每个 FTD 的 CLI 终端机上运行：
     <div class="highlight"><pre><span></span><code>factoryreset
 </code></pre></div>
     &gt; <strong>注意：</strong> EVK #3（MTD）没有 CLI 接口，无法运行 <code>factoryreset</code>。若要 reset 其保存的证书，请重新烧录固件（clean reflash）。</li>
 </ol>
-<h3 id="53-leader-initialization-evk-1">5.3 Leader 初始化（EVK #1）<a class="headerlink" href="#53-leader-initialization-evk-1" title="Permanent link">&para;</a></h3>
+<h3 id="53-leader-initialization-evk-1">5.3 Leader 初始化（EVK #1）<a class="headerlink" href="#53-leader-initialization-evk-1" title="Permanent link">#</a></h3>
 <ol>
 <li><strong>Leader（EVK #1）上电：</strong>
     当侦测不到既有的 Thread 网络时，EVK #1 会自动创建新网络并将自己升级为 Leader。这可能需要最多 1 分钟。</li>
@@ -2885,7 +2885,7 @@ UDP PORT           : 0x162e
 </ul>
 </li>
 </ol>
-<h3 id="54-router-and-mtd-automatic-attach">5.4 Router 与 MTD 自动连接<a class="headerlink" href="#54-router-and-mtd-automatic-attach" title="Permanent link">&para;</a></h3>
+<h3 id="54-router-and-mtd-automatic-attach">5.4 Router 与 MTD 自动连接<a class="headerlink" href="#54-router-and-mtd-automatic-attach" title="Permanent link">#</a></h3>
 <ol>
 <li><strong>Router（EVK #2）与 MTD（EVK #3）上电。</strong></li>
 <li>两个设备会使用缺省参数，自动扫描并加入由 EVK #1 创建的网络。</li>
@@ -2896,7 +2896,7 @@ UDP PORT           : 0x162e
 </li>
 </ol>
 <hr />
-<h2 id="6-network-functionality-verification">6. 网络功能验证<a class="headerlink" href="#6-network-functionality-verification" title="Permanent link">&para;</a></h2>
+<h2 id="6-network-functionality-verification">6. 网络功能验证<a class="headerlink" href="#6-network-functionality-verification" title="Permanent link">#</a></h2>
 <p>我们将从 Leader 使用 UDP 与 Ping command 来验证应用层的连接能力。</p>
 <ol>
 <li>
@@ -2935,7 +2935,7 @@ UDP PORT           : 0x162e
 </li>
 </ol>
 <hr />
-<h2 id="7-further-steps">7. 后续步骤<a class="headerlink" href="#7-further-steps" title="Permanent link">&para;</a></h2>
+<h2 id="7-further-steps">7. 后续步骤<a class="headerlink" href="#7-further-steps" title="Permanent link">#</a></h2>
 <p>您已成功构建并验证 MIU Mesh 网络。若要了解代码细节与高端功能，请参阅下列指南：</p>
 <ul>
 <li><strong>代码与功能深入说明：</strong><ul>
@@ -3056,6 +3056,8 @@ UDP PORT           : 0x162e
     
     
       <script src="../../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../../javascripts/chip-selector.js"></script>
       
     
   </body>

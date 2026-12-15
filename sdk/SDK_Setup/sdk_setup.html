@@ -673,7 +673,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -696,7 +696,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -1046,7 +1046,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2465,11 +2465,11 @@
   
 
 
-<h1 id="rafael-iot-sdk">Rafael IoT SDK<a class="headerlink" href="#rafael-iot-sdk" title="Permanent link">&para;</a></h1>
-<h3 id="development-environment-setup-guide">Development Environment Setup Guide<a class="headerlink" href="#development-environment-setup-guide" title="Permanent link">&para;</a></h3>
+<h1 id="rafael-iot-sdk">Rafael IoT SDK<a class="headerlink" href="#rafael-iot-sdk" title="Permanent link">#</a></h1>
+<h3 id="development-environment-setup-guide">Development Environment Setup Guide<a class="headerlink" href="#development-environment-setup-guide" title="Permanent link">#</a></h3>
 <p>Do the steps below one time. After that, use the Rafael VS Code extension to build, flash, and
 debug. See <a href="sdk_extension.html">Rafael Extension</a>.</p>
-<h2 id="what-you-install">What you install<a class="headerlink" href="#what-you-install" title="Permanent link">&para;</a></h2>
+<h2 id="what-you-install">What you install<a class="headerlink" href="#what-you-install" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -2501,7 +2501,7 @@ debug. See <a href="sdk_extension.html">Rafael Extension</a>.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="1-install-vs-code">1. Install VS Code<a class="headerlink" href="#1-install-vs-code" title="Permanent link">&para;</a></h2>
+<h2 id="1-install-vs-code">1. Install VS Code<a class="headerlink" href="#1-install-vs-code" title="Permanent link">#</a></h2>
 <p><strong>Website:</strong> https://code.visualstudio.com/</p>
 <p>Download and run the installer for your operating system. Keep the default options. The default
 options add VS Code to the PATH. You need VS Code on the PATH.</p>
@@ -2509,7 +2509,7 @@ options add VS Code to the PATH. You need VS Code on the PATH.</p>
 <p>To check the installed version, run this command in a terminal:</p>
 <div class="highlight"><pre><span></span><code>code<span class="w"> </span>-v
 </code></pre></div>
-<h2 id="2-install-git-and-clone-the-sdk">2. Install Git and clone the SDK<a class="headerlink" href="#2-install-git-and-clone-the-sdk" title="Permanent link">&para;</a></h2>
+<h2 id="2-install-git-and-clone-the-sdk">2. Install Git and clone the SDK<a class="headerlink" href="#2-install-git-and-clone-the-sdk" title="Permanent link">#</a></h2>
 <p><strong>Website:</strong> https://git-scm.com/downloads</p>
 <p>Run the installer. Keep the default options.</p>
 <p><img src="../SDK_Setup/picture/tool/GitDownloadPage.jpg" alt="drawing" style="width:200px  height=200"/></p>
@@ -2519,7 +2519,7 @@ options add VS Code to the PATH. You need VS Code on the PATH.</p>
 <p>If you already cloned without <code>--recursive</code>, run this instead:</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init<span class="w"> </span>--recursive
 </code></pre></div>
-<h2 id="3-install-the-arm-toolchain-and-add-it-to-the-path">3. Install the ARM toolchain and add it to the PATH<a class="headerlink" href="#3-install-the-arm-toolchain-and-add-it-to-the-path" title="Permanent link">&para;</a></h2>
+<h2 id="3-install-the-arm-toolchain-and-add-it-to-the-path">3. Install the ARM toolchain and add it to the PATH<a class="headerlink" href="#3-install-the-arm-toolchain-and-add-it-to-the-path" title="Permanent link">#</a></h2>
 <p>Install these tools in one permanent location on your machine, outside the SDK checkout. Put that
 location on the PATH.</p>
 <p>Older guidance told you to unzip the tools inside the SDK's own <code>toolchain/</code> folder. This meant
@@ -2548,7 +2548,7 @@ tools.</p>
 you set in its settings. We recommend the PATH method. It survives future clones. If the
 extension still cannot find a tool, right-click the tool in the <strong>Tools</strong> panel. Select <strong>Change
 path…</strong>. See <a href="sdk_extension.html">Rafael Extension</a>.</p>
-<h2 id="4-install-the-rafael-vs-code-extension">4. Install the Rafael VS Code extension<a class="headerlink" href="#4-install-the-rafael-vs-code-extension" title="Permanent link">&para;</a></h2>
+<h2 id="4-install-the-rafael-vs-code-extension">4. Install the Rafael VS Code extension<a class="headerlink" href="#4-install-the-rafael-vs-code-extension" title="Permanent link">#</a></h2>
 <p>Find the <code>.vsix</code> file in the SDK checkout, at <code>tools/rafael_extension/rafael-iot-&lt;version&gt;.vsix</code>.
 Run this command from the SDK root, to install it:</p>
 <div class="highlight"><pre><span></span><code>code<span class="w"> </span>--install-extension<span class="w"> </span>tools/rafael_extension/rafael-iot-&lt;version&gt;.vsix
@@ -2567,7 +2567,7 @@ Run this command from the SDK root, to install it:</p>
 
 <p>Setup is now complete. See <a href="sdk_extension.html">Rafael Extension</a> for how to build, flash, and
 debug.</p>
-<h2 id="optional-steps">Optional steps<a class="headerlink" href="#optional-steps" title="Permanent link">&para;</a></h2>
+<h2 id="optional-steps">Optional steps<a class="headerlink" href="#optional-steps" title="Permanent link">#</a></h2>
 <ul>
 <li>If you use a J-Link probe instead of a CMSIS-DAP probe, see <a href="sdk-setup-jlink.html">J-Link setup</a>.</li>
 <li>If you want a faster build on Windows, or you want to develop from WSL, see
@@ -2625,13 +2625,13 @@ debug.</p>
         
         
           
-          <a href="sdk_build_examples.html" class="md-footer__link md-footer__link--next" aria-label="Next: Build Your First Example">
+          <a href="sdk_build_examples.html" class="md-footer__link md-footer__link--next" aria-label="Next: Build and Flash Hello World">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Build Your First Example
+                Build and Flash Hello World
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -2675,6 +2675,8 @@ debug.</p>
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

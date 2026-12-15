@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2588,8 +2588,8 @@
   
 
 
-<h1 id="rt58x-ble-sdk-ota-guide">RT58x BLE SDK OTA Guide<a class="headerlink" href="#rt58x-ble-sdk-ota-guide" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<h1 id="rt58x-ble-sdk-ota-guide">RT58x BLE SDK OTA Guide<a class="headerlink" href="#rt58x-ble-sdk-ota-guide" title="Permanent link">#</a></h1>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">#</a></h2>
 <p>RT58x BLE SDK uses dual-bank flash to perform firmware over-the-air (FOTA) updates so a valid
 image is always active. Bank 0 is the active FW block; Bank 1 is the FW update buffer that new
 firmware is streamed into before it's applied.</p>
@@ -2633,7 +2633,7 @@ see <code>FOTA_UPDATE_BANK_INFO_ADDRESS</code>, <code>FOTA_UPDATE_BUFFER_FW_ADDR
    |                |                            |-- Write cmd ----------&gt;|
    |                |                            |   (transfer new FW over the air)
 </code></pre></div>
-<h2 id="1-running-fota-update-demo">1. Running FOTA Update Demo<a class="headerlink" href="#1-running-fota-update-demo" title="Permanent link">&para;</a></h2>
+<h2 id="1-running-fota-update-demo">1. Running FOTA Update Demo<a class="headerlink" href="#1-running-fota-update-demo" title="Permanent link">#</a></h2>
 <p>Prerequisites: the target BLE device must already have the bootloader and the FOTA update
 service programmed. A ready-made demo that exposes this service is
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/peripheral/periph-trsp-fota"><code>periph-trsp-fota</code></a> (advertised device
@@ -2646,7 +2646,7 @@ machine from <code>ble_fota_cmd()</code>/<code>ble_fota_data()</code>/<code>ble_
 <li>Use the mobile app to query the BLE device's current FW version and compare it against the
    FOTA bin file's version to decide whether to perform the update.</li>
 </ol>
-<h3 id="11-build-the-ble-bin-file-with-ble-system-information">1.1 Build the BLE bin File with BLE System Information<a class="headerlink" href="#11-build-the-ble-bin-file-with-ble-system-information" title="Permanent link">&para;</a></h3>
+<h3 id="11-build-the-ble-bin-file-with-ble-system-information">1.1 Build the BLE bin File with BLE System Information<a class="headerlink" href="#11-build-the-ble-bin-file-with-ble-system-information" title="Permanent link">#</a></h3>
 <p>BLE system information is the <code>systeminfo</code> array defined in
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/bluetooth/ble-host/fota/src/ble_fota.c"><code>components/network/bluetooth/ble-host/fota/src/ble_fota.c</code></a>:</p>
 <div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="n">sys_information_t</span><span class="w"> </span><span class="n">systeminfo</span><span class="w"> </span><span class="o">=</span>
@@ -2661,16 +2661,16 @@ string, up to 16 bytes of free-form version/system info (<code>BLE_VERSION</code
 and a 1-byte feature bitmask (currently just <code>BLE_FOTA_IMAGE_COMPRESS_SUPPORT = 0x01</code>). The
 string <code>"VerGet"</code> is what the PC tool searches for in the built <code>.bin</code> to locate this structure —
 it must not appear anywhere else in the firmware image.</p>
-<h3 id="12-using-the-iot-evaluation-tool-to-get-a-fota-bin-file">1.2 Using the IOT Evaluation Tool to Get a FOTA bin File<a class="headerlink" href="#12-using-the-iot-evaluation-tool-to-get-a-fota-bin-file" title="Permanent link">&para;</a></h3>
+<h3 id="12-using-the-iot-evaluation-tool-to-get-a-fota-bin-file">1.2 Using the IOT Evaluation Tool to Get a FOTA bin File<a class="headerlink" href="#12-using-the-iot-evaluation-tool-to-get-a-fota-bin-file" title="Permanent link">#</a></h3>
 <p>Open the IOT Evaluation Tool and click the "FOTA" icon to reach the "FOTA update tool" page.</p>
-<h4 id="121-normal-mode">1.2.1 Normal Mode<a class="headerlink" href="#121-normal-mode" title="Permanent link">&para;</a></h4>
+<h4 id="121-normal-mode">1.2.1 Normal Mode<a class="headerlink" href="#121-normal-mode" title="Permanent link">#</a></h4>
 <ol>
 <li>Set the active FW start address (default <code>0x8000</code>) — usually left unchanged.</li>
 <li>Select the <code>.bin</code> file already built.</li>
 <li>Click "Output" to produce the FOTA bin file.</li>
 </ol>
 <p>Since SDK v1.3.0, it's recommended to check the "Compress(LZMA)" option.</p>
-<h4 id="122-security-boot-mode">1.2.2 Security Boot Mode<a class="headerlink" href="#122-security-boot-mode" title="Permanent link">&para;</a></h4>
+<h4 id="122-security-boot-mode">1.2.2 Security Boot Mode<a class="headerlink" href="#122-security-boot-mode" title="Permanent link">#</a></h4>
 <p>Security Boot Mode wraps <a href="http://slproweb.com/products/Win32OpenSSL.html">OpenSSL</a> to generate an
 ECDSA (SHA-256) key pair and sign firmware images, so the bootloader can verify a signature before
 accepting an update. ECDSA is preferred over RSA here for its shorter keys at equivalent security,
@@ -2726,7 +2726,7 @@ reserved and are now used as follows:</p>
 </tr>
 </tbody>
 </table>
-<h4 id="123-complete-steps-to-operate-security-boot-mode">1.2.3 Complete Steps to Operate Security Boot Mode<a class="headerlink" href="#123-complete-steps-to-operate-security-boot-mode" title="Permanent link">&para;</a></h4>
+<h4 id="123-complete-steps-to-operate-security-boot-mode">1.2.3 Complete Steps to Operate Security Boot Mode<a class="headerlink" href="#123-complete-steps-to-operate-security-boot-mode" title="Permanent link">#</a></h4>
 <p>Worked example with three prebuilt binaries (<code>bootloader.bin</code>,
 <code>TRSP_FOTA_Periph_0001.bin</code>, <code>TRSP_FOTA_Periph_0002.bin</code>) and six tool-generated outputs:</p>
 <table>
@@ -2794,7 +2794,7 @@ everything else depends on them. Then:</p>
 <p>Once in security mode, use the mobile app's FOTA function to transfer
 <code>TRSP_FOTA_Periph_0002_Signature_FOTA.bin</code> to the DUT — it should update successfully. Sending an
 unsigned bin file will fail the update.</p>
-<h3 id="13-start-the-fota-update-using-the-mobile-app">1.3 Start the FOTA Update Using the Mobile App<a class="headerlink" href="#13-start-the-fota-update-using-the-mobile-app" title="Permanent link">&para;</a></h3>
+<h3 id="13-start-the-fota-update-using-the-mobile-app">1.3 Start the FOTA Update Using the Mobile App<a class="headerlink" href="#13-start-the-fota-update-using-the-mobile-app" title="Permanent link">#</a></h3>
 <ol>
 <li>Put the generated FOTA bin file into the phone's <code>download/fota_bin</code> folder.</li>
 <li>Open the "Rafael BLE" app, scan for and connect to the BLE device.</li>
@@ -2815,7 +2815,7 @@ unsigned bin file will fail the update.</p>
 <li><strong>Step 5</strong> — once the device confirms it received the FW completely, it reboots to apply
      the new FW.</li>
 </ol>
-<h3 id="14-start-the-fota-update-for-multiple-devices-using-the-mobile-app">1.4 Start the FOTA Update for Multiple Devices Using the Mobile App<a class="headerlink" href="#14-start-the-fota-update-for-multiple-devices-using-the-mobile-app" title="Permanent link">&para;</a></h3>
+<h3 id="14-start-the-fota-update-for-multiple-devices-using-the-mobile-app">1.4 Start the FOTA Update for Multiple Devices Using the Mobile App<a class="headerlink" href="#14-start-the-fota-update-for-multiple-devices-using-the-mobile-app" title="Permanent link">#</a></h3>
 <p>For updating several devices in one pass:</p>
 <ol>
 <li>Put the FOTA bin file into <code>download/fota_bin</code> as above.</li>
@@ -2840,7 +2840,7 @@ more devices? -&gt; yes: repeat / no: continue
 save log [download/fota_log]
 finish
 </code></pre></div>
-<h2 id="2-fota-communication-flow">2. FOTA Communication Flow<a class="headerlink" href="#2-fota-communication-flow" title="Permanent link">&para;</a></h2>
+<h2 id="2-fota-communication-flow">2. FOTA Communication Flow<a class="headerlink" href="#2-fota-communication-flow" title="Permanent link">#</a></h2>
 <p>Once the BLE device is paired with the phone, the full handshake proceeds as:</p>
 <div class="highlight"><pre><span></span><code>Smart phone                                              BLE device
     |&lt;----------------------- Adv_ind ------------------------------|   (x3)
@@ -2861,7 +2861,7 @@ finish
 <div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">ble_fota_cmd</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_data</span><span class="p">);</span>
 <span class="kt">void</span><span class="w"> </span><span class="nf">ble_fota_data</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_data</span><span class="p">);</span>
 </code></pre></div>
-<h3 id="21-fota-command">2.1 FOTA Command<a class="headerlink" href="#21-fota-command" title="Permanent link">&para;</a></h3>
+<h3 id="21-fota-command">2.1 FOTA Command<a class="headerlink" href="#21-fota-command" title="Permanent link">#</a></h3>
 <p><code>ble_fota_cmd()</code> parses one command per call. The first payload byte is the command ID
 (<code>fota_cmd_t</code>, <code>ble_fota.h</code>); each ID carries different trailing data.</p>
 <table>
@@ -2978,7 +2978,7 @@ from the reported address.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="22-fota-data">2.2 FOTA Data<a class="headerlink" href="#22-fota-data" title="Permanent link">&para;</a></h3>
+<h3 id="22-fota-data">2.2 FOTA Data<a class="headerlink" href="#22-fota-data" title="Permanent link">#</a></h3>
 <p><code>ble_fota_data()</code> handles the actual FW transfer. Every data packet starts with a 4-byte header:</p>
 <table>
 <thead>
@@ -3165,6 +3165,8 @@ interval.</p>
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

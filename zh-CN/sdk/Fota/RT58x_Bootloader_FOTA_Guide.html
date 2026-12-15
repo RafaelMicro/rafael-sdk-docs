@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    编译第一个范例
+    编译并烧录 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    烧录与调试
+    在 VS Code 调试
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2576,8 +2576,8 @@
   
 
 
-<h1 id="rt58x-bootloader-fota-guide">RT58x Bootloader FOTA 指南<a class="headerlink" href="#rt58x-bootloader-fota-guide" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">简介<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<h1 id="rt58x-bootloader-fota-guide">RT58x Bootloader FOTA 指南<a class="headerlink" href="#rt58x-bootloader-fota-guide" title="Permanent link">#</a></h1>
+<h2 id="introduction">简介<a class="headerlink" href="#introduction" title="Permanent link">#</a></h2>
 <p>本文档说明 RT58x/RT584 bootloader 的 FOTA（firmware
 over-the-air，固件无线更新）流程：它所依赖的内存配置、host 用来暂存
 更新的共用 <code>fota_information_t</code>「Upgrade Information」结构、bootloader 自身的开机／验证／更新
@@ -2594,7 +2594,7 @@ UART ISP 协定。</p>
 <code>#ifdef CONFIG_&lt;CHIP&gt;_NONE_OS</code> 区隔）：<strong>RT582、RT583</strong>（Cortex-M3）与 <strong>RT584H、
 RT584HA4、RT584L、RF1301</strong>（Cortex-M33）。这两组在内存配置，
 以及是否存在旧版（早于 secure-boot）芯片版本上有所不同。</p>
-<h2 id="1-memory-map">1. 内存配置图<a class="headerlink" href="#1-memory-map" title="Permanent link">&para;</a></h2>
+<h2 id="1-memory-map">1. 内存配置图<a class="headerlink" href="#1-memory-map" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -2695,7 +2695,7 @@ RT584HA4、RT584L、RF1301</strong>（Cortex-M33）。这两组在内存配置�
 </tr>
 </tbody>
 </table>
-<h2 id="2-fota_information_t-upgrade-information">2. <code>fota_information_t</code>（Upgrade Information）<a class="headerlink" href="#2-fota_information_t-upgrade-information" title="Permanent link">&para;</a></h2>
+<h2 id="2-fota_information_t-upgrade-information">2. <code>fota_information_t</code>（Upgrade Information）<a class="headerlink" href="#2-fota_information_t-upgrade-information" title="Permanent link">#</a></h2>
 <p>位于 <code>FOTA_UPDATE_BANK_INFO_ADDRESS</code> 的结构，只在
 <code>fota_define.h</code> 中定义一次，并由 host 端的 FOTA 写入程序与 bootloader 共用。
 下列 offset 是实际编译后的配置（4-byte 字段对齐至 4
@@ -2766,7 +2766,7 @@ bytes；未使用 <code>packed</code> 属性）：</p>
 </tr>
 </tbody>
 </table>
-<h3 id="21-example-values-by-mode">2.1 各模式的范例值<a class="headerlink" href="#21-example-values-by-mode" title="Permanent link">&para;</a></h3>
+<h3 id="21-example-values-by-mode">2.1 各模式的范例值<a class="headerlink" href="#21-example-values-by-mode" title="Permanent link">#</a></h3>
 <p>针对 <code>fota_image_info</code> 比特的每一种组合，host 在设置 <code>fotabank_ready</code> 之前
 应写入的内容（下方的 <code>0x8000</code>／<code>APP_START_ADDRESS</code> 代表
 此芯片实际的 <code>FOTA_UPDATE_BANK_INFO_ADDRESS</code>／
@@ -2832,7 +2832,7 @@ bytes；未使用 <code>packed</code> 属性）：</p>
 该验证路径就会无条件运行，
 因此在该处暂存的未签章映像档（<code>0x00</code>/<code>0x01</code>）只会
 ECDSA 验证失败，而不会被视为「未签章也没问题」。</p>
-<h2 id="3-boot-sequence-mainc">3. 开机流程（<code>main.c</code>）<a class="headerlink" href="#3-boot-sequence-mainc" title="Permanent link">&para;</a></h2>
+<h2 id="3-boot-sequence-mainc">3. 开机流程（<code>main.c</code>）<a class="headerlink" href="#3-boot-sequence-mainc" title="Permanent link">#</a></h2>
 <p>这是一个状态机，因此以 Mermaid 状态图而非
 流程图绘制：每个 <code>&lt;&lt;choice&gt;&gt;</code> 伪状态都是一个分支点，而
 <code>Reboot -&gt; ISPLoop</code> 的重新启动只是一般的回返转换 —
@@ -2887,7 +2887,7 @@ stateDiagram-v2
 <p><code>&lt;&lt;choice&gt;&gt;</code> 方框上只标示简短的边缘标签，而不含较完整的
 条件细节（确切的字段名称、magic 值等）— 这些细节
 请见下方 §3.1–§3.4。</p>
-<h3 id="31-isp-loop-then-boot-decision">3.1 ISP 循环，然后是开机决策<a class="headerlink" href="#31-isp-loop-then-boot-decision" title="Permanent link">&para;</a></h3>
+<h3 id="31-isp-loop-then-boot-decision">3.1 ISP 循环，然后是开机决策<a class="headerlink" href="#31-isp-loop-then-boot-decision" title="Permanent link">#</a></h3>
 <p><code>bootloader_uart_init()</code> + <code>bootloader_run_loop()</code> 会先运行，并实作一个
 以 UART 为基础的 In-System-Programming 模式（§5），由 watchdog 驱动
 （<code>bootloader.c</code> 中的 <code>keep_alive_set(&amp;g_keep_alive_init_cfg, 50)</code>）；一旦
@@ -2899,7 +2899,7 @@ secure boot。接着所有编译都会读取 secure-info 页面并检查
 <code>PK_MAGIC_PATTERN</code>（<code>0x72A34B50</code>）；若不存在，也会停用该次开机的
 secure boot。在这两种「无 secure boot」的情况下，<code>fota_check</code> 都会无条件
 设为 true — 未签章、未验证的 FOTA 映像档将会被套用。</p>
-<h3 id="32-fota-image-pre-verification-secure-boot-only">3.2 FOTA 映像档预先验证（仅限 secure boot）<a class="headerlink" href="#32-fota-image-pre-verification-secure-boot-only" title="Permanent link">&para;</a></h3>
+<h3 id="32-fota-image-pre-verification-secure-boot-only">3.2 FOTA 映像档预先验证（仅限 secure boot）<a class="headerlink" href="#32-fota-image-pre-verification-secure-boot-only" title="Permanent link">#</a></h3>
 <p>当激活 secure boot 且 <code>fotabank_ready</code> 表示有待处理的映像档时，
 bootloader 会在将其标记为可进行更新步骤之前，先验证<strong>暂存的 FOTA 映像档本身</strong>：</p>
 <ul>
@@ -2921,7 +2921,7 @@ bootloader 会在将其标记为可进行更新步骤之前，先验证<strong>�
   （<code>fota_check = true</code>）；任何失败都会写入对应的
   <code>FOTA_RESULT_ERR_*</code> 错误码，且该次开机会略过更新步骤。</li>
 </ul>
-<h3 id="33-fota-update-execution">3.3 FOTA 更新运行<a class="headerlink" href="#33-fota-update-execution" title="Permanent link">&para;</a></h3>
+<h3 id="33-fota-update-execution">3.3 FOTA 更新运行<a class="headerlink" href="#33-fota-update-execution" title="Permanent link">#</a></h3>
 <p>只要 <code>fota_check</code> 为 true，就会运行此步骤 — 不论是因为 secure boot 已停用
 （映像档在没有任何签章检查的情况下被套用），或是因为 §3.2 已验证过该映像档。
 它会重新检查 <code>fotabank_ready</code>、<code>fota_result</code> 仍为
@@ -2930,7 +2930,7 @@ bootloader 会在将其标记为可进行更新步骤之前，先验证<strong>�
 <code>fota_image_info</code> 的 bit0 已设置，映像档会以 LZMA 解压缩（64 KB
 dictionary）并直接写入 <code>target_startaddr</code>；否则会先抹除，
 再逐 byte 拷贝。结果会写回 <code>fota_result</code>。</p>
-<h3 id="34-application-verification-and-handoff">3.4 应用程序验证与移交<a class="headerlink" href="#34-application-verification-and-handoff" title="Permanent link">&para;</a></h3>
+<h3 id="34-application-verification-and-handoff">3.4 应用程序验证与移交<a class="headerlink" href="#34-application-verification-and-handoff" title="Permanent link">#</a></h3>
 <p>若不支持 secure boot，bootloader 会直接跳到
 <code>APP_START_ADDRESS</code>。若支持，bootloader 会对目前位于
 <code>APP_START_ADDRESS</code> 的应用程序映像档（而非 FOTA bank）重新运行相同的
@@ -2939,7 +2939,7 @@ dictionary）并直接写入 <code>target_startaddr</code>；否则会先抹除�
 映像档，则会触发 <code>NVIC_SystemReset()</code> — 因此刚套用但已损坏的更新
 会得到一次自动重试的机会；否则 bootloader 会卡在
 无穷循环中，而不是启动未经验证的映像档。</p>
-<h2 id="4-fota_result-codes">4. <code>fota_result</code> 错误码<a class="headerlink" href="#4-fota_result-codes" title="Permanent link">&para;</a></h2>
+<h2 id="4-fota_result-codes">4. <code>fota_result</code> 错误码<a class="headerlink" href="#4-fota_result-codes" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -3001,7 +3001,7 @@ dictionary）并直接写入 <code>target_startaddr</code>；否则会先抹除�
 </tr>
 </tbody>
 </table>
-<h2 id="5-isp-in-system-programming-protocol">5. ISP（in-system programming）协定<a class="headerlink" href="#5-isp-in-system-programming-protocol" title="Permanent link">&para;</a></h2>
+<h2 id="5-isp-in-system-programming-protocol">5. ISP（in-system programming）协定<a class="headerlink" href="#5-isp-in-system-programming-protocol" title="Permanent link">#</a></h2>
 <p>在 §3 的开机逻辑运行之前，<code>bootloader_run_loop()</code> 会轮询 UART1/UART2
 （2 Mbaud，以中断驱动的 RX 写入 ring buffer），等待 host 烧录器：</p>
 <ol>
@@ -3143,7 +3143,7 @@ dictionary）并直接写入 <code>target_startaddr</code>；否则会先抹除�
 </tr>
 </tbody>
 </table>
-<h2 id="6-source-files">6. 源文件案<a class="headerlink" href="#6-source-files" title="Permanent link">&para;</a></h2>
+<h2 id="6-source-files">6. 源文件案<a class="headerlink" href="#6-source-files" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -3280,6 +3280,8 @@ dictionary）并直接写入 <code>target_startaddr</code>；否则会先抹除�
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

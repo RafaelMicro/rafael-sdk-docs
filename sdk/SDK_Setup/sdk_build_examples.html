@@ -22,7 +22,7 @@
     
     
       
-        <title>Build Your First Example - Rafael IoT SDK</title>
+        <title>Build and Flash Hello World - Rafael IoT SDK</title>
       
     
     
@@ -105,7 +105,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Build Your First Example
+              Build and Flash Hello World
             
           </span>
         </div>
@@ -577,7 +577,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -590,7 +590,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -642,7 +642,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -992,7 +992,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2357,7 +2357,7 @@
   
 
 
-<h1 id="build-your-first-example-hello-world">Build Your First Example (Hello World)<a class="headerlink" href="#build-your-first-example-hello-world" title="Permanent link">&para;</a></h1>
+<h1 id="build-your-first-example-hello-world">Build Your First Example (Hello World)<a class="headerlink" href="#build-your-first-example-hello-world" title="Permanent link">#</a></h1>
 <p>This page shows how to build and flash the <code>helloworld</code> example on an RT582 EVB. It uses the
 Rafael VS Code extension. See <a href="sdk_extension.html">Rafael Extension</a> for a description of each
 button.</p>
@@ -2377,7 +2377,7 @@ button.</p>
 </ol>
 <p>If you have no debug probe, use <strong>Rafael: Download via UART (ISP Lite)</strong> instead. See
 <a href="sdk_extension.html#download-flash-the-board">Rafael Extension, "Download"</a>.</p>
-<h2 id="building-from-the-command-line">Building from the command line<a class="headerlink" href="#building-from-the-command-line" title="Permanent link">&para;</a></h2>
+<h2 id="building-from-the-command-line">Building from the command line<a class="headerlink" href="#building-from-the-command-line" title="Permanent link">#</a></h2>
 <p>You do not need the extension or VS Code to build. Every build runs a plain CMake configure
 step. This step reads one Kconfig-generated <code>.config</code> file. Use the <code>-DCUSTOM_CONFIG_DIR</code> option
 to select this file. Each example has one <code>default-&lt;CHIP&gt;-&lt;BOARD&gt;.config</code> file for each supported
@@ -2440,13 +2440,13 @@ its output files to the build directory, as <code>&lt;project&gt;_&lt;CHIP&gt;.e
         
         
           
-          <a href="sdk_debug.html" class="md-footer__link md-footer__link--next" aria-label="Next: Flash and Debug">
+          <a href="sdk_debug.html" class="md-footer__link md-footer__link--next" aria-label="Next: Debug in VS Code">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Flash and Debug
+                Debug in VS Code
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -2490,6 +2490,8 @@ its output files to the build directory, as <code>&lt;project&gt;_&lt;CHIP&gt;.e
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

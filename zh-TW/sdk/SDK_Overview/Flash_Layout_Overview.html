@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    編譯第一個範例
+    編譯並燒錄 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    燒錄與除錯
+    在 VS Code 除錯
     
   </span>
   
@@ -938,7 +938,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2372,11 +2372,11 @@
   
 
 
-<h1 id="flash-memory-layout-specification">Flash 記憶體配置規格<a class="headerlink" href="#flash-memory-layout-specification" title="Permanent link">&para;</a></h1>
+<h1 id="flash-memory-layout-specification">Flash 記憶體配置規格<a class="headerlink" href="#flash-memory-layout-specification" title="Permanent link">#</a></h1>
 <p>本文件定義 RT58x、RT584 與 RF1301 系列的 flash 記憶體配置，
 將 flash 劃分為 Bootloader、Application 映像檔、保留資料（Reserved）與 MP Sector。</p>
 <p>共有兩種配置：Basic Layout（單一映像檔）與 Application Layout（雙映像檔，供 OTA 使用）。</p>
-<h2 id="1-layout-overview">1. 配置總覽<a class="headerlink" href="#1-layout-overview" title="Permanent link">&para;</a></h2>
+<h2 id="1-layout-overview">1. 配置總覽<a class="headerlink" href="#1-layout-overview" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -2395,7 +2395,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="flash-base-address">Flash 基底位址<a class="headerlink" href="#flash-base-address" title="Permanent link">&para;</a></h2>
+<h2 id="flash-base-address">Flash 基底位址<a class="headerlink" href="#flash-base-address" title="Permanent link">#</a></h2>
 <p><strong>RT581 / RT582 / RT583</strong>（flash 基底 = <code>0x0000_0000</code>）</p>
 <table>
 <thead>
@@ -2438,14 +2438,14 @@
 </tr>
 </tbody>
 </table>
-<h1 id="part-a-basic-layout-single-image">Part A. Basic Layout（單一映像檔）<a class="headerlink" href="#part-a-basic-layout-single-image" title="Permanent link">&para;</a></h1>
-<h2 id="2-design-principles">2. 設計原則<a class="headerlink" href="#2-design-principles" title="Permanent link">&para;</a></h2>
+<h1 id="part-a-basic-layout-single-image">Part A. Basic Layout（單一映像檔）<a class="headerlink" href="#part-a-basic-layout-single-image" title="Permanent link">#</a></h1>
+<h2 id="2-design-principles">2. 設計原則<a class="headerlink" href="#2-design-principles" title="Permanent link">#</a></h2>
 <ul>
 <li>僅有一個應用程式映像檔。</li>
 <li>MP Sector 為 64 KB，位於 flash 最上端。</li>
 </ul>
-<h2 id="3-basic-layout-size-allocation">3. Basic Layout — 容量配置<a class="headerlink" href="#3-basic-layout-size-allocation" title="Permanent link">&para;</a></h2>
-<h3 id="1-mb-devices">1 MB 裝置<a class="headerlink" href="#1-mb-devices" title="Permanent link">&para;</a></h3>
+<h2 id="3-basic-layout-size-allocation">3. Basic Layout — 容量配置<a class="headerlink" href="#3-basic-layout-size-allocation" title="Permanent link">#</a></h2>
+<h3 id="1-mb-devices">1 MB 裝置<a class="headerlink" href="#1-mb-devices" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -2470,7 +2470,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="2-mb-devices">2 MB 裝置<a class="headerlink" href="#2-mb-devices" title="Permanent link">&para;</a></h3>
+<h3 id="2-mb-devices">2 MB 裝置<a class="headerlink" href="#2-mb-devices" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -2495,7 +2495,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="4-mb-devices">4 MB 裝置<a class="headerlink" href="#4-mb-devices" title="Permanent link">&para;</a></h3>
+<h3 id="4-mb-devices">4 MB 裝置<a class="headerlink" href="#4-mb-devices" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -2517,8 +2517,8 @@
 <p>⚠️ RT584HA4 有 flash 控制器的限制：位於 2 MB 界線（<code>0x10200000</code>）以上的程式碼無法
 穩定執行。Application 區域以上其餘的 2048 KB 無法用來放置
 程式碼，該空間改作何用，請見下方的 Part B。</p>
-<h1 id="part-b-application-layout-dual-image-ota">Part B. Application Layout（雙映像檔，OTA）<a class="headerlink" href="#part-b-application-layout-dual-image-ota" title="Permanent link">&para;</a></h1>
-<h2 id="4-design-principles">4. 設計原則<a class="headerlink" href="#4-design-principles" title="Permanent link">&para;</a></h2>
+<h1 id="part-b-application-layout-dual-image-ota">Part B. Application Layout（雙映像檔，OTA）<a class="headerlink" href="#part-b-application-layout-dual-image-ota" title="Permanent link">#</a></h1>
+<h2 id="4-design-principles">4. 設計原則<a class="headerlink" href="#4-design-principles" title="Permanent link">#</a></h2>
 <ul>
 <li>包含一個 Primary bank 與一個 Secondary bank，bootloader 可從任一 bank 開機。</li>
 <li>在 RT581/RT582、RF1301、RT583 與 RT584H/RT584L 上，Primary 與 Secondary 的大小一律相同，
@@ -2527,8 +2527,8 @@
 <li>2 MB 與 4 MB 的裝置也會在兩個 bank 之外額外保留 flash（請見 Reserved 欄位）。</li>
 <li>所有裝置的 MP Sector 皆為 64 KB。</li>
 </ul>
-<h2 id="5-application-layout-size-allocation">5. Application Layout — 容量配置<a class="headerlink" href="#5-application-layout-size-allocation" title="Permanent link">&para;</a></h2>
-<h3 id="1-mb-devices_1">1 MB 裝置<a class="headerlink" href="#1-mb-devices_1" title="Permanent link">&para;</a></h3>
+<h2 id="5-application-layout-size-allocation">5. Application Layout — 容量配置<a class="headerlink" href="#5-application-layout-size-allocation" title="Permanent link">#</a></h2>
+<h3 id="1-mb-devices_1">1 MB 裝置<a class="headerlink" href="#1-mb-devices_1" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -2556,7 +2556,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="2-mb-devices_1">2 MB 裝置<a class="headerlink" href="#2-mb-devices_1" title="Permanent link">&para;</a></h3>
+<h3 id="2-mb-devices_1">2 MB 裝置<a class="headerlink" href="#2-mb-devices_1" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -2587,7 +2587,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="4-mb-devices_1">4 MB 裝置<a class="headerlink" href="#4-mb-devices_1" title="Permanent link">&para;</a></h3>
+<h3 id="4-mb-devices_1">4 MB 裝置<a class="headerlink" href="#4-mb-devices_1" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -2614,7 +2614,7 @@
 2 MB 界線，flash 控制器無法穩定執行高於該位址的程式碼。Secondary
 （1856 KB）作為 OTA 暫存空間使用，並不是第二個可直接開機的 bank。請勿將
 Primary 的大小提高到超過 1984 KB。</p>
-<h2 id="6-mp-sector-memory-map-64-kb">6. MP Sector — 記憶體配置圖（64 KB）<a class="headerlink" href="#6-mp-sector-memory-map-64-kb" title="Permanent link">&para;</a></h2>
+<h2 id="6-mp-sector-memory-map-64-kb">6. MP Sector — 記憶體配置圖（64 KB）<a class="headerlink" href="#6-mp-sector-memory-map-64-kb" title="Permanent link">#</a></h2>
 <p>兩個晶片系列的內部配置略有不同。</p>
 <p><strong>RT581 / RT582 / RT583</strong> — 沒有空隙：</p>
 <div class="highlight"><pre><span></span><code> ╭────────────────────────────────────────╮ Base
@@ -2651,7 +2651,7 @@ Primary 的大小提高到超過 1984 KB。</p>
   存放由量產工具寫入的 RF、石英震盪器與功率微調數值。MP Sector info
   是一個小型標頭：包含版本、大小，以及指向其他子區塊的指標。</li>
 </ul>
-<h2 id="notes">備註<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
+<h2 id="notes">備註<a class="headerlink" href="#notes" title="Permanent link">#</a></h2>
 <ul>
 <li>除了 RT584HA4 之外，所有晶片的 Primary 與 Secondary 大小皆相同。請見上方警告。</li>
 <li>Application Layout 支援 Zigbee、Thread、BLE 與 Matter 產品。</li>
@@ -2761,6 +2761,8 @@ Primary 的大小提高到超過 1984 KB。</p>
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

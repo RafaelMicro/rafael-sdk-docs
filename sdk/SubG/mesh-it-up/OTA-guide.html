@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2690,7 +2690,7 @@
   
 
 
-<h1 id="thread-over-the-air-ota-update-guide">Thread Over-The-Air (OTA) Update Guide<a class="headerlink" href="#thread-over-the-air-ota-update-guide" title="Permanent link">&para;</a></h1>
+<h1 id="thread-over-the-air-ota-update-guide">Thread Over-The-Air (OTA) Update Guide<a class="headerlink" href="#thread-over-the-air-ota-update-guide" title="Permanent link">#</a></h1>
 <p>This guide walks you through updating the firmware of a whole Rafael MIU Thread
 mesh from a PC. The update has two steps, and the tool automates almost every
 part:</p>
@@ -2706,14 +2706,14 @@ part:</p>
     B --&gt;|"Thread mesh"| C["All Nodes"]
     C --&gt;|"auto-reboot"| D["All Nodes Running New FW"]</code></pre>
 <hr />
-<h2 id="1-software-configuration">1. Software Configuration<a class="headerlink" href="#1-software-configuration" title="Permanent link">&para;</a></h2>
-<h3 id="11-enable-ota">1.1 Enable OTA<a class="headerlink" href="#11-enable-ota" title="Permanent link">&para;</a></h3>
+<h2 id="1-software-configuration">1. Software Configuration<a class="headerlink" href="#1-software-configuration" title="Permanent link">#</a></h2>
+<h3 id="11-enable-ota">1.1 Enable OTA<a class="headerlink" href="#11-enable-ota" title="Permanent link">#</a></h3>
 <p>Set the following macro in your <code>CMakeLists.txt</code> before building:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">set</span><span class="p">(</span><span class="s">CONFIG_APP_TASK_OTA_ENABLE</span><span class="w"> </span><span class="s">1</span><span class="p">)</span>
 </code></pre></div>
 <p>This turns on the OTA service task, background flash management, and the
 automatic network recovery flow.</p>
-<h3 id="12-device-type-bin_type">1.2 Device type (<code>bin_type</code>)<a class="headerlink" href="#12-device-type-bin_type" title="Permanent link">&para;</a></h3>
+<h3 id="12-device-type-bin_type">1.2 Device type (<code>bin_type</code>)<a class="headerlink" href="#12-device-type-bin_type" title="Permanent link">#</a></h3>
 <p>Every device carries a 12-byte <code>bin_type</code> string — an <strong>IC segment</strong> plus a
 <strong>role segment</strong> (e.g. <code>miu-ftd-1301</code>). This is the single value that decides
 whether a device joins an OTA run: the image embeds its own <code>img_bin_type</code>, and
@@ -2738,7 +2738,7 @@ are tunable too, in
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/sub-g/mesh-it-up/miu-common/include/app_ota.h"><code>app_ota.h</code></a>;
 they ship with sensible defaults.</p>
 </blockquote>
-<h3 id="13-signed-images-optional">1.3 Signed images (optional)<a class="headerlink" href="#13-signed-images-optional" title="Permanent link">&para;</a></h3>
+<h3 id="13-signed-images-optional">1.3 Signed images (optional)<a class="headerlink" href="#13-signed-images-optional" title="Permanent link">#</a></h3>
 <p>A device with an ECDSA-P256 public key burnt into it will only run firmware
 carrying a matching signature. Devices without a key still accept unsigned
 images, so signing is opt-in.</p>
@@ -2769,11 +2769,11 @@ and burning the public key into a device is done with the Security Boot Tool.</p
 <p>The tool then verifies the image exactly the way the bootloader will. <strong>If that
 fails, nothing is built and nothing is sent.</strong></p>
 <hr />
-<h2 id="2-uart-firmware-download-pc-leader">2. UART Firmware Download (PC → Leader)<a class="headerlink" href="#2-uart-firmware-download-pc-leader" title="Permanent link">&para;</a></h2>
+<h2 id="2-uart-firmware-download-pc-leader">2. UART Firmware Download (PC → Leader)<a class="headerlink" href="#2-uart-firmware-download-pc-leader" title="Permanent link">#</a></h2>
 <p>In this phase the tool transfers the firmware image into the Leader node's OTA
 flash over UART. The tool handles all protocol switching automatically — you do
 not type any CLI commands during the transfer.</p>
-<h3 id="21-sop">2.1 SOP<a class="headerlink" href="#21-sop" title="Permanent link">&para;</a></h3>
+<h3 id="21-sop">2.1 SOP<a class="headerlink" href="#21-sop" title="Permanent link">#</a></h3>
 <p><strong>Step 1 — Connect</strong></p>
 <ol>
 <li>Connect the Leader node to the PC via UART.</li>
@@ -2836,10 +2836,10 @@ re-read it.</p>
 </div>
 
 <hr />
-<h2 id="3-network-ota-leader-mesh">3. Network OTA (Leader → Mesh)<a class="headerlink" href="#3-network-ota-leader-mesh" title="Permanent link">&para;</a></h2>
+<h2 id="3-network-ota-leader-mesh">3. Network OTA (Leader → Mesh)<a class="headerlink" href="#3-network-ota-leader-mesh" title="Permanent link">#</a></h2>
 <p>Once the image is in the Leader's OTA flash, this phase pushes it to the whole
 mesh.</p>
-<h3 id="31-how-it-works-automatic">3.1 How it works (automatic)<a class="headerlink" href="#31-how-it-works-automatic" title="Permanent link">&para;</a></h3>
+<h3 id="31-how-it-works-automatic">3.1 How it works (automatic)<a class="headerlink" href="#31-how-it-works-automatic" title="Permanent link">#</a></h3>
 <p>You only click <strong>Start OTA</strong> once and watch the device table. Behind the scenes
 the firmware runs a multi-stage flow on its own:</p>
 <blockquote>
@@ -2863,7 +2863,7 @@ Just leave the tool running and watch the <strong>Done</strong> count climb.</p>
 stage-by-stage sequence are documented in <a href="#appendix-c--network-ota-protocol-thread-mesh-side">Appendix C</a>.
 You do <strong>not</strong> need any of it for normal use.</p>
 </blockquote>
-<h3 id="32-sop">3.2 SOP<a class="headerlink" href="#32-sop" title="Permanent link">&para;</a></h3>
+<h3 id="32-sop">3.2 SOP<a class="headerlink" href="#32-sop" title="Permanent link">#</a></h3>
 <p>Open the <strong>Network OTA</strong> tab and connect to the Leader node.</p>
 <div align="center">
 <img src="picture/ota-tool-network-ota-overview.jpg" width="700" alt="Network OTA Tab Overview">
@@ -2954,7 +2954,7 @@ devices — if any — did not take the update, and where they sit in the mesh.
 See <a href="topology-guide.html"><code>topology-guide.md</code></a>.</p>
 </blockquote>
 <hr />
-<h2 id="4-cli-command-reference">4. CLI Command Reference<a class="headerlink" href="#4-cli-command-reference" title="Permanent link">&para;</a></h2>
+<h2 id="4-cli-command-reference">4. CLI Command Reference<a class="headerlink" href="#4-cli-command-reference" title="Permanent link">#</a></h2>
 <p>The tool issues these commands for you; they are listed for reference and manual
 diagnosis.</p>
 <table>
@@ -3004,7 +3004,7 @@ diagnosis.</p>
 </tbody>
 </table>
 <hr />
-<h2 id="appendix-a-uart-binary-protocol-uart-download">Appendix A — UART Binary Protocol (UART Download)<a class="headerlink" href="#appendix-a-uart-binary-protocol-uart-download" title="Permanent link">&para;</a></h2>
+<h2 id="appendix-a-uart-binary-protocol-uart-download">Appendix A — UART Binary Protocol (UART Download)<a class="headerlink" href="#appendix-a-uart-binary-protocol-uart-download" title="Permanent link">#</a></h2>
 <p>You do not need this section for normal use — the tool handles the binary
 protocol automatically. It is included for integration and debugging.</p>
 <p>All packets use the following frame. Multi-byte fields are <strong>little-endian</strong>
@@ -3155,7 +3155,7 @@ unless noted.</p>
 <p><strong>NACK (Device Error)</strong>
 <div class="highlight"><pre><span></span><code>FF FC FC FF  0B  00 90 00 F0  00 00  00  [status: 4B]  [checksum]
 </code></pre></div></p>
-<h2 id="appendix-b-fota-image-format">Appendix B — FOTA Image Format<a class="headerlink" href="#appendix-b-fota-image-format" title="Permanent link">&para;</a></h2>
+<h2 id="appendix-b-fota-image-format">Appendix B — FOTA Image Format<a class="headerlink" href="#appendix-b-fota-image-format" title="Permanent link">#</a></h2>
 <p>Before transmission the tool builds a FOTA image from the raw firmware binary:</p>
 <table>
 <thead>
@@ -3203,11 +3203,11 @@ unless noted.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="appendix-c-network-ota-protocol-thread-mesh-side">Appendix C — Network OTA Protocol (Thread mesh side)<a class="headerlink" href="#appendix-c-network-ota-protocol-thread-mesh-side" title="Permanent link">&para;</a></h2>
+<h2 id="appendix-c-network-ota-protocol-thread-mesh-side">Appendix C — Network OTA Protocol (Thread mesh side)<a class="headerlink" href="#appendix-c-network-ota-protocol-thread-mesh-side" title="Permanent link">#</a></h2>
 <p>You do <strong>not</strong> need this section for normal use — the tool and firmware run the
 entire mesh-side exchange automatically. It is provided for engineers who want
 to understand, sniff, or debug the network OTA at the protocol level.</p>
-<h3 id="c1-roles-and-participation">C.1 Roles and participation<a class="headerlink" href="#c1-roles-and-participation" title="Permanent link">&para;</a></h3>
+<h3 id="c1-roles-and-participation">C.1 Roles and participation<a class="headerlink" href="#c1-roles-and-participation" title="Permanent link">#</a></h3>
 <p>These are Thread topology roles and are independent of the binary type:</p>
 <table>
 <thead>
@@ -3244,7 +3244,7 @@ and applies the image is decided entirely by a <code>bin_type</code> match:</p>
 </ul>
 <p>To update several device types, run the OTA once per binary — <strong>the flow is
 identical each time</strong>. <code>miu-ftd-1301</code> / <code>miu-mtd-1301</code> are only examples.</p>
-<h3 id="c2-packet-formats">C.2 Packet formats<a class="headerlink" href="#c2-packet-formats" title="Permanent link">&para;</a></h3>
+<h3 id="c2-packet-formats">C.2 Packet formats<a class="headerlink" href="#c2-packet-formats" title="Permanent link">#</a></h3>
 <p>Each packet is identified by its <strong>CoAP URL</strong>; the payload is the packed struct
 below, field order = wire order. <code>bin_type</code> / <code>img_bin_type</code> are 12-byte
 IC + role strings.</p>
@@ -3609,7 +3609,7 @@ is instead carried explicitly by <code>ota/rxmode</code> and <code>ota/execute</
 </tr>
 </tbody>
 </table>
-<h3 id="c3-per-state-behavior">C.3 Per-state behavior<a class="headerlink" href="#c3-per-state-behavior" title="Permanent link">&para;</a></h3>
+<h3 id="c3-per-state-behavior">C.3 Per-state behavior<a class="headerlink" href="#c3-per-state-behavior" title="Permanent link">#</a></h3>
 <p><strong>Leader / Router (FTD)</strong></p>
 <table>
 <thead>
@@ -3708,7 +3708,7 @@ is instead carried explicitly by <code>ota/rxmode</code> and <code>ota/execute</
 </tr>
 </tbody>
 </table>
-<h3 id="c4-stage-flow">C.4 Stage flow<a class="headerlink" href="#c4-stage-flow" title="Permanent link">&para;</a></h3>
+<h3 id="c4-stage-flow">C.4 Stage flow<a class="headerlink" href="#c4-stage-flow" title="Permanent link">#</a></h3>
 <p>A child (sleepy) is only woken at two moments, both requiring a <code>bin_type</code>
 match; it returns to sleepy once it finishes receiving or times out:</p>
 <ol>
@@ -3851,6 +3851,8 @@ match; it returns to sleepy once it finishes receiving or times out:</p>
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

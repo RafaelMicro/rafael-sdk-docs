@@ -557,7 +557,7 @@
   
   
   <span class="md-ellipsis">
-    編譯第一個範例
+    編譯並燒錄 Hello World
     
   </span>
   
@@ -580,7 +580,7 @@
   
   
   <span class="md-ellipsis">
-    燒錄與除錯
+    在 VS Code 除錯
     
   </span>
   
@@ -927,7 +927,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2328,9 +2328,9 @@
   
 
 
-<h1 id="soc-platform-getting-started">SoC 平台 — 快速入門<a class="headerlink" href="#soc-platform-getting-started" title="Permanent link">&para;</a></h1>
+<h1 id="soc-platform-getting-started">SoC 平台 — 快速入門<a class="headerlink" href="#soc-platform-getting-started" title="Permanent link">#</a></h1>
 <p>本頁說明如何設定您的開發環境，也說明 SDK 的組織方式，以及如何編譯您的第一個專案。</p>
-<h2 id="supported-chips">支援的晶片<a class="headerlink" href="#supported-chips" title="Permanent link">&para;</a></h2>
+<h2 id="supported-chips">支援的晶片<a class="headerlink" href="#supported-chips" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -2368,7 +2368,7 @@
 </tbody>
 </table>
 <p>SDK 支援下列協定：BLE、BLE Mesh、Zigbee、OpenThread、Sub-G 與多協定 RCP。</p>
-<h2 id="1-what-you-need">1. 所需項目<a class="headerlink" href="#1-what-you-need" title="Permanent link">&para;</a></h2>
+<h2 id="1-what-you-need">1. 所需項目<a class="headerlink" href="#1-what-you-need" title="Permanent link">#</a></h2>
 <ul>
 <li>一支 debug probe。可使用 SEGGER J-Link 轉接器，或 Rafael CMSIS-DAP probe。</li>
 <li>一片對應您目標晶片的 EVK。請使用 20-pin SWD 連接器將 EVK 連接到 probe。</li>
@@ -2378,7 +2378,7 @@
 </ul>
 <p>完整的逐步說明（含圖片）請參閱<a href="../SDK_Setup/sdk_setup.html">設定指南</a>。
 若您使用 J-Link probe，另請參閱 <a href="../SDK_Setup/sdk-setup-jlink.html">J-Link 設定</a>。</p>
-<h2 id="2-how-the-sdk-is-organized">2. SDK 的組織方式<a class="headerlink" href="#2-how-the-sdk-is-organized" title="Permanent link">&para;</a></h2>
+<h2 id="2-how-the-sdk-is-organized">2. SDK 的組織方式<a class="headerlink" href="#2-how-the-sdk-is-organized" title="Permanent link">#</a></h2>
 <p>SDK 共有四個軟體層：</p>
 <div class="highlight"><pre><span></span><code>Application            your example or project code
         |
@@ -2402,7 +2402,7 @@ task 的形式執行。應用程式程式碼必須使用 HOSAL API 存取周邊�
 ├── tools/             flashing, debugging, and production tools, plus the Rafael VS Code extension
 └── user_project/      your own project, outside the examples directory
 </code></pre></div>
-<h2 id="3-build-flash-and-debug">3. 編譯、燒錄與除錯<a class="headerlink" href="#3-build-flash-and-debug" title="Permanent link">&para;</a></h2>
+<h2 id="3-build-flash-and-debug">3. 編譯、燒錄與除錯<a class="headerlink" href="#3-build-flash-and-debug" title="Permanent link">#</a></h2>
 <p>請在 Rafael extension 的側邊欄中執行下列步驟：</p>
 <ol>
 <li>在 <strong>Build Configuration</strong> 中，選擇您的專案、晶片與電路板。</li>
@@ -2416,7 +2416,7 @@ Ninja 編譯。您也可以不使用 extension，直接從 command line 編譯�
 <a href="../SDK_Setup/sdk_build_examples.html#building-from-the-command-line">編譯範例，「從 command line 編譯」</a>。</p>
 <p>範例請參閱<a href="../SDK_Setup/sdk_build_examples.html">編譯範例</a>，其中示範如何
 編譯並燒錄 <code>helloworld</code> 範例。</p>
-<h2 id="4-start-your-own-application">4. 開始您自己的應用程式<a class="headerlink" href="#4-start-your-own-application" title="Permanent link">&para;</a></h2>
+<h2 id="4-start-your-own-application">4. 開始您自己的應用程式<a class="headerlink" href="#4-start-your-own-application" title="Permanent link">#</a></h2>
 <p>燒錄應用程式之前，請先燒錄 bootloader。空白的晶片若沒有 bootloader，就無法啟動應用程式
 映像檔。</p>
 <ol>
@@ -2502,6 +2502,8 @@ Ninja 編譯。您也可以不使用 extension，直接從 command line 編譯�
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

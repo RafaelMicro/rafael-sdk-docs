@@ -568,7 +568,7 @@
   
   
   <span class="md-ellipsis">
-    编译第一个范例
+    编译并烧录 Hello World
     
   </span>
   
@@ -591,7 +591,7 @@
   
   
   <span class="md-ellipsis">
-    烧录与调试
+    在 VS Code 调试
     
   </span>
   
@@ -2023,7 +2023,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -4417,10 +4417,10 @@
   
 
 
-<h1 id="wsl-openocd-vs-code-debugging-guide">WSL + OpenOCD + VS Code Debug 指南<a class="headerlink" href="#wsl-openocd-vs-code-debugging-guide" title="Permanent link">&para;</a></h1>
+<h1 id="wsl-openocd-vs-code-debugging-guide">WSL + OpenOCD + VS Code Debug 指南<a class="headerlink" href="#wsl-openocd-vs-code-debugging-guide" title="Permanent link">#</a></h1>
 <p><strong>适用于 RT58x（RT58x/RT584x）芯片与 Rafael-IOT-SDK 开发</strong></p>
 <hr />
-<h2 id="quick-start">快速开始<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
+<h2 id="quick-start">快速开始<a class="headerlink" href="#quick-start" title="Permanent link">#</a></h2>
 <p>若您已熟悉基本流程，请依照以下步骤快速开始：</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># 1. Windows: Attach debugger to WSL</span>
 usbipd<span class="w"> </span>attach<span class="w"> </span>--wsl<span class="w"> </span>--busid<span class="w"> </span>&lt;BUSID&gt;
@@ -4436,7 +4436,7 @@ lsusb<span class="w"> </span><span class="p">|</span><span class="w"> </span>gre
 </code></pre></div>
 <p>⚠️ <strong>第一次使用？</strong> 请完整阅读本文档，特别是第 2-4 节。</p>
 <hr />
-<h2 id="table-of-contents">目录<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h2>
+<h2 id="table-of-contents">目录<a class="headerlink" href="#table-of-contents" title="Permanent link">#</a></h2>
 <ol>
 <li><a href="#1-system-architecture">系统架构</a></li>
 <li><a href="#2-prerequisites-check">先决条件检查</a></li>
@@ -4454,8 +4454,8 @@ lsusb<span class="w"> </span><span class="p">|</span><span class="w"> </span>gre
 <li><a href="#14-appendix">附录</a></li>
 </ol>
 <hr />
-<h2 id="1-system-architecture">1. 系统架构<a class="headerlink" href="#1-system-architecture" title="Permanent link">&para;</a></h2>
-<h3 id="11-overall-architecture">1.1 整体架构<a class="headerlink" href="#11-overall-architecture" title="Permanent link">&para;</a></h3>
+<h2 id="1-system-architecture">1. 系统架构<a class="headerlink" href="#1-system-architecture" title="Permanent link">#</a></h2>
+<h3 id="11-overall-architecture">1.1 整体架构<a class="headerlink" href="#11-overall-architecture" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code>┌────────────────────────────────────────────────────────────┐
 │                        Windows Host                        │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────────┐  │
@@ -4488,7 +4488,7 @@ lsusb<span class="w"> </span><span class="p">|</span><span class="w"> </span>gre
 │  └──────────────────────────────────────────────────────┘   │
 └─────────────────────────────────────────────────────────────┘
 </code></pre></div>
-<h3 id="12-workflow">1.2 工作流程<a class="headerlink" href="#12-workflow" title="Permanent link">&para;</a></h3>
+<h3 id="12-workflow">1.2 工作流程<a class="headerlink" href="#12-workflow" title="Permanent link">#</a></h3>
 <ol>
 <li><strong>USB 转发</strong>：Windows 上的 CMSIS-DAP 通过 usbipd 转发到 WSL2</li>
 <li><strong>OpenOCD 连接</strong>：WSL2 中的 OpenOCD 连接到 CMSIS-DAP，并创建 GDB Server</li>
@@ -4496,8 +4496,8 @@ lsusb<span class="w"> </span><span class="p">|</span><span class="w"> </span>gre
 <li><strong>VS Code 前端</strong>：cortex-debug extension 提供图形化的 debug 接口</li>
 </ol>
 <hr />
-<h2 id="2-prerequisites-check">2. 先决条件检查<a class="headerlink" href="#2-prerequisites-check" title="Permanent link">&para;</a></h2>
-<h3 id="21-hardware-requirements">2.1 硬件需求<a class="headerlink" href="#21-hardware-requirements" title="Permanent link">&para;</a></h3>
+<h2 id="2-prerequisites-check">2. 先决条件检查<a class="headerlink" href="#2-prerequisites-check" title="Permanent link">#</a></h2>
+<h3 id="21-hardware-requirements">2.1 硬件需求<a class="headerlink" href="#21-hardware-requirements" title="Permanent link">#</a></h3>
 <ul>
 <li>[ ] 兼容 CMSIS-DAP 的 debugger（例如 DAPLink）</li>
 <li>[ ] RT58x/RT584x 开发板</li>
@@ -4508,8 +4508,8 @@ lsusb<span class="w"> </span><span class="p">|</span><span class="w"> </span>gre
 <li>SWCLK（时钟线）</li>
 <li>GND（接地）</li>
 </ul>
-<h3 id="22-software-requirements">2.2 软件需求<a class="headerlink" href="#22-software-requirements" title="Permanent link">&para;</a></h3>
-<h4 id="windows-side">Windows 端<a class="headerlink" href="#windows-side" title="Permanent link">&para;</a></h4>
+<h3 id="22-software-requirements">2.2 软件需求<a class="headerlink" href="#22-software-requirements" title="Permanent link">#</a></h3>
+<h4 id="windows-side">Windows 端<a class="headerlink" href="#windows-side" title="Permanent link">#</a></h4>
 <ul>
 <li>[ ] Windows 10（版本 1903 以上）或 Windows 11</li>
 <li>[ ] 已激活 WSL2</li>
@@ -4517,21 +4517,21 @@ lsusb<span class="w"> </span><span class="p">|</span><span class="w"> </span>gre
 <li>[ ] 已安装 usbipd-win</li>
 <li>[ ] 已安装 VS Code</li>
 </ul>
-<h4 id="wsl-side">WSL 端<a class="headerlink" href="#wsl-side" title="Permanent link">&para;</a></h4>
+<h4 id="wsl-side">WSL 端<a class="headerlink" href="#wsl-side" title="Permanent link">#</a></h4>
 <ul>
 <li>[ ] OpenOCD（SDK/tools/Debugger/OpenOCD）</li>
 <li>[ ] ARM Toolchain（SDK/toolchain）</li>
 <li>[ ] libusb 及相关相依套件</li>
 <li>[ ] Python 3.8+</li>
 </ul>
-<h3 id="23-permission-requirements">2.3 权限需求<a class="headerlink" href="#23-permission-requirements" title="Permanent link">&para;</a></h3>
+<h3 id="23-permission-requirements">2.3 权限需求<a class="headerlink" href="#23-permission-requirements" title="Permanent link">#</a></h3>
 <ul>
 <li>[ ] Windows：系统管理员权限（用于 usbipd）</li>
 <li>[ ] WSL：sudo 权限（用于安装套件）</li>
 </ul>
 <hr />
-<h2 id="3-windows-configuration">3. Windows 设置<a class="headerlink" href="#3-windows-configuration" title="Permanent link">&para;</a></h2>
-<h3 id="31-enable-wsl2">3.1 激活 WSL2<a class="headerlink" href="#31-enable-wsl2" title="Permanent link">&para;</a></h3>
+<h2 id="3-windows-configuration">3. Windows 设置<a class="headerlink" href="#3-windows-configuration" title="Permanent link">#</a></h2>
+<h3 id="31-enable-wsl2">3.1 激活 WSL2<a class="headerlink" href="#31-enable-wsl2" title="Permanent link">#</a></h3>
 <p>若尚未激活 WSL2，请在具有系统管理员权限的 PowerShell 中运行：</p>
 <div class="highlight"><pre><span></span><code><span class="c"># Enable WSL</span>
 <span class="n">wsl</span> <span class="p">-</span><span class="n">-install</span>
@@ -4543,20 +4543,20 @@ lsusb<span class="w"> </span><span class="p">|</span><span class="w"> </span>gre
 <span class="n">wsl</span> <span class="p">-</span><span class="n">-install</span> <span class="n">-d</span> <span class="n">Ubuntu</span><span class="p">-</span><span class="n">22</span><span class="p">.</span><span class="n">04</span>
 </code></pre></div>
 <p>重新启动电脑后，请完成 Ubuntu 的初始设置（创建用户名与密码）。</p>
-<h3 id="32-install-usbipd-win">3.2 安装 usbipd-win<a class="headerlink" href="#32-install-usbipd-win" title="Permanent link">&para;</a></h3>
-<h4 id="method-1-using-winget-recommended">方法 1：使用 winget（建议）<a class="headerlink" href="#method-1-using-winget-recommended" title="Permanent link">&para;</a></h4>
+<h3 id="32-install-usbipd-win">3.2 安装 usbipd-win<a class="headerlink" href="#32-install-usbipd-win" title="Permanent link">#</a></h3>
+<h4 id="method-1-using-winget-recommended">方法 1：使用 winget（建议）<a class="headerlink" href="#method-1-using-winget-recommended" title="Permanent link">#</a></h4>
 <div class="highlight"><pre><span></span><code><span class="c"># Execute in PowerShell with administrator privileges</span>
 <span class="n">winget</span> <span class="n">install</span> <span class="n">usbipd</span>
 </code></pre></div>
-<h4 id="method-2-manual-download">方法 2：手动下载<a class="headerlink" href="#method-2-manual-download" title="Permanent link">&para;</a></h4>
+<h4 id="method-2-manual-download">方法 2：手动下载<a class="headerlink" href="#method-2-manual-download" title="Permanent link">#</a></h4>
 <ol>
 <li>前往官方项目：https://github.com/dorssel/usbipd-win/releases</li>
 <li>下载最新的 <code>.msi</code> 安装程序</li>
 <li>以系统管理员身分运行安装程序</li>
 </ol>
 <p>安装完成后，请<strong>重新启动 PowerShell</strong> 让 command 生效。</p>
-<h3 id="33-configure-usb-device-sharing">3.3 设置 USB 设备共用<a class="headerlink" href="#33-configure-usb-device-sharing" title="Permanent link">&para;</a></h3>
-<h4 id="331-list-usb-devices">3.3.1 列出 USB 设备<a class="headerlink" href="#331-list-usb-devices" title="Permanent link">&para;</a></h4>
+<h3 id="33-configure-usb-device-sharing">3.3 设置 USB 设备共用<a class="headerlink" href="#33-configure-usb-device-sharing" title="Permanent link">#</a></h3>
+<h4 id="331-list-usb-devices">3.3.1 列出 USB 设备<a class="headerlink" href="#331-list-usb-devices" title="Permanent link">#</a></h4>
 <p>在具有系统管理员权限的 PowerShell 中运行：</p>
 <div class="highlight"><pre><span></span><code><span class="n">usbipd</span> <span class="n">list</span>
 </code></pre></div>
@@ -4571,7 +4571,7 @@ lsusb<span class="w"> </span><span class="p">|</span><span class="w"> </span>gre
 <p>🔍 <strong>找到您的 CMSIS-DAP 设备</strong>：
 - 寻找 <code>VID:PID</code> 为 <code>0d28:0204</code> 的设备
 - 记下对应的 <code>BUSID</code>（范例中为 <code>1-9</code>）</p>
-<h4 id="332-bind-device">3.3.2 Bind 设备<a class="headerlink" href="#332-bind-device" title="Permanent link">&para;</a></h4>
+<h4 id="332-bind-device">3.3.2 Bind 设备<a class="headerlink" href="#332-bind-device" title="Permanent link">#</a></h4>
 <div class="highlight"><pre><span></span><code><span class="c"># Set device as shareable (only need to execute once)</span>
 <span class="n">usbipd</span> <span class="n">bind</span> <span class="p">-</span><span class="n">-busid</span> <span class="n">1</span><span class="p">-</span><span class="n">9</span>
 </code></pre></div>
@@ -4581,7 +4581,7 @@ lsusb<span class="w"> </span><span class="p">|</span><span class="w"> </span>gre
 <p>或是第一次运行时：</p>
 <div class="highlight"><pre><span></span><code>usbipd: info: Device with busid '1-9' successfully shared.
 </code></pre></div>
-<h4 id="333-attach-device-to-wsl">3.3.3 将设备 Attach 到 WSL<a class="headerlink" href="#333-attach-device-to-wsl" title="Permanent link">&para;</a></h4>
+<h4 id="333-attach-device-to-wsl">3.3.3 将设备 Attach 到 WSL<a class="headerlink" href="#333-attach-device-to-wsl" title="Permanent link">#</a></h4>
 <div class="highlight"><pre><span></span><code><span class="c"># Attach device to WSL (need to execute after each unplug)</span>
 <span class="n">usbipd</span> <span class="n">attach</span> <span class="p">-</span><span class="n">-wsl</span> <span class="p">-</span><span class="n">-busid</span> <span class="n">1</span><span class="p">-</span><span class="n">9</span>
 </code></pre></div>
@@ -4594,7 +4594,7 @@ usbipd: info: Using IP address 172.25.176.1 to reach the host.
 - <strong>每次拔插 USB 设备之后</strong>，都必须重新运行 <code>usbipd attach</code>
 - 设备断电或重新启动后，也需要重新 attach
 - 若看到错误，请先尝试 <code>usbipd detach --busid 1-9</code>，然后再重新 attach</p>
-<h3 id="34-verify-device-connection">3.4 确认设备连接<a class="headerlink" href="#34-verify-device-connection" title="Permanent link">&para;</a></h3>
+<h3 id="34-verify-device-connection">3.4 确认设备连接<a class="headerlink" href="#34-verify-device-connection" title="Permanent link">#</a></h3>
 <p>打开 WSL 终端机并运行：</p>
 <div class="highlight"><pre><span></span><code>lsusb
 </code></pre></div>
@@ -4607,12 +4607,12 @@ usbipd: info: Using IP address 172.25.176.1 to reach the host.
 2. USB 线是否正确连接
 3. 设备是否有供电</p>
 <hr />
-<h2 id="4-wsl-configuration">4. WSL 设置<a class="headerlink" href="#4-wsl-configuration" title="Permanent link">&para;</a></h2>
-<h3 id="41-update-system">4.1 更新系统<a class="headerlink" href="#41-update-system" title="Permanent link">&para;</a></h3>
+<h2 id="4-wsl-configuration">4. WSL 设置<a class="headerlink" href="#4-wsl-configuration" title="Permanent link">#</a></h2>
+<h3 id="41-update-system">4.1 更新系统<a class="headerlink" href="#41-update-system" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
 sudo<span class="w"> </span>apt<span class="w"> </span>upgrade<span class="w"> </span>-y
 </code></pre></div>
-<h3 id="42-install-openocd-dependencies">4.2 安装 OpenOCD 相依套件<a class="headerlink" href="#42-install-openocd-dependencies" title="Permanent link">&para;</a></h3>
+<h3 id="42-install-openocd-dependencies">4.2 安装 OpenOCD 相依套件<a class="headerlink" href="#42-install-openocd-dependencies" title="Permanent link">#</a></h3>
 <p>⚠️ <strong>此步骤至关重要</strong>。缺少这些函数库会导致 OpenOCD 失败，或显示难以诊断的错误。</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>libusb-1.0-0<span class="w"> </span><span class="se">\</span>
@@ -4624,7 +4624,7 @@ sudo<span class="w"> </span>apt<span class="w"> </span>upgrade<span class="w"> <
 <span class="w">  </span>libftdi1-2<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>libcapstone4
 </code></pre></div>
-<h3 id="43-verify-installation">4.3 确认安装<a class="headerlink" href="#43-verify-installation" title="Permanent link">&para;</a></h3>
+<h3 id="43-verify-installation">4.3 确认安装<a class="headerlink" href="#43-verify-installation" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1"># Check if critical libraries are installed</span>
 dpkg<span class="w"> </span>-l<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"libusb|libhidapi|libjaylink"</span>
 </code></pre></div>
@@ -4634,8 +4634,8 @@ ii  libjaylink0:amd64        0.2.0-1   amd64  ...
 ii  libusb-1.0-0:amd64       2:1.0.26  amd64  ...
 </code></pre></div>
 <hr />
-<h2 id="5-rafael-iot-sdk-setup">5. Rafael-IoT-SDK 设置<a class="headerlink" href="#5-rafael-iot-sdk-setup" title="Permanent link">&para;</a></h2>
-<h3 id="51-required-files-checklist">5.1 必要文件清单<a class="headerlink" href="#51-required-files-checklist" title="Permanent link">&para;</a></h3>
+<h2 id="5-rafael-iot-sdk-setup">5. Rafael-IoT-SDK 设置<a class="headerlink" href="#5-rafael-iot-sdk-setup" title="Permanent link">#</a></h2>
+<h3 id="51-required-files-checklist">5.1 必要文件清单<a class="headerlink" href="#51-required-files-checklist" title="Permanent link">#</a></h3>
 <p>您需要从 <strong>Rafael-IoT-SDK</strong> 拷贝以下目录：</p>
 <div class="highlight"><pre><span></span><code>Rafael-IoT-SDK/tools/
 ├── Debugger/OpenOCD/
@@ -4655,7 +4655,7 @@ ii  libusb-1.0-0:amd64       2:1.0.26  amd64  ...
             ├── arm-none-eabi-nm        # Symbol table tool
             └── ... (other toolchain files)
 </code></pre></div>
-<h3 id="52-test-openocd">5.2 测试 OpenOCD<a class="headerlink" href="#52-test-openocd" title="Permanent link">&para;</a></h3>
+<h3 id="52-test-openocd">5.2 测试 OpenOCD<a class="headerlink" href="#52-test-openocd" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1"># Test if OpenOCD can execute normally</span>
 ./tools/Debugger/OpenOCD/bin/linux/openocd<span class="w"> </span>--version
 </code></pre></div>
@@ -4668,8 +4668,8 @@ Licensed under GNU GPL v2
 - <code>cannot execute binary file</code>：架构不符，请确认使用的是 Linux 版本
 - <code>error while loading shared libraries</code>：缺少相依函数库，请回到 4.2 节重新安装</p>
 <hr />
-<h2 id="6-firmware-flashing">6. 固件烧录<a class="headerlink" href="#6-firmware-flashing" title="Permanent link">&para;</a></h2>
-<h3 id="61-flash-command">6.1 烧录 command<a class="headerlink" href="#61-flash-command" title="Permanent link">&para;</a></h3>
+<h2 id="6-firmware-flashing">6. 固件烧录<a class="headerlink" href="#6-firmware-flashing" title="Permanent link">#</a></h2>
+<h3 id="61-flash-command">6.1 烧录 command<a class="headerlink" href="#61-flash-command" title="Permanent link">#</a></h3>
 <p>在 Rafael-IoT-SDK 目录中运行：</p>
 <div class="highlight"><pre><span></span><code>./tools/Debugger/OpenOCD/bin/linux/openocd<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-f<span class="w"> </span>./tools/Debugger/OpenOCD/script/interface/cmsis-dap.cfg<span class="w"> </span><span class="se">\</span>
@@ -4679,7 +4679,7 @@ Licensed under GNU GPL v2
 <span class="w">  </span>-c<span class="w"> </span><span class="s2">"reset run"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-c<span class="w"> </span><span class="s2">"shutdown"</span>
 </code></pre></div>
-<h3 id="62-command-explanation">6.2 Command 说明<a class="headerlink" href="#62-command-explanation" title="Permanent link">&para;</a></h3>
+<h3 id="62-command-explanation">6.2 Command 说明<a class="headerlink" href="#62-command-explanation" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -4714,7 +4714,7 @@ Licensed under GNU GPL v2
 </tr>
 </tbody>
 </table>
-<h3 id="63-common-flash-addresses">6.3 常见的烧录地址<a class="headerlink" href="#63-common-flash-addresses" title="Permanent link">&para;</a></h3>
+<h3 id="63-common-flash-addresses">6.3 常见的烧录地址<a class="headerlink" href="#63-common-flash-addresses" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -4736,7 +4736,7 @@ Licensed under GNU GPL v2
 </tr>
 </tbody>
 </table>
-<h3 id="64-flash-output-example">6.4 烧录输出范例<a class="headerlink" href="#64-flash-output-example" title="Permanent link">&para;</a></h3>
+<h3 id="64-flash-output-example">6.4 烧录输出范例<a class="headerlink" href="#64-flash-output-example" title="Permanent link">#</a></h3>
 <p><strong>烧录成功的输出：</strong></p>
 <div class="highlight"><pre><span></span><code>Open On-Chip Debugger 0.12.0
 ...
@@ -4759,16 +4759,16 @@ shutdown command invoked
 - <code>Error: init mode failed</code>：请参阅第 12 节疑难排解
 - <code>Error: timed out while waiting for target halted</code>：时钟速度太快，需要降低</p>
 <hr />
-<h2 id="7-openocd-startup">7. 启动 OpenOCD<a class="headerlink" href="#7-openocd-startup" title="Permanent link">&para;</a></h2>
-<h3 id="71-set-execute-permission">7.1 设置运行权限<a class="headerlink" href="#71-set-execute-permission" title="Permanent link">&para;</a></h3>
+<h2 id="7-openocd-startup">7. 启动 OpenOCD<a class="headerlink" href="#7-openocd-startup" title="Permanent link">#</a></h2>
+<h3 id="71-set-execute-permission">7.1 设置运行权限<a class="headerlink" href="#71-set-execute-permission" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code>chmod<span class="w"> </span>+x<span class="w"> </span>./tools/Debugger/OpenOCD/bin/linux/oepnocd
 chmod<span class="w"> </span>+x<span class="w"> </span>./tools/Debugger/OpenOCD/script/openocd_rt58x.sh
 </code></pre></div>
-<h3 id="72-start-openocd">7.2 启动 OpenOCD<a class="headerlink" href="#72-start-openocd" title="Permanent link">&para;</a></h3>
+<h3 id="72-start-openocd">7.2 启动 OpenOCD<a class="headerlink" href="#72-start-openocd" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1"># Method 1: Execute script directly</span>
 /tools/Debugger/OpenOCD/script/openocd_rt58x.sh<span class="w"> </span><span class="o">(</span>rt581/rt582/rt583/rt584h/rt584l/rt584ha4/rf1301<span class="o">)</span>
 </code></pre></div>
-<h3 id="73-verify-openocd-started-successfully">7.3 确认 OpenOCD 成功启动<a class="headerlink" href="#73-verify-openocd-started-successfully" title="Permanent link">&para;</a></h3>
+<h3 id="73-verify-openocd-started-successfully">7.3 确认 OpenOCD 成功启动<a class="headerlink" href="#73-verify-openocd-started-successfully" title="Permanent link">#</a></h3>
 <p><strong>成功的输出范例：</strong></p>
 <div class="highlight"><pre><span></span><code>Open On-Chip Debugger 0.12.0
 Licensed under GNU GPL v2
@@ -4785,17 +4785,17 @@ Info : Listening on port 50000 for gdb connections
 </code></pre></div>
 <p>✅ 若您看到 <code>Listening on port 50000 for gdb connections</code>，表示 GDB server 已就绪。</p>
 <p>⚠️ <strong>请保持此终端机打开。</strong> debug 工作阶段期间，OpenOCD 必须持续运行。</p>
-<h3 id="74-stop-openocd">7.4 停止 OpenOCD<a class="headerlink" href="#74-stop-openocd" title="Permanent link">&para;</a></h3>
+<h3 id="74-stop-openocd">7.4 停止 OpenOCD<a class="headerlink" href="#74-stop-openocd" title="Permanent link">#</a></h3>
 <p>按下 <code>Ctrl + C</code> 即可停止 OpenOCD。</p>
 <hr />
-<h2 id="8-openocd-configuration-optimization">8. OpenOCD 设置优化<a class="headerlink" href="#8-openocd-configuration-optimization" title="Permanent link">&para;</a></h2>
-<h3 id="81-swd-clock-speed-adjustment-important">8.1 SWD 时钟速度调整（重要）<a class="headerlink" href="#81-swd-clock-speed-adjustment-important" title="Permanent link">&para;</a></h3>
+<h2 id="8-openocd-configuration-optimization">8. OpenOCD 设置优化<a class="headerlink" href="#8-openocd-configuration-optimization" title="Permanent link">#</a></h2>
+<h3 id="81-swd-clock-speed-adjustment-important">8.1 SWD 时钟速度调整（重要）<a class="headerlink" href="#81-swd-clock-speed-adjustment-important" title="Permanent link">#</a></h3>
 <p><strong>问题现象：</strong></p>
 <div class="highlight"><pre><span></span><code>Error: Error connecting DP: cannot read IDR
 </code></pre></div>
 <p><strong>根本原因：</strong></p>
 <p>RT58x 芯片的 SWD 接口对时钟速度很敏感。缺省速度 1000 kHz 可能太快，这可能导致通信失败。</p>
-<h3 id="82-speed-recommendations">8.2 速度建议<a class="headerlink" href="#82-speed-recommendations" title="Permanent link">&para;</a></h3>
+<h3 id="82-speed-recommendations">8.2 速度建议<a class="headerlink" href="#82-speed-recommendations" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -4827,11 +4827,11 @@ Info : Listening on port 50000 for gdb connections
 </tr>
 </tbody>
 </table>
-<h3 id="83-adjust-based-on-environment">8.3 依环境调整<a class="headerlink" href="#83-adjust-based-on-environment" title="Permanent link">&para;</a></h3>
+<h3 id="83-adjust-based-on-environment">8.3 依环境调整<a class="headerlink" href="#83-adjust-based-on-environment" title="Permanent link">#</a></h3>
 <p>若 100 kHz 仍然不稳定，您可以再进一步降低：</p>
 <div class="highlight"><pre><span></span><code><span class="nv">adapter</span><span class="w"> </span>speed<span class="w"> </span><span class="mi">50</span>
 </code></pre></div>
-<h3 id="85-other-possible-optimizations">8.5 其他可能的优化<a class="headerlink" href="#85-other-possible-optimizations" title="Permanent link">&para;</a></h3>
+<h3 id="85-other-possible-optimizations">8.5 其他可能的优化<a class="headerlink" href="#85-other-possible-optimizations" title="Permanent link">#</a></h3>
 <p>若问题持续，请检查以下因素：</p>
 <ol>
 <li>
@@ -4855,15 +4855,15 @@ Info : Listening on port 50000 for gdb connections
 <li>确保接地良好</li>
 </ol>
 <hr />
-<h2 id="9-vs-code-debug-configuration">9. VS Code Debug 设置<a class="headerlink" href="#9-vs-code-debug-configuration" title="Permanent link">&para;</a></h2>
-<h3 id="91-install-cortex-debug-extension">9.1 安装 Cortex-Debug Extension<a class="headerlink" href="#91-install-cortex-debug-extension" title="Permanent link">&para;</a></h3>
+<h2 id="9-vs-code-debug-configuration">9. VS Code Debug 设置<a class="headerlink" href="#9-vs-code-debug-configuration" title="Permanent link">#</a></h2>
+<h3 id="91-install-cortex-debug-extension">9.1 安装 Cortex-Debug Extension<a class="headerlink" href="#91-install-cortex-debug-extension" title="Permanent link">#</a></h3>
 <ol>
 <li>打开 VS Code</li>
 <li>按下 <code>Ctrl + Shift + X</code> 打开 Extensions 面板</li>
 <li>搜索 <code>Cortex-Debug</code></li>
 <li>安装 <strong>marus25.cortex-debug</strong></li>
 </ol>
-<h3 id="92-configuration-explanation">9.2 设置说明<a class="headerlink" href="#92-configuration-explanation" title="Permanent link">&para;</a></h3>
+<h3 id="92-configuration-explanation">9.2 设置说明<a class="headerlink" href="#92-configuration-explanation" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -4894,14 +4894,14 @@ Info : Listening on port 50000 for gdb connections
 </tr>
 </tbody>
 </table>
-<h3 id="93-start-debugging">9.3 开始 Debug<a class="headerlink" href="#93-start-debugging" title="Permanent link">&para;</a></h3>
+<h3 id="93-start-debugging">9.3 开始 Debug<a class="headerlink" href="#93-start-debugging" title="Permanent link">#</a></h3>
 <ol>
 <li><strong>确认 OpenOCD 正在另一个终端机中运行</strong>（请参阅第 7 节）</li>
 <li>在 VS Code 中，按下 <code>F5</code> 或按一下 debug 面板中的启动按钮</li>
 <li>选择项目与开发板</li>
 <li>debugger 会连接到目标并停在 <code>main</code> 函数</li>
 </ol>
-<h3 id="94-debug-operations">9.4 Debug 操作<a class="headerlink" href="#94-debug-operations" title="Permanent link">&para;</a></h3>
+<h3 id="94-debug-operations">9.4 Debug 操作<a class="headerlink" href="#94-debug-operations" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -4943,16 +4943,16 @@ Info : Listening on port 50000 for gdb connections
 </tr>
 </tbody>
 </table>
-<h3 id="95-setting-breakpoints">9.5 设置 Breakpoint<a class="headerlink" href="#95-setting-breakpoints" title="Permanent link">&para;</a></h3>
+<h3 id="95-setting-breakpoints">9.5 设置 Breakpoint<a class="headerlink" href="#95-setting-breakpoints" title="Permanent link">#</a></h3>
 <ul>
 <li><strong>行 breakpoint</strong>：按一下行号左侧</li>
 <li><strong>条件式 breakpoint</strong>：在 breakpoint 上按一下鼠标右键 → Edit Breakpoint → 输入条件表达式</li>
 <li><strong>Logpoint</strong>：在 breakpoint 上按一下鼠标右键 → Add Logpoint → 输入消息</li>
 </ul>
 <hr />
-<h2 id="10-python-environment-setup">10. Python 环境设置<a class="headerlink" href="#10-python-environment-setup" title="Permanent link">&para;</a></h2>
+<h2 id="10-python-environment-setup">10. Python 环境设置<a class="headerlink" href="#10-python-environment-setup" title="Permanent link">#</a></h2>
 <p>Rafael-IoT-SDK 中的某些工具需要 Python 环境。</p>
-<h3 id="101-install-python-and-basic-tools">10.1 安装 Python 与基本工具<a class="headerlink" href="#101-install-python-and-basic-tools" title="Permanent link">&para;</a></h3>
+<h3 id="101-install-python-and-basic-tools">10.1 安装 Python 与基本工具<a class="headerlink" href="#101-install-python-and-basic-tools" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
 sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>python3<span class="w"> </span><span class="se">\</span>
@@ -4961,7 +4961,7 @@ sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> <
 <span class="w">  </span>python3-setuptools<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>python3-wheel
 </code></pre></div>
-<h3 id="102-install-required-python-packages-for-matter">10.2 安装 Matter 所需的 Python 套件<a class="headerlink" href="#102-install-required-python-packages-for-matter" title="Permanent link">&para;</a></h3>
+<h3 id="102-install-required-python-packages-for-matter">10.2 安装 Matter 所需的 Python 套件<a class="headerlink" href="#102-install-required-python-packages-for-matter" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1"># Use --user flag to install to user directory</span>
 pip3<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>click<span class="w"> </span><span class="se">\</span>
@@ -4971,7 +4971,7 @@ pip3<span class="w"> </span>install<span class="w"> </span>--user<span class="w"
 <span class="w">  </span>coloredlogs<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>construct
 </code></pre></div>
-<h3 id="103-verify-installation">10.3 确认安装<a class="headerlink" href="#103-verify-installation" title="Permanent link">&para;</a></h3>
+<h3 id="103-verify-installation">10.3 确认安装<a class="headerlink" href="#103-verify-installation" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="c1"># Check Python version</span>
 python3<span class="w"> </span>--version
 
@@ -4985,8 +4985,8 @@ cryptography   41.0.5
 pyserial       3.5
 </code></pre></div>
 <hr />
-<h2 id="11-debugging-workflow">11. Debug 工作流程<a class="headerlink" href="#11-debugging-workflow" title="Permanent link">&para;</a></h2>
-<h3 id="111-complete-debug-flow">11.1 完整的 Debug 流程<a class="headerlink" href="#111-complete-debug-flow" title="Permanent link">&para;</a></h3>
+<h2 id="11-debugging-workflow">11. Debug 工作流程<a class="headerlink" href="#11-debugging-workflow" title="Permanent link">#</a></h2>
+<h3 id="111-complete-debug-flow">11.1 完整的 Debug 流程<a class="headerlink" href="#111-complete-debug-flow" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code>┌─────────────────────────────────────────────────────────┐
 │ 1. Connect Hardware                                     │
 │    - Connect CMSIS-DAP to PC                            │
@@ -5030,18 +5030,18 @@ pyserial       3.5
 │    - View call stack                                    │
 └─────────────────────────────────────────────────────────┘
 </code></pre></div>
-<h3 id="112-debug-session-management">11.2 Debug 工作阶段管理<a class="headerlink" href="#112-debug-session-management" title="Permanent link">&para;</a></h3>
-<h4 id="start-new-debug-session">开始新的 Debug 工作阶段<a class="headerlink" href="#start-new-debug-session" title="Permanent link">&para;</a></h4>
+<h3 id="112-debug-session-management">11.2 Debug 工作阶段管理<a class="headerlink" href="#112-debug-session-management" title="Permanent link">#</a></h3>
+<h4 id="start-new-debug-session">开始新的 Debug 工作阶段<a class="headerlink" href="#start-new-debug-session" title="Permanent link">#</a></h4>
 <div class="highlight"><pre><span></span><code><span class="c1"># Terminal 1: Start OpenOCD (if not already running)</span>
 ./openocd_rt58x.sh<span class="w"> </span>rt58x
 
 <span class="c1"># VS Code: Press F5 to start debugging</span>
 </code></pre></div>
-<h4 id="end-debug-session">结束 Debug 工作阶段<a class="headerlink" href="#end-debug-session" title="Permanent link">&para;</a></h4>
+<h4 id="end-debug-session">结束 Debug 工作阶段<a class="headerlink" href="#end-debug-session" title="Permanent link">#</a></h4>
 <div class="highlight"><pre><span></span><code><span class="c1"># VS Code: Shift + F5 to stop debugging</span>
 <span class="c1"># Terminal 1: Ctrl + C to stop OpenOCD (if needed)</span>
 </code></pre></div>
-<h4 id="reconnect-debugger">重新连接 Debugger<a class="headerlink" href="#reconnect-debugger" title="Permanent link">&para;</a></h4>
+<h4 id="reconnect-debugger">重新连接 Debugger<a class="headerlink" href="#reconnect-debugger" title="Permanent link">#</a></h4>
 <p>若 debugger 中断连接：</p>
 <ol>
 <li>停止 VS Code debug（<code>Shift + F5</code>）</li>
@@ -5049,8 +5049,8 @@ pyserial       3.5
 <li>重新启动 OpenOCD（<code>./openocd_rt58x.sh</code>）</li>
 <li>重新启动 VS Code debug（<code>F5</code>）</li>
 </ol>
-<h3 id="113-common-debug-tasks">11.3 常见的 Debug 工作<a class="headerlink" href="#113-common-debug-tasks" title="Permanent link">&para;</a></h3>
-<h4 id="view-variable-values">查看变量值<a class="headerlink" href="#view-variable-values" title="Permanent link">&para;</a></h4>
+<h3 id="113-common-debug-tasks">11.3 常见的 Debug 工作<a class="headerlink" href="#113-common-debug-tasks" title="Permanent link">#</a></h3>
+<h4 id="view-variable-values">查看变量值<a class="headerlink" href="#view-variable-values" title="Permanent link">#</a></h4>
 <div class="highlight"><pre><span></span><code># In VS Code's Debug Console
 -exec print variable_name
 -exec p variable_name
@@ -5061,22 +5061,22 @@ pyserial       3.5
 # View array
 -exec p array[0]@10    # View first 10 elements
 </code></pre></div>
-<h4 id="view-memory">查看内存<a class="headerlink" href="#view-memory" title="Permanent link">&para;</a></h4>
+<h4 id="view-memory">查看内存<a class="headerlink" href="#view-memory" title="Permanent link">#</a></h4>
 <div class="highlight"><pre><span></span><code>-exec x/10x 0x20000000    # View 10 words in hex
 -exec x/10c 0x20000000    # View 10 bytes as characters
 </code></pre></div>
-<h4 id="view-registers">查看寄存器<a class="headerlink" href="#view-registers" title="Permanent link">&para;</a></h4>
+<h4 id="view-registers">查看寄存器<a class="headerlink" href="#view-registers" title="Permanent link">#</a></h4>
 <div class="highlight"><pre><span></span><code>-exec info registers      # View all registers
 -exec p $r0              # View specific register
 </code></pre></div>
-<h4 id="view-call-stack">查看调用堆栈<a class="headerlink" href="#view-call-stack" title="Permanent link">&para;</a></h4>
+<h4 id="view-call-stack">查看调用堆栈<a class="headerlink" href="#view-call-stack" title="Permanent link">#</a></h4>
 <div class="highlight"><pre><span></span><code>-exec bt                 # Show backtrace
 -exec frame 2            # Switch to frame 2
 </code></pre></div>
 <hr />
-<h2 id="12-troubleshooting">12. 疑难排解<a class="headerlink" href="#12-troubleshooting" title="Permanent link">&para;</a></h2>
-<h3 id="121-usb-device-issues">12.1 USB 设备问题<a class="headerlink" href="#121-usb-device-issues" title="Permanent link">&para;</a></h3>
-<h4 id="issue-cmsis-dap-not-visible-in-wsl">问题：WSL 中看不到 CMSIS-DAP<a class="headerlink" href="#issue-cmsis-dap-not-visible-in-wsl" title="Permanent link">&para;</a></h4>
+<h2 id="12-troubleshooting">12. 疑难排解<a class="headerlink" href="#12-troubleshooting" title="Permanent link">#</a></h2>
+<h3 id="121-usb-device-issues">12.1 USB 设备问题<a class="headerlink" href="#121-usb-device-issues" title="Permanent link">#</a></h3>
+<h4 id="issue-cmsis-dap-not-visible-in-wsl">问题：WSL 中看不到 CMSIS-DAP<a class="headerlink" href="#issue-cmsis-dap-not-visible-in-wsl" title="Permanent link">#</a></h4>
 <p><strong>现象：</strong></p>
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>lsusb
 <span class="c1"># Device 0d28:0204 is missing from the output</span>
@@ -5111,8 +5111,8 @@ pyserial       3.5
 <li>重新插上</li>
 <li>运行 <code>usbipd attach --wsl --busid 1-9</code></li>
 </ol>
-<h3 id="122-openocd-connection-issues">12.2 OpenOCD 连接问题<a class="headerlink" href="#122-openocd-connection-issues" title="Permanent link">&para;</a></h3>
-<h4 id="issue-error-connecting-dp-cannot-read-idr">问题：Error connecting DP: cannot read IDR<a class="headerlink" href="#issue-error-connecting-dp-cannot-read-idr" title="Permanent link">&para;</a></h4>
+<h3 id="122-openocd-connection-issues">12.2 OpenOCD 连接问题<a class="headerlink" href="#122-openocd-connection-issues" title="Permanent link">#</a></h3>
+<h4 id="issue-error-connecting-dp-cannot-read-idr">问题：Error connecting DP: cannot read IDR<a class="headerlink" href="#issue-error-connecting-dp-cannot-read-idr" title="Permanent link">#</a></h4>
 <p><strong>现象：</strong></p>
 <div class="highlight"><pre><span></span><code>Error: Error connecting DP: cannot read IDR
 </code></pre></div>
@@ -5155,7 +5155,7 @@ telnet<span class="w"> </span>localhost<span class="w"> </span><span class="m">5
 </code></pre></div></p>
 </li>
 </ol>
-<h4 id="issue-timed-out-while-waiting-for-target-halted">问题：timed out while waiting for target halted<a class="headerlink" href="#issue-timed-out-while-waiting-for-target-halted" title="Permanent link">&para;</a></h4>
+<h4 id="issue-timed-out-while-waiting-for-target-halted">问题：timed out while waiting for target halted<a class="headerlink" href="#issue-timed-out-while-waiting-for-target-halted" title="Permanent link">#</a></h4>
 <p><strong>现象：</strong></p>
 <div class="highlight"><pre><span></span><code>Error: timed out while waiting for target halted
 </code></pre></div>
@@ -5183,8 +5183,8 @@ telnet<span class="w"> </span>localhost<span class="w"> </span><span class="m">5
 <li>目标板可能处于低功耗模式</li>
 <li>尝试手动 reset 目标板</li>
 </ol>
-<h3 id="123-gdb-connection-issues">12.3 GDB 连接问题<a class="headerlink" href="#123-gdb-connection-issues" title="Permanent link">&para;</a></h3>
-<h4 id="issue-connection-refused-port-50000">问题：Connection refused (port 50000)<a class="headerlink" href="#issue-connection-refused-port-50000" title="Permanent link">&para;</a></h4>
+<h3 id="123-gdb-connection-issues">12.3 GDB 连接问题<a class="headerlink" href="#123-gdb-connection-issues" title="Permanent link">#</a></h3>
+<h4 id="issue-connection-refused-port-50000">问题：Connection refused (port 50000)<a class="headerlink" href="#issue-connection-refused-port-50000" title="Permanent link">#</a></h4>
 <p><strong>现象：</strong></p>
 <div class="highlight"><pre><span></span><code>Error: Unable to connect to GDB server at localhost:50000
 Connection refused
@@ -5222,7 +5222,7 @@ sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </s
 </code></pre></div></p>
 </li>
 </ol>
-<h4 id="issue-gdb-encodings-error">问题：GDB encodings error<a class="headerlink" href="#issue-gdb-encodings-error" title="Permanent link">&para;</a></h4>
+<h4 id="issue-gdb-encodings-error">问题：GDB encodings error<a class="headerlink" href="#issue-gdb-encodings-error" title="Permanent link">#</a></h4>
 <p><strong>现象：</strong></p>
 <div class="highlight"><pre><span></span><code>Python Exception &lt;class 'LookupError'&gt; unknown encoding: ANSI_X3.4-1968
 </code></pre></div>
@@ -5238,8 +5238,8 @@ Python 环境的编码设置问题</p>
 
 <span class="c1"># Restart VS Code and WSL</span>
 </code></pre></div>
-<h3 id="124-vs-code-debug-issues">12.4 VS Code Debug 问题<a class="headerlink" href="#124-vs-code-debug-issues" title="Permanent link">&para;</a></h3>
-<h4 id="issue-executable-file-not-found">问题：找不到可运行档<a class="headerlink" href="#issue-executable-file-not-found" title="Permanent link">&para;</a></h4>
+<h3 id="124-vs-code-debug-issues">12.4 VS Code Debug 问题<a class="headerlink" href="#124-vs-code-debug-issues" title="Permanent link">#</a></h3>
+<h4 id="issue-executable-file-not-found">问题：找不到可运行档<a class="headerlink" href="#issue-executable-file-not-found" title="Permanent link">#</a></h4>
 <p><strong>现象：</strong></p>
 <div class="highlight"><pre><span></span><code>Error: Unable to find executable file at ./build/&lt;project name&gt;_&lt;chip&gt;.elf
 </code></pre></div>
@@ -5249,7 +5249,7 @@ Python 环境的编码设置问题</p>
    <div class="highlight"><pre><span></span><code>ls<span class="w"> </span>-lh<span class="w"> </span>./build/&lt;project<span class="w"> </span>name&gt;_&lt;chip&gt;.elf
 </code></pre></div></li>
 </ol>
-<h4 id="issue-breakpoint-cannot-be-set">问题：无法设置 Breakpoint<a class="headerlink" href="#issue-breakpoint-cannot-be-set" title="Permanent link">&para;</a></h4>
+<h4 id="issue-breakpoint-cannot-be-set">问题：无法设置 Breakpoint<a class="headerlink" href="#issue-breakpoint-cannot-be-set" title="Permanent link">#</a></h4>
 <p><strong>现象：</strong>
 Breakpoint 显示为灰色圆圈或警告符号</p>
 <p><strong>解决方式：</strong></p>
@@ -5271,8 +5271,8 @@ Breakpoint 显示为灰色圆圈或警告符号</p>
    此 command 已包含在 <code>launch.json</code> 的 <code>postAttachCommands</code> 中</p>
 </li>
 </ol>
-<h3 id="125-rafael-iot-sdk-specific-issues">12.5 Rafael-IoT SDK 特有问题<a class="headerlink" href="#125-rafael-iot-sdk-specific-issues" title="Permanent link">&para;</a></h3>
-<h4 id="issue-python-dependencies-missing">问题：缺少 Python 相依套件<a class="headerlink" href="#issue-python-dependencies-missing" title="Permanent link">&para;</a></h4>
+<h3 id="125-rafael-iot-sdk-specific-issues">12.5 Rafael-IoT SDK 特有问题<a class="headerlink" href="#125-rafael-iot-sdk-specific-issues" title="Permanent link">#</a></h3>
+<h4 id="issue-python-dependencies-missing">问题：缺少 Python 相依套件<a class="headerlink" href="#issue-python-dependencies-missing" title="Permanent link">#</a></h4>
 <p><strong>现象：</strong></p>
 <div class="highlight"><pre><span></span><code>ModuleNotFoundError: No module named 'click'
 </code></pre></div>
@@ -5281,7 +5281,7 @@ Breakpoint 显示为灰色圆圈或警告符号</p>
 <div class="highlight"><pre><span></span><code>pip3<span class="w"> </span>install<span class="w"> </span>--user<span class="w"> </span>click<span class="w"> </span>pyserial<span class="w"> </span>cryptography<span class="w"> </span>cbor2<span class="w"> </span>coloredlogs
 </code></pre></div>
 <hr />
-<h2 id="13-common-errors-quick-reference">13. 常见错误速查表<a class="headerlink" href="#13-common-errors-quick-reference" title="Permanent link">&para;</a></h2>
+<h2 id="13-common-errors-quick-reference">13. 常见错误速查表<a class="headerlink" href="#13-common-errors-quick-reference" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -5355,23 +5355,23 @@ Breakpoint 显示为灰色圆圈或警告符号</p>
 </tbody>
 </table>
 <hr />
-<h2 id="14-appendix">14. 附录<a class="headerlink" href="#14-appendix" title="Permanent link">&para;</a></h2>
-<h3 id="141-reference-resources">14.1 参考资源<a class="headerlink" href="#141-reference-resources" title="Permanent link">&para;</a></h3>
-<h4 id="official-documentation">官方文档<a class="headerlink" href="#official-documentation" title="Permanent link">&para;</a></h4>
+<h2 id="14-appendix">14. 附录<a class="headerlink" href="#14-appendix" title="Permanent link">#</a></h2>
+<h3 id="141-reference-resources">14.1 参考资源<a class="headerlink" href="#141-reference-resources" title="Permanent link">#</a></h3>
+<h4 id="official-documentation">官方文档<a class="headerlink" href="#official-documentation" title="Permanent link">#</a></h4>
 <ul>
 <li><strong>usbipd-win 项目</strong>：https://github.com/dorssel/usbipd-win</li>
 <li><strong>OpenOCD 官方文档</strong>：http://openocd.org/documentation/</li>
 <li><strong>ARM Cortex-M 开发指南</strong>：https://developer.arm.com/documentation/</li>
 </ul>
-<h4 id="rafael-iot-sdk">Rafael IoT SDK<a class="headerlink" href="#rafael-iot-sdk" title="Permanent link">&para;</a></h4>
+<h4 id="rafael-iot-sdk">Rafael IoT SDK<a class="headerlink" href="#rafael-iot-sdk" title="Permanent link">#</a></h4>
 <ul>
 <li><strong>代码保存库</strong>：https://github.com/RafaelMicro/Rafael-IoT-SDK</li>
 </ul>
-<h4 id="vs-code-extensions">VS Code Extensions<a class="headerlink" href="#vs-code-extensions" title="Permanent link">&para;</a></h4>
+<h4 id="vs-code-extensions">VS Code Extensions<a class="headerlink" href="#vs-code-extensions" title="Permanent link">#</a></h4>
 <ul>
 <li><strong>Cortex-Debug</strong>：https://marketplace.visualstudio.com/items?itemName=marus25.cortex-debug</li>
 </ul>
-<h3 id="142-port-usage">14.2 连接端口使用<a class="headerlink" href="#142-port-usage" title="Permanent link">&para;</a></h3>
+<h3 id="142-port-usage">14.2 连接端口使用<a class="headerlink" href="#142-port-usage" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -5402,7 +5402,7 @@ Breakpoint 显示为灰色圆圈或警告符号</p>
 </tr>
 </tbody>
 </table>
-<h3 id="143-file-path-quick-reference">14.3 文件路径速查<a class="headerlink" href="#143-file-path-quick-reference" title="Permanent link">&para;</a></h3>
+<h3 id="143-file-path-quick-reference">14.3 文件路径速查<a class="headerlink" href="#143-file-path-quick-reference" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code>Rafael-IoT-SDK/
 ├── .vscode/
 │   └── launch.json                    # VS Code debug configuration
@@ -5424,8 +5424,8 @@ Breakpoint 显示为灰色圆圈或警告符号</p>
 │
 └──
 </code></pre></div>
-<h3 id="144-common-commands-quick-reference">14.4 常用 command 速查<a class="headerlink" href="#144-common-commands-quick-reference" title="Permanent link">&para;</a></h3>
-<h4 id="windows-powershell-administrator">Windows（PowerShell，系统管理员）<a class="headerlink" href="#windows-powershell-administrator" title="Permanent link">&para;</a></h4>
+<h3 id="144-common-commands-quick-reference">14.4 常用 command 速查<a class="headerlink" href="#144-common-commands-quick-reference" title="Permanent link">#</a></h3>
+<h4 id="windows-powershell-administrator">Windows（PowerShell，系统管理员）<a class="headerlink" href="#windows-powershell-administrator" title="Permanent link">#</a></h4>
 <div class="highlight"><pre><span></span><code><span class="c"># List USB devices</span>
 <span class="n">usbipd</span> <span class="n">list</span>
 
@@ -5438,7 +5438,7 @@ Breakpoint 显示为灰色圆圈或警告符号</p>
 <span class="c"># Detach</span>
 <span class="n">usbipd</span> <span class="n">detach</span> <span class="p">-</span><span class="n">-busid</span> <span class="n">1</span><span class="p">-</span><span class="n">9</span>
 </code></pre></div>
-<h4 id="wsl">WSL<a class="headerlink" href="#wsl" title="Permanent link">&para;</a></h4>
+<h4 id="wsl">WSL<a class="headerlink" href="#wsl" title="Permanent link">#</a></h4>
 <div class="highlight"><pre><span></span><code><span class="c1"># Verify USB device</span>
 lsusb<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">"0d28:0204"</span>
 
@@ -5454,7 +5454,7 @@ ps<span class="w"> </span>aux<span class="w"> </span><span class="p">|</span><sp
 <span class="c1"># Check port listening</span>
 netstat<span class="w"> </span>-tuln<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="m">5000</span>
 </code></pre></div>
-<h4 id="openocd-telnet-commands">OpenOCD Telnet command<a class="headerlink" href="#openocd-telnet-commands" title="Permanent link">&para;</a></h4>
+<h4 id="openocd-telnet-commands">OpenOCD Telnet command<a class="headerlink" href="#openocd-telnet-commands" title="Permanent link">#</a></h4>
 <div class="highlight"><pre><span></span><code><span class="c1"># Connect to OpenOCD</span>
 telnet<span class="w"> </span>localhost<span class="w"> </span><span class="m">50002</span>
 
@@ -5467,8 +5467,8 @@ telnet<span class="w"> </span>localhost<span class="w"> </span><span class="m">5
 &gt;<span class="w"> </span>mdw<span class="w"> </span>0x20000000<span class="w"> </span><span class="m">10</span><span class="w">    </span><span class="c1"># View memory (10 words)</span>
 &gt;<span class="w"> </span><span class="nb">exit</span><span class="w">                 </span><span class="c1"># Exit telnet</span>
 </code></pre></div>
-<h3 id="145-hardware-wiring-reference">14.5 硬件接线参考<a class="headerlink" href="#145-hardware-wiring-reference" title="Permanent link">&para;</a></h3>
-<h4 id="cmsis-dap-to-rt58x-board">CMSIS-DAP 连接 RT58x 开发板<a class="headerlink" href="#cmsis-dap-to-rt58x-board" title="Permanent link">&para;</a></h4>
+<h3 id="145-hardware-wiring-reference">14.5 硬件接线参考<a class="headerlink" href="#145-hardware-wiring-reference" title="Permanent link">#</a></h3>
+<h4 id="cmsis-dap-to-rt58x-board">CMSIS-DAP 连接 RT58x 开发板<a class="headerlink" href="#cmsis-dap-to-rt58x-board" title="Permanent link">#</a></h4>
 <table>
 <thead>
 <tr>
@@ -5510,7 +5510,7 @@ telnet<span class="w"> </span>localhost<span class="w"> </span><span class="m">5
 - 请检查 GND 连接。GND 连接不良是常见的问题原因。
 - 请让杜邦线保持在 20 cm 以内。较长的线会造成干扰。
 - RESET 线是选用的，但它能让 debug 更稳定。</p>
-<h3 id="146-version-compatibility">14.6 版本兼容性<a class="headerlink" href="#146-version-compatibility" title="Permanent link">&para;</a></h3>
+<h3 id="146-version-compatibility">14.6 版本兼容性<a class="headerlink" href="#146-version-compatibility" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -5559,7 +5559,7 @@ telnet<span class="w"> </span>localhost<span class="w"> </span><span class="m">5
 </tr>
 </tbody>
 </table>
-<h3 id="147-performance-optimization-recommendations">14.7 性能优化建议<a class="headerlink" href="#147-performance-optimization-recommendations" title="Permanent link">&para;</a></h3>
+<h3 id="147-performance-optimization-recommendations">14.7 性能优化建议<a class="headerlink" href="#147-performance-optimization-recommendations" title="Permanent link">#</a></h3>
 <ol>
 <li><strong>SWD 时钟速度</strong>：</li>
 <li>开发 debug：100 kHz（建议）</li>
@@ -5588,7 +5588,7 @@ sudo<span class="w"> </span>./tools/Debugger/OpenOCD/bin/linux/openocd<span clas
 </code></pre></div></p>
 </li>
 </ol>
-<h3 id="148-security-recommendations">14.8 安全性建议<a class="headerlink" href="#148-security-recommendations" title="Permanent link">&para;</a></h3>
+<h3 id="148-security-recommendations">14.8 安全性建议<a class="headerlink" href="#148-security-recommendations" title="Permanent link">#</a></h3>
 <ol>
 <li><strong>权限管理</strong>：</li>
 <li>仅在必要时使用 sudo</li>
@@ -5620,14 +5620,14 @@ sudo<span class="w"> </span>usermod<span class="w"> </span>-a<span class="w"> </
 <li>GDB Server 只监听 127.0.0.1（localhost）</li>
 <li>请勿将 50000-50002 连接端口暴露给外部网络</li>
 </ol>
-<h3 id="149-license-information">14.9 授权信息<a class="headerlink" href="#149-license-information" title="Permanent link">&para;</a></h3>
+<h3 id="149-license-information">14.9 授权信息<a class="headerlink" href="#149-license-information" title="Permanent link">#</a></h3>
 <ul>
 <li><strong>OpenOCD</strong>：GPL v2</li>
 <li><strong>ARM Toolchain</strong>：依 ARM 授权</li>
 <li><strong>usbipd-win</strong>：GPL v3</li>
 <li><strong>cortex-debug</strong>：MIT License</li>
 </ul>
-<h3 id="1410-contribution-and-feedback">14.10 贡献与意见回馈<a class="headerlink" href="#1410-contribution-and-feedback" title="Permanent link">&para;</a></h3>
+<h3 id="1410-contribution-and-feedback">14.10 贡献与意见回馈<a class="headerlink" href="#1410-contribution-and-feedback" title="Permanent link">#</a></h3>
 <p>若您发现本文档有任何错误或有改进建议，请通过以下方式回馈：</p>
 <ol>
 <li>向项目保存库提交 Issue</li>
@@ -5635,7 +5635,7 @@ sudo<span class="w"> </span>usermod<span class="w"> </span>-a<span class="w"> </
 <li>在团队会议中提出</li>
 </ol>
 <hr />
-<h2 id="conclusion">结语<a class="headerlink" href="#conclusion" title="Permanent link">&para;</a></h2>
+<h2 id="conclusion">结语<a class="headerlink" href="#conclusion" title="Permanent link">#</a></h2>
 <p>本指南涵盖了在 WSL 环境中使用 OpenOCD debug RT58x 芯片的完整工作流程。完成本文档中的步骤后，您可以：</p>
 <p>✅ 成功设置 Windows + WSL2 开发环境
 ✅ 使用 CMSIS-DAP debugger 连接 RT58x
@@ -5744,6 +5744,8 @@ sudo<span class="w"> </span>usermod<span class="w"> </span>-a<span class="w"> </
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

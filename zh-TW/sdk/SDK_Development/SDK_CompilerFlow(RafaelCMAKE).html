@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    編譯第一個範例
+    編譯並燒錄 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    燒錄與除錯
+    在 VS Code 除錯
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2319,109 +2319,109 @@
   
 
 
-<h1 id="compiler-flow-rafael-cmake">編譯流程（Rafael CMake）<a class="headerlink" href="#compiler-flow-rafael-cmake" title="Permanent link">&para;</a></h1>
+<h1 id="compiler-flow-rafael-cmake">編譯流程（Rafael CMake）<a class="headerlink" href="#compiler-flow-rafael-cmake" title="Permanent link">#</a></h1>
 <p>CMake 是一套多用途的跨平台建置系統產生器，能以不依賴特定編譯器的方式，簡化專案建置流程的管理。它支援多種編譯器與作業系統，對於必須在不同平台上維持一致建置環境的開發人員而言，是不可或缺的工具。使用 CMake 的主要優點之一，是它能產生原生的建置工具檔案（例如 Ninja 或 Makefile），再用來執行高效率的建置。這樣的彈性讓開發人員可以選擇最適合自己工作流程的工具。</p>
 <p>IoT SDK 以 CMake 作為主要的建置工具，並特別針對 Rafael Micro 的編譯環境進行調整。此設定包含一系列 CMake 函式與巨集，以及特定的編譯流程，可有效率地建置 IoT SDK 韌體。透過 CMake，開發人員可以輕鬆產生 makefile 與專案檔案，確保跨多個平台都有順暢且一致的編譯體驗，進而提升應用程式的可攜性與穩健性，更容易管理複雜的建置設定與相依關係。</p>
 <p>此外，IoT SDK 提供建議的範例與元件作為範本，讓開發人員能快速開始他們的專案。這些範例與元件旨在展示最佳實務與典型的使用情境，協助開發人員瞭解並善用 SDK 的完整功能。憑藉 CMake 強大的建置管理，以及針對 Rafael Micro 環境量身打造的支援，開發人員可以簡化開發流程、縮短設定時間，並更專注於打造創新的 IoT 解決方案。</p>
 <p>本指南分為兩個主要部分：建立應用程式範例的說明，以及在 IoT SDK 中開發元件的詳細步驟。</p>
 <hr />
-<h1 id="sdk-cmake-api">SDK CMake API<a class="headerlink" href="#sdk-cmake-api" title="Permanent link">&para;</a></h1>
+<h1 id="sdk-cmake-api">SDK CMake API<a class="headerlink" href="#sdk-cmake-api" title="Permanent link">#</a></h1>
 <p>本文件概述 Rafael IoT SDK 中所使用的自訂 CMake 函式與巨集，用於管理元件標記（component tagging）、建立函式庫、新增原始檔案，以及其他各種與建置相關的工作</p>
-<h2 id="project-basic-apis">專案基本 API<a class="headerlink" href="#project-basic-apis" title="Permanent link">&para;</a></h2>
+<h2 id="project-basic-apis">專案基本 API<a class="headerlink" href="#project-basic-apis" title="Permanent link">#</a></h2>
 <p>專案基本（Project Basic）類別包含用於設定與管理專案的必要函式與巨集，其中包括產生元件標記、建立函式庫，以及定義主要原始檔案。</p>
-<h3 id="sdk_generate_component_tag">sdk_generate_component_tag<a class="headerlink" href="#sdk_generate_component_tag" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_generate_component_tag">sdk_generate_component_tag<a class="headerlink" href="#sdk_generate_component_tag" title="Permanent link">#</a></h3>
 <p>為目前的目錄或指定的元件名稱產生元件標記。</p>
 <p>範例： 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_generate_component_tag</span><span class="p">()</span>
 <span class="nb">sdk_generate_component_tag</span><span class="p">(</span><span class="o">$&lt;</span><span class="nv">component_name</span><span class="o">&gt;</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_generate_library">sdk_generate_library<a class="headerlink" href="#sdk_generate_library" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_generate_library">sdk_generate_library<a class="headerlink" href="#sdk_generate_library" title="Permanent link">#</a></h3>
 <p>為目前的目錄或指定的函式庫名稱產生靜態函式庫。</p>
 <p>範例： 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_generate_library</span><span class="p">()</span>
 <span class="nb">sdk_generate_library</span><span class="p">(</span><span class="o">$&lt;</span><span class="nv">library_name</span><span class="o">&gt;</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_set_main_file">sdk_set_main_file<a class="headerlink" href="#sdk_set_main_file" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_set_main_file">sdk_set_main_file<a class="headerlink" href="#sdk_set_main_file" title="Permanent link">#</a></h3>
 <p>設定專案的主檔案。</p>
 <p>範例： 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_set_main_file</span><span class="p">(</span><span class="o">${</span><span class="nv">CMAKE_CURRENT_LIST_DIR</span><span class="o">}</span><span class="s">/main.c</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="setup_project">setup_project<a class="headerlink" href="#setup_project" title="Permanent link">&para;</a></h3>
+<h3 id="setup_project">setup_project<a class="headerlink" href="#setup_project" title="Permanent link">#</a></h3>
 <p>以指定的設定來設定專案，並將其連結到 SDK 介面函式庫。</p>
 <p>範例： 
 <div class="highlight"><pre><span></span><code><span class="nb">setup_project</span><span class="p">(</span><span class="o">$&lt;</span><span class="nv">project_name</span><span class="o">&gt;</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_use_app_lib">sdk_use_app_lib<a class="headerlink" href="#sdk_use_app_lib" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_use_app_lib">sdk_use_app_lib<a class="headerlink" href="#sdk_use_app_lib" title="Permanent link">#</a></h3>
 <p>新增應用程式函式庫，並將其連結到 SDK 介面函式庫。</p>
 <p>範例： 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_use_app_lib</span><span class="p">()</span>
 </code></pre></div></p>
-<h3 id="public-apis">公用 API<a class="headerlink" href="#public-apis" title="Permanent link">&para;</a></h3>
+<h3 id="public-apis">公用 API<a class="headerlink" href="#public-apis" title="Permanent link">#</a></h3>
 <p>Public 類別包含用於新增原始檔、引入目錄，以及編譯定義的函式，這些項目在整個 SDK 中皆可存取。這些函式有助於管理對外公開的元件與相依關係。</p>
-<h3 id="sdk_ifndef">sdk_ifndef<a class="headerlink" href="#sdk_ifndef" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_ifndef">sdk_ifndef<a class="headerlink" href="#sdk_ifndef" title="Permanent link">#</a></h3>
 <p>若變數尚未定義，則為其設定預設值。</p>
 <p>範例： 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_ifndef</span><span class="p">(</span><span class="s">CONFIG_SAMPLE</span><span class="w"> </span><span class="s">false</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_add_compile_definitions">sdk_add_compile_definitions<a class="headerlink" href="#sdk_add_compile_definitions" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_add_compile_definitions">sdk_add_compile_definitions<a class="headerlink" href="#sdk_add_compile_definitions" title="Permanent link">#</a></h3>
 <p>將編譯定義新增到 SDK 介面函式庫。</p>
 <p>範例： 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_add_compile_definitions</span><span class="p">(</span><span class="s">-DSIMPLE=1</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_add_compile_definitions_ifdef">sdk_add_compile_definitions_ifdef<a class="headerlink" href="#sdk_add_compile_definitions_ifdef" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_add_compile_definitions_ifdef">sdk_add_compile_definitions_ifdef<a class="headerlink" href="#sdk_add_compile_definitions_ifdef" title="Permanent link">#</a></h3>
 <p>若指定的功能已啟用，則將編譯定義新增到 SDK 介面函式庫。</p>
 <p>範例： 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_add_compile_definitions</span><span class="p">(</span><span class="s">CONFIG_SAMPLE</span><span class="w"> </span><span class="s">-DSIMPLE=1</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_library_add_sources">sdk_library_add_sources<a class="headerlink" href="#sdk_library_add_sources" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_library_add_sources">sdk_library_add_sources<a class="headerlink" href="#sdk_library_add_sources" title="Permanent link">#</a></h3>
 <p>將原始檔案新增到目前的靜態函式庫。</p>
 <p>範例： 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_library_add_sources</span><span class="p">(</span><span class="s">src/main.c</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_library_add_sources_ifdef">sdk_library_add_sources_ifdef<a class="headerlink" href="#sdk_library_add_sources_ifdef" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_library_add_sources_ifdef">sdk_library_add_sources_ifdef<a class="headerlink" href="#sdk_library_add_sources_ifdef" title="Permanent link">#</a></h3>
 <p>若指定的功能已啟用，則將原始檔案新增到目前的靜態函式庫</p>
 <p>範例： 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_library_add_sources_ifdef</span><span class="p">(</span><span class="s">CONFIG_SAMPLE</span><span class="w"> </span><span class="s">src/main.c</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_add_include_directories">sdk_add_include_directories<a class="headerlink" href="#sdk_add_include_directories" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_add_include_directories">sdk_add_include_directories<a class="headerlink" href="#sdk_add_include_directories" title="Permanent link">#</a></h3>
 <p>將 include 目錄新增到 SDK 介面函式庫。</p>
 <p>範例： 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_add_include_directories</span><span class="p">(</span><span class="s">inc</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_add_system_include_directories">sdk_add_system_include_directories<a class="headerlink" href="#sdk_add_system_include_directories" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_add_system_include_directories">sdk_add_system_include_directories<a class="headerlink" href="#sdk_add_system_include_directories" title="Permanent link">#</a></h3>
 <p>將系統 include 目錄新增到 SDK 介面函式庫。</p>
 <p>範例： 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_add_system_include_directories</span><span class="p">(</span><span class="s">inc</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_add_include_directories_ifdef">sdk_add_include_directories_ifdef<a class="headerlink" href="#sdk_add_include_directories_ifdef" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_add_include_directories_ifdef">sdk_add_include_directories_ifdef<a class="headerlink" href="#sdk_add_include_directories_ifdef" title="Permanent link">#</a></h3>
 <p>若指定的功能已啟用，則將 include 目錄新增到 SDK 介面函式庫。</p>
 <p>範例： 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_add_include_directories_ifdef</span><span class="p">(</span><span class="s">CONFIG_SAMPLE</span><span class="w"> </span><span class="s">inc</span><span class="p">)</span>
 </code></pre></div></p>
-<h2 id="private-apis">私有 API<a class="headerlink" href="#private-apis" title="Permanent link">&para;</a></h2>
+<h2 id="private-apis">私有 API<a class="headerlink" href="#private-apis" title="Permanent link">#</a></h2>
 <p>Private 類別包含處理內部元件的函式，例如私有的 include 目錄與編譯定義。這些函式可確保專案的內部細節維持封裝。</p>
-<h3 id="sdk_add_private_include_directories">sdk_add_private_include_directories<a class="headerlink" href="#sdk_add_private_include_directories" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_add_private_include_directories">sdk_add_private_include_directories<a class="headerlink" href="#sdk_add_private_include_directories" title="Permanent link">#</a></h3>
 <p>將私有 include 目錄新增到目前的靜態函式庫。</p>
 <p>範例： 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_add_private_include_directories</span><span class="p">(</span><span class="s">inc</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_add_private_include_directories_ifdef">sdk_add_private_include_directories_ifdef<a class="headerlink" href="#sdk_add_private_include_directories_ifdef" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_add_private_include_directories_ifdef">sdk_add_private_include_directories_ifdef<a class="headerlink" href="#sdk_add_private_include_directories_ifdef" title="Permanent link">#</a></h3>
 <p>若指定的功能已啟用，則將私有 include 目錄新增到目前的靜態函式庫。</p>
 <p>範例： 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_add_private_include_directories_ifdef</span><span class="p">(</span><span class="s">CONFIG_SAMPLE</span><span class="w"> </span><span class="s">inc</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_add_private_compile_definitions">sdk_add_private_compile_definitions<a class="headerlink" href="#sdk_add_private_compile_definitions" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_add_private_compile_definitions">sdk_add_private_compile_definitions<a class="headerlink" href="#sdk_add_private_compile_definitions" title="Permanent link">#</a></h3>
 <p>將私有編譯定義新增到目前的靜態函式庫。</p>
 <p>範例： 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_add_private_compile_definitions</span><span class="p">(</span><span class="s">-DSIMPLE=1</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_add_private_compile_definitions_ifdef">sdk_add_private_compile_definitions_ifdef<a class="headerlink" href="#sdk_add_private_compile_definitions_ifdef" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_add_private_compile_definitions_ifdef">sdk_add_private_compile_definitions_ifdef<a class="headerlink" href="#sdk_add_private_compile_definitions_ifdef" title="Permanent link">#</a></h3>
 <p>若指定的功能已啟用，則將私有編譯定義新增到目前的靜態函式庫。</p>
 <p>範例： 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_add_private_compile_definitions_ifdef</span><span class="p">(</span><span class="s">CONFIG_SAMPLE</span><span class="w"> </span><span class="s">-DSIMPLE=1</span><span class="p">)</span>
 </code></pre></div></p>
 <hr />
-<h1 id="application-example-guide">應用程式範例指南<a class="headerlink" href="#application-example-guide" title="Permanent link">&para;</a></h1>
+<h1 id="application-example-guide">應用程式範例指南<a class="headerlink" href="#application-example-guide" title="Permanent link">#</a></h1>
 <ul>
 <li>範例專案</li>
 </ul>
@@ -2437,7 +2437,7 @@
 <span class="nb">setup_project</span><span class="p">(</span><span class="s">helloworld</span><span class="p">)</span>
 </code></pre></div></p>
 <hr />
-<h1 id="components-guide">元件指南<a class="headerlink" href="#components-guide" title="Permanent link">&para;</a></h1>
+<h1 id="components-guide">元件指南<a class="headerlink" href="#components-guide" title="Permanent link">#</a></h1>
 <ul>
 <li>中層 CMakefile</li>
 </ul>
@@ -2585,6 +2585,8 @@ sdk_add_include_directories( . )
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

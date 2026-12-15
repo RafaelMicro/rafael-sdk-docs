@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    編譯第一個範例
+    編譯並燒錄 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    燒錄與除錯
+    在 VS Code 除錯
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2569,11 +2569,11 @@
   
 
 
-<h1 id="miu-mtd-example-guide">miu-mtd 範例指南<a class="headerlink" href="#miu-mtd-example-guide" title="Permanent link">&para;</a></h1>
-<h2 id="1-what-is-the-miu-mtd-example">1. 什麼是 miu-mtd 範例？<a class="headerlink" href="#1-what-is-the-miu-mtd-example" title="Permanent link">&para;</a></h2>
+<h1 id="miu-mtd-example-guide">miu-mtd 範例指南<a class="headerlink" href="#miu-mtd-example-guide" title="Permanent link">#</a></h1>
+<h2 id="1-what-is-the-miu-mtd-example">1. 什麼是 miu-mtd 範例？<a class="headerlink" href="#1-what-is-the-miu-mtd-example" title="Permanent link">#</a></h2>
 <p>'miu-mtd' 範例示範最小化 Thread 裝置（Minimal Thread Device，MTD）的實作。它特別針對大部分時間處於低功耗睡眠狀態的電池供電裝置進行最佳化。裝置會定期喚醒，向其 parent（FTD）「輪詢（poll）」訊息，在維持為 mesh 網路一員的同時，達到極佳的能源效率。</p>
 <hr />
-<h2 id="2-configuration-options">2. 設定選項<a class="headerlink" href="#2-configuration-options" title="Permanent link">&para;</a></h2>
+<h2 id="2-configuration-options">2. 設定選項<a class="headerlink" href="#2-configuration-options" title="Permanent link">#</a></h2>
 <p><code>miu-mtd</code> 範例的行為由數個建置時期（build-time）選項控制：</p>
 <ul>
 <li>
@@ -2593,8 +2593,8 @@
 </li>
 </ul>
 <hr />
-<h2 id="3-application-structure-app_taskc-deep-dive">3. 應用程式結構（app_task.c 深入解析）<a class="headerlink" href="#3-application-structure-app_taskc-deep-dive" title="Permanent link">&para;</a></h2>
-<h3 id="31-task-synchronization-and-safety">3.1 工作同步與安全性<a class="headerlink" href="#31-task-synchronization-and-safety" title="Permanent link">&para;</a></h3>
+<h2 id="3-application-structure-app_taskc-deep-dive">3. 應用程式結構（app_task.c 深入解析）<a class="headerlink" href="#3-application-structure-app_taskc-deep-dive" title="Permanent link">#</a></h2>
+<h3 id="31-task-synchronization-and-safety">3.1 工作同步與安全性<a class="headerlink" href="#31-task-synchronization-and-safety" title="Permanent link">#</a></h3>
 <p>應用程式邏輯在 app_task 中執行。對 MTD 而言，通知（Notification）機制是電源管理的主要驅動力。</p>
 <ul>
 <li>
@@ -2627,18 +2627,18 @@
 <ul>
 <li><strong><code>ot_stateChangeCallback</code></strong>：當裝置的 Thread 角色變更時觸發。現在它會直接通知 app_task 處理狀態更新。</li>
 </ul>
-<h3 id="32-application-layer-services">3.2 應用層服務<a class="headerlink" href="#32-application-layer-services" title="Permanent link">&para;</a></h3>
+<h3 id="32-application-layer-services">3.2 應用層服務<a class="headerlink" href="#32-application-layer-services" title="Permanent link">#</a></h3>
 <p><code>app_task.c</code> 整合並使用下列 MIU 服務（透過設定旗標啟用）：
 * <strong>Over-the-Air（OTA）（app_ota.h）</strong>：管理韌體更新。
 * <strong>LED 控制（app_led.h）</strong>：管理應用程式專屬的 LED 行為。
 * <strong>UDP 控制（app_udp.h）</strong>：管理應用程式專屬的 UDP 行為。
 * <strong>UART 控制（app_uart.h）</strong>：管理應用程式專屬的 UART 行為。</p>
 <hr />
-<h2 id="4-no-cli-interface">4. 無 CLI 介面<a class="headerlink" href="#4-no-cli-interface" title="Permanent link">&para;</a></h2>
+<h2 id="4-no-cli-interface">4. 無 CLI 介面<a class="headerlink" href="#4-no-cli-interface" title="Permanent link">#</a></h2>
 <p><code>miu-mtd</code> 範例<strong>不會</strong>提供 CLI 介面。所有行為皆由編譯／燒錄時儲存在 flash 中的 dataset 驅動。沒有任何執行時期的 command 可供輸入——裝置開機後會讀取其設定，並立即自主開始網路運作。</p>
 <p>若要變更網路參數（例如 channel、PAN ID、network key），請更新 <code>app_task.c</code> 中的值並重新燒錄韌體。</p>
 <hr />
-<h2 id="5-sub-ghz-frequency-data-rate-configuration">5. Sub-GHz 頻段與資料速率設定<a class="headerlink" href="#5-sub-ghz-frequency-data-rate-configuration" title="Permanent link">&para;</a></h2>
+<h2 id="5-sub-ghz-frequency-data-rate-configuration">5. Sub-GHz 頻段與資料速率設定<a class="headerlink" href="#5-sub-ghz-frequency-data-rate-configuration" title="Permanent link">#</a></h2>
 <p>MIU SDK 運用 Rafael RT58x 的 Sub-GHz 功能，可彈性設定頻段與資料速率。這些項目是在<strong>編譯時期（compile-time）</strong>透過特定的設定巨集來定義，通常位於 <code>sdk_config.h</code> 或專案的 <code>CMakeLists.txt</code> 中。</p>
 <ul>
 <li>
@@ -2667,7 +2667,7 @@
 </ul>
 <p><strong>重要：</strong> 若要讓裝置在同一個 mesh 網路中通訊，它們在編譯時<strong>必須設定相同的頻段與資料速率</strong>。</p>
 <hr />
-<h2 id="6-network-attach-flow">6. 網路連接流程<a class="headerlink" href="#6-network-attach-flow" title="Permanent link">&para;</a></h2>
+<h2 id="6-network-attach-flow">6. 網路連接流程<a class="headerlink" href="#6-network-attach-flow" title="Permanent link">#</a></h2>
 <p>MTD 不接受以 CLI 輸入來控制網路。開機時，它會讀取儲存在 flash 中的 Thread dataset（網路名稱、PAN ID、network key、channel 等），並立即開始掃描可連接的 parent FTD。不需要任何手動 command。</p>
 <blockquote>
 <p>首次開機（或乾淨燒錄後），MTD 會使用編譯時內建的預設 dataset 並開始掃描。在開啟 MTD 電源之前，請確保網路上至少已有一台使用相同 dataset 的 FTD（Leader/Router）正在執行。</p>
@@ -2701,7 +2701,7 @@ Mesh IPv6 Address  : fd00:db8:0:0:200:0:0:0
 local IPv6 Address : fe80:0:0:0:0:0:0:0
 </code></pre></div>
 <p>若裝置在約 1 分鐘內未轉為 <code>child</code>，請確認 FTD parent 正在執行，且兩台裝置編譯時使用相同的頻段、資料速率與網路參數。</p>
-<h2 id="7-power-saving-behavior">7. 省電行為<a class="headerlink" href="#7-power-saving-behavior" title="Permanent link">&para;</a></h2>
+<h2 id="7-power-saving-behavior">7. 省電行為<a class="headerlink" href="#7-power-saving-behavior" title="Permanent link">#</a></h2>
 <p>MTD 範例以低功耗運作為優先。
 閒置時，系統會透過 hosal_soc_sleep() 進入深度睡眠，同時利用 CONFIG_HOSAL_SOC_SLEEP_TIMER_ID 維持準確的時間。</p>
 <p>喚醒之後：</p>
@@ -2713,14 +2713,14 @@ local IPv6 Address : fe80:0:0:0:0:0:0:0
 <p>待處理的事件（例如重試加入或網路訊息）會無縫繼續。</p>
 </li>
 </ul>
-<h2 id="8-changing-network-parameters">8. 變更網路參數<a class="headerlink" href="#8-changing-network-parameters" title="Permanent link">&para;</a></h2>
+<h2 id="8-changing-network-parameters">8. 變更網路參數<a class="headerlink" href="#8-changing-network-parameters" title="Permanent link">#</a></h2>
 <p>由於 MTD 沒有 CLI，無法在執行時期變更網路參數。若要使用不同的網路設定：</p>
 <ol>
 <li>在 <code>app_task.c</code> 中以所需的值（channel、PAN ID、network key 等）更新 <code>AppNetworkConfig</code> 結構。</li>
 <li>重新編譯並重新燒錄韌體。</li>
 </ol>
 <hr />
-<h2 id="9-next-steps">9. 後續步驟<a class="headerlink" href="#9-next-steps" title="Permanent link">&para;</a></h2>
+<h2 id="9-next-steps">9. 後續步驟<a class="headerlink" href="#9-next-steps" title="Permanent link">#</a></h2>
 <p>您已成功使用 <code>miu-mtd</code> 裝置建立基本的 Mesh 網路，接下來可以探索更進階的功能：</p>
 <ul>
 <li><strong>探索其他範例：</strong> 學習執行 <code>miu-ftd</code> 或 <code>miu-sniffer</code>，以了解不同的 MIU 範例。<ul>
@@ -2835,6 +2835,8 @@ local IPv6 Address : fe80:0:0:0:0:0:0:0
     
     
       <script src="../../../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../../../javascripts/chip-selector.js"></script>
       
     
   </body>

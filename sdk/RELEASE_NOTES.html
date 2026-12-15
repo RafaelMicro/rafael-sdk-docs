@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2549,11 +2549,11 @@
   
 
 
-<h1 id="rafael-iot-sdk-release-note">Rafael-IoT-SDK Release Note<a class="headerlink" href="#rafael-iot-sdk-release-note" title="Permanent link">&para;</a></h1>
+<h1 id="rafael-iot-sdk-release-note">Rafael-IoT-SDK Release Note<a class="headerlink" href="#rafael-iot-sdk-release-note" title="Permanent link">#</a></h1>
 <p><img alt="Date" src="https://img.shields.io/badge/Date-2026--11--09-green" /> <img alt="Release" src="https://img.shields.io/badge/Release-v2.2.5-blue" /></p>
 <hr />
-<h2 id="new-features">🆕 New Features<a class="headerlink" href="#new-features" title="Permanent link">&para;</a></h2>
-<h3 id="rf-mcu-firmware">RF MCU Firmware<a class="headerlink" href="#rf-mcu-firmware" title="Permanent link">&para;</a></h3>
+<h2 id="new-features">🆕 New Features<a class="headerlink" href="#new-features" title="Permanent link">#</a></h2>
+<h3 id="rf-mcu-firmware">RF MCU Firmware<a class="headerlink" href="#rf-mcu-firmware" title="Permanent link">#</a></h3>
 <ul>
 <li>RT584H / RT584L (MAC | PCI, BLE, Multi-protocol) and RF1301 (MAC | PCI): FW updated from <strong>v2.3.7</strong> to <strong>v2.4.0</strong></li>
 <li>RT582: rt569 FW updated to <strong>v2.2.2</strong> (Pure-MAC, Pure-BLE, Multi-protocol, MP FW)</li>
@@ -2561,7 +2561,7 @@
 <li>System sleep notification between host and RF MCU (LPM)</li>
 <li>RF Sleep command for RF test</li>
 </ul>
-<h3 id="platform-drivers">Platform / Drivers<a class="headerlink" href="#platform-drivers" title="Permanent link">&para;</a></h3>
+<h3 id="platform-drivers">Platform / Drivers<a class="headerlink" href="#platform-drivers" title="Permanent link">#</a></h3>
 <ul>
 <li>OTA image signing support, with updated image-signing GUI</li>
 <li>Bootloader configuration for multiple devices</li>
@@ -2570,14 +2570,14 @@
 <li>Reduced power consumption by disabling unused peripherals</li>
 <li>User project support and JTAG speed adjustment for debug scripts</li>
 </ul>
-<h3 id="ble-ble-mesh">BLE / BLE Mesh<a class="headerlink" href="#ble-ble-mesh" title="Permanent link">&para;</a></h3>
+<h3 id="ble-ble-mesh">BLE / BLE Mesh<a class="headerlink" href="#ble-ble-mesh" title="Permanent link">#</a></h3>
 <ul>
 <li>LESC debug mode API <code>ble_cmd_lesc_debug_mode_set</code></li>
 <li>BLE Mesh library update (bearer ADV enable/disable state, adv timing, network transmit / relay count tuning)</li>
 <li>Transport layer retransmission parameters tuned for 377-byte data transmission</li>
 <li>Removed low power management mask/unmask calls from BLE host and Mesh</li>
 </ul>
-<h3 id="sub-g-mesh-it-up-miu">Sub-G / Mesh-It-Up (MIU)<a class="headerlink" href="#sub-g-mesh-it-up-miu" title="Permanent link">&para;</a></h3>
+<h3 id="sub-g-mesh-it-up-miu">Sub-G / Mesh-It-Up (MIU)<a class="headerlink" href="#sub-g-mesh-it-up-miu" title="Permanent link">#</a></h3>
 <ul>
 <li>MIU FSK 150K / 75K data rates and 868 MHz 250k channel spacing</li>
 <li>MIU ECDSA-P256 signed image support in OTA</li>
@@ -2585,13 +2585,13 @@
 <li>MIU TX power config and sniffer TX power / RX sensitivity</li>
 <li>MiuTool updated from V3.0 to V3.1 (mesh diagnostics topology view)</li>
 </ul>
-<h3 id="zigbee">Zigbee<a class="headerlink" href="#zigbee" title="Permanent link">&para;</a></h3>
+<h3 id="zigbee">Zigbee<a class="headerlink" href="#zigbee" title="Permanent link">#</a></h3>
 <ul>
 <li>Zigbee OTA GUI tool with compressed / signed OTA image support</li>
 <li>Zigbee tool package split into <code>ota_upload_tool</code>, <code>smarthome_app</code> and <code>zigbee_gateway_pc_tool</code></li>
 </ul>
 <hr />
-<h2 id="build-system-tools">🛠️ Build System &amp; Tools<a class="headerlink" href="#build-system-tools" title="Permanent link">&para;</a></h2>
+<h2 id="build-system-tools">🛠️ Build System &amp; Tools<a class="headerlink" href="#build-system-tools" title="Permanent link">#</a></h2>
 <ul>
 <li>Self-detect prebuilt libraries (source build or prebuilt <code>.a</code> chosen at configure time)</li>
 <li>Strict include dependencies for SDK libraries, dead <code>#include</code> cleanup</li>
@@ -2604,7 +2604,7 @@
 <li>RT584HA4 image size limit changed to the flash controller limit (1984 KB)</li>
 </ul>
 <hr />
-<h2 id="notable-fixes">🐞 Notable Fixes<a class="headerlink" href="#notable-fixes" title="Permanent link">&para;</a></h2>
+<h2 id="notable-fixes">🐞 Notable Fixes<a class="headerlink" href="#notable-fixes" title="Permanent link">#</a></h2>
 <ul>
 <li>BLE bonding reconnect failure (LESC random value all zero)</li>
 <li>BLE host service parsed twice when bonding enabled</li>
@@ -2625,7 +2625,7 @@
 <li><code>partition.h</code> reserved RAM check supports weak symbol override</li>
 </ul>
 <hr />
-<h2 id="documentation">📖 Documentation<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h2>
+<h2 id="documentation">📖 Documentation<a class="headerlink" href="#documentation" title="Permanent link">#</a></h2>
 <ul>
 <li>FOTA guide, RF SubG user guide, Multi-Protocol application guide, Zigbee gateway command manual, Platform Getting Started, SDK Application Overview and SDK Quick Started converted from PDF to Markdown</li>
 <li>New Zigbee OTA guide</li>
@@ -2633,7 +2633,7 @@
 <li>Rafael IoT SDK extension user guide and setup documentation</li>
 </ul>
 <hr />
-<h2 id="protocol-support">📡 Protocol Support<a class="headerlink" href="#protocol-support" title="Permanent link">&para;</a></h2>
+<h2 id="protocol-support">📡 Protocol Support<a class="headerlink" href="#protocol-support" title="Permanent link">#</a></h2>
 <ul>
 <li>Bluetooth Low Energy (BLE)  </li>
 <li>Zigbee  </li>
@@ -2641,7 +2641,7 @@
 <li>Sub-G Wireless Communication  </li>
 </ul>
 <hr />
-<h2 id="developer-tools">🛠️ Developer Tools<a class="headerlink" href="#developer-tools" title="Permanent link">&para;</a></h2>
+<h2 id="developer-tools">🛠️ Developer Tools<a class="headerlink" href="#developer-tools" title="Permanent link">#</a></h2>
 <ul>
 <li>Supports external debugging tools:  </li>
 <li><strong>Rafael CMSIS-DAPLink</strong>  </li>
@@ -2744,6 +2744,8 @@
     
     
       <script src="../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../javascripts/chip-selector.js"></script>
       
     
   </body>

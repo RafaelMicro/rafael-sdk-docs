@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2449,13 +2449,13 @@
   
 
 
-<h1 id="configuration-system-kconfig">Configuration System (Kconfig)<a class="headerlink" href="#configuration-system-kconfig" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<h1 id="configuration-system-kconfig">Configuration System (Kconfig)<a class="headerlink" href="#configuration-system-kconfig" title="Permanent link">#</a></h1>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">#</a></h2>
 <p>The Rafael IoT SDK's applications and kernel components can be tailored to meet specific application and platform requirements during the build process. This customization is facilitated through Kconfig, the same powerful configuration system used by the Linux kernel. The primary objective is to enable extensive configuration capabilities without the need to alter any source code directly, making the development process more efficient and flexible.</p>
 <p>Configuration options, referred to as symbols, are defined within Kconfig files. These symbols can represent various settings and features that can be toggled on or off depending on the needs of the application. Kconfig files also outline dependencies between different symbols, ensuring that only valid configurations are applied. This prevents conflicts and ensures that all dependencies are properly managed.</p>
 <p>Symbols can be grouped into menus and sub-menus, which helps in maintaining an organized and user-friendly configuration interface. This structured approach allows developers to easily navigate through different configuration options, making it straightforward to enable or disable features as required. By using Kconfig, developers can quickly adapt the Rafael IoT SDK to various hardware platforms and application requirements, ensuring optimal performance and functionality.</p>
 <hr />
-<h2 id="using-kconfig-interfaces">Using Kconfig interfaces<a class="headerlink" href="#using-kconfig-interfaces" title="Permanent link">&para;</a></h2>
+<h2 id="using-kconfig-interfaces">Using Kconfig interfaces<a class="headerlink" href="#using-kconfig-interfaces" title="Permanent link">#</a></h2>
 <p>Two interactive configuration interfaces are available for exploring Kconfig options and making temporary changes: menuconfig and guiconfig. menuconfig is a terminal-based interface that uses curses, while guiconfig provides a graphical interface for configuration.</p>
 <blockquote>
 <p><img alt="❕" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2755.svg" title=":grey_exclamation:" /> To use guiconfig on WSL, you need to install Linux GUI applications. For more information, please refer to <a href="https://learn.microsoft.com/zh-tw/windows/wsl/tutorials/gui-apps">this guide</a>.</p>
@@ -2463,7 +2463,7 @@
 <p>You can also change the configuration by manually editing the .config file in the project root directory. However, using one of the configuration interfaces is often more convenient, as they properly manage dependencies between configuration symbols.</p>
 <p>If you attempt to enable a symbol with unsatisfied dependencies in <code>.config</code>, the assignment will be ignored and overwritten when reconfiguring.</p>
 <hr />
-<h2 id="kconfig-install">KConfig install<a class="headerlink" href="#kconfig-install" title="Permanent link">&para;</a></h2>
+<h2 id="kconfig-install">KConfig install<a class="headerlink" href="#kconfig-install" title="Permanent link">#</a></h2>
 <ol>
 <li>Install <a href="https://www.python.org/downloads/windows/">Python on Windows</a></li>
 <li>
@@ -2486,7 +2486,7 @@
 </li>
 </ol>
 <hr />
-<h2 id="kconfig-basic-using">KConfig Basic Using<a class="headerlink" href="#kconfig-basic-using" title="Permanent link">&para;</a></h2>
+<h2 id="kconfig-basic-using">KConfig Basic Using<a class="headerlink" href="#kconfig-basic-using" title="Permanent link">#</a></h2>
 <p>The menuconfig and guiconfig interfaces provide versatile tools for configuring applications during development, allowing for experimentation with various settings. This tutorial aims to detail the process of making these configurations permanent and reliable, ensuring consistency and stability in your development environment. You can explore more about Kconfig language and its capabilities here. Understanding these interfaces enhances your ability to tailor applications precisely to your needs, promoting efficient and effective development practices.</p>
 <p>The menuconfig and guiconfig interfaces can be used to experiment with configurations during application development. This guide explains how to make those settings permanent. (<a href="https://www.kernel.org/doc/html/latest/kbuild/kconfig-language.html">https://www.kernel.org/doc/html/latest/kbuild/kconfig-language.html</a>)</p>
 <ul>
@@ -2566,7 +2566,7 @@ config C
 </li>
 </ul>
 <hr />
-<h2 id="kconfig-in-rafal-iot-sdk">KConfig in Rafal IoT SDK<a class="headerlink" href="#kconfig-in-rafal-iot-sdk" title="Permanent link">&para;</a></h2>
+<h2 id="kconfig-in-rafal-iot-sdk">KConfig in Rafal IoT SDK<a class="headerlink" href="#kconfig-in-rafal-iot-sdk" title="Permanent link">#</a></h2>
 <p>The important configuration settings control building from following sources:</p>
 <ul>
 <li>Device configurations: config/devices.config</br>Manage CHIP_TYPE and BOARD_TYPE.</li>
@@ -2676,6 +2676,8 @@ config C
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

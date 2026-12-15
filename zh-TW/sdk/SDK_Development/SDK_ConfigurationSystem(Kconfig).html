@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    編譯第一個範例
+    編譯並燒錄 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    燒錄與除錯
+    在 VS Code 除錯
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2449,13 +2449,13 @@
   
 
 
-<h1 id="configuration-system-kconfig">設定系統（Kconfig）<a class="headerlink" href="#configuration-system-kconfig" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">簡介<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<h1 id="configuration-system-kconfig">設定系統（Kconfig）<a class="headerlink" href="#configuration-system-kconfig" title="Permanent link">#</a></h1>
+<h2 id="introduction">簡介<a class="headerlink" href="#introduction" title="Permanent link">#</a></h2>
 <p>Rafael IoT SDK 的應用程式與核心元件，可在編譯過程中依特定的應用與平台需求進行客製化。此客製化是透過 Kconfig 達成，Kconfig 與 Linux 核心所使用的是同一套功能強大的設定系統。其主要目標是讓使用者在不需直接修改任何原始碼的情況下，就能進行大量的設定，使開發流程更有效率且更具彈性。</p>
 <p>設定選項（稱為 symbol）定義於 Kconfig 檔案中。這些 symbol 可代表各種設定與功能，可依應用程式的需求開啟或關閉。Kconfig 檔案同時也描述不同 symbol 之間的相依關係，確保只套用有效的設定，藉此避免衝突，並確保所有相依關係都被妥善管理。</p>
 <p>Symbol 可以歸入 menu 與 sub-menu，有助於維持井然有序且對使用者友善的設定介面。這種結構化的方式讓開發人員能輕鬆瀏覽各種設定選項，依需求直接地啟用或停用功能。透過 Kconfig，開發人員可以快速讓 Rafael IoT SDK 適應各種硬體平台與應用需求，確保最佳的效能與功能。</p>
 <hr />
-<h2 id="using-kconfig-interfaces">使用 Kconfig 介面<a class="headerlink" href="#using-kconfig-interfaces" title="Permanent link">&para;</a></h2>
+<h2 id="using-kconfig-interfaces">使用 Kconfig 介面<a class="headerlink" href="#using-kconfig-interfaces" title="Permanent link">#</a></h2>
 <p>有兩種互動式設定介面可用來瀏覽 Kconfig 選項並進行暫時性的變更：menuconfig 與 guiconfig。menuconfig 是以終端機為基礎、使用 curses 的介面，而 guiconfig 則提供圖形化的設定介面。</p>
 <blockquote>
 <p><img alt="❕" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2755.svg" title=":grey_exclamation:" /> 若要在 WSL 上使用 guiconfig，您需要安裝 Linux GUI 應用程式。詳細資訊請參閱<a href="https://learn.microsoft.com/zh-tw/windows/wsl/tutorials/gui-apps">此指南</a>。</p>
@@ -2463,7 +2463,7 @@
 <p>您也可以手動編輯專案根目錄中的 .config 檔案來變更設定。不過，使用其中一種設定介面通常更為方便，因為它們會妥善管理設定 symbol 之間的相依關係。</p>
 <p>如果您嘗試在 <code>.config</code> 中啟用一個相依條件未滿足的 symbol，該指定會被忽略，並在重新設定時被覆寫。</p>
 <hr />
-<h2 id="kconfig-install">KConfig 安裝<a class="headerlink" href="#kconfig-install" title="Permanent link">&para;</a></h2>
+<h2 id="kconfig-install">KConfig 安裝<a class="headerlink" href="#kconfig-install" title="Permanent link">#</a></h2>
 <ol>
 <li>安裝 <a href="https://www.python.org/downloads/windows/">Python on Windows</a></li>
 <li>
@@ -2486,7 +2486,7 @@
 </li>
 </ol>
 <hr />
-<h2 id="kconfig-basic-using">KConfig 基本使用<a class="headerlink" href="#kconfig-basic-using" title="Permanent link">&para;</a></h2>
+<h2 id="kconfig-basic-using">KConfig 基本使用<a class="headerlink" href="#kconfig-basic-using" title="Permanent link">#</a></h2>
 <p>menuconfig 與 guiconfig 介面是在開發期間設定應用程式的多功能工具，可用來嘗試各種設定。本教學旨在詳述如何讓這些設定成為永久且可靠的設定，以確保開發環境的一致性與穩定性。您可以在此進一步瞭解 Kconfig 語言及其功能。瞭解這些介面能增進您依需求精準調整應用程式的能力，並促進有效率且有成效的開發實務。</p>
 <p>menuconfig 與 guiconfig 介面可用於在應用程式開發期間嘗試各種設定。本指南說明如何讓這些設定成為永久設定。（<a href="https://www.kernel.org/doc/html/latest/kbuild/kconfig-language.html">https://www.kernel.org/doc/html/latest/kbuild/kconfig-language.html</a>）</p>
 <ul>
@@ -2566,7 +2566,7 @@ config C
 </li>
 </ul>
 <hr />
-<h2 id="kconfig-in-rafal-iot-sdk">Rafal IoT SDK 中的 KConfig<a class="headerlink" href="#kconfig-in-rafal-iot-sdk" title="Permanent link">&para;</a></h2>
+<h2 id="kconfig-in-rafal-iot-sdk">Rafal IoT SDK 中的 KConfig<a class="headerlink" href="#kconfig-in-rafal-iot-sdk" title="Permanent link">#</a></h2>
 <p>重要的設定項目控制下列來源的編譯：</p>
 <ul>
 <li>裝置設定：config/devices.config</br>管理 CHIP_TYPE 與 BOARD_TYPE。</li>
@@ -2676,6 +2676,8 @@ config C
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

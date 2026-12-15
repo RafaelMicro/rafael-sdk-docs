@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2719,10 +2719,10 @@
   
 
 
-<h1 id="mesh-it-up-miu-quick-start">Mesh It Up (MIU) Quick Start<a class="headerlink" href="#mesh-it-up-miu-quick-start" title="Permanent link">&para;</a></h1>
+<h1 id="mesh-it-up-miu-quick-start">Mesh It Up (MIU) Quick Start<a class="headerlink" href="#mesh-it-up-miu-quick-start" title="Permanent link">#</a></h1>
 <p>This document guides you through the essential steps to quickly set up your development environment, compile and flash a basic MIU example, and verify its successful operation.</p>
 <hr />
-<h2 id="1-prerequisites">1. Prerequisites<a class="headerlink" href="#1-prerequisites" title="Permanent link">&para;</a></h2>
+<h2 id="1-prerequisites">1. Prerequisites<a class="headerlink" href="#1-prerequisites" title="Permanent link">#</a></h2>
 <p>Before you begin, ensure you have the following hardware:</p>
 <ul>
 <li>
@@ -2735,12 +2735,12 @@
 <p>J-Link or CMSIS-DAP Debugger: Required for program flashing and debugging, especially when using the VS Code Extension.</p>
 </li>
 </ul>
-<h3 id="figure-1-rt58x-development-evk-board">Figure 1: RT58X Development EVK Board<a class="headerlink" href="#figure-1-rt58x-development-evk-board" title="Permanent link">&para;</a></h3>
+<h3 id="figure-1-rt58x-development-evk-board">Figure 1: RT58X Development EVK Board<a class="headerlink" href="#figure-1-rt58x-development-evk-board" title="Permanent link">#</a></h3>
 <p align="center">
     <img src="../../picture/evk.png" alt="RT58X Development EVK Board" width="600"/>
   </p>
 
-<h2 id="2-development-environment-setup">2. Development Environment Setup<a class="headerlink" href="#2-development-environment-setup" title="Permanent link">&para;</a></h2>
+<h2 id="2-development-environment-setup">2. Development Environment Setup<a class="headerlink" href="#2-development-environment-setup" title="Permanent link">#</a></h2>
 <p>All necessary steps for setting up your development environment, including software installation, SDK acquisition, and environment variable configuration, are detailed in our dedicated setup guide.</p>
 <p>Please refer to the <a href="../../SDK_Setup/"><code>Rafael-IoT-SDK Setup Guide</code></a> for comprehensive instructions.</p>
 <p>This guide covers:</p>
@@ -2755,7 +2755,7 @@
 <p>Configuring necessary environment variables.</p>
 </li>
 </ul>
-<h2 id="3-configure-frequency-band">3. Configure Frequency Band<a class="headerlink" href="#3-configure-frequency-band" title="Permanent link">&para;</a></h2>
+<h2 id="3-configure-frequency-band">3. Configure Frequency Band<a class="headerlink" href="#3-configure-frequency-band" title="Permanent link">#</a></h2>
 <p>The Sub-GHz frequency band is a <strong>compile-time</strong> setting. Before building, edit the <code>.config</code> file that matches your board:</p>
 <p><strong>File:</strong> <code>examples/sub-g/mesh-it-up/&lt;example&gt;/default-&lt;board&gt;.config</code></p>
 <p>Set the desired band to <code>=y</code> and mark the others as <code>is not set</code>:</p>
@@ -2768,10 +2768,10 @@
 <p><strong>Note:</strong> Ensure the selected frequency band complies with your local radio regulations.</p>
 </blockquote>
 <p>For the full channel-to-frequency mapping of each band, see <a href="frequency-band-reference.html"><code>Frequency Band Reference</code></a>.</p>
-<h2 id="4-first-build-and-flash-miu-ftd">4. First Build and Flash (miu-ftd)<a class="headerlink" href="#4-first-build-and-flash-miu-ftd" title="Permanent link">&para;</a></h2>
+<h2 id="4-first-build-and-flash-miu-ftd">4. First Build and Flash (miu-ftd)<a class="headerlink" href="#4-first-build-and-flash-miu-ftd" title="Permanent link">#</a></h2>
 <p>Once your development environment is set up as per the <a href="../../SDK_Setup/"><code>Rafael-IoT-SDK Setup Guide</code></a>, you can proceed to build and flash your first MIU FTD example. Our goal is to simply run the miu-ftd example on a single board to confirm the setup is working.</p>
-<h3 id="41-select-and-build-miu-ftd-example">4.1 Select and Build miu-ftd Example:<a class="headerlink" href="#41-select-and-build-miu-ftd-example" title="Permanent link">&para;</a></h3>
-<h3 id="figure-2-rt58x-miu-build-ftd-user-space">Figure 2: RT58X miu build ftd user space<a class="headerlink" href="#figure-2-rt58x-miu-build-ftd-user-space" title="Permanent link">&para;</a></h3>
+<h3 id="41-select-and-build-miu-ftd-example">4.1 Select and Build miu-ftd Example:<a class="headerlink" href="#41-select-and-build-miu-ftd-example" title="Permanent link">#</a></h3>
+<h3 id="figure-2-rt58x-miu-build-ftd-user-space">Figure 2: RT58X miu build ftd user space<a class="headerlink" href="#figure-2-rt58x-miu-build-ftd-user-space" title="Permanent link">#</a></h3>
 <p align="center">
     <img src="picture/miu-build-ftd-user-space.jpg" alt="RT58X miu build ftd user space" width="600"/>
   </p>
@@ -2787,7 +2787,7 @@
 <p>Verify that the compilation completes successfully in the VS Code TERMINAL panel. The compiled .bin file (e.g., miu-ftd.bin) will be located in the example's build folder.</p>
 </li>
 </ul>
-<h3 id="42-flash-miu-ftd-example-to-board">4.2 Flash miu-ftd Example to Board:<a class="headerlink" href="#42-flash-miu-ftd-example-to-board" title="Permanent link">&para;</a></h3>
+<h3 id="42-flash-miu-ftd-example-to-board">4.2 Flash miu-ftd Example to Board:<a class="headerlink" href="#42-flash-miu-ftd-example-to-board" title="Permanent link">#</a></h3>
 <ul>
 <li>
 <p>Ensure your J-Link or CMSIS-DAP debugger is correctly connected to your development board.</p>
@@ -2799,7 +2799,7 @@
 <p>Monitor the flashing process in the VS Code TERMINAL panel.</p>
 </li>
 </ul>
-<h3 id="43-connect-uart-debug-tool">4.3 Connect UART Debug Tool:<a class="headerlink" href="#43-connect-uart-debug-tool" title="Permanent link">&para;</a></h3>
+<h3 id="43-connect-uart-debug-tool">4.3 Connect UART Debug Tool:<a class="headerlink" href="#43-connect-uart-debug-tool" title="Permanent link">#</a></h3>
 <ul>
 <li>
 <p>Connect your development board's debug UART interface to your PC using the USB to UART cable.</p>
@@ -2808,7 +2808,7 @@
 <p>Open a terminal program like Tera Term or PuTTY. Configure the correct COM Port and baud rate (e.g., 115200 bps).</p>
 </li>
 </ul>
-<h3 id="44-observe-boot-messages">4.4 Observe Boot Messages:<a class="headerlink" href="#44-observe-boot-messages" title="Permanent link">&para;</a></h3>
+<h3 id="44-observe-boot-messages">4.4 Observe Boot Messages:<a class="headerlink" href="#44-observe-boot-messages" title="Permanent link">#</a></h3>
 <ul>
 <li>After the board reboots (or manually reset it), you should see MIU boot messages and Thread network status output in your UART terminal.</li>
 </ul>
@@ -2828,10 +2828,10 @@ PAN ID             : 0xabcd
 Extaddr            : 5600000000000000
 UDP PORT           : 0x162e
 </code></pre></div>
-<h3 id="45-verification-if-you-observe-similar-output-congratulations-your-development-environment-is-correctly-set-up-and-your-first-miu-example-is-running-successfully">4.5 Verification: If you observe similar output, congratulations! Your development environment is correctly set up, and your first MIU example is running successfully.<a class="headerlink" href="#45-verification-if-you-observe-similar-output-congratulations-your-development-environment-is-correctly-set-up-and-your-first-miu-example-is-running-successfully" title="Permanent link">&para;</a></h3>
-<h2 id="5-standard-operating-procedure-sop-for-network-setup">5. Standard Operating Procedure (SOP) for Network Setup<a class="headerlink" href="#5-standard-operating-procedure-sop-for-network-setup" title="Permanent link">&para;</a></h2>
+<h3 id="45-verification-if-you-observe-similar-output-congratulations-your-development-environment-is-correctly-set-up-and-your-first-miu-example-is-running-successfully">4.5 Verification: If you observe similar output, congratulations! Your development environment is correctly set up, and your first MIU example is running successfully.<a class="headerlink" href="#45-verification-if-you-observe-similar-output-congratulations-your-development-environment-is-correctly-set-up-and-your-first-miu-example-is-running-successfully" title="Permanent link">#</a></h3>
+<h2 id="5-standard-operating-procedure-sop-for-network-setup">5. Standard Operating Procedure (SOP) for Network Setup<a class="headerlink" href="#5-standard-operating-procedure-sop-for-network-setup" title="Permanent link">#</a></h2>
 <p>This section guides you through the process of establishing a <strong>Leader-Router-Child</strong> network from scratch using three EVK boards.</p>
-<h3 id="51-device-preparation-and-flashing">5.1 Device Preparation and Flashing<a class="headerlink" href="#51-device-preparation-and-flashing" title="Permanent link">&para;</a></h3>
+<h3 id="51-device-preparation-and-flashing">5.1 Device Preparation and Flashing<a class="headerlink" href="#51-device-preparation-and-flashing" title="Permanent link">#</a></h3>
 <p>Prepare 3 EVK development boards (assumed as EVK #1, #2, #3).</p>
 <table>
 <thead>
@@ -2863,14 +2863,14 @@ UDP PORT           : 0x162e
 </tr>
 </tbody>
 </table>
-<h3 id="52-network-formation-and-initialization">5.2 Network Formation and Initialization<a class="headerlink" href="#52-network-formation-and-initialization" title="Permanent link">&para;</a></h3>
+<h3 id="52-network-formation-and-initialization">5.2 Network Formation and Initialization<a class="headerlink" href="#52-network-formation-and-initialization" title="Permanent link">#</a></h3>
 <ol>
 <li><strong>Factory Reset:</strong> To ensure a clean start, it is recommended to factory reset the FTD devices (EVK #1 and EVK #2) before forming the network. On each FTD CLI terminal, run:
     <div class="highlight"><pre><span></span><code>factoryreset
 </code></pre></div>
     &gt; <strong>Note:</strong> EVK #3 (MTD) has no CLI interface and cannot run <code>factoryreset</code>. To reset its stored credentials, perform a clean reflash of the firmware.</li>
 </ol>
-<h3 id="53-leader-initialization-evk-1">5.3 Leader Initialization (EVK #1)<a class="headerlink" href="#53-leader-initialization-evk-1" title="Permanent link">&para;</a></h3>
+<h3 id="53-leader-initialization-evk-1">5.3 Leader Initialization (EVK #1)<a class="headerlink" href="#53-leader-initialization-evk-1" title="Permanent link">#</a></h3>
 <ol>
 <li><strong>Power On Leader (EVK #1):</strong>
     When no existing Thread network is detected, EVK #1 will automatically form a new network and promote itself to Leader. This may take up to 1 minute.</li>
@@ -2885,7 +2885,7 @@ UDP PORT           : 0x162e
 </ul>
 </li>
 </ol>
-<h3 id="54-router-and-mtd-automatic-attach">5.4 Router and MTD Automatic Attach<a class="headerlink" href="#54-router-and-mtd-automatic-attach" title="Permanent link">&para;</a></h3>
+<h3 id="54-router-and-mtd-automatic-attach">5.4 Router and MTD Automatic Attach<a class="headerlink" href="#54-router-and-mtd-automatic-attach" title="Permanent link">#</a></h3>
 <ol>
 <li><strong>Power On Router (EVK #2) and MTD (EVK #3).</strong></li>
 <li>Both devices will automatically scan and join the network established by EVK #1 using default parameters.</li>
@@ -2896,7 +2896,7 @@ UDP PORT           : 0x162e
 </li>
 </ol>
 <hr />
-<h2 id="6-network-functionality-verification">6. Network Functionality Verification<a class="headerlink" href="#6-network-functionality-verification" title="Permanent link">&para;</a></h2>
+<h2 id="6-network-functionality-verification">6. Network Functionality Verification<a class="headerlink" href="#6-network-functionality-verification" title="Permanent link">#</a></h2>
 <p>We will verify application-layer connectivity using UDP and Ping commands from the Leader.</p>
 <ol>
 <li>
@@ -2935,7 +2935,7 @@ UDP PORT           : 0x162e
 </li>
 </ol>
 <hr />
-<h2 id="7-further-steps">7. Further Steps<a class="headerlink" href="#7-further-steps" title="Permanent link">&para;</a></h2>
+<h2 id="7-further-steps">7. Further Steps<a class="headerlink" href="#7-further-steps" title="Permanent link">#</a></h2>
 <p>You have successfully built and verified the MIU Mesh network. Please refer to the following guides for code details and advanced features:</p>
 <ul>
 <li><strong>Code and Feature Deep Dive:</strong><ul>
@@ -3056,6 +3056,8 @@ UDP PORT           : 0x162e
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

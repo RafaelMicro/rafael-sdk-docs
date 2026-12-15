@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    編譯第一個範例
+    編譯並燒錄 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    燒錄與除錯
+    在 VS Code 除錯
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2731,8 +2731,8 @@
   
 
 
-<h1 id="rt58x-ble-sdk-application-guide">RT58x BLE SDK 應用指南<a class="headerlink" href="#rt58x-ble-sdk-application-guide" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">簡介<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<h1 id="rt58x-ble-sdk-application-guide">RT58x BLE SDK 應用指南<a class="headerlink" href="#rt58x-ble-sdk-application-guide" title="Permanent link">#</a></h1>
+<h2 id="introduction">簡介<a class="headerlink" href="#introduction" title="Permanent link">#</a></h2>
 <p>RT58x 系列（RT581、RT582、RT583、RT584L、RT584H、RF1301）以 ARM
 Cortex-M CPU 為核心，能夠同時執行多種無線協定，包括 Bluetooth
 LE、Bluetooth Mesh、Zigbee、802.15.4，以及 2.4GHz 專有連線。</p>
@@ -2740,7 +2740,7 @@ LE、Bluetooth Mesh、Zigbee、802.15.4，以及 2.4GHz 專有連線。</p>
 示範、central+peripheral 合併示範、iBeacon 廣播器，以及 AT command 主控台
 示範。關於這些示範所建置依據的 BLE stack 架構、應用程式流程與 command API 參考，請參閱 <code>RT58x_BLE_SDK_User_Guide.md</code>。</p>
 <hr />
-<h2 id="table-of-contents">目錄<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h2>
+<h2 id="table-of-contents">目錄<a class="headerlink" href="#table-of-contents" title="Permanent link">#</a></h2>
 <ol>
 <li><a href="#1-building-and-running-a-demo">建置與執行示範</a></li>
 <li><a href="#2-ble-peripheral-demo-applications">BLE Peripheral 示範應用程式</a></li>
@@ -2760,7 +2760,7 @@ LE、Bluetooth Mesh、Zigbee、802.15.4，以及 2.4GHz 專有連線。</p>
 <li><a href="#52-at-command">at-command</a></li>
 </ol>
 <hr />
-<h2 id="1-building-and-running-a-demo">1. 建置與執行示範<a class="headerlink" href="#1-building-and-running-a-demo" title="Permanent link">&para;</a></h2>
+<h2 id="1-building-and-running-a-demo">1. 建置與執行示範<a class="headerlink" href="#1-building-and-running-a-demo" title="Permanent link">#</a></h2>
 <p><code>examples/bluetooth-le/</code> 下的每個示範都共用相同的專案骨架：</p>
 <div class="highlight"><pre><span></span><code>&lt;demo-name&gt;/
 ├── CMakeLists.txt, Kconfig
@@ -2790,10 +2790,10 @@ J-Link）將映像檔下載至開發板。完整步驟請見
 UART0 送出 command 之前自動執行此動作（COM 連接埠與鮑率於其 <code>config.ini</code> 中設定）。<code>periph-data-rate</code> 是例外——
 它會明確停用閒置睡眠，使傳輸量量測不會受到喚醒延遲影響。</p>
 <hr />
-<h2 id="2-ble-peripheral-demo-applications">2. BLE Peripheral 示範應用程式<a class="headerlink" href="#2-ble-peripheral-demo-applications" title="Permanent link">&para;</a></h2>
+<h2 id="2-ble-peripheral-demo-applications">2. BLE Peripheral 示範應用程式<a class="headerlink" href="#2-ble-peripheral-demo-applications" title="Permanent link">#</a></h2>
 <p>路徑：<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/peripheral"><code>examples/bluetooth-le/peripheral/</code></a>。此處的每個示範
 都是單一連線的 peripheral（<code>BLE_SUPPORT_NUM_CONN_MAX=1</code>，host id 0）。</p>
-<h3 id="21-periph-hrs-heart-rate-service">2.1 periph-hrs — Heart Rate Service<a class="headerlink" href="#21-periph-hrs-heart-rate-service" title="Permanent link">&para;</a></h3>
+<h3 id="21-periph-hrs-heart-rate-service">2.1 periph-hrs — Heart Rate Service<a class="headerlink" href="#21-periph-hrs-heart-rate-service" title="Permanent link">#</a></h3>
 <p>路徑：<code>examples/bluetooth-le/peripheral/periph-hrs/</code>。示範如何透過標準 BLE Heart Rate Service 傳送心率感測器
 資料。</p>
 <p><strong>BLE Services：</strong>GAP、GATT、DIS（Device Information Service）、HRS（Heart Rate Service）——
@@ -2830,7 +2830,7 @@ ATT_DIS_SERVICE, ATT_HRS_SERVICE</code>。<code>server_profile_init()</code> 依
 <strong><code>HRS_DEMO</code></strong>（<code>main.c</code> 中的 <code>DEVICE_NAME</code>）廣播的裝置進行連線，然後開啟 Heart
 Rate service，啟用量測 characteristic 的通知，並觀察數值
 大約每秒遞增一次。</p>
-<h3 id="22-periph-trsp-transparent-service">2.2 periph-trsp — Transparent Service<a class="headerlink" href="#22-periph-trsp-transparent-service" title="Permanent link">&para;</a></h3>
+<h3 id="22-periph-trsp-transparent-service">2.2 periph-trsp — Transparent Service<a class="headerlink" href="#22-periph-trsp-transparent-service" title="Permanent link">#</a></h3>
 <p>路徑：<code>examples/bluetooth-le/peripheral/periph-trsp/</code>。使用專有的 Transparent Service（TRSPS）將 UART 序列連線橋接至
 BLE 對端——可作為串流或
 AT command 類型應用程式的參考起點。</p>
@@ -2993,7 +2993,7 @@ service callback，同時處理 client 對 <code>UDATRW01</code> 的寫入與讀
 <p>若要從 PC 驅動開發板的 UART0，請使用 <code>UART_BREAK_TOOL.exe</code>（請見
 <a href="#1-building-and-running-a-demo">1</a>）；將其 <code>config.ini</code> 的 <code>[COM Port]</code> 指向開發板的序列
 連接埠，並將 <code>[Baud Rate]</code> 設定為與 <code>CONFIG_UART_STDIO_BAUDRATE</code> 一致（預設為 115200）。</p>
-<h3 id="23-periph-hogp-hid-over-gatt">2.3 periph-hogp — HID over GATT<a class="headerlink" href="#23-periph-hogp-hid-over-gatt" title="Permanent link">&para;</a></h3>
+<h3 id="23-periph-hogp-hid-over-gatt">2.3 periph-hogp — HID over GATT<a class="headerlink" href="#23-periph-hogp-hid-over-gatt" title="Permanent link">#</a></h3>
 <p>路徑：<code>examples/bluetooth-le/peripheral/periph-hogp/</code>。實作一個 HID-over-GATT peripheral，
 示範滑鼠、鍵盤與 consumer-control（音量）輸入 report。</p>
 <p><strong>BLE Services：</strong>GAP、GATT、DIS、HIDS——<code>att_service_comb00[]</code> = <code>ATT_GAPS_SERVICE,
@@ -3104,7 +3104,7 @@ Kconfig 選項。此示範沒有另外的 "privacy" 變體：LE Secure Connectio
 <li>將手機的藍牙關閉再開啟後會自動重新連線——已啟用綁定（bonding），因此
    安全金鑰儲存於 MCU 的 flash 中。</li>
 </ol>
-<h3 id="24-periph-data-rate-throughput-test-peripheral">2.4 periph-data-rate — 傳輸量測試（Peripheral）<a class="headerlink" href="#24-periph-data-rate-throughput-test-peripheral" title="Permanent link">&para;</a></h3>
+<h3 id="24-periph-data-rate-throughput-test-peripheral">2.4 periph-data-rate — 傳輸量測試（Peripheral）<a class="headerlink" href="#24-periph-data-rate-throughput-test-peripheral" title="Permanent link">#</a></h3>
 <p>路徑：<code>examples/bluetooth-le/peripheral/periph-data-rate/</code>。以 TRSP
 service 作為傳輸通道量測 BLE 傳輸量，對象可為 <code>central-data-rate</code> 示範，或相容的行動
 App。</p>
@@ -3268,7 +3268,7 @@ characteristic 的純文字識別字串可選擇測試模式：</p>
 </ol>
 <p><img src="../../../sdk/BLE/picture/data_rate_peripheral_rafael_app/rafael_ble_packet_length.jpeg" width="260"> <img src="../../../sdk/BLE/picture/data_rate_peripheral_rafael_app/rafael_ble_pls_sel.png" width="260"></p>
 <p>點選 <strong>RUN</strong> 開始測試並觀察傳輸量記錄。</p>
-<h3 id="25-periph-esl-electronic-shelf-label">2.5 periph-esl — Electronic Shelf Label<a class="headerlink" href="#25-periph-esl-electronic-shelf-label" title="Permanent link">&para;</a></h3>
+<h3 id="25-periph-esl-electronic-shelf-label">2.5 periph-esl — Electronic Shelf Label<a class="headerlink" href="#25-periph-esl-electronic-shelf-label" title="Permanent link">#</a></h3>
 <p>路徑：<code>examples/bluetooth-le/peripheral/periph-esl/</code>。可用的晶片型號：僅 RF1301、RT584H、
 RT584HA4、RT584L（不含 RT581/RT582/RT583，它們缺少此示範所需的 PAwR／加密廣播
 支援）。驅動黑／白／紅（BWR）電子紙顯示器；面板驅動程式位於
@@ -3301,9 +3301,9 @@ ESL Access Point 完成初始 provisioning 之後（請見 <a href="#33-central-
 <a href="#33-central-esl-ap--esl-access-point">3.3</a>。在完成 provisioning 之前，標籤會以可連線方式廣播為 <strong><code>ESL_DEMO</code></strong>（<code>main.c</code> 中的 <code>DEVICE_NAME</code>），
 這正是 <code>central-esl-ap</code> 在將未關聯的標籤設定加入網路時所掃描的對象。</p>
 <hr />
-<h2 id="3-ble-central-demo-applications">3. BLE Central 示範應用程式<a class="headerlink" href="#3-ble-central-demo-applications" title="Permanent link">&para;</a></h2>
+<h2 id="3-ble-central-demo-applications">3. BLE Central 示範應用程式<a class="headerlink" href="#3-ble-central-demo-applications" title="Permanent link">#</a></h2>
 <p>路徑：<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/central"><code>examples/bluetooth-le/central/</code></a>。</p>
-<h3 id="31-central-trsp-transparent-service">3.1 central-trsp — Transparent Service<a class="headerlink" href="#31-central-trsp-transparent-service" title="Permanent link">&para;</a></h3>
+<h3 id="31-central-trsp-transparent-service">3.1 central-trsp — Transparent Service<a class="headerlink" href="#31-central-trsp-transparent-service" title="Permanent link">#</a></h3>
 <p>路徑：<code>examples/bluetooth-le/central/central-trsp/</code>。這是 <code>periph-trsp</code> 的 central 角色對應版本，
 透過 BLE 將 UART 連線橋接至 TRSP peripheral。</p>
 <p><strong>GATT client services：</strong>GAPS、GATTS、DIS、TRSPS（與 peripheral 端相同的組合）。
@@ -3417,7 +3417,7 @@ server 的 TRSPS notify/indicate 事件，並將 payload 直接印到主控台�
 peripheral 的廣播就會連線。在兩塊開發板的 UART0（115200 鮑率）上使用 <code>UART_BREAK_TOOL.exe</code>（請見
 <a href="#1-building-and-running-a-demo">1</a>）——在任一塊開發板上輸入內容，
 並觀察資料出現在另一塊上。</p>
-<h3 id="32-central-data-rate-throughput-test-central">3.2 central-data-rate — 傳輸量測試（Central）<a class="headerlink" href="#32-central-data-rate-throughput-test-central" title="Permanent link">&para;</a></h3>
+<h3 id="32-central-data-rate-throughput-test-central">3.2 central-data-rate — 傳輸量測試（Central）<a class="headerlink" href="#32-central-data-rate-throughput-test-central" title="Permanent link">#</a></h3>
 <p>路徑：<code>examples/bluetooth-le/central/central-data-rate/</code>。在共用骨架之上增加 <code>control-cmd/</code> UART 文字主控台
 模組。</p>
 <p><strong>GATT client services：</strong>與 <code>central-trsp</code> 相同的 GAPS/GATTS/DIS/TRSPS 組合，且連線後序列
@@ -3525,7 +3525,7 @@ peripheral 的廣播就會連線。在兩塊開發板的 UART0（115200 鮑率�
    端：</li>
 </ol>
 <p><img src="../../../sdk/BLE/picture/data_rate_central_testing/test_result_log.png" width="420"></p>
-<h3 id="33-central-esl-ap-esl-access-point">3.3 central-esl-ap — ESL Access Point<a class="headerlink" href="#33-central-esl-ap-esl-access-point" title="Permanent link">&para;</a></h3>
+<h3 id="33-central-esl-ap-esl-access-point">3.3 central-esl-ap — ESL Access Point<a class="headerlink" href="#33-central-esl-ap-esl-access-point" title="Permanent link">#</a></h3>
 <p>路徑：<code>examples/bluetooth-le/central/central-esl-ap/</code>。晶片型號：僅 RF1301、RT584H、RT584HA4、
 RT584L。作為 ESL 網路的 Access Point：provisioning ESL 標籤、傳輸顯示影像，
 並透過 Periodic Advertising with Responses（PAwR）發出 LED／感測器 command。</p>
@@ -3610,8 +3610,8 @@ subevent 正在送出：</p>
 </ol>
 <p><img src="../../../sdk/BLE/picture/esl_ap_central_testing/ota_panel.png" width="480"></p>
 <hr />
-<h2 id="4-ble-central-peripheral-demo-application">4. BLE Central + Peripheral 示範應用程式<a class="headerlink" href="#4-ble-central-peripheral-demo-application" title="Permanent link">&para;</a></h2>
-<h3 id="41-multi-1c1p">4.1 multi-1c1p<a class="headerlink" href="#41-multi-1c1p" title="Permanent link">&para;</a></h3>
+<h2 id="4-ble-central-peripheral-demo-application">4. BLE Central + Peripheral 示範應用程式<a class="headerlink" href="#4-ble-central-peripheral-demo-application" title="Permanent link">#</a></h2>
+<h3 id="41-multi-1c1p">4.1 multi-1c1p<a class="headerlink" href="#41-multi-1c1p" title="Permanent link">#</a></h3>
 <p>路徑：<code>examples/bluetooth-le/multi-link/multi-1c1p/</code>。在單一裝置上同時執行 central 角色與 peripheral
 角色，兩者都使用 TRSP——它可以連出至 TRSP peripheral，
 同時也接受來自其他 TRSP central 的連線：</p>
@@ -3675,9 +3675,9 @@ host id 1 設為 <code>.gap_role = BLE_GAP_ROLE_PERIPHERAL</code>。它自己的
    BLE 掃描 App 連線，在 TRSP service 上啟用 notify，然後使用 <code>Send=1,...</code> 將資料傳送給
    手機，並從手機寫入以觀察其印在 UART 上。</p>
 <hr />
-<h2 id="5-other-demo-applications">5. 其他示範應用程式<a class="headerlink" href="#5-other-demo-applications" title="Permanent link">&para;</a></h2>
+<h2 id="5-other-demo-applications">5. 其他示範應用程式<a class="headerlink" href="#5-other-demo-applications" title="Permanent link">#</a></h2>
 <p>路徑：<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/others"><code>examples/bluetooth-le/others/</code></a>。</p>
-<h3 id="51-ibeacon">5.1 ibeacon<a class="headerlink" href="#51-ibeacon" title="Permanent link">&para;</a></h3>
+<h3 id="51-ibeacon">5.1 ibeacon<a class="headerlink" href="#51-ibeacon" title="Permanent link">#</a></h3>
 <p>路徑：<code>examples/bluetooth-le/others/ibeacon/</code>。一個最精簡的不可連線 beacon 發射器，
 遵循 Apple 的 iBeacon 廣播格式。沒有 UART command 介面，也沒有用於 beacon 內容的 Kconfig
 選項——所有內容都是 <code>adv_init()</code>
@@ -3701,7 +3701,7 @@ host id 1 設為 <code>.gap_role = BLE_GAP_ROLE_PERIPHERAL</code>。它自己的
 power，請直接編輯此陣列並重新編譯。</p>
 <p><strong>測試：</strong>燒錄開發板，並使用任何支援 iBeacon 的掃描 App（例如一般的 BLE 掃描器或
 專用的 beacon 定位 App）觀察所廣播的 UUID／major／minor 以及估算距離。</p>
-<h3 id="52-at-command">5.2 at-command<a class="headerlink" href="#52-at-command" title="Permanent link">&para;</a></h3>
+<h3 id="52-at-command">5.2 at-command<a class="headerlink" href="#52-at-command" title="Permanent link">#</a></h3>
 <p>路徑：<code>examples/bluetooth-le/others/at-command/</code>。將大部分 BLE command API 以 UART
 AT command 主控台的形式提供，既可作為互動式測試工具，也可作為如何呼叫
 底層 <code>ble_cmd_*</code> API 的參考。</p>
@@ -4234,6 +4234,8 @@ AT command 提供；它們仍只能直接透過 C API 使用。</p>
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

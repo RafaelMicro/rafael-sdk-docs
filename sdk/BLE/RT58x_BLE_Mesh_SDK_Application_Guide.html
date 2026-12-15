@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2563,8 +2563,8 @@
   
 
 
-<h1 id="rt58x-ble-mesh-sdk-application-guide">RT58x BLE Mesh SDK Application Guide<a class="headerlink" href="#rt58x-ble-mesh-sdk-application-guide" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<h1 id="rt58x-ble-mesh-sdk-application-guide">RT58x BLE Mesh SDK Application Guide<a class="headerlink" href="#rt58x-ble-mesh-sdk-application-guide" title="Permanent link">#</a></h1>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">#</a></h2>
 <p>The RT58x family is built around an ARM Cortex-M CPU capable of running multiple wireless
 protocols concurrently, including Bluetooth LE, Bluetooth Mesh, Zigbee, 802.15.4, and 2.4GHz
 proprietary links.</p>
@@ -2574,7 +2574,7 @@ demo (a mesh node with a lightness element and a vendor transparent-data model) 
 <code>gateway</code> demo (a provisioner/network manager driven either by a debug-console CLI or by a
 binary UART command set). The gateway's UART wire protocol is documented separately in
 <a href="RT58x_BLE_Mesh_Gateway_Command_Manual.html"><code>RT58x_BLE_Mesh_Gateway_Command_Manual.md</code></a>.</p>
-<h2 id="1-lightness-trsp-mesh-server-demo">1. lightness-trsp — Mesh Server Demo<a class="headerlink" href="#1-lightness-trsp-mesh-server-demo" title="Permanent link">&para;</a></h2>
+<h2 id="1-lightness-trsp-mesh-server-demo">1. lightness-trsp — Mesh Server Demo<a class="headerlink" href="#1-lightness-trsp-mesh-server-demo" title="Permanent link">#</a></h2>
 <p>Path: <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/mesh/lightness-trsp"><code>examples/bluetooth-le/mesh/lightness-trsp/</code></a>.
 Advertised device name: <code>BLE_MESH</code> (<code>lightness-trsp/src/main.c</code>, <code>DEVICE_NAME</code>).</p>
 <p>The demo node exposes <strong>two elements</strong> — confirmed via
@@ -2593,12 +2593,12 @@ Advertised device name: <code>BLE_MESH</code> (<code>lightness-trsp/src/main.c</
 <li><strong>Element 1</strong> — 3 models: a standalone Generic OnOff Server (not extended), Scene Server, and
   Scene Setup Server, controlling a second, independent on/off output.</li>
 </ul>
-<h3 id="11-lightness-model">1.1 Lightness Model<a class="headerlink" href="#11-lightness-model" title="Permanent link">&para;</a></h3>
+<h3 id="11-lightness-model">1.1 Lightness Model<a class="headerlink" href="#11-lightness-model" title="Permanent link">#</a></h3>
 <p>Element 0's Light Lightness server is extended by Generic OnOff and Generic Level servers —
 setting either extended model's state invokes the lightness model's extension callback
 (<code>mmdl_light_lightness_ex_cb</code>, <code>ble_mesh_element_def.c:75,96</code>) so the three models share one
 underlying state.</p>
-<h3 id="12-vendor-model-rafael-trsp">1.2 Vendor Model ("Rafael TRSP")<a class="headerlink" href="#12-vendor-model-rafael-trsp" title="Permanent link">&para;</a></h3>
+<h3 id="12-vendor-model-rafael-trsp">1.2 Vendor Model ("Rafael TRSP")<a class="headerlink" href="#12-vendor-model-rafael-trsp" title="Permanent link">#</a></h3>
 <p>Defined in <code>components/network/bluetooth/ble-mesh/model/vendor/include/mmdl_trsp_common.h</code>.
 Company ID is <code>0x0864</code>. The model ID macro packs the model number into the high 16 bits and the
 company ID into the low 16 bits:</p>
@@ -2663,7 +2663,7 @@ spec value).</p>
 <li>A 32-segment message (the largest a 377-byte payload needs): <code>200 + (50 × 4 × 32 × 5)</code> =
   <strong>32200 ms</strong></li>
 </ul>
-<h3 id="13-handling-lightnessonoff-data-received-over-ble-mesh">1.3 Handling Lightness/OnOff Data Received Over BLE Mesh<a class="headerlink" href="#13-handling-lightnessonoff-data-received-over-ble-mesh" title="Permanent link">&para;</a></h3>
+<h3 id="13-handling-lightnessonoff-data-received-over-ble-mesh">1.3 Handling Lightness/OnOff Data Received Over BLE Mesh<a class="headerlink" href="#13-handling-lightnessonoff-data-received-over-ble-mesh" title="Permanent link">#</a></h3>
 <p>Callback registration lives in
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/mesh/lightness-trsp/ble-mesh-element/src/ble_mesh_element_def.c"><code>ble-mesh-element/src/ble_mesh_element_def.c</code></a>;
 the callbacks themselves are defined in
@@ -2746,7 +2746,7 @@ the callbacks themselves are defined in
 <p>Each element's model count is computed at compile time as <code>sizeof(list)/sizeof(list[0])</code>, so it
 always matches its model list's length — it isn't a hand-maintained literal that can drift out of
 sync with the array above it.</p>
-<h3 id="14-handling-vendor-data-received-over-ble-mesh">1.4 Handling Vendor Data Received Over BLE Mesh<a class="headerlink" href="#14-handling-vendor-data-received-over-ble-mesh" title="Permanent link">&para;</a></h3>
+<h3 id="14-handling-vendor-data-received-over-ble-mesh">1.4 Handling Vendor Data Received Over BLE Mesh<a class="headerlink" href="#14-handling-vendor-data-received-over-ble-mesh" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">app_process_element_raf_trsp_sr_model_state</span><span class="p">(</span><span class="n">raf_trsp_cb_params_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_raf_trsp_cb_params</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Get Rafael TRSP data from address 0x%04x</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">p_raf_trsp_cb_params</span><span class="o">-&gt;</span><span class="n">src_addr</span><span class="p">);</span>
@@ -2765,7 +2765,7 @@ data), <code>appkey_index</code>, <code>is_group</code> (group vs. unicast deliv
 <code>app_process_element_raf_trsp_cl_model_state()</code> function anywhere in the codebase. The Client
 role only originates Set/Set-Unacknowledged requests (<code>model/vendor/src/mmdl_trsp_cl_main.c</code>);
 it does not need an app callback to receive the Server's automatic Status loopback.</p>
-<h3 id="15-running-the-lightness-trsp-demo">1.5 Running the "lightness-trsp" Demo<a class="headerlink" href="#15-running-the-lightness-trsp-demo" title="Permanent link">&para;</a></h3>
+<h3 id="15-running-the-lightness-trsp-demo">1.5 Running the "lightness-trsp" Demo<a class="headerlink" href="#15-running-the-lightness-trsp-demo" title="Permanent link">#</a></h3>
 <ol>
 <li>Connect the EVK board's USB port and start a serial terminal (PuTTY or Tera Term) at 115200
    baud.</li>
@@ -2818,13 +2818,13 @@ Send Rafael TRSP set, dst addr 0x0003
 Get Rafael TRSP status from address 0x0003
 31 32 33 34 35
 </code></pre></div>
-<h2 id="2-gateway-mesh-provisionernetwork-manager-demo">2. gateway — Mesh Provisioner/Network Manager Demo<a class="headerlink" href="#2-gateway-mesh-provisionernetwork-manager-demo" title="Permanent link">&para;</a></h2>
+<h2 id="2-gateway-mesh-provisionernetwork-manager-demo">2. gateway — Mesh Provisioner/Network Manager Demo<a class="headerlink" href="#2-gateway-mesh-provisionernetwork-manager-demo" title="Permanent link">#</a></h2>
 <p>Path: <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/mesh/gateway"><code>examples/bluetooth-le/mesh/gateway/</code></a>. The
 gateway demo exposes two independent control surfaces: a debug-console CLI (UART0) and a binary
 UART command set (UART1) for a host MCU — see
 <a href="RT58x_BLE_Mesh_Gateway_Command_Manual.html"><code>RT58x_BLE_Mesh_Gateway_Command_Manual.md</code></a> for the
 full UART wire protocol.</p>
-<h3 id="21-running-the-demo-with-cli-commands">2.1 Running the Demo with CLI Commands<a class="headerlink" href="#21-running-the-demo-with-cli-commands" title="Permanent link">&para;</a></h3>
+<h3 id="21-running-the-demo-with-cli-commands">2.1 Running the Demo with CLI Commands<a class="headerlink" href="#21-running-the-demo-with-cli-commands" title="Permanent link">#</a></h3>
 <ol>
 <li>Connect the EVK board's USB port.</li>
 <li>Start a serial terminal (PuTTY or Tera Term).</li>
@@ -2962,7 +2962,7 @@ set onoff status 1 to node 0x0100
 App key index: 0
 present onoff: 1
 </code></pre></div>
-<h3 id="22-running-the-demo-with-uart-command">2.2 Running the Demo with UART Command<a class="headerlink" href="#22-running-the-demo-with-uart-command" title="Permanent link">&para;</a></h3>
+<h3 id="22-running-the-demo-with-uart-command">2.2 Running the Demo with UART Command<a class="headerlink" href="#22-running-the-demo-with-uart-command" title="Permanent link">#</a></h3>
 <p>Connect a UART-to-USB dongle to the EVK board's UART1 port and send the binary command frames
 from a host application. See
 <a href="RT58x_BLE_Mesh_Gateway_Command_Manual.html"><code>RT58x_BLE_Mesh_Gateway_Command_Manual.md</code></a> for the
@@ -3069,6 +3069,8 @@ full command/event reference.</p>
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

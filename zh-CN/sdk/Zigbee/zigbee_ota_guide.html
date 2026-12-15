@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    编译第一个范例
+    编译并烧录 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    烧录与调试
+    在 VS Code 调试
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2642,8 +2642,8 @@
   
 
 
-<h1 id="zigbee-ota-upgrade-guide">Zigbee OTA 升级指南<a class="headerlink" href="#zigbee-ota-upgrade-guide" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">简介<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<h1 id="zigbee-ota-upgrade-guide">Zigbee OTA 升级指南<a class="headerlink" href="#zigbee-ota-upgrade-guide" title="Permanent link">#</a></h1>
+<h2 id="introduction">简介<a class="headerlink" href="#introduction" title="Permanent link">#</a></h2>
 <p>本文档说明如何通过 Rafael Zigbee 网关模块（gateway module），以无线方式（OTA）升级 RT58x Zigbee 设备的固件。内容涵盖：</p>
 <ul>
 <li>RT58x Zigbee 设备所使用的 OTA 文件格式</li>
@@ -2668,7 +2668,7 @@
                                                                - reboots, bootloader verifies,
                                                                  decompresses and installs it
 </code></pre></div>
-<h2 id="ota-file-format">OTA 文件格式<a class="headerlink" href="#ota-file-format" title="Permanent link">&para;</a></h2>
+<h2 id="ota-file-format">OTA 文件格式<a class="headerlink" href="#ota-file-format" title="Permanent link">#</a></h2>
 <p>OTA 文件遵循 Zigbee OTA File Format（Zigbee 文档 095264，第 6.3 节）。所有多字节字段皆为 little endian。</p>
 <div class="highlight"><pre><span></span><code> offset 0    +-------------------------------------------+
              | Zigbee OTA header                (56 B)   |
@@ -2685,7 +2685,7 @@
              |   AES-MMO hash (16 B)                     |
              +-------------------------------------------+
 </code></pre></div>
-<h3 id="zigbee-ota-header-56-bytes">Zigbee OTA header（56 字节）<a class="headerlink" href="#zigbee-ota-header-56-bytes" title="Permanent link">&para;</a></h3>
+<h3 id="zigbee-ota-header-56-bytes">Zigbee OTA header（56 字节）<a class="headerlink" href="#zigbee-ota-header-56-bytes" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -2747,9 +2747,9 @@
 </tr>
 </tbody>
 </table>
-<h3 id="upgrade-image-sub-element">Upgrade image sub-element<a class="headerlink" href="#upgrade-image-sub-element" title="Permanent link">&para;</a></h3>
+<h3 id="upgrade-image-sub-element">Upgrade image sub-element<a class="headerlink" href="#upgrade-image-sub-element" title="Permanent link">#</a></h3>
 <p>Tag 为 <code>0x0000</code>，其后接 4 字节的长度，再接 Rafael image header 与 payload。设备会保存从文件 offset 62（Rafael image header）起的所有内容。</p>
-<h3 id="rafael-image-header-16-bytes">Rafael image header（16 字节）<a class="headerlink" href="#rafael-image-header-16-bytes" title="Permanent link">&para;</a></h3>
+<h3 id="rafael-image-header-16-bytes">Rafael image header（16 字节）<a class="headerlink" href="#rafael-image-header-16-bytes" title="Permanent link">#</a></h3>
 <p>Rafael image header 告知设备 payload 的构建方式，使 bootloader 得知是否需要验证签章以及解压缩映像档。</p>
 <table>
 <thead>
@@ -2805,7 +2805,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="payload">Payload<a class="headerlink" href="#payload" title="Permanent link">&para;</a></h3>
+<h3 id="payload">Payload<a class="headerlink" href="#payload" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -2829,11 +2829,11 @@
 <li><strong>签章</strong>使用 ECDSA P-256 搭配 SHA-256。先对固件签章，再压缩，然后对压缩后的数据再签一次，使设备能在解压缩前后检查映像档。每个签章以 256 字节的 trailer 附加于后，并对齐 256 字节（magic <code>0x58BF4E53</code>、数据长度，接着是签章的 r 与 s 值）。在第一次签章之前，固件长度会被写入固件映像档的 offset <code>0x28</code>。</li>
 <li>固件（若激活签章则为签章后）不得超过 1984 KB，且 payload 必须能放入设备的 FOTA bank。</li>
 </ul>
-<h3 id="hash-sub-element">Hash sub-element<a class="headerlink" href="#hash-sub-element" title="Permanent link">&para;</a></h3>
+<h3 id="hash-sub-element">Hash sub-element<a class="headerlink" href="#hash-sub-element" title="Permanent link">#</a></h3>
 <p>Tag 为 <code>0x0003</code>，长度为 16，其后是 AES-MMO hash（Zigbee 规格 B.6），计算范围为从 OTA header 的第一个字节到 upgrade image sub-element 结尾的所有内容。</p>
-<h2 id="creating-the-ota-file">创建 OTA 文件<a class="headerlink" href="#creating-the-ota-file" title="Permanent link">&para;</a></h2>
+<h2 id="creating-the-ota-file">创建 OTA 文件<a class="headerlink" href="#creating-the-ota-file" title="Permanent link">#</a></h2>
 <p>请使用 OTA Upload Tool 创建 OTA 文件。该工具会压缩固件、选择性地签章，并创建上述所有 header。</p>
-<h3 id="getting-the-tool">取得工具<a class="headerlink" href="#getting-the-tool" title="Permanent link">&para;</a></h3>
+<h3 id="getting-the-tool">取得工具<a class="headerlink" href="#getting-the-tool" title="Permanent link">#</a></h3>
 <p>解压缩 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/tools/Zigbee_Tool/ota_upload_tool.7z"><code>tools/Zigbee_Tool/ota_upload_tool.7z</code></a> 并启动工具。它会打开 <strong>Zigbee OTA Upload Tool</strong> 窗口，其中有两个分页：</p>
 <ul>
 <li><strong>OTA build / upload</strong>：从固件 <code>.bin</code> 创建 OTA 文件，及（或）将 OTA 文件上传至网关模块。</li>
@@ -2842,7 +2842,7 @@
 <p>工具的原代码位于
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee/gateway-module/ota_upload_tool_src"><code>examples/zigbee/gateway-module/ota_upload_tool_src/</code></a>。
 若要从原代码运行，请安装 Python 3 与 <code>pyserial</code>（若需要签章，还需安装 <code>cryptography</code>），然后运行 <code>start_gui.bat</code> 或 <code>python ota_gui.py</code>。</p>
-<h3 id="building-an-ota-file-in-the-gui">在 GUI 中创建 OTA 文件<a class="headerlink" href="#building-an-ota-file-in-the-gui" title="Permanent link">&para;</a></h3>
+<h3 id="building-an-ota-file-in-the-gui">在 GUI 中创建 OTA 文件<a class="headerlink" href="#building-an-ota-file-in-the-gui" title="Permanent link">#</a></h3>
 <p>截屏中的编号与以下步骤相对应。</p>
 <p><img alt="Zigbee OTA Upload Tool" src="../../../sdk/Zigbee/images/ota_gui_tool.png" /></p>
 <ol>
@@ -2864,7 +2864,7 @@
 openssl<span class="w"> </span>ec<span class="w"> </span>-in<span class="w"> </span>private.pem<span class="w"> </span>-pubout<span class="w"> </span>-out<span class="w"> </span>public.pem
 </code></pre></div>
 <p>请妥善保管私钥。设备的 bootloader 必须持有对应的公钥，才能接受已签章的映像档。</p>
-<h2 id="uploading-the-ota-file-to-the-gateway-module">将 OTA 文件上传至网关模块<a class="headerlink" href="#uploading-the-ota-file-to-the-gateway-module" title="Permanent link">&para;</a></h2>
+<h2 id="uploading-the-ota-file-to-the-gateway-module">将 OTA 文件上传至网关模块<a class="headerlink" href="#uploading-the-ota-file-to-the-gateway-module" title="Permanent link">#</a></h2>
 <p>网关模块担任 Zigbee OTA server。OTA 文件会先通过 UART 以网关 OTA command（<code>0xF000-xxxx</code>）上传至网关，再由网关提供给 Zigbee 设备。</p>
 <p>关于 command 协定、上传流程，以及主机端必须遵守的规则（区块顺序、重传、CRC32 检查、设备下载期间的忙碌状态），请参阅
 <a href="RT58x_Zigbee_Gateway_Command_Manual.html#5-over-the-airota-upgrade-management">RT58x Zigbee Gateway Command Manual，第 5 节 "Over the Air(OTA) Upgrade Management"</a>。
@@ -2885,10 +2885,10 @@ openssl<span class="w"> </span>ec<span class="w"> </span>-in<span class="w"> </s
 </ol>
 <p>此工具仅接受包含 Rafael image header 且已压缩的 <code>.ota</code> 文件。由旧版工具产生的 OTA 文件必须从固件 <code>.bin</code> 重新创建。</p>
 <p>映像档插入后，网关会通知设备（Image Notify），所有 manufacturer code 与 image type 相符的设备都会下载该映像档。</p>
-<h2 id="device-side-behavior">设备端行为<a class="headerlink" href="#device-side-behavior" title="Permanent link">&para;</a></h2>
+<h2 id="device-side-behavior">设备端行为<a class="headerlink" href="#device-side-behavior" title="Permanent link">#</a></h2>
 <p>OTA client 的处理实作于
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/zigbee/zboss_port/src/zb_freertos.c"><code>components/network/zigbee/zboss_port/src/zb_freertos.c</code></a> 的 <code>raf_device_cb()</code> 中。</p>
-<h3 id="requirements-on-the-device-application">对设备应用程序的需求<a class="headerlink" href="#requirements-on-the-device-application" title="Permanent link">&para;</a></h3>
+<h3 id="requirements-on-the-device-application">对设备应用程序的需求<a class="headerlink" href="#requirements-on-the-device-application" title="Permanent link">#</a></h3>
 <ul>
 <li>设备必须声明 client 角色的 OTA Upgrade cluster（请参阅范例 <code>zcl_construction.c</code> 文件中的 <code>ota_upgrade_cli_attr_list</code>）。</li>
 <li>映像档的 <strong>manufacturer code</strong> 必须等于设备的 Manufacturer ID 属性（范例中的 <code>manufacturer</code>，缺省 <code>123</code> = <code>0x007B</code>）。</li>
@@ -2896,7 +2896,7 @@ openssl<span class="w"> </span>ec<span class="w"> </span>-in<span class="w"> </s
 <li>目前的固件版本即 CurrentFileVersion 属性（范例中的 <code>file_version</code>）。请在每次发布新固件时更新它。</li>
 </ul>
 <p>若 manufacturer code 或 image type 不相符，设备会在下载开始时拒绝该映像档。</p>
-<h3 id="download-and-upgrade">下载与升级<a class="headerlink" href="#download-and-upgrade" title="Permanent link">&para;</a></h3>
+<h3 id="download-and-upgrade">下载与升级<a class="headerlink" href="#download-and-upgrade" title="Permanent link">#</a></h3>
 <ol>
 <li><strong>开始</strong>：设备检查 manufacturer code 与 image type，并清除其 FOTA bank。</li>
 <li><strong>接收</strong>：区块必须依序到达。设备会略过 62 字节的 Zigbee OTA header，解析 Rafael image header（验证 magic、version、image info、signature length 与 image length），并将 payload 写入 FOTA bank。payload 之后的 hash sub-element 不会被保存。</li>
@@ -2905,7 +2905,7 @@ openssl<span class="w"> </span>ec<span class="w"> </span>-in<span class="w"> </s
 <li><strong>Bootloader</strong>：对已签章的映像档验证签章、解压缩映像档，并将其安装至应用程序区域。</li>
 </ol>
 <p>若任何检查失败，设备会向 OTA server 回报错误，且不会将映像档标示为就绪，因此目前的固件会继续运行。</p>
-<h3 id="troubleshooting">疑难排解<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h3>
+<h3 id="troubleshooting">疑难排解<a class="headerlink" href="#troubleshooting" title="Permanent link">#</a></h3>
 <p>设备会在其调试 UART 上印出以下消息：</p>
 <table>
 <thead>
@@ -3047,6 +3047,8 @@ openssl<span class="w"> </span>ec<span class="w"> </span>-in<span class="w"> </s
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

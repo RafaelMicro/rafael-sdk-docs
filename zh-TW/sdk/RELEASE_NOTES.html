@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    編譯第一個範例
+    編譯並燒錄 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    燒錄與除錯
+    在 VS Code 除錯
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2553,11 +2553,11 @@
 <p class="admonition-title">英文原文已更新</p>
 <p>這份中文翻譯可能已過時，最新內容請切換到 English 版本。</p>
 </div>
-<h1 id="rafael-iot-sdk-release-note">Rafael-IoT-SDK 發行說明<a class="headerlink" href="#rafael-iot-sdk-release-note" title="Permanent link">&para;</a></h1>
+<h1 id="rafael-iot-sdk-release-note">Rafael-IoT-SDK 發行說明<a class="headerlink" href="#rafael-iot-sdk-release-note" title="Permanent link">#</a></h1>
 <p><img alt="Date" src="https://img.shields.io/badge/Date-2026--11--09-green" /> <img alt="Release" src="https://img.shields.io/badge/Release-v2.2.5-blue" /></p>
 <hr />
-<h2 id="new-features">🆕 新功能<a class="headerlink" href="#new-features" title="Permanent link">&para;</a></h2>
-<h3 id="rf-mcu-firmware">RF MCU 韌體<a class="headerlink" href="#rf-mcu-firmware" title="Permanent link">&para;</a></h3>
+<h2 id="new-features">🆕 新功能<a class="headerlink" href="#new-features" title="Permanent link">#</a></h2>
+<h3 id="rf-mcu-firmware">RF MCU 韌體<a class="headerlink" href="#rf-mcu-firmware" title="Permanent link">#</a></h3>
 <ul>
 <li>RT584H / RT584L（MAC | PCI、BLE、Multi-protocol）與 RF1301（MAC | PCI）：韌體由 <strong>v2.3.7</strong> 更新至 <strong>v2.4.0</strong></li>
 <li>RT582：rt569 韌體更新至 <strong>v2.2.2</strong>（Pure-MAC、Pure-BLE、Multi-protocol、MP FW）</li>
@@ -2565,7 +2565,7 @@
 <li>host 與 RF MCU 之間的系統睡眠通知（LPM）</li>
 <li>供 RF 測試使用的 RF Sleep command</li>
 </ul>
-<h3 id="platform-drivers">平台／驅動程式<a class="headerlink" href="#platform-drivers" title="Permanent link">&para;</a></h3>
+<h3 id="platform-drivers">平台／驅動程式<a class="headerlink" href="#platform-drivers" title="Permanent link">#</a></h3>
 <ul>
 <li>支援 OTA 映像檔簽章，並更新映像檔簽章 GUI</li>
 <li>支援多種裝置的 Bootloader 設定</li>
@@ -2574,14 +2574,14 @@
 <li>透過停用未使用的周邊來降低功耗</li>
 <li>支援 user project，並可調整除錯腳本的 JTAG 速度</li>
 </ul>
-<h3 id="ble-ble-mesh">BLE / BLE Mesh<a class="headerlink" href="#ble-ble-mesh" title="Permanent link">&para;</a></h3>
+<h3 id="ble-ble-mesh">BLE / BLE Mesh<a class="headerlink" href="#ble-ble-mesh" title="Permanent link">#</a></h3>
 <ul>
 <li>LESC 除錯模式 API <code>ble_cmd_lesc_debug_mode_set</code></li>
 <li>BLE Mesh 函式庫更新（bearer ADV 啟用／停用狀態、adv 時序、network transmit / relay count 調校）</li>
 <li>針對 377 bytes 資料傳輸調校 Transport layer 重傳參數</li>
 <li>移除 BLE host 與 Mesh 中的低功耗管理 mask/unmask 呼叫</li>
 </ul>
-<h3 id="sub-g-mesh-it-up-miu">Sub-G / Mesh-It-Up (MIU)<a class="headerlink" href="#sub-g-mesh-it-up-miu" title="Permanent link">&para;</a></h3>
+<h3 id="sub-g-mesh-it-up-miu">Sub-G / Mesh-It-Up (MIU)<a class="headerlink" href="#sub-g-mesh-it-up-miu" title="Permanent link">#</a></h3>
 <ul>
 <li>MIU 支援 FSK 150K / 75K 資料速率，以及 868 MHz 250k channel 間隔</li>
 <li>MIU 在 OTA 中支援 ECDSA-P256 簽章映像檔</li>
@@ -2589,13 +2589,13 @@
 <li>MIU TX 功率設定，以及 sniffer TX 功率／RX 靈敏度</li>
 <li>MiuTool 由 V3.0 更新至 V3.1（mesh 診斷拓撲檢視）</li>
 </ul>
-<h3 id="zigbee">Zigbee<a class="headerlink" href="#zigbee" title="Permanent link">&para;</a></h3>
+<h3 id="zigbee">Zigbee<a class="headerlink" href="#zigbee" title="Permanent link">#</a></h3>
 <ul>
 <li>Zigbee OTA GUI 工具，支援壓縮／簽章的 OTA 映像檔</li>
 <li>Zigbee 工具套件拆分為 <code>ota_upload_tool</code>、<code>smarthome_app</code> 與 <code>zigbee_gateway_pc_tool</code></li>
 </ul>
 <hr />
-<h2 id="build-system-tools">🛠️ 編譯系統與工具<a class="headerlink" href="#build-system-tools" title="Permanent link">&para;</a></h2>
+<h2 id="build-system-tools">🛠️ 編譯系統與工具<a class="headerlink" href="#build-system-tools" title="Permanent link">#</a></h2>
 <ul>
 <li>自動偵測預先編譯的函式庫（於 configure 時選擇原始碼編譯或預先編譯的 <code>.a</code>）</li>
 <li>針對 SDK 函式庫採用嚴格的 include 相依性，並清除無用的 <code>#include</code></li>
@@ -2608,7 +2608,7 @@
 <li>RT584HA4 映像檔大小上限改為 flash 控制器的上限（1984 KB）</li>
 </ul>
 <hr />
-<h2 id="notable-fixes">🐞 重要修正<a class="headerlink" href="#notable-fixes" title="Permanent link">&para;</a></h2>
+<h2 id="notable-fixes">🐞 重要修正<a class="headerlink" href="#notable-fixes" title="Permanent link">#</a></h2>
 <ul>
 <li>BLE bonding 重新連線失敗（LESC 隨機值全為零）</li>
 <li>啟用 bonding 時 BLE host service 被解析兩次</li>
@@ -2629,7 +2629,7 @@
 <li><code>partition.h</code> 的保留 RAM 檢查支援 weak symbol 覆寫</li>
 </ul>
 <hr />
-<h2 id="documentation">📖 文件<a class="headerlink" href="#documentation" title="Permanent link">&para;</a></h2>
+<h2 id="documentation">📖 文件<a class="headerlink" href="#documentation" title="Permanent link">#</a></h2>
 <ul>
 <li>FOTA 指南、RF SubG 使用者指南、Multi-Protocol 應用指南、Zigbee gateway command 手冊、Platform Getting Started、SDK Application Overview 與 SDK Quick Started 已由 PDF 轉換為 Markdown</li>
 <li>新增 Zigbee OTA 指南</li>
@@ -2637,7 +2637,7 @@
 <li>Rafael IoT SDK extension 使用者指南與設定文件</li>
 </ul>
 <hr />
-<h2 id="protocol-support">📡 協定支援<a class="headerlink" href="#protocol-support" title="Permanent link">&para;</a></h2>
+<h2 id="protocol-support">📡 協定支援<a class="headerlink" href="#protocol-support" title="Permanent link">#</a></h2>
 <ul>
 <li>Bluetooth Low Energy (BLE)  </li>
 <li>Zigbee  </li>
@@ -2645,7 +2645,7 @@
 <li>Sub-G 無線通訊  </li>
 </ul>
 <hr />
-<h2 id="developer-tools">🛠️ 開發者工具<a class="headerlink" href="#developer-tools" title="Permanent link">&para;</a></h2>
+<h2 id="developer-tools">🛠️ 開發者工具<a class="headerlink" href="#developer-tools" title="Permanent link">#</a></h2>
 <ul>
 <li>支援外部除錯工具：  </li>
 <li><strong>Rafael CMSIS-DAPLink</strong>  </li>
@@ -2748,6 +2748,8 @@
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

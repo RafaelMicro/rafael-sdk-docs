@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    编译第一个范例
+    编译并烧录 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    烧录与调试
+    在 VS Code 调试
     
   </span>
   
@@ -1070,7 +1070,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2516,10 +2516,10 @@
   
 
 
-<h1 id="rafael-extension">Rafael Extension<a class="headerlink" href="#rafael-extension" title="Permanent link">&para;</a></h1>
+<h1 id="rafael-extension">Rafael Extension<a class="headerlink" href="#rafael-extension" title="Permanent link">#</a></h1>
 <p>此 extension 为 VS Code 加入适用于 Rafael Micro <strong>RT58x / RT584 /
 RF1301</strong> 芯片的完整工作环境。您可以选择范例、编译、烧录到开发板，并进行 debug。这些都在侧边栏中完成，不需要输入编译 command。</p>
-<h2 id="install">安装<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
+<h2 id="install">安装<a class="headerlink" href="#install" title="Permanent link">#</a></h2>
 <ol>
 <li>在 SDK checkout 中找到 <code>.vsix</code> 文件，路径为
    <code>tools/rafael_extension/rafael-iot-&lt;version&gt;.vsix</code>。</li>
@@ -2538,7 +2538,7 @@ RF1301</strong> 芯片的完整工作环境。您可以选择范例、编译、�
 </ol>
 <p>若您是第一次使用此 extension，请打开 <strong>Help &gt; Welcome &gt; Walkthroughs</strong>，然后选取
 <strong>Get started with Rafael IoT SDK</strong>。这个逐步导览（walkthrough）会以检查清单的形式呈现相同的步骤。</p>
-<h2 id="sidebar-overview">侧边栏总览<a class="headerlink" href="#sidebar-overview" title="Permanent link">&para;</a></h2>
+<h2 id="sidebar-overview">侧边栏总览<a class="headerlink" href="#sidebar-overview" title="Permanent link">#</a></h2>
 <p>Activity Bar 中的 Rafael 图标会打开一个侧边栏。侧边栏包含以下区域：</p>
 <table>
 <thead>
@@ -2579,7 +2579,7 @@ RF1301</strong> 芯片的完整工作环境。您可以选择范例、编译、�
 </tbody>
 </table>
 <p>齿轮图标会打开 <strong>Settings Panel</strong>。此面板可在同一页编辑所有 <code>rafael.*</code> 设置。</p>
-<h2 id="build-configuration">Build Configuration<a class="headerlink" href="#build-configuration" title="Permanent link">&para;</a></h2>
+<h2 id="build-configuration">Build Configuration<a class="headerlink" href="#build-configuration" title="Permanent link">#</a></h2>
 <p>一个 <strong>build configuration</strong>（编译设置）包含三个部分：项目、芯片/开发板，以及编译类型（Debug、Release 或其他类型）。状态栏会随时显示这三个部分：</p>
 <div class="highlight"><pre><span></span><code>[icon] helloworld | RT582-EVB | Release     Build     Download     Serial
 </code></pre></div>
@@ -2589,7 +2589,7 @@ RF1301</strong> 芯片的完整工作环境。您可以选择范例、编译、�
 <p>当您选择芯片时，extension 会将该芯片的范本设置
 （<code>default-&lt;chip&gt;-&lt;board&gt;.config</code>）拷贝并覆盖 SDK 根目录的 <code>.config</code> 文件。若您保持在<strong>同一个</strong>项目，您对 Kconfig 的变更会保留。若您切换到<strong>不同的</strong>项目，extension 会先请您确认。
 这项切换会以新项目自己的范本覆盖 <code>.config</code>。</p>
-<h2 id="build">Build<a class="headerlink" href="#build" title="Permanent link">&para;</a></h2>
+<h2 id="build">Build<a class="headerlink" href="#build" title="Permanent link">#</a></h2>
 <ul>
 <li>按一下 <strong>Build</strong>。您可以在状态栏与侧边栏中找到此按钮。您也可以运行
   <strong>Rafael: Build</strong>。这个步骤会在需要时运行 CMake
@@ -2602,7 +2602,7 @@ RF1301</strong> 芯片的完整工作环境。您可以选择范例、编译、�
 <li>展开您项目下的 <strong>Sources</strong> 列。此列会列出目前设置实际编译了哪些原代码文件。extension 是从 <code>compile_commands.json</code> 读取这份清单，不会用猜的。按一下文件即可打开。此列会在您第一次编译或 configure 步骤之后出现。</li>
 <li>编译输出面板会印出它所运行的确切 <code>cmake</code> 与 <code>ninja</code> command。您可以拷贝这些 command，在一般终端机或 CI 中重现相同的编译。</li>
 </ul>
-<h2 id="download-flash-the-board">Download (Flash the Board)<a class="headerlink" href="#download-flash-the-board" title="Permanent link">&para;</a></h2>
+<h2 id="download-flash-the-board">Download (Flash the Board)<a class="headerlink" href="#download-flash-the-board" title="Permanent link">#</a></h2>
 <ul>
 <li>按一下 <strong>Download</strong>。这个步骤会将目前编译设置的固件烧录到开发板。进度会经过三个阶段：erase（清除）、
   program（写入）与 verify（验证）。</li>
@@ -2626,7 +2626,7 @@ OpenOCD 访问探针。在 Linux 上，J-Link Software Pack 是选用的。没�
 <li>选取连接端口，然后按一下 <strong>Connect</strong>。之后请将开发板重新上电（power-cycle）。ISP 模式在 reset 之后只会维持打开约 50 毫秒，所以请在 reset 开发板之前先连接。extension 连接成功后，状态圆点会变成绿色。</li>
 <li>按一下 <strong>Download</strong>。运行期间请勿 reset 开发板。一次 <strong>Connect</strong> 工作阶段可支持多次下载。</li>
 </ol>
-<h2 id="debug">Debug<a class="headerlink" href="#debug" title="Permanent link">&para;</a></h2>
+<h2 id="debug">Debug<a class="headerlink" href="#debug" title="Permanent link">#</a></h2>
 <p>按一下侧边栏中的 <strong>Debug</strong>。您也可以运行 <strong>Rafael: Start Debug</strong>：</p>
 <ol>
 <li>extension 会自动侦测已连接的探针。</li>
@@ -2638,7 +2638,7 @@ OpenOCD 访问探针。在 Linux 上，J-Link Software Pack 是选用的。没�
 </ol>
 <p>按下 <code>F5</code> 也会启动 debug 工作阶段。这会使用一个范本
 <code>launch.json</code> 文件，SDK 会在每次 configure 步骤时重新产生它。若连接了多个探针，请改用侧边栏的 <strong>Start Debug</strong>，而不要按 <code>F5</code>。<strong>Start Debug</strong> 一律会正确选到所选的探针。</p>
-<h2 id="serial-monitor">Serial Monitor<a class="headerlink" href="#serial-monitor" title="Permanent link">&para;</a></h2>
+<h2 id="serial-monitor">Serial Monitor<a class="headerlink" href="#serial-monitor" title="Permanent link">#</a></h2>
 <p>按一下状态栏中的 <strong>Serial</strong>。您也可以运行
 <strong>Rafael: Open Serial Monitor</strong>。先选择连接端口，再选择波特率。监视器会以使用 <code>xterm.js</code> 的终端机分页打开。您可以分割此分页，也可以同时打开多个连接端口。</p>
 <ul>
@@ -2648,10 +2648,10 @@ OpenOCD 访问探针。在 Linux 上，J-Link Software Pack 是选用的。没�
 <li><strong>Clear</strong> 只会清除画面。连接与任何记录功能会继续运行。</li>
 <li>按一下 <strong>Log</strong>（或运行 <strong>Rafael: Serial Monitor: Start/Stop Logging</strong>），即可将收到的数据写入文件名含有时间戳记的文件。</li>
 </ul>
-<h2 id="create-a-new-project">Create a New Project<a class="headerlink" href="#create-a-new-project" title="Permanent link">&para;</a></h2>
+<h2 id="create-a-new-project">Create a New Project<a class="headerlink" href="#create-a-new-project" title="Permanent link">#</a></h2>
 <p>运行 <strong>Rafael: Create / Copy Project (template or example)</strong>。这会打开一个三步骤精灵：名称、基底，然后是芯片。基底可选择空白范本（<code>examples/template/application</code>）或任何现有范例的复本。</p>
 <p>extension 会在 <code>user_project/&lt;name&gt;</code> 底下创建项目。这是自订项目唯一支持的位置。extension 会自动设置 defconfig。新项目会立即成为您目前的编译设置。</p>
-<h2 id="the-kconfig-editor">The Kconfig Editor<a class="headerlink" href="#the-kconfig-editor" title="Permanent link">&para;</a></h2>
+<h2 id="the-kconfig-editor">The Kconfig Editor<a class="headerlink" href="#the-kconfig-editor" title="Permanent link">#</a></h2>
 <p>运行 <strong>Rafael: Open Kconfig Editor</strong>。您也可以从侧边栏的 <strong>Project</strong> 区域打开。此编辑器会变更 SDK 根目录的 <code>.config</code>
 文件，这是编译唯一会读取的文件。一般的 <strong>Save</strong> 只会在您编译<em>同一个</em>项目时保留您的变更。若您切换项目或芯片，extension 会重新套用该项目的范本，您的变更就会遗失。若要让变更永久生效，请使用
 <strong>Save ▾ → "Save as this example's default"</strong>。此 command 会将您的变更写回该范例自己的 <code>default-*.config</code> 文件。</p>
@@ -2661,7 +2661,7 @@ OpenOCD 访问探针。在 Linux 上，J-Link Software Pack 是选用的。没�
   <code>python</code> 与 <code>pip install kconfiglib</code>。</li>
 <li><strong><code>text mode (limited)</code></strong> — 备援模式。当编辑器找不到 Python 或 <code>kconfiglib</code> 时会使用此模式。此模式只显示 <code>.config</code> 中已存在的选项，不检查相依性，也没有说明文本。</li>
 </ul>
-<h2 id="tools-toolchain-manager-and-settings">Tools, Toolchain Manager, and Settings<a class="headerlink" href="#tools-toolchain-manager-and-settings" title="Permanent link">&para;</a></h2>
+<h2 id="tools-toolchain-manager-and-settings">Tools, Toolchain Manager, and Settings<a class="headerlink" href="#tools-toolchain-manager-and-settings" title="Permanent link">#</a></h2>
 <p><strong>Tools</strong>（位于 <strong>Tools &amp; SDK</strong> 之下）会列出所有使用中的工具：ARM GCC、CMake、
 Ninja、OpenOCD 与 SEGGER J-Link。每一列会显示版本与来源
 （<strong>SDK bundled</strong>、<strong>from settings</strong> 或 <strong>from PATH</strong>）。在列上按一下鼠标右键，
@@ -2778,6 +2778,8 @@ zypper）安装它们。此 command 不会安装 ARM GCC。</p>
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

@@ -22,7 +22,7 @@
     
     
       
-        <title>编译第一个范例 - Rafael IoT SDK</title>
+        <title>编译并烧录 Hello World - Rafael IoT SDK</title>
       
     
     
@@ -105,7 +105,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              编译第一个范例
+              编译并烧录 Hello World
             
           </span>
         </div>
@@ -577,7 +577,7 @@
   
   
   <span class="md-ellipsis">
-    编译第一个范例
+    编译并烧录 Hello World
     
   </span>
   
@@ -590,7 +590,7 @@
   
   
   <span class="md-ellipsis">
-    编译第一个范例
+    编译并烧录 Hello World
     
   </span>
   
@@ -642,7 +642,7 @@
   
   
   <span class="md-ellipsis">
-    烧录与调试
+    在 VS Code 调试
     
   </span>
   
@@ -992,7 +992,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2357,7 +2357,7 @@
   
 
 
-<h1 id="build-your-first-example-hello-world">构建您的第一个范例（Hello World）<a class="headerlink" href="#build-your-first-example-hello-world" title="Permanent link">&para;</a></h1>
+<h1 id="build-your-first-example-hello-world">构建您的第一个范例（Hello World）<a class="headerlink" href="#build-your-first-example-hello-world" title="Permanent link">#</a></h1>
 <p>本页说明如何在 RT582 EVB 上编译并烧录 <code>helloworld</code> 范例。过程使用 Rafael VS Code extension。各按钮的说明请参阅 <a href="sdk_extension.html">Rafael Extension</a>。</p>
 <ol>
 <li>安装 VS Code 与 Rafael extension。请参阅<a href="sdk_setup.html">设置指南</a>。</li>
@@ -2373,7 +2373,7 @@
 <li>Reset 开发板。Hello World 范例会将输出打印到主控台。</li>
 </ol>
 <p>若您没有 debug 探针，请改用 <strong>Rafael: Download via UART (ISP Lite)</strong>。请参阅 <a href="sdk_extension.html#download-flash-the-board">Rafael Extension，「Download」</a>。</p>
-<h2 id="building-from-the-command-line">从 command line 编译<a class="headerlink" href="#building-from-the-command-line" title="Permanent link">&para;</a></h2>
+<h2 id="building-from-the-command-line">从 command line 编译<a class="headerlink" href="#building-from-the-command-line" title="Permanent link">#</a></h2>
 <p>编译时不需要 extension 或 VS Code。每次编译都会运行一般的 CMake configure 步骤。此步骤会读取一个由 Kconfig 产生的 <code>.config</code> 文件。请使用 <code>-DCUSTOM_CONFIG_DIR</code> 选项来选择这个文件。每个范例针对每个支持的芯片，在范例自己的文件夹中各有一个 <code>default-&lt;CHIP&gt;-&lt;BOARD&gt;.config</code> 文件。请将 <code>-DCUSTOM_CONFIG_DIR</code> 指向该文件：</p>
 <div class="highlight"><pre><span></span><code>cmake<span class="w"> </span>-DCUSTOM_CONFIG_DIR<span class="o">=</span><span class="s2">"examples/helloworld/default-RT582-EVB.config"</span><span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-G<span class="w"> </span>Ninja
 cmake<span class="w"> </span>--build<span class="w"> </span>build
@@ -2431,13 +2431,13 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build
         
         
           
-          <a href="sdk_debug.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 烧录与调试">
+          <a href="sdk_debug.html" class="md-footer__link md-footer__link--next" aria-label="下一页: 在 VS Code 调试">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一页
               </span>
               <div class="md-ellipsis">
-                烧录与调试
+                在 VS Code 调试
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -2481,6 +2481,8 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

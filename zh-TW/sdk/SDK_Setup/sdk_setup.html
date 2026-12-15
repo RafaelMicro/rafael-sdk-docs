@@ -673,7 +673,7 @@
   
   
   <span class="md-ellipsis">
-    編譯第一個範例
+    編譯並燒錄 Hello World
     
   </span>
   
@@ -696,7 +696,7 @@
   
   
   <span class="md-ellipsis">
-    燒錄與除錯
+    在 VS Code 除錯
     
   </span>
   
@@ -1046,7 +1046,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2465,10 +2465,10 @@
   
 
 
-<h1 id="rafael-iot-sdk">Rafael IoT SDK<a class="headerlink" href="#rafael-iot-sdk" title="Permanent link">&para;</a></h1>
-<h3 id="development-environment-setup-guide">開發環境設定指南<a class="headerlink" href="#development-environment-setup-guide" title="Permanent link">&para;</a></h3>
+<h1 id="rafael-iot-sdk">Rafael IoT SDK<a class="headerlink" href="#rafael-iot-sdk" title="Permanent link">#</a></h1>
+<h3 id="development-environment-setup-guide">開發環境設定指南<a class="headerlink" href="#development-environment-setup-guide" title="Permanent link">#</a></h3>
 <p>以下步驟只需執行一次。之後請使用 Rafael VS Code extension 來編譯、燒錄與 debug。請參閱 <a href="sdk_extension.html">Rafael Extension</a>。</p>
-<h2 id="what-you-install">需要安裝的工具<a class="headerlink" href="#what-you-install" title="Permanent link">&para;</a></h2>
+<h2 id="what-you-install">需要安裝的工具<a class="headerlink" href="#what-you-install" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -2500,14 +2500,14 @@
 </tr>
 </tbody>
 </table>
-<h2 id="1-install-vs-code">1. 安裝 VS Code<a class="headerlink" href="#1-install-vs-code" title="Permanent link">&para;</a></h2>
+<h2 id="1-install-vs-code">1. 安裝 VS Code<a class="headerlink" href="#1-install-vs-code" title="Permanent link">#</a></h2>
 <p><strong>網站：</strong> https://code.visualstudio.com/</p>
 <p>請下載並執行適用於您作業系統的安裝程式。保持預設選項。預設選項會將 VS Code 加入 PATH，而您需要 VS Code 位於 PATH 中。</p>
 <p><img src="../../../sdk/SDK_Setup/picture/tool/VsCodeDownloadPage.jpg" alt="drawing" style="width:200px  height=200"/></p>
 <p>要確認已安裝的版本，請在終端機中執行以下 command：</p>
 <div class="highlight"><pre><span></span><code>code<span class="w"> </span>-v
 </code></pre></div>
-<h2 id="2-install-git-and-clone-the-sdk">2. 安裝 Git 並 clone SDK<a class="headerlink" href="#2-install-git-and-clone-the-sdk" title="Permanent link">&para;</a></h2>
+<h2 id="2-install-git-and-clone-the-sdk">2. 安裝 Git 並 clone SDK<a class="headerlink" href="#2-install-git-and-clone-the-sdk" title="Permanent link">#</a></h2>
 <p><strong>網站：</strong> https://git-scm.com/downloads</p>
 <p>執行安裝程式。保持預設選項。</p>
 <p><img src="../../../sdk/SDK_Setup/picture/tool/GitDownloadPage.jpg" alt="drawing" style="width:200px  height=200"/></p>
@@ -2517,7 +2517,7 @@
 <p>若您先前 clone 時沒有加上 <code>--recursive</code>，請改為執行：</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init<span class="w"> </span>--recursive
 </code></pre></div>
-<h2 id="3-install-the-arm-toolchain-and-add-it-to-the-path">3. 安裝 ARM toolchain 並加入 PATH<a class="headerlink" href="#3-install-the-arm-toolchain-and-add-it-to-the-path" title="Permanent link">&para;</a></h2>
+<h2 id="3-install-the-arm-toolchain-and-add-it-to-the-path">3. 安裝 ARM toolchain 並加入 PATH<a class="headerlink" href="#3-install-the-arm-toolchain-and-add-it-to-the-path" title="Permanent link">#</a></h2>
 <p>請將這些工具安裝在您機器上一個固定的位置，並且在 SDK checkout 之外。再將該位置加入 PATH。</p>
 <p>舊版的指引是要您將工具解壓縮到 SDK 自己的 <code>toolchain/</code> 資料夾內。這表示每次全新的 <code>git clone</code> 都需要重新複製一份工具。請改為安裝在 PATH 上。如此一來，工具只需設定一次，之後您 clone 的每一份 SDK checkout 都會重複使用同一個安裝。</p>
 <p><strong>ARM GCC</strong> 沒有自動安裝程式，請手動下載。下載連結請參閱 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/toolchain/README.md">toolchain/README.md</a>。請將它解壓縮到固定的資料夾，而不是 SDK 資料夾內，並將其 <code>bin</code> 目錄加入 PATH。</p>
@@ -2530,7 +2530,7 @@ ninja<span class="w"> </span>--version
 </code></pre></div>
 <p>變更 PATH 之後，請關閉 VS Code 再重新開啟，extension 才會抓到新的工具。</p>
 <p>注意：Rafael extension 的 <strong>Tools</strong> 面板也可以在 SDK 自己的 <code>toolchain/</code> 資料夾內尋找 toolchain，這是較舊的、每次 clone 都要處理的方法。面板也可以使用您在其設定中指定的 toolchain 路徑。我們建議使用 PATH 方法，因為它在日後重新 clone 後依然有效。若 extension 仍然找不到某個工具，請在 <strong>Tools</strong> 面板中對該工具按一下滑鼠右鍵，選取 <strong>Change path…</strong>。請參閱 <a href="sdk_extension.html">Rafael Extension</a>。</p>
-<h2 id="4-install-the-rafael-vs-code-extension">4. 安裝 Rafael VS Code extension<a class="headerlink" href="#4-install-the-rafael-vs-code-extension" title="Permanent link">&para;</a></h2>
+<h2 id="4-install-the-rafael-vs-code-extension">4. 安裝 Rafael VS Code extension<a class="headerlink" href="#4-install-the-rafael-vs-code-extension" title="Permanent link">#</a></h2>
 <p><code>.vsix</code> 檔案位於 SDK checkout 中的 <code>tools/rafael_extension/rafael-iot-&lt;version&gt;.vsix</code>。請在 SDK 根目錄執行以下 command 來安裝：</p>
 <div class="highlight"><pre><span></span><code>code<span class="w"> </span>--install-extension<span class="w"> </span>tools/rafael_extension/rafael-iot-&lt;version&gt;.vsix
 </code></pre></div>
@@ -2547,7 +2547,7 @@ ninja<span class="w"> </span>--version
 </div>
 
 <p>設定至此完成。如何編譯、燒錄與 debug，請參閱 <a href="sdk_extension.html">Rafael Extension</a>。</p>
-<h2 id="optional-steps">選用步驟<a class="headerlink" href="#optional-steps" title="Permanent link">&para;</a></h2>
+<h2 id="optional-steps">選用步驟<a class="headerlink" href="#optional-steps" title="Permanent link">#</a></h2>
 <ul>
 <li>若您使用 J-Link 探針而非 CMSIS-DAP 探針，請參閱 <a href="sdk-setup-jlink.html">J-Link 設定</a>。</li>
 <li>若您想在 Windows 上獲得更快的編譯速度，或想從 WSL 進行開發，請參閱 <a href="sdk-wsl-setup.html">WSL 設定</a>。</li>
@@ -2604,13 +2604,13 @@ ninja<span class="w"> </span>--version
         
         
           
-          <a href="sdk_build_examples.html" class="md-footer__link md-footer__link--next" aria-label="下一頁: 編譯第一個範例">
+          <a href="sdk_build_examples.html" class="md-footer__link md-footer__link--next" aria-label="下一頁: 編譯並燒錄 Hello World">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一頁
               </span>
               <div class="md-ellipsis">
-                編譯第一個範例
+                編譯並燒錄 Hello World
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -2654,6 +2654,8 @@ ninja<span class="w"> </span>--version
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

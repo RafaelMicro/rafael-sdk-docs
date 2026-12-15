@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -1070,7 +1070,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2516,12 +2516,12 @@
   
 
 
-<h1 id="rafael-extension">Rafael Extension<a class="headerlink" href="#rafael-extension" title="Permanent link">&para;</a></h1>
+<h1 id="rafael-extension">Rafael Extension<a class="headerlink" href="#rafael-extension" title="Permanent link">#</a></h1>
 <p>The extension adds a full workbench for Rafael Micro <strong>RT58x / RT584 /
 RF1301</strong> chips to VS Code. Pick an example. Build it. Flash it to your
 board. Debug it. You do this from the sidebar. You do not type build
 commands.</p>
-<h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
+<h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">#</a></h2>
 <ol>
 <li>Find the <code>.vsix</code> file in the SDK checkout, at
    <code>tools/rafael_extension/rafael-iot-&lt;version&gt;.vsix</code>.</li>
@@ -2542,7 +2542,7 @@ commands.</p>
 <p>If you are new to the extension, open <strong>Help &gt; Welcome &gt; Walkthroughs</strong>, then
 select <strong>Get started with Rafael IoT SDK</strong>. This walkthrough shows the same
 steps, with a checklist.</p>
-<h2 id="sidebar-overview">Sidebar Overview<a class="headerlink" href="#sidebar-overview" title="Permanent link">&para;</a></h2>
+<h2 id="sidebar-overview">Sidebar Overview<a class="headerlink" href="#sidebar-overview" title="Permanent link">#</a></h2>
 <p>The Rafael icon in the Activity Bar opens a sidebar. The sidebar has these
 areas:</p>
 <table>
@@ -2585,7 +2585,7 @@ areas:</p>
 </table>
 <p>A gear icon opens the <strong>Settings Panel</strong>. This panel edits every <code>rafael.*</code>
 setting on one page.</p>
-<h2 id="build-configuration">Build Configuration<a class="headerlink" href="#build-configuration" title="Permanent link">&para;</a></h2>
+<h2 id="build-configuration">Build Configuration<a class="headerlink" href="#build-configuration" title="Permanent link">#</a></h2>
 <p>A <strong>build configuration</strong> has three parts: a project, a chip/board, and a
 build type (Debug, Release, or another type). The status bar shows all
 three parts at all times:</p>
@@ -2601,7 +2601,7 @@ a <code>default-&lt;chip&gt;-&lt;board&gt;.config</code> file counts as a projec
 Kconfig changes stay in place if you keep the <strong>same</strong> project. If you
 switch to a <strong>different</strong> project, the extension asks you to confirm first.
 The switch overwrites <code>.config</code> with that new project's own template.</p>
-<h2 id="build">Build<a class="headerlink" href="#build" title="Permanent link">&para;</a></h2>
+<h2 id="build">Build<a class="headerlink" href="#build" title="Permanent link">#</a></h2>
 <ul>
 <li>Click <strong>Build</strong>. You find this button in the status bar and in the
   sidebar. You can also run <strong>Rafael: Build</strong>. This step runs a CMake
@@ -2622,7 +2622,7 @@ The switch overwrites <code>.config</code> with that new project's own template.
   ran. Copy these commands to reproduce the same build in a plain terminal
   or in CI.</li>
 </ul>
-<h2 id="download-flash-the-board">Download (Flash the Board)<a class="headerlink" href="#download-flash-the-board" title="Permanent link">&para;</a></h2>
+<h2 id="download-flash-the-board">Download (Flash the Board)<a class="headerlink" href="#download-flash-the-board" title="Permanent link">#</a></h2>
 <ul>
 <li>Click <strong>Download</strong>. This step flashes the current build configuration's
   firmware to the board. Progress moves through three stages: erase,
@@ -2656,7 +2656,7 @@ downloader. It needs no external tool. Run
 <li>Click <strong>Download</strong>. Do not reset the board while this runs. One
    <strong>Connect</strong> session supports many downloads.</li>
 </ol>
-<h2 id="debug">Debug<a class="headerlink" href="#debug" title="Permanent link">&para;</a></h2>
+<h2 id="debug">Debug<a class="headerlink" href="#debug" title="Permanent link">#</a></h2>
 <p>Click <strong>Debug</strong> in the sidebar. You can also run <strong>Rafael: Start Debug</strong>:</p>
 <ol>
 <li>The extension detects the connected probe automatically.</li>
@@ -2671,7 +2671,7 @@ downloader. It needs no external tool. Run
 <code>launch.json</code> file that the SDK regenerates on every configure step. If
 more than one probe is attached, use <strong>Start Debug</strong> from the sidebar
 instead of <code>F5</code>. <strong>Start Debug</strong> always picks the selected probe correctly.</p>
-<h2 id="serial-monitor">Serial Monitor<a class="headerlink" href="#serial-monitor" title="Permanent link">&para;</a></h2>
+<h2 id="serial-monitor">Serial Monitor<a class="headerlink" href="#serial-monitor" title="Permanent link">#</a></h2>
 <p>Click <strong>Serial</strong> in the status bar. You can also run
 <strong>Rafael: Open Serial Monitor</strong>. Pick a port, then a baud rate. The monitor
 opens as a terminal tab that uses <code>xterm.js</code>. You can split this tab. You
@@ -2685,7 +2685,7 @@ can also open more than one port at the same time.</p>
 <li>Click <strong>Log</strong> (or run <strong>Rafael: Serial Monitor: Start/Stop Logging</strong>) to
   write incoming data to a file with a timestamp in its name.</li>
 </ul>
-<h2 id="create-a-new-project">Create a New Project<a class="headerlink" href="#create-a-new-project" title="Permanent link">&para;</a></h2>
+<h2 id="create-a-new-project">Create a New Project<a class="headerlink" href="#create-a-new-project" title="Permanent link">#</a></h2>
 <p>Run <strong>Rafael: Create / Copy Project (template or example)</strong>. This opens a
 three-step wizard: name, then base, then chip. For the base, pick a blank
 template (<code>examples/template/application</code>) or a copy of any existing
@@ -2694,7 +2694,7 @@ example.</p>
 only supported location for custom projects. The extension sets up the
 defconfig automatically. The new project becomes your current build
 configuration right away.</p>
-<h2 id="the-kconfig-editor">The Kconfig Editor<a class="headerlink" href="#the-kconfig-editor" title="Permanent link">&para;</a></h2>
+<h2 id="the-kconfig-editor">The Kconfig Editor<a class="headerlink" href="#the-kconfig-editor" title="Permanent link">#</a></h2>
 <p>Run <strong>Rafael: Open Kconfig Editor</strong>. You can also open it from the
 sidebar's <strong>Project</strong> area. This editor changes the SDK's root <code>.config</code>
 file. This is the only file the build reads. A plain <strong>Save</strong> keeps your
@@ -2714,7 +2714,7 @@ mode:</p>
   already present in <code>.config</code>. It does not check dependencies. It has no
   help text.</li>
 </ul>
-<h2 id="tools-toolchain-manager-and-settings">Tools, Toolchain Manager, and Settings<a class="headerlink" href="#tools-toolchain-manager-and-settings" title="Permanent link">&para;</a></h2>
+<h2 id="tools-toolchain-manager-and-settings">Tools, Toolchain Manager, and Settings<a class="headerlink" href="#tools-toolchain-manager-and-settings" title="Permanent link">#</a></h2>
 <p><strong>Tools</strong> (under <strong>Tools &amp; SDK</strong>) lists every tool in use: ARM GCC, CMake,
 Ninja, OpenOCD, and SEGGER J-Link. Each row shows a version and a source
 (<strong>SDK bundled</strong>, <strong>from settings</strong>, or <strong>from PATH</strong>). Right-click a row
@@ -2833,6 +2833,8 @@ from the gear icon in the sidebar, or run <strong>Rafael: Open Settings Panel</s
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

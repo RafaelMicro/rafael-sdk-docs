@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    编译第一个范例
+    编译并烧录 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    烧录与调试
+    在 VS Code 调试
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2527,7 +2527,7 @@
   
 
 
-<h1 id="thread-user-guide">Thread 使用指南<a class="headerlink" href="#thread-user-guide" title="Permanent link">&para;</a></h1>
+<h1 id="thread-user-guide">Thread 使用指南<a class="headerlink" href="#thread-user-guide" title="Permanent link">#</a></h1>
 <p>本文档概述 Thread SDK 的架构，并指引您查看不同 Thread 设备角色的使用范例：</p>
 <ul>
 <li><a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/thread/ot-cli-ftd"><code>ot-cli-ftd</code></a>：Full Thread Device（完整 Thread 设备）</li>
@@ -2535,17 +2535,17 @@
 <li><a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/thread/ot-cli-ncp"><code>ot-cli-ncp</code></a>：Network Co-Processor（网络协同处理器）</li>
 </ul>
 <hr />
-<h2 id="what-is-thread">📘 什么是 Thread？<a class="headerlink" href="#what-is-thread" title="Permanent link">&para;</a></h2>
+<h2 id="what-is-thread">📘 什么是 Thread？<a class="headerlink" href="#what-is-thread" title="Permanent link">#</a></h2>
 <p><a href="https://openthread.io/">Thread</a> 是一种低功耗、安全且以 IPv6 为基础的无线 Mesh 网络协定，适用于 IoT 与智能家庭应用。它支持自我修复的 Mesh 拓扑与低延迟通信，即使在恶劣的 RF 环境下也能稳定运作。</p>
 <hr />
-<h2 id="sdk-architecture-overview">🧱 SDK 架构概观<a class="headerlink" href="#sdk-architecture-overview" title="Permanent link">&para;</a></h2>
+<h2 id="sdk-architecture-overview">🧱 SDK 架构概观<a class="headerlink" href="#sdk-architecture-overview" title="Permanent link">#</a></h2>
 <p>Thread SDK 的 <code>examples/thread/</code> 目录下通常包含以下范例应用程序：</p>
 <div class="highlight"><pre><span></span><code>examples/thread/
 ├── ot-cli-ftd/   # Full Thread Device example
 ├── ot-cli-mtd/   # Minimal Thread Device example
 └── ot-cli-ncp/   # Network Co-Processor example
 </code></pre></div>
-<h3 id="thread-device-types">Thread 设备类型<a class="headerlink" href="#thread-device-types" title="Permanent link">&para;</a></h3>
+<h3 id="thread-device-types">Thread 设备类型<a class="headerlink" href="#thread-device-types" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -2573,7 +2573,7 @@
 </tbody>
 </table>
 <hr />
-<h2 id="ot-cli-ftd">🔍 ot-cli-ftd<a class="headerlink" href="#ot-cli-ftd" title="Permanent link">&para;</a></h2>
+<h2 id="ot-cli-ftd">🔍 ot-cli-ftd<a class="headerlink" href="#ot-cli-ftd" title="Permanent link">#</a></h2>
 <p><code>ot-cli-ftd</code> 是 Full Thread Device 范例，可作为 Leader、Router 或 Child 运作。它持续运作，适用于需要维持完整 Mesh 路由能力的设备。</p>
 <p>📄 完整使用指南：<code>examples/thread/ot-cli-ftd/README.md</code></p>
 <p><strong>注意：</strong></p>
@@ -2582,7 +2582,7 @@
 <li>不适合低功耗设备。</li>
 </ul>
 <hr />
-<h2 id="ot-cli-mtd">💥 ot-cli-mtd<a class="headerlink" href="#ot-cli-mtd" title="Permanent link">&para;</a></h2>
+<h2 id="ot-cli-mtd">💥 ot-cli-mtd<a class="headerlink" href="#ot-cli-mtd" title="Permanent link">#</a></h2>
 <p><code>ot-cli-mtd</code> 是 Minimal Thread Device 范例。MTD 专为低功耗、电池供电的设备设计，只能作为 Child 节点。</p>
 <p>📄 完整使用指南：<code>examples/thread/ot-cli-mtd-sleep/README.md</code></p>
 <p><strong>注意：</strong></p>
@@ -2591,7 +2591,7 @@
 <li>MTD 无法路由流量，须仰赖 FTD Router。</li>
 </ul>
 <hr />
-<h2 id="ot-cli-ncp">🔌 ot-cli-ncp<a class="headerlink" href="#ot-cli-ncp" title="Permanent link">&para;</a></h2>
+<h2 id="ot-cli-ncp">🔌 ot-cli-ncp<a class="headerlink" href="#ot-cli-ncp" title="Permanent link">#</a></h2>
 <p><code>ot-cli-ncp</code> 是 Network Co-Processor 范例，适用于 Thread 协定堆栈（stack）运行于独立 MCU（NCP）上，并由主机系统通过 Spinel 协定控制的情况。</p>
 <p>📄 完整使用指南：<code>examples/thread/ot-cli-ncp/README.md</code></p>
 <p><strong>注意：</strong></p>
@@ -2599,14 +2599,14 @@
 <li>在主机端使用 <code>wpantund</code> 或 <code>pyspinel</code> 等工具与 NCP 通信。</li>
 <li>请确认主机与 NCP 之间的 UART/SPI 已正确设置。</li>
 </ul>
-<h3 id="system-diagram">系统架构图<a class="headerlink" href="#system-diagram" title="Permanent link">&para;</a></h3>
+<h3 id="system-diagram">系统架构图<a class="headerlink" href="#system-diagram" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code>+----------------+         UART/SPI         +----------------+
 |   Host System  | &lt;----------------------&gt; |   NCP (RT58x)  |
 |  (Linux/RTOS)  |      Spinel Protocol     |  ot-cli-ncp     |
 +----------------+                          +----------------+
 </code></pre></div>
 <hr />
-<h2 id="related-resources">📌 相关资源<a class="headerlink" href="#related-resources" title="Permanent link">&para;</a></h2>
+<h2 id="related-resources">📌 相关资源<a class="headerlink" href="#related-resources" title="Permanent link">#</a></h2>
 <ul>
 <li><a href="https://github.com/openthread/openthread/blob/main/src/cli/README.md">OpenThread CLI 参考文档</a></li>
 <li><a href="https://github.com/openthread/openthread">OpenThread GitHub</a></li>
@@ -2715,6 +2715,8 @@
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

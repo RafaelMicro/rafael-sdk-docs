@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    编译第一个范例
+    编译并烧录 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    烧录与调试
+    在 VS Code 调试
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2694,7 +2694,7 @@
 <p class="admonition-title">英文原文已更新</p>
 <p>这份中文翻译可能已过时，最新内容请切换到 English 版本。</p>
 </div>
-<h1 id="thread-over-the-air-ota-update-guide">Thread 无线更新（OTA）指南<a class="headerlink" href="#thread-over-the-air-ota-update-guide" title="Permanent link">&para;</a></h1>
+<h1 id="thread-over-the-air-ota-update-guide">Thread 无线更新（OTA）指南<a class="headerlink" href="#thread-over-the-air-ota-update-guide" title="Permanent link">#</a></h1>
 <p>本指南将引导您从 PC 更新整个 Rafael MIU Thread
 mesh 的固件。更新分为两个步骤，且工具几乎会自动完成每个环节：</p>
 <ul>
@@ -2709,14 +2709,14 @@ mesh 的固件。更新分为两个步骤，且工具几乎会自动完成每个
     B --&gt;|"Thread mesh"| C["All Nodes"]
     C --&gt;|"auto-reboot"| D["All Nodes Running New FW"]</code></pre>
 <hr />
-<h2 id="1-software-configuration">1. 软件设置<a class="headerlink" href="#1-software-configuration" title="Permanent link">&para;</a></h2>
-<h3 id="11-enable-ota">1.1 激活 OTA<a class="headerlink" href="#11-enable-ota" title="Permanent link">&para;</a></h3>
+<h2 id="1-software-configuration">1. 软件设置<a class="headerlink" href="#1-software-configuration" title="Permanent link">#</a></h2>
+<h3 id="11-enable-ota">1.1 激活 OTA<a class="headerlink" href="#11-enable-ota" title="Permanent link">#</a></h3>
 <p>编译前，请在您的 <code>CMakeLists.txt</code> 中设置下列宏：</p>
 <div class="highlight"><pre><span></span><code><span class="nb">set</span><span class="p">(</span><span class="s">CONFIG_APP_TASK_OTA_ENABLE</span><span class="w"> </span><span class="s">1</span><span class="p">)</span>
 </code></pre></div>
 <p>这会激活 OTA 服务工作（task）、背景 flash 管理，以及
 自动网络复原流程。</p>
-<h3 id="12-device-type-bin_type">1.2 设备类型（<code>bin_type</code>）<a class="headerlink" href="#12-device-type-bin_type" title="Permanent link">&para;</a></h3>
+<h3 id="12-device-type-bin_type">1.2 设备类型（<code>bin_type</code>）<a class="headerlink" href="#12-device-type-bin_type" title="Permanent link">#</a></h3>
 <p>每台设备都带有一个 12 字节的 <code>bin_type</code> 字符串——由 <strong>IC 区段</strong>加上
 <strong>角色区段</strong>组成（例如 <code>miu-ftd-1301</code>）。这是决定设备是否加入某次 OTA 的唯一数值：
 image 内嵌其自身的 <code>img_bin_type</code>，而
@@ -2741,7 +2741,7 @@ image 内嵌其自身的 <code>img_bin_type</code>，而
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/sub-g/mesh-it-up/miu-common/include/app_ota.h"><code>app_ota.h</code></a>
 中调整；它们出货时已有合理的默认值。</p>
 </blockquote>
-<h3 id="13-signed-images-optional">1.3 签章 image（选用）<a class="headerlink" href="#13-signed-images-optional" title="Permanent link">&para;</a></h3>
+<h3 id="13-signed-images-optional">1.3 签章 image（选用）<a class="headerlink" href="#13-signed-images-optional" title="Permanent link">#</a></h3>
 <p>烧录了 ECDSA-P256 公钥的设备，只会运行带有相符签章的
 固件。未烧录密钥的设备仍会接受未签章的
 image，因此签章为选用。</p>
@@ -2772,11 +2772,11 @@ Compress 与「Output bin For ISP Tool」属于 ISP/BLE 流程。</em>
 <p>工具接着会以与 bootloader 完全相同的方式验证 image。<strong>若验证
 失败，将不会构建任何内容，也不会发送任何数据。</strong></p>
 <hr />
-<h2 id="2-uart-firmware-download-pc-leader">2. UART 固件下载（PC → Leader）<a class="headerlink" href="#2-uart-firmware-download-pc-leader" title="Permanent link">&para;</a></h2>
+<h2 id="2-uart-firmware-download-pc-leader">2. UART 固件下载（PC → Leader）<a class="headerlink" href="#2-uart-firmware-download-pc-leader" title="Permanent link">#</a></h2>
 <p>在此阶段，工具会通过 UART 将固件 image 传输到 Leader 节点的 OTA
 flash。工具会自动处理所有协定切换——传输期间您
 不需要输入任何 CLI command。</p>
-<h3 id="21-sop">2.1 SOP<a class="headerlink" href="#21-sop" title="Permanent link">&para;</a></h3>
+<h3 id="21-sop">2.1 SOP<a class="headerlink" href="#21-sop" title="Permanent link">#</a></h3>
 <p><strong>步骤 1 — 连接</strong></p>
 <ol>
 <li>通过 UART 将 Leader 节点连接到 PC。</li>
@@ -2839,10 +2839,10 @@ current bin version: 0x335b5b32
 </div>
 
 <hr />
-<h2 id="3-network-ota-leader-mesh">3. Network OTA（Leader → Mesh）<a class="headerlink" href="#3-network-ota-leader-mesh" title="Permanent link">&para;</a></h2>
+<h2 id="3-network-ota-leader-mesh">3. Network OTA（Leader → Mesh）<a class="headerlink" href="#3-network-ota-leader-mesh" title="Permanent link">#</a></h2>
 <p>image 存入 Leader 的 OTA flash 后，此阶段会将它推送到整个
 mesh。</p>
-<h3 id="31-how-it-works-automatic">3.1 运作方式（自动）<a class="headerlink" href="#31-how-it-works-automatic" title="Permanent link">&para;</a></h3>
+<h3 id="31-how-it-works-automatic">3.1 运作方式（自动）<a class="headerlink" href="#31-how-it-works-automatic" title="Permanent link">#</a></h3>
 <p>您只需点击一次 <strong>Start OTA</strong>，然后观察设备表格。在幕后，
 固件会自行运行多阶段流程：</p>
 <blockquote>
@@ -2866,7 +2866,7 @@ mesh。</p>
 逐阶段的顺序，记载于<a href="#appendix-c--network-ota-protocol-thread-mesh-side">附录 C</a>。
 一般使用时<strong>不需要</strong>其中任何内容。</p>
 </blockquote>
-<h3 id="32-sop">3.2 SOP<a class="headerlink" href="#32-sop" title="Permanent link">&para;</a></h3>
+<h3 id="32-sop">3.2 SOP<a class="headerlink" href="#32-sop" title="Permanent link">#</a></h3>
 <p>打开 <strong>Network OTA</strong> 分页并连接到 Leader 节点。</p>
 <div align="center">
 <img src="../../../../sdk/SubG/mesh-it-up/picture/ota-tool-network-ota-overview.jpg" width="700" alt="Network OTA 分页总览">
@@ -2956,7 +2956,7 @@ mesh。</p>
 请见 <a href="topology-guide.html"><code>topology-guide.md</code></a>。</p>
 </blockquote>
 <hr />
-<h2 id="4-cli-command-reference">4. CLI command 参考<a class="headerlink" href="#4-cli-command-reference" title="Permanent link">&para;</a></h2>
+<h2 id="4-cli-command-reference">4. CLI command 参考<a class="headerlink" href="#4-cli-command-reference" title="Permanent link">#</a></h2>
 <p>这些 command 由工具代您发出；列出它们仅供参考与手动
 诊断之用。</p>
 <table>
@@ -3006,7 +3006,7 @@ mesh。</p>
 </tbody>
 </table>
 <hr />
-<h2 id="appendix-a-uart-binary-protocol-uart-download">附录 A — UART 二进位协定（UART Download）<a class="headerlink" href="#appendix-a-uart-binary-protocol-uart-download" title="Permanent link">&para;</a></h2>
+<h2 id="appendix-a-uart-binary-protocol-uart-download">附录 A — UART 二进位协定（UART Download）<a class="headerlink" href="#appendix-a-uart-binary-protocol-uart-download" title="Permanent link">#</a></h2>
 <p>一般使用时不需要本节——工具会自动处理二进位
 协定。此处提供仅供集成与调试之用。</p>
 <p>所有数据包都使用下列 frame。除非另有注明，多字节字段皆为 <strong>little-endian</strong>。</p>
@@ -3156,7 +3156,7 @@ mesh。</p>
 <p><strong>NACK (Device Error)</strong>
 <div class="highlight"><pre><span></span><code>FF FC FC FF  0B  00 90 00 F0  00 00  00  [status: 4B]  [checksum]
 </code></pre></div></p>
-<h2 id="appendix-b-fota-image-format">附录 B — FOTA Image 格式<a class="headerlink" href="#appendix-b-fota-image-format" title="Permanent link">&para;</a></h2>
+<h2 id="appendix-b-fota-image-format">附录 B — FOTA Image 格式<a class="headerlink" href="#appendix-b-fota-image-format" title="Permanent link">#</a></h2>
 <p>发送前，工具会从原始固件二进位档创建 FOTA image：</p>
 <table>
 <thead>
@@ -3204,11 +3204,11 @@ mesh。</p>
 </tr>
 </tbody>
 </table>
-<h2 id="appendix-c-network-ota-protocol-thread-mesh-side">附录 C — Network OTA 协定（Thread mesh 端）<a class="headerlink" href="#appendix-c-network-ota-protocol-thread-mesh-side" title="Permanent link">&para;</a></h2>
+<h2 id="appendix-c-network-ota-protocol-thread-mesh-side">附录 C — Network OTA 协定（Thread mesh 端）<a class="headerlink" href="#appendix-c-network-ota-protocol-thread-mesh-side" title="Permanent link">#</a></h2>
 <p>一般使用时<strong>不需要</strong>本节——工具与固件会自动运行
 整个 mesh 端的交换流程。此处提供给想在协定层级
 理解、监听（sniff）或调试 network OTA 的工程师。</p>
-<h3 id="c1-roles-and-participation">C.1 角色与参与条件<a class="headerlink" href="#c1-roles-and-participation" title="Permanent link">&para;</a></h3>
+<h3 id="c1-roles-and-participation">C.1 角色与参与条件<a class="headerlink" href="#c1-roles-and-participation" title="Permanent link">#</a></h3>
 <p>这些是 Thread 拓扑角色，与二进位档类型无关：</p>
 <table>
 <thead>
@@ -3245,7 +3245,7 @@ mesh。</p>
 </ul>
 <p>若要更新多种设备类型，请对每个二进位档各运行一次 OTA——<strong>每次的流程
 都相同</strong>。<code>miu-ftd-1301</code> / <code>miu-mtd-1301</code> 仅为范例。</p>
-<h3 id="c2-packet-formats">C.2 数据包格式<a class="headerlink" href="#c2-packet-formats" title="Permanent link">&para;</a></h3>
+<h3 id="c2-packet-formats">C.2 数据包格式<a class="headerlink" href="#c2-packet-formats" title="Permanent link">#</a></h3>
 <p>每个数据包以其 <strong>CoAP URL</strong> 识别；payload 为下方的 packed struct，
 字段顺序 = wire 顺序。<code>bin_type</code> / <code>img_bin_type</code> 为 12 字节的
 IC + 角色字符串。</p>
@@ -3610,7 +3610,7 @@ wake／confirm 阶段所使用的预先筛选 <code>img_bin_type</code>，则是
 </tr>
 </tbody>
 </table>
-<h3 id="c3-per-state-behavior">C.3 各状态行为<a class="headerlink" href="#c3-per-state-behavior" title="Permanent link">&para;</a></h3>
+<h3 id="c3-per-state-behavior">C.3 各状态行为<a class="headerlink" href="#c3-per-state-behavior" title="Permanent link">#</a></h3>
 <p><strong>Leader / Router（FTD）</strong></p>
 <table>
 <thead>
@@ -3709,7 +3709,7 @@ wake／confirm 阶段所使用的预先筛选 <code>img_bin_type</code>，则是
 </tr>
 </tbody>
 </table>
-<h3 id="c4-stage-flow">C.4 阶段流程<a class="headerlink" href="#c4-stage-flow" title="Permanent link">&para;</a></h3>
+<h3 id="c4-stage-flow">C.4 阶段流程<a class="headerlink" href="#c4-stage-flow" title="Permanent link">#</a></h3>
 <p>child（sleepy）只会在两个时间点被唤醒，且都需要 <code>bin_type</code>
 相符；一旦接收完成或超时，就会回到 sleepy：</p>
 <ol>
@@ -3852,6 +3852,8 @@ wake／confirm 阶段所使用的预先筛选 <code>img_bin_type</code>，则是
     
     
       <script src="../../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../../javascripts/chip-selector.js"></script>
       
     
   </body>

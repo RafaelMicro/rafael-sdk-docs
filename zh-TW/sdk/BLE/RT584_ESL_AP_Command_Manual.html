@@ -565,7 +565,7 @@
   
   
   <span class="md-ellipsis">
-    編譯第一個範例
+    編譯並燒錄 Hello World
     
   </span>
   
@@ -588,7 +588,7 @@
   
   
   <span class="md-ellipsis">
-    燒錄與除錯
+    在 VS Code 除錯
     
   </span>
   
@@ -935,7 +935,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2895,8 +2895,8 @@
   
 
 
-<h1 id="rt584-esl-ap-command-manual">RT584 ESL AP Command Manual<a class="headerlink" href="#rt584-esl-ap-command-manual" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<h1 id="rt584-esl-ap-command-manual">RT584 ESL AP Command Manual<a class="headerlink" href="#rt584-esl-ap-command-manual" title="Permanent link">#</a></h1>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">#</a></h2>
 <p>This document specifies the binary UART command protocol used to control an ESL (Electronic
 Shelf Label) Access Point module. It covers BLE network configuration commands and ESL
 application commands, plus the events/responses the module sends back.</p>
@@ -2906,10 +2906,10 @@ application commands, plus the events/responses the module sends back.</p>
 parameter/event struct. The ESL Tool GUI and the demo's CLI (see
 <code>RT58x_BLE_SDK_Application_Guide.md</code>, section 3.3) are two different front ends to this same
 protocol.</p>
-<h2 id="hardware-interface-setup">Hardware Interface Setup<a class="headerlink" href="#hardware-interface-setup" title="Permanent link">&para;</a></h2>
+<h2 id="hardware-interface-setup">Hardware Interface Setup<a class="headerlink" href="#hardware-interface-setup" title="Permanent link">#</a></h2>
 <p>The ESL AP module is connected to the host control unit over UART. Default settings: 115200
 baud, 8-bit data, no parity, 1 stop bit.</p>
-<h2 id="command-data-format">Command Data Format<a class="headerlink" href="#command-data-format" title="Permanent link">&para;</a></h2>
+<h2 id="command-data-format">Command Data Format<a class="headerlink" href="#command-data-format" title="Permanent link">#</a></h2>
 <p>Commands and events use the same little-endian frame:</p>
 <table>
 <thead>
@@ -2942,8 +2942,8 @@ baud, 8-bit data, no parity, 1 stop bit.</p>
 <li><strong>Checksum</strong> — 1 byte: bitwise NOT of the sum of every byte from Length through the end of
   Parameter (header excluded): <code>checksum = ~(length_lo + length_hi + command_id + parameter[0] + ... + parameter[n-1])</code>.</li>
 </ul>
-<h2 id="1-ble-control-commands">1. BLE Control Commands<a class="headerlink" href="#1-ble-control-commands" title="Permanent link">&para;</a></h2>
-<h3 id="11-scan-control-0x01">1.1 Scan control — <code>0x01</code><a class="headerlink" href="#11-scan-control-0x01" title="Permanent link">&para;</a></h3>
+<h2 id="1-ble-control-commands">1. BLE Control Commands<a class="headerlink" href="#1-ble-control-commands" title="Permanent link">#</a></h2>
+<h3 id="11-scan-control-0x01">1.1 Scan control — <code>0x01</code><a class="headerlink" href="#11-scan-control-0x01" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -2973,7 +2973,7 @@ baud, 8-bit data, no parity, 1 stop bit.</p>
 <p>Scan interval/window unit is 0.625ms; range <strong>0x0004–0x4000</strong> (2.5ms–10.24s) for both.</p>
 <p><strong>Event(s):</strong> a Command Complete event follows; if successful, discovered advertisers are
 reported via the Advertising Report event.</p>
-<h3 id="12-create-connection-0x02">1.2 Create connection — <code>0x02</code><a class="headerlink" href="#12-create-connection-0x02" title="Permanent link">&para;</a></h3>
+<h3 id="12-create-connection-0x02">1.2 Create connection — <code>0x02</code><a class="headerlink" href="#12-create-connection-0x02" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -3018,7 +3018,7 @@ reported via the Advertising Report event.</p>
 <p>Connection interval unit is 1.25ms, range <strong>0x0006–0x0C80</strong> (7.5ms–4s). Connection timeout unit
 is 10ms, range <strong>0x000A–0x0C80</strong> (100ms–32s).</p>
 <p><strong>Event(s):</strong> Command Complete, then Connection Complete once established.</p>
-<h3 id="13-enhance-create-connection-0x03">1.3 Enhance create connection — <code>0x03</code><a class="headerlink" href="#13-enhance-create-connection-0x03" title="Permanent link">&para;</a></h3>
+<h3 id="13-enhance-create-connection-0x03">1.3 Enhance create connection — <code>0x03</code><a class="headerlink" href="#13-enhance-create-connection-0x03" title="Permanent link">#</a></h3>
 <p>Same fields as Create Connection, plus:</p>
 <table>
 <thead>
@@ -3039,13 +3039,13 @@ is 10ms, range <strong>0x000A–0x0C80</strong> (100ms–32s).</p>
 <p>Used to connect to a specific tag over PAwR rather than through normal scannable advertising
 (see the Application Guide's central-esl-ap "enhanced create connection" walkthrough).</p>
 <p><strong>Event(s):</strong> Command Complete, then Connection Complete once established.</p>
-<h3 id="14-connection-cancel-0x04">1.4 Connection cancel — <code>0x04</code><a class="headerlink" href="#14-connection-cancel-0x04" title="Permanent link">&para;</a></h3>
+<h3 id="14-connection-cancel-0x04">1.4 Connection cancel — <code>0x04</code><a class="headerlink" href="#14-connection-cancel-0x04" title="Permanent link">#</a></h3>
 <p>No parameters. Cancels an in-progress create-connection.</p>
 <p><strong>Event(s):</strong> Command Complete.</p>
-<h3 id="15-disconnect-0x05">1.5 Disconnect — <code>0x05</code><a class="headerlink" href="#15-disconnect-0x05" title="Permanent link">&para;</a></h3>
+<h3 id="15-disconnect-0x05">1.5 Disconnect — <code>0x05</code><a class="headerlink" href="#15-disconnect-0x05" title="Permanent link">#</a></h3>
 <p>No parameters. Disconnects the current connection.</p>
 <p><strong>Event(s):</strong> Command Complete, then Disconnection Complete once torn down.</p>
-<h3 id="16-sync-configuration-0x07">1.6 Sync configuration — <code>0x07</code><a class="headerlink" href="#16-sync-configuration-0x07" title="Permanent link">&para;</a></h3>
+<h3 id="16-sync-configuration-0x07">1.6 Sync configuration — <code>0x07</code><a class="headerlink" href="#16-sync-configuration-0x07" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -3091,7 +3091,7 @@ is 10ms, range <strong>0x000A–0x0C80</strong> (100ms–32s).</p>
 (7.5ms–81.91875s). Number of subevents: <strong>0x00–0x80</strong>. Slot spacing unit is 0.125ms, range
 <strong>0x02–0xFF</strong> (0.25ms–31.875ms). Number of response slots: <strong>1–0xFF</strong>.</p>
 <p><strong>Event(s):</strong> Command Complete.</p>
-<h3 id="17-sync-control-0x08">1.7 Sync control — <code>0x08</code><a class="headerlink" href="#17-sync-control-0x08" title="Permanent link">&para;</a></h3>
+<h3 id="17-sync-control-0x08">1.7 Sync control — <code>0x08</code><a class="headerlink" href="#17-sync-control-0x08" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -3109,7 +3109,7 @@ is 10ms, range <strong>0x000A–0x0C80</strong> (100ms–32s).</p>
 </tbody>
 </table>
 <p><strong>Event(s):</strong> Command Complete.</p>
-<h3 id="18-set-periodic-advertising-information-transfer-0x09">1.8 Set periodic advertising information transfer — <code>0x09</code><a class="headerlink" href="#18-set-periodic-advertising-information-transfer-0x09" title="Permanent link">&para;</a></h3>
+<h3 id="18-set-periodic-advertising-information-transfer-0x09">1.8 Set periodic advertising information transfer — <code>0x09</code><a class="headerlink" href="#18-set-periodic-advertising-information-transfer-0x09" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -3138,8 +3138,8 @@ is 10ms, range <strong>0x000A–0x0C80</strong> (100ms–32s).</p>
 </table>
 <p>Skip range: <strong>0–0x01F3</strong>. Sync timeout unit is 10ms, range <strong>0x000A–0x4000</strong> (100ms–163.84s).</p>
 <p><strong>Event(s):</strong> Command Complete.</p>
-<h2 id="2-application-control-commands">2. Application Control Commands<a class="headerlink" href="#2-application-control-commands" title="Permanent link">&para;</a></h2>
-<h3 id="21-esl-ap-configuration-0x20">2.1 ESL AP configuration — <code>0x20</code><a class="headerlink" href="#21-esl-ap-configuration-0x20" title="Permanent link">&para;</a></h3>
+<h2 id="2-application-control-commands">2. Application Control Commands<a class="headerlink" href="#2-application-control-commands" title="Permanent link">#</a></h2>
+<h3 id="21-esl-ap-configuration-0x20">2.1 ESL AP configuration — <code>0x20</code><a class="headerlink" href="#21-esl-ap-configuration-0x20" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -3172,7 +3172,7 @@ is 10ms, range <strong>0x000A–0x0C80</strong> (100ms–32s).</p>
 </tbody>
 </table>
 <p><strong>Event(s):</strong> Command Complete.</p>
-<h3 id="22-esl-tag-configuration-0x21">2.2 ESL tag configuration — <code>0x21</code><a class="headerlink" href="#22-esl-tag-configuration-0x21" title="Permanent link">&para;</a></h3>
+<h3 id="22-esl-tag-configuration-0x21">2.2 ESL tag configuration — <code>0x21</code><a class="headerlink" href="#22-esl-tag-configuration-0x21" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -3196,7 +3196,7 @@ is 10ms, range <strong>0x000A–0x0C80</strong> (100ms–32s).</p>
 </table>
 <p>An ESL address is the 7-bit Group ID + 8-bit ESL ID pair.</p>
 <p><strong>Event(s):</strong> Command Complete.</p>
-<h3 id="23-esl-image-information-0x22">2.3 ESL image information — <code>0x22</code><a class="headerlink" href="#23-esl-image-information-0x22" title="Permanent link">&para;</a></h3>
+<h3 id="23-esl-image-information-0x22">2.3 ESL image information — <code>0x22</code><a class="headerlink" href="#23-esl-image-information-0x22" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -3224,7 +3224,7 @@ is 10ms, range <strong>0x000A–0x0C80</strong> (100ms–32s).</p>
 </tbody>
 </table>
 <p><strong>Event(s):</strong> Command Complete; if successful, an ESL Image Information Response follows.</p>
-<h3 id="24-esl-image-transfer-0x23">2.4 ESL image transfer — <code>0x23</code><a class="headerlink" href="#24-esl-image-transfer-0x23" title="Permanent link">&para;</a></h3>
+<h3 id="24-esl-image-transfer-0x23">2.4 ESL image transfer — <code>0x23</code><a class="headerlink" href="#24-esl-image-transfer-0x23" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -3243,7 +3243,7 @@ is 10ms, range <strong>0x000A–0x0C80</strong> (100ms–32s).</p>
 </table>
 <p>The first two bytes of the first image-data chunk must contain the total image length.</p>
 <p><strong>Event(s):</strong> Command Complete; if successful, an ESL Image Transfer Complete event follows.</p>
-<h3 id="25215-esl-device-commands-ping-unassociate-service-reset-factory-reset-update">2.5–2.15 ESL device commands (Ping, Unassociate, Service Reset, Factory Reset, Update<a class="headerlink" href="#25215-esl-device-commands-ping-unassociate-service-reset-factory-reset-update" title="Permanent link">&para;</a></h3>
+<h3 id="25215-esl-device-commands-ping-unassociate-service-reset-factory-reset-update">2.5–2.15 ESL device commands (Ping, Unassociate, Service Reset, Factory Reset, Update<a class="headerlink" href="#25215-esl-device-commands-ping-unassociate-service-reset-factory-reset-update" title="Permanent link">#</a></h3>
 <p>Complete, Read Sensor Data, Refresh Display, Display Image, Display Timed Image, LED Control,
 LED Timed Control)</p>
 <p>These 11 commands all share one envelope:</p>
@@ -3380,7 +3380,7 @@ effect.</p>
 - Refresh Display / Display Image / Display Timed Image → Display State Response
 - LED Control / LED Timed Control → LED State Response
 - Factory Reset / Update Complete → Command Complete only (no follow-up response documented)</p>
-<h3 id="216-ota-image-0x2f">2.16 OTA image — <code>0x2F</code><a class="headerlink" href="#216-ota-image-0x2f" title="Permanent link">&para;</a></h3>
+<h3 id="216-ota-image-0x2f">2.16 OTA image — <code>0x2F</code><a class="headerlink" href="#216-ota-image-0x2f" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -3403,7 +3403,7 @@ effect.</p>
 </tbody>
 </table>
 <p><strong>Event(s):</strong> Command Complete.</p>
-<h3 id="217-ota-control-0x30">2.17 OTA control — <code>0x30</code><a class="headerlink" href="#217-ota-control-0x30" title="Permanent link">&para;</a></h3>
+<h3 id="217-ota-control-0x30">2.17 OTA control — <code>0x30</code><a class="headerlink" href="#217-ota-control-0x30" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -3511,7 +3511,7 @@ effect.</p>
 </tbody>
 </table>
 <p><strong>Event(s):</strong> Command Complete; if successful, an OTA Control Response follows.</p>
-<h2 id="3-events-responses">3. Events &amp; Responses<a class="headerlink" href="#3-events-responses" title="Permanent link">&para;</a></h2>
+<h2 id="3-events-responses">3. Events &amp; Responses<a class="headerlink" href="#3-events-responses" title="Permanent link">#</a></h2>
 <p>All events/responses use the <code>0xFF 0xFD 0xFD 0xFF</code> header.</p>
 <table>
 <thead>
@@ -3644,8 +3644,8 @@ effect.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="4-error-codes">4. Error Codes<a class="headerlink" href="#4-error-codes" title="Permanent link">&para;</a></h2>
-<h3 id="41-error-code-of-ble-control-application-control">4.1 Error code of BLE control &amp; application control<a class="headerlink" href="#41-error-code-of-ble-control-application-control" title="Permanent link">&para;</a></h3>
+<h2 id="4-error-codes">4. Error Codes<a class="headerlink" href="#4-error-codes" title="Permanent link">#</a></h2>
+<h3 id="41-error-code-of-ble-control-application-control">4.1 Error code of BLE control &amp; application control<a class="headerlink" href="#41-error-code-of-ble-control-application-control" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -3776,7 +3776,7 @@ effect.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="42-error-code-of-command-complete-event">4.2 Error code of command complete event<a class="headerlink" href="#42-error-code-of-command-complete-event" title="Permanent link">&para;</a></h3>
+<h3 id="42-error-code-of-command-complete-event">4.2 Error code of command complete event<a class="headerlink" href="#42-error-code-of-command-complete-event" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -4063,7 +4063,7 @@ effect.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="43-error-code-of-error-response">4.3 Error code of error response<a class="headerlink" href="#43-error-code-of-error-response" title="Permanent link">&para;</a></h3>
+<h3 id="43-error-code-of-error-response">4.3 Error code of error response<a class="headerlink" href="#43-error-code-of-error-response" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -4126,8 +4126,8 @@ effect.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="5-command-flow">5. Command Flow<a class="headerlink" href="#5-command-flow" title="Permanent link">&para;</a></h2>
-<h3 id="51-join-an-esl-device-into-the-esl-network">5.1 Join an ESL device into the ESL network<a class="headerlink" href="#51-join-an-esl-device-into-the-esl-network" title="Permanent link">&para;</a></h3>
+<h2 id="5-command-flow">5. Command Flow<a class="headerlink" href="#5-command-flow" title="Permanent link">#</a></h2>
+<h3 id="51-join-an-esl-device-into-the-esl-network">5.1 Join an ESL device into the ESL network<a class="headerlink" href="#51-join-an-esl-device-into-the-esl-network" title="Permanent link">#</a></h3>
 <p>Actors: <strong>UART tool</strong> (host), <strong>AP</strong>, <strong>ESL</strong> (tag, starts <em>Unassociated</em>).</p>
 <ol>
 <li><strong>Configure AP</strong> — UART tool → AP: ESL AP configuration (<code>0x20</code>); AP → UART tool: Command
@@ -4157,7 +4157,7 @@ effect.</p>
 <li>UART tool → AP: Scan control (<code>0x01</code>, enable); AP → UART tool: Command Complete (<code>0x01</code>) to
    continue looking for more unassociated devices.</li>
 </ol>
-<h3 id="52-control-a-synchronized-esl-device">5.2 Control a synchronized ESL device<a class="headerlink" href="#52-control-a-synchronized-esl-device" title="Permanent link">&para;</a></h3>
+<h3 id="52-control-a-synchronized-esl-device">5.2 Control a synchronized ESL device<a class="headerlink" href="#52-control-a-synchronized-esl-device" title="Permanent link">#</a></h3>
 <p>Actors: same three, ESL tag starts <em>Synchronized</em>.</p>
 <ol>
 <li><strong>Ping over PAwR</strong> — UART tool → AP: ESL ping (<code>0x24</code>); AP → UART tool: Command Complete
@@ -4283,6 +4283,8 @@ effect.</p>
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

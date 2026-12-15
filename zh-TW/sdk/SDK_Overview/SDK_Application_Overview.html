@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    編譯第一個範例
+    編譯並燒錄 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    燒錄與除錯
+    在 VS Code 除錯
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2465,14 +2465,14 @@
   
 
 
-<h1 id="sdk-application-overview">SDK 應用程式概覽<a class="headerlink" href="#sdk-application-overview" title="Permanent link">&para;</a></h1>
+<h1 id="sdk-application-overview">SDK 應用程式概覽<a class="headerlink" href="#sdk-application-overview" title="Permanent link">#</a></h1>
 <p>本頁說明 Rafael IoT SDK 應用程式的軟體分層，也說明應用程式如何與協定堆疊（protocol stack）溝通，以及在哪裡可以找到 flash 與腳位資訊。</p>
-<h2 id="1-introduction">1. 簡介<a class="headerlink" href="#1-introduction" title="Permanent link">&para;</a></h2>
+<h2 id="1-introduction">1. 簡介<a class="headerlink" href="#1-introduction" title="Permanent link">#</a></h2>
 <p>SDK 提供協定函式庫與應用程式範例，可用來開發支援 BLE、BLE Mesh、Zigbee、OpenThread、Sub-G 或多協定 RCP 的產品。所有應用程式
 皆執行於 FreeRTOS 之上，應用程式可使用單一 task 或多個 task。</p>
 <p>執行範例之前，請先將 bootloader 燒錄到您的 EVK。請參閱
 <a href="Platform_Getting_Started.html#4-start-your-own-application">Platform_Getting_Started.md，「開始您自己的應用程式」</a>。</p>
-<h2 id="2-application-architecture">2. 應用程式架構<a class="headerlink" href="#2-application-architecture" title="Permanent link">&para;</a></h2>
+<h2 id="2-application-architecture">2. 應用程式架構<a class="headerlink" href="#2-application-architecture" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code>Application            your example or project code
         |
 Protocol Stack API      BLE Host / BLE Mesh / Zigbee / OpenThread / Sub-G / 802.15.4 MAC
@@ -2483,7 +2483,7 @@ Hardware Peripheral Driver    register-level driver for your specific chip
 </code></pre></div>
 <p>FreeRTOS 執行於整個堆疊之下。同一個 FreeRTOS 執行個體會排程您的應用程式 task 與各個協定堆疊 task，
 並沒有獨立的「OS」層與「middleware」層。</p>
-<h2 id="3-how-the-application-and-a-protocol-stack-talk-to-each-other">3. 應用程式與協定堆疊如何互相溝通<a class="headerlink" href="#3-how-the-application-and-a-protocol-stack-talk-to-each-other" title="Permanent link">&para;</a></h2>
+<h2 id="3-how-the-application-and-a-protocol-stack-talk-to-each-other">3. 應用程式與協定堆疊如何互相溝通<a class="headerlink" href="#3-how-the-application-and-a-protocol-stack-talk-to-each-other" title="Permanent link">#</a></h2>
 <p>應用程式與協定堆疊（例如 BLE host）各自執行於獨立的 FreeRTOS
 task。應用程式會建立一個 FreeRTOS queue，應用程式與協定堆疊透過這個
 queue 互相傳送事件。典型的應用程式在啟動時會執行下列動作：</p>
@@ -2493,14 +2493,14 @@ queue 互相傳送事件。典型的應用程式在啟動時會執行下列動�
 <p>協定堆疊會將事件送入 queue，應用程式的 task 迴圈以
 <code>xQueueReceive</code> 讀取這些事件，然後做出回應。這是單純的 FreeRTOS 用法，SDK 並未額外加上自己的 queue
 或 task 封裝。此模式的完整可執行範例請參閱 <code>examples/bluetooth-le/peripheral/periph-hrs/</code>。</p>
-<h2 id="4-flash-memory-map">4. Flash 記憶體配置圖<a class="headerlink" href="#4-flash-memory-map" title="Permanent link">&para;</a></h2>
+<h2 id="4-flash-memory-map">4. Flash 記憶體配置圖<a class="headerlink" href="#4-flash-memory-map" title="Permanent link">#</a></h2>
 <p>Bootloader 的大小因晶片而異。應用程式區域可放置單一應用程式映像檔，
 或是供 OTA 更新使用的 Primary/Secondary 一組映像檔，這同樣取決於您的晶片與電路板。各晶片的位址範圍與大小，
 以及 MP Sector 的配置，請參閱
 <a href="Flash_Layout_Overview.html">Flash_Layout_Overview.md</a>。</p>
-<h2 id="5-gpio-pinout">5. GPIO 腳位<a class="headerlink" href="#5-gpio-pinout" title="Permanent link">&para;</a></h2>
+<h2 id="5-gpio-pinout">5. GPIO 腳位<a class="headerlink" href="#5-gpio-pinout" title="Permanent link">#</a></h2>
 <p>各晶片可用的 GPIO 編號請參閱 <a href="pin_out.html">pin_out.md</a>。</p>
-<h2 id="6-rtos-and-memory-api">6. RTOS 與記憶體 API<a class="headerlink" href="#6-rtos-and-memory-api" title="Permanent link">&para;</a></h2>
+<h2 id="6-rtos-and-memory-api">6. RTOS 與記憶體 API<a class="headerlink" href="#6-rtos-and-memory-api" title="Permanent link">#</a></h2>
 <p>task、queue 與記憶體請直接使用 FreeRTOS API：</p>
 <table>
 <thead>
@@ -2634,6 +2634,8 @@ Hook 函式的範例包括：發生 stack overflow、malloc 失敗、tick 或 id
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

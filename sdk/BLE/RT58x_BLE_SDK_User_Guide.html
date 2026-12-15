@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -3121,11 +3121,11 @@
   
 
 
-<h1 id="rt58x-ble-sdk-user-guide">RT58x BLE SDK User Guide<a class="headerlink" href="#rt58x-ble-sdk-user-guide" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<h1 id="rt58x-ble-sdk-user-guide">RT58x BLE SDK User Guide<a class="headerlink" href="#rt58x-ble-sdk-user-guide" title="Permanent link">#</a></h1>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">#</a></h2>
 <p>This document is a reference for developing BLE applications using the Rafael RT58x BLE SDK.</p>
 <hr />
-<h2 id="table-of-contents">Table of Contents<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h2>
+<h2 id="table-of-contents">Table of Contents<a class="headerlink" href="#table-of-contents" title="Permanent link">#</a></h2>
 <ol>
 <li><a href="#1-ble-sdk-architecture">BLE SDK Architecture</a></li>
 <li><a href="#11-ble-sdk-folder-hierarchy">BLE SDK Folder Hierarchy</a><ol>
@@ -3161,7 +3161,7 @@
 <li><a href="#410-ble-l2cap-apis">BLE L2CAP APIs</a></li>
 </ol>
 <hr />
-<h2 id="1-ble-sdk-architecture">1. BLE SDK Architecture<a class="headerlink" href="#1-ble-sdk-architecture" title="Permanent link">&para;</a></h2>
+<h2 id="1-ble-sdk-architecture">1. BLE SDK Architecture<a class="headerlink" href="#1-ble-sdk-architecture" title="Permanent link">#</a></h2>
 <p>BLE upper layers — the BLE application and BLE Host — communicate with the BLE Controller via
 HCI commands in the HCI layer:</p>
 <div class="highlight"><pre><span></span><code> ┌─────────────────────────────┐
@@ -3187,8 +3187,8 @@ These folders are the actual API surface applications should develop against (<c
 <code>ble_svcs_*</code>, described in this document).</p>
 <p>This section introduces the Rafael RT58x BLE SDK folder hierarchy and the FreeRTOS task hierarchy
 used by BLE applications.</p>
-<h3 id="11-ble-sdk-folder-hierarchy">1.1 BLE SDK Folder Hierarchy<a class="headerlink" href="#11-ble-sdk-folder-hierarchy" title="Permanent link">&para;</a></h3>
-<h4 id="111-ble-sources">1.1.1 BLE Sources<a class="headerlink" href="#111-ble-sources" title="Permanent link">&para;</a></h4>
+<h3 id="11-ble-sdk-folder-hierarchy">1.1 BLE SDK Folder Hierarchy<a class="headerlink" href="#11-ble-sdk-folder-hierarchy" title="Permanent link">#</a></h3>
+<h4 id="111-ble-sources">1.1.1 BLE Sources<a class="headerlink" href="#111-ble-sources" title="Permanent link">#</a></h4>
 <p>BLE stack source lives under
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/bluetooth/ble-host"><code>components/network/bluetooth/ble-host/</code></a>:</p>
 <div class="highlight"><pre><span></span><code>components/network/bluetooth/
@@ -3218,7 +3218,7 @@ used by BLE applications.</p>
 </code></pre></div>
 <p>Prebuilt libraries are generated per chip family via <code>sdk_generate_library(...)</code> in
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/bluetooth/ble-host/CMakeLists.txt"><code>components/network/bluetooth/ble-host/CMakeLists.txt</code></a>.</p>
-<h4 id="112-ble-demo-projects">1.1.2 BLE Demo Projects<a class="headerlink" href="#112-ble-demo-projects" title="Permanent link">&para;</a></h4>
+<h4 id="112-ble-demo-projects">1.1.2 BLE Demo Projects<a class="headerlink" href="#112-ble-demo-projects" title="Permanent link">#</a></h4>
 <p>BLE demo/example projects live under
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le"><code>examples/bluetooth-le/</code></a>, organized into 5 categories:</p>
 <div class="highlight"><pre><span></span><code>examples/bluetooth-le/
@@ -3262,10 +3262,10 @@ used by BLE applications.</p>
 <code>sdk_add_compile_options(...)</code> in the project's <code>CMakeLists.txt</code>.</p>
 <p>More details on building and running each demo are in
 <code>RT58x_BLE_SDK_Application_Guide.md</code> (see <code>docs/BLE/RT58x_BLE_SDK_Application_Guide.md</code>).</p>
-<h3 id="12-ble-system-architecture">1.2 BLE System Architecture<a class="headerlink" href="#12-ble-system-architecture" title="Permanent link">&para;</a></h3>
+<h3 id="12-ble-system-architecture">1.2 BLE System Architecture<a class="headerlink" href="#12-ble-system-architecture" title="Permanent link">#</a></h3>
 <p>The BLE SDK creates several FreeRTOS tasks for handling RF/HCI processing, BLE host processing,
 command transport, and the application itself.</p>
-<h4 id="121-ble-task-definition-and-priority">1.2.1 BLE Task Definition and Priority<a class="headerlink" href="#121-ble-task-definition-and-priority" title="Permanent link">&para;</a></h4>
+<h4 id="121-ble-task-definition-and-priority">1.2.1 BLE Task Definition and Priority<a class="headerlink" href="#121-ble-task-definition-and-priority" title="Permanent link">#</a></h4>
 <table>
 <thead>
 <tr>
@@ -3307,16 +3307,16 @@ command transport, and the application itself.</p>
 </code></pre></div>
 <p>(<code>ble_task_priority_t</code> is defined in
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/bluetooth/ble-host/ble-cmd-api/include/ble_api.h"><code>ble-host/ble-cmd-api/include/ble_api.h</code></a>.)</p>
-<h5 id="1211-rf-hci-processing-hoasl-rf">1.2.1.1 RF / HCI processing (<code>hoasl-rf</code>)<a class="headerlink" href="#1211-rf-hci-processing-hoasl-rf" title="Permanent link">&para;</a></h5>
+<h5 id="1211-rf-hci-processing-hoasl-rf">1.2.1.1 RF / HCI processing (<code>hoasl-rf</code>)<a class="headerlink" href="#1211-rf-hci-processing-hoasl-rf" title="Permanent link">#</a></h5>
 <p>Handles RF/Link-Layer interrupts, HCI commands, ACL data and events at the platform HAL level.</p>
-<h5 id="1212-ble-host-task-host_subsystem">1.2.1.2 BLE Host Task (<code>HOST_SUBSYSTEM</code>)<a class="headerlink" href="#1212-ble-host-task-host_subsystem" title="Permanent link">&para;</a></h5>
+<h5 id="1212-ble-host-task-host_subsystem">1.2.1.2 BLE Host Task (<code>HOST_SUBSYSTEM</code>)<a class="headerlink" href="#1212-ble-host-task-host_subsystem" title="Permanent link">#</a></h5>
 <p>BLE Host sub-system: GAP/L2CAP/ATT/GATT/SMP processing (<code>ble_host_subsystem_handle</code>).</p>
-<h5 id="1213-ble-cmd-transport-task-host_tx">1.2.1.3 BLE cmd transport Task (<code>Host_TX</code>)<a class="headerlink" href="#1213-ble-cmd-transport-task-host_tx" title="Permanent link">&para;</a></h5>
+<h5 id="1213-ble-cmd-transport-task-host_tx">1.2.1.3 BLE cmd transport Task (<code>Host_TX</code>)<a class="headerlink" href="#1213-ble-cmd-transport-task-host_tx" title="Permanent link">#</a></h5>
 <p>Transports application command/ACL data from the host to the HCI layer (<code>task_tx_handle</code>).</p>
-<h5 id="1214-ble-application-task-main-running-app_main_task">1.2.1.4 BLE Application Task (<code>"main"</code> running <code>app_main_task()</code>)<a class="headerlink" href="#1214-ble-application-task-main-running-app_main_task" title="Permanent link">&para;</a></h5>
+<h5 id="1214-ble-application-task-main-running-app_main_task">1.2.1.4 BLE Application Task (<code>"main"</code> running <code>app_main_task()</code>)<a class="headerlink" href="#1214-ble-application-task-main-running-app_main_task" title="Permanent link">#</a></h5>
 <p>Handles both application requests (<code>APP_REQUEST_*</code>) and BLE general/service/L2CAP events, dispatched
 through the same message queue — see <a href="#23-ble-main-loop">2.3</a>.</p>
-<h4 id="122-ble-task-architecture">1.2.2 BLE Task Architecture<a class="headerlink" href="#122-ble-task-architecture" title="Permanent link">&para;</a></h4>
+<h4 id="122-ble-task-architecture">1.2.2 BLE Task Architecture<a class="headerlink" href="#122-ble-task-architecture" title="Permanent link">#</a></h4>
 <p>Receive path — RF/HCI events flow up to the application:</p>
 <div class="highlight"><pre><span></span><code> hosal_rf.c ("hoasl-rf")
      │  RF/Link-Layer ISR → HCI events
@@ -3351,7 +3351,7 @@ through the same message queue — see <a href="#23-ble-main-loop">2.3</a>.</p>
      ▼
  hosal_rf.c ("hoasl-rf")  →  RF/Link-Layer  →  over the air
 </code></pre></div>
-<h4 id="123-ble-event-handling-flow">1.2.3 BLE Event Handling Flow<a class="headerlink" href="#123-ble-event-handling-flow" title="Permanent link">&para;</a></h4>
+<h4 id="123-ble-event-handling-flow">1.2.3 BLE Event Handling Flow<a class="headerlink" href="#123-ble-event-handling-flow" title="Permanent link">#</a></h4>
 <p>The RF/HCI processing task handles BLE events from the BLE controller (ISR-driven, registered in
 the platform HAL). The <code>HOST_SUBSYSTEM</code> task processes the event, performs any related host-side
 setting, and — if the event needs to reach the application — invokes the registered callback
@@ -3363,12 +3363,12 @@ Those callbacks enqueue a TLV-wrapped copy of the event onto the application's o
 specific service's handler is done through the <code>att_db_link[]</code> table generated in
 <code>ble_profile_def.c</code> (see <a href="#32-step-3-implement-user-data-for-ble-profiles">3.2</a>).</p>
 <hr />
-<h2 id="2-ble-application-development">2. BLE Application Development<a class="headerlink" href="#2-ble-application-development" title="Permanent link">&para;</a></h2>
+<h2 id="2-ble-application-development">2. BLE Application Development<a class="headerlink" href="#2-ble-application-development" title="Permanent link">#</a></h2>
 <p>This section introduces the BLE application flow implemented in the Rafael RT58x BLE SDK, using
 the <code>periph-trsp</code> (BLE TRSP Peripheral) demo,
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/peripheral/periph-trsp/periph-trsp/src/main.c"><code>examples/bluetooth-le/peripheral/periph-trsp/periph-trsp/src/main.c</code></a>,
 as the concrete example.</p>
-<h3 id="21-ble-application-flow">2.1 BLE Application Flow<a class="headerlink" href="#21-ble-application-flow" title="Permanent link">&para;</a></h3>
+<h3 id="21-ble-application-flow">2.1 BLE Application Flow<a class="headerlink" href="#21-ble-application-flow" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code>main()
  └─ xTaskCreate(app_main_entry, "main", ..., E_TASK_PRIORITY_APP, NULL)
       └─ app_main_entry()
@@ -3391,7 +3391,7 @@ request to the BLE application task.</p>
 <code>APP_SERVICE_EVENT</code> is routed to the registered per-service handler through <code>att_db_link[]</code>. A
 third tag, <code>APP_L2CAP_DATA_EVENT</code>, is reserved for L2CAP data but is not yet handled in the
 <code>periph-trsp</code> demo.</p>
-<h3 id="22-ble-initialization">2.2 BLE Initialization<a class="headerlink" href="#22-ble-initialization" title="Permanent link">&para;</a></h3>
+<h3 id="22-ble-initialization">2.2 BLE Initialization<a class="headerlink" href="#22-ble-initialization" title="Permanent link">#</a></h3>
 <p>RT58x BLE general initialization, as implemented in <code>ble_init()</code> (<code>main.c:1210</code>):</p>
 <ol>
 <li>Register the application's event/service/L2CAP data callbacks with
@@ -3453,7 +3453,7 @@ third tag, <code>APP_L2CAP_DATA_EVENT</code>, is reserved for L2CAP data but is 
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">status</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
-<h3 id="23-ble-main-loop">2.3 BLE Main Loop<a class="headerlink" href="#23-ble-main-loop" title="Permanent link">&para;</a></h3>
+<h3 id="23-ble-main-loop">2.3 BLE Main Loop<a class="headerlink" href="#23-ble-main-loop" title="Permanent link">#</a></h3>
 <p><code>app_main_task()</code> (in <code>main.c</code>) runs the main application loop and issues
 <code>ble_app_request_set()</code> to send an application request to itself for later processing.</p>
 <p>Application request definitions (customizable per application), in <code>main.c</code>:</p>
@@ -3545,7 +3545,7 @@ information is defined in <code>ble_profile_def.c</code>, <code>ble_profile_app.
 <span class="w">    </span><span class="n">app_peripheral_handler</span><span class="p">(</span><span class="n">p_param</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
-<h3 id="24-ble-event-handler">2.4 BLE Event Handler<a class="headerlink" href="#24-ble-event-handler" title="Permanent link">&para;</a></h3>
+<h3 id="24-ble-event-handler">2.4 BLE Event Handler<a class="headerlink" href="#24-ble-event-handler" title="Permanent link">#</a></h3>
 <p><code>ble_evt_handler()</code> dispatches on event type; each case is split out into a small named handler
 function to keep the dispatcher itself short:</p>
 <div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">ble_evt_handler</span><span class="p">(</span><span class="n">ble_evt_param_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_param</span><span class="p">)</span>
@@ -3584,7 +3584,7 @@ function to keep the dispatcher itself short:</p>
 </code></pre></div>
 <p>Event definitions are defined in <code>ble_event.h</code>
 (<code>components/network/bluetooth/ble-host/ble-cmd-api/include/ble_event.h</code>).</p>
-<h3 id="25-ble-service-event-handle-optional">2.5 BLE Service Event Handle (Optional)<a class="headerlink" href="#25-ble-service-event-handle-optional" title="Permanent link">&para;</a></h3>
+<h3 id="25-ble-service-event-handle-optional">2.5 BLE Service Event Handle (Optional)<a class="headerlink" href="#25-ble-service-event-handle-optional" title="Permanent link">#</a></h3>
 <p>Implement a BLE service handler if the application supports a BLE service that needs to process
 service events. Register the handler through the service's own <code>_init()</code> call, e.g.
 <code>ble_svcs_trsps_init(host_id, role, &amp;info, ble_svcs_trsps_evt_handler)</code>. In the handler, retrieve
@@ -3632,14 +3632,14 @@ the event's GAP role, handle number, and data via <code>p_param</code>:</p>
 <span class="p">}</span>
 </code></pre></div>
 <hr />
-<h2 id="3-ble-profile-implementation">3. BLE Profile Implementation<a class="headerlink" href="#3-ble-profile-implementation" title="Permanent link">&para;</a></h2>
+<h2 id="3-ble-profile-implementation">3. BLE Profile Implementation<a class="headerlink" href="#3-ble-profile-implementation" title="Permanent link">#</a></h2>
 <p>There are three steps to implement a BLE profile in an application:</p>
 <ul>
 <li><strong>Step 1</strong>: Implement BLE services (<code>ble_service_xxx.c</code> / <code>ble_service_xxx.h</code>).</li>
 <li><strong>Step 2</strong>: Implement the BLE profile definition (<code>ble_profile_def.c</code>).</li>
 <li><strong>Step 3</strong>: Implement user data for the BLE profile (<code>ble_profile_app.c</code> / <code>ble_profile.h</code>).</li>
 </ul>
-<h3 id="31-step-1-2-implement-services-and-profiles">3.1 Step 1 &amp; 2: Implement Services and Profiles<a class="headerlink" href="#31-step-1-2-implement-services-and-profiles" title="Permanent link">&para;</a></h3>
+<h3 id="31-step-1-2-implement-services-and-profiles">3.1 Step 1 &amp; 2: Implement Services and Profiles<a class="headerlink" href="#31-step-1-2-implement-services-and-profiles" title="Permanent link">#</a></h3>
 <p>Available BLE services under
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/bluetooth/ble-host/ble-service"><code>components/network/bluetooth/ble-host/ble-service/</code></a>:</p>
 <table>
@@ -3711,13 +3711,13 @@ the event's GAP role, handle number, and data via <code>p_param</code>:</p>
 <p>For the instructions to create a custom BLE service and profile, refer to
 <code>RT58x_BLE_SDK_Service_Profile_Guide.md</code>
 (<code>docs/BLE/RT58x_BLE_SDK_Service_Profile_Guide.md</code>).</p>
-<h3 id="32-step-3-implement-user-data-for-ble-profiles">3.2 Step 3: Implement User Data for BLE Profiles<a class="headerlink" href="#32-step-3-implement-user-data-for-ble-profiles" title="Permanent link">&para;</a></h3>
+<h3 id="32-step-3-implement-user-data-for-ble-profiles">3.2 Step 3: Implement User Data for BLE Profiles<a class="headerlink" href="#32-step-3-implement-user-data-for-ble-profiles" title="Permanent link">#</a></h3>
 <p>Implement profile-related definitions for the application in <code>ble_profile_app.c</code> / <code>ble_profile.h</code>
 (under each demo's own <code>ble-app-profile/</code> folder, e.g.
 <code>examples/bluetooth-le/peripheral/periph-trsp/ble-app-profile/</code>). Define the minimum number of
 connection links for each service, define the data structure for each link, and implement
 <code>link0_svcs_handles_get()</code> if the BLE GATT role is <code>BLE_GATT_ROLE_CLIENT</code>.</p>
-<h4 id="321-step-31-max-number-of-connection-links-per-service">3.2.1 Step 3.1: Max. Number of Connection Links per Service<a class="headerlink" href="#321-step-31-max-number-of-connection-links-per-service" title="Permanent link">&para;</a></h4>
+<h4 id="321-step-31-max-number-of-connection-links-per-service">3.2.1 Step 3.1: Max. Number of Connection Links per Service<a class="headerlink" href="#321-step-31-max-number-of-connection-links-per-service" title="Permanent link">#</a></h4>
 <p><code>periph-trsp</code> demo (TRSP Peripheral) supports one link (host id 0), with GAP/GATT/DIS/TRSPS all
 active on it, defined in <code>ble_profile.h</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="cm">/** Define the maximum number of BLE GAPS link. */</span>
@@ -3730,7 +3730,7 @@ active on it, defined in <code>ble_profile.h</code>:</p>
 <span class="cp">#define MAX_NUM_CONN_TRSPS     1</span>
 </code></pre></div>
 <p>(A multi-role/multi-link demo — e.g. <code>multi-1c1p</code> — defines these per role.)</p>
-<h4 id="322-step-32-define-user-data-and-data-structures-for-each-link">3.2.2 Step 3.2: Define User Data and Data Structures for Each Link<a class="headerlink" href="#322-step-32-define-user-data-and-data-structures-for-each-link" title="Permanent link">&para;</a></h4>
+<h4 id="322-step-32-define-user-data-and-data-structures-for-each-link">3.2.2 Step 3.2: Define User Data and Data Structures for Each Link<a class="headerlink" href="#322-step-32-define-user-data-and-data-structures-for-each-link" title="Permanent link">#</a></h4>
 <p><code>ble_profile.h</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="cm">/** BLE Application Link 0 Profile Attribute Information Structure.*/</span>
 <span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">ble_info_link0_s</span>
@@ -3806,7 +3806,7 @@ active on it, defined in <code>ble_profile.h</code>:</p>
 <span class="w">    </span><span class="p">},</span>
 <span class="p">};</span>
 </code></pre></div>
-<h4 id="323-step-33-implement-profile-related-functions">3.2.3 Step 3.3: Implement Profile-Related Functions<a class="headerlink" href="#323-step-33-implement-profile-related-functions" title="Permanent link">&para;</a></h4>
+<h4 id="323-step-33-implement-profile-related-functions">3.2.3 Step 3.3: Implement Profile-Related Functions<a class="headerlink" href="#323-step-33-implement-profile-related-functions" title="Permanent link">#</a></h4>
 <p>Implement customized functions for the BLE profile in <code>ble_profile_app.c</code>. For a <strong>central</strong>
 role, implement <code>link0_svcs_handles_get()</code> after receiving a <code>BLE_ATT_GATT_EVT_DB_PARSE_COMPLETE</code>
 event when the GATT role is <code>BLE_GATT_ROLE_CLIENT</code> (see the <code>central-trsp</code> demo). Its purpose is to
@@ -3846,12 +3846,12 @@ before the application starts using those handles for reads/writes.</p>
 <code>p_profile_info</code>; if any call fails, the corresponding service's handles were not found on the
 peer's GATT database, and <code>status</code> reports which one broke out of the <code>do { } while (0)</code> chain.</p>
 <hr />
-<h2 id="4-ble-sdk-apis">4. BLE SDK APIs<a class="headerlink" href="#4-ble-sdk-apis" title="Permanent link">&para;</a></h2>
+<h2 id="4-ble-sdk-apis">4. BLE SDK APIs<a class="headerlink" href="#4-ble-sdk-apis" title="Permanent link">#</a></h2>
 <p>Rafael RT58x BLE SDK command APIs are declared across the headers in
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/bluetooth/ble-host/ble-cmd-api/include"><code>components/network/bluetooth/ble-host/ble-cmd-api/include/</code></a>,
 organized into 10 groups: Common, Advertising, Scan, GAP, ATT/GATT, Security, Privacy, Connect
 CTE, Extended &amp; Periodic Advertising, and L2CAP.</p>
-<h3 id="41-ble-common-apis">4.1 BLE Common APIs<a class="headerlink" href="#41-ble-common-apis" title="Permanent link">&para;</a></h3>
+<h3 id="41-ble-common-apis">4.1 BLE Common APIs<a class="headerlink" href="#41-ble-common-apis" title="Permanent link">#</a></h3>
 <p>Header: <code>ble_common.h</code>.</p>
 <table>
 <thead>
@@ -3899,7 +3899,7 @@ CTE, Extended &amp; Periodic Advertising, and L2CAP.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="42-ble-advertising-apis">4.2 BLE Advertising APIs<a class="headerlink" href="#42-ble-advertising-apis" title="Permanent link">&para;</a></h3>
+<h3 id="42-ble-advertising-apis">4.2 BLE Advertising APIs<a class="headerlink" href="#42-ble-advertising-apis" title="Permanent link">#</a></h3>
 <p>Header: <code>ble_advertising.h</code>.</p>
 <table>
 <thead>
@@ -3937,7 +3937,7 @@ CTE, Extended &amp; Periodic Advertising, and L2CAP.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="43-ble-scan-apis">4.3 BLE Scan APIs<a class="headerlink" href="#43-ble-scan-apis" title="Permanent link">&para;</a></h3>
+<h3 id="43-ble-scan-apis">4.3 BLE Scan APIs<a class="headerlink" href="#43-ble-scan-apis" title="Permanent link">#</a></h3>
 <p>Header: <code>ble_scan.h</code>.</p>
 <table>
 <thead>
@@ -3970,7 +3970,7 @@ CTE, Extended &amp; Periodic Advertising, and L2CAP.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="44-ble-gap-apis">4.4 BLE GAP APIs<a class="headerlink" href="#44-ble-gap-apis" title="Permanent link">&para;</a></h3>
+<h3 id="44-ble-gap-apis">4.4 BLE GAP APIs<a class="headerlink" href="#44-ble-gap-apis" title="Permanent link">#</a></h3>
 <p>Header: <code>ble_gap.h</code>.</p>
 <table>
 <thead>
@@ -4058,7 +4058,7 @@ CTE, Extended &amp; Periodic Advertising, and L2CAP.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="45-ble-att-and-gatt-apis">4.5 BLE ATT and GATT APIs<a class="headerlink" href="#45-ble-att-and-gatt-apis" title="Permanent link">&para;</a></h3>
+<h3 id="45-ble-att-and-gatt-apis">4.5 BLE ATT and GATT APIs<a class="headerlink" href="#45-ble-att-and-gatt-apis" title="Permanent link">#</a></h3>
 <p>Header: <code>ble_att_gatt.h</code>.</p>
 <table>
 <thead>
@@ -4168,7 +4168,7 @@ CTE, Extended &amp; Periodic Advertising, and L2CAP.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="46-ble-security-apis">4.6 BLE Security APIs<a class="headerlink" href="#46-ble-security-apis" title="Permanent link">&para;</a></h3>
+<h3 id="46-ble-security-apis">4.6 BLE Security APIs<a class="headerlink" href="#46-ble-security-apis" title="Permanent link">#</a></h3>
 <p>Header: <code>ble_security_manager.h</code>.</p>
 <table>
 <thead>
@@ -4226,7 +4226,7 @@ CTE, Extended &amp; Periodic Advertising, and L2CAP.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="47-ble-privacy-apis">4.7 BLE Privacy APIs<a class="headerlink" href="#47-ble-privacy-apis" title="Permanent link">&para;</a></h3>
+<h3 id="47-ble-privacy-apis">4.7 BLE Privacy APIs<a class="headerlink" href="#47-ble-privacy-apis" title="Permanent link">#</a></h3>
 <p>Header: <code>ble_privacy.h</code>.</p>
 <table>
 <thead>
@@ -4246,7 +4246,7 @@ CTE, Extended &amp; Periodic Advertising, and L2CAP.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="48-ble-connect-cte-apis">4.8 BLE Connect CTE APIs<a class="headerlink" href="#48-ble-connect-cte-apis" title="Permanent link">&para;</a></h3>
+<h3 id="48-ble-connect-cte-apis">4.8 BLE Connect CTE APIs<a class="headerlink" href="#48-ble-connect-cte-apis" title="Permanent link">#</a></h3>
 <p>Header: <code>ble_connect_cte.h</code>.</p>
 <table>
 <thead>
@@ -4281,7 +4281,7 @@ CTE, Extended &amp; Periodic Advertising, and L2CAP.</p>
 </table>
 <p>Also delivered via the same connection-CTE event path: <code>BLE_CTE_EVT_IQ_REPORT</code> and
 <code>BLE_CTE_EVT_CTE_REQ_FAILED</code> events.</p>
-<h3 id="49-ble-extended-periodic-advertising-apis">4.9 BLE Extended &amp; Periodic Advertising APIs<a class="headerlink" href="#49-ble-extended-periodic-advertising-apis" title="Permanent link">&para;</a></h3>
+<h3 id="49-ble-extended-periodic-advertising-apis">4.9 BLE Extended &amp; Periodic Advertising APIs<a class="headerlink" href="#49-ble-extended-periodic-advertising-apis" title="Permanent link">#</a></h3>
 <p>Header: <code>ble_extended_advertising.h</code> (impl. <code>ble_cmd_extended_advertising.c</code>) — the SDK's
 Bluetooth 5 Extended/Periodic Advertising surface.</p>
 <table>
@@ -4385,7 +4385,7 @@ Bluetooth 5 Extended/Periodic Advertising surface.</p>
 (<code>ble_common.h</code>, <code>ble_hci_event.h</code>) — there is no dedicated <code>ble_cmd_iso*</code> command group yet, so
 full ISO channel support should not be claimed in application design docs.</p>
 </blockquote>
-<h3 id="410-ble-l2cap-apis">4.10 BLE L2CAP APIs<a class="headerlink" href="#410-ble-l2cap-apis" title="Permanent link">&para;</a></h3>
+<h3 id="410-ble-l2cap-apis">4.10 BLE L2CAP APIs<a class="headerlink" href="#410-ble-l2cap-apis" title="Permanent link">#</a></h3>
 <p>Header: <code>ble_l2cap.h</code> (impl. <code>ble_cmd_l2cap.c</code>) — L2CAP connection-oriented channel support. Data
 is delivered to the app via <code>ble_l2cap_data_cb()</code> / <code>APP_L2CAP_DATA_EVENT</code>, described in
 <a href="#21-ble-application-flow">2.1</a>.</p>
@@ -4509,6 +4509,8 @@ is delivered to the app via <code>ble_l2cap_data_cb()</code> / <code>APP_L2CAP_D
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

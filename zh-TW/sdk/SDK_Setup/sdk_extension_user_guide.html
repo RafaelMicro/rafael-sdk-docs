@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    編譯第一個範例
+    編譯並燒錄 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    燒錄與除錯
+    在 VS Code 除錯
     
   </span>
   
@@ -1115,7 +1115,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2606,7 +2606,7 @@
   
 
 
-<h1 id="rafael-iot-sdk-extension-user-guide">Rafael IoT SDK Extension — 使用者指南<a class="headerlink" href="#rafael-iot-sdk-extension-user-guide" title="Permanent link">&para;</a></h1>
+<h1 id="rafael-iot-sdk-extension-user-guide">Rafael IoT SDK Extension — 使用者指南<a class="headerlink" href="#rafael-iot-sdk-extension-user-guide" title="Permanent link">#</a></h1>
 <p>Rafael IoT SDK Extension 是一個在 VS Code 內執行的工具。</p>
 <p>這個工具可協助您完成四件事：</p>
 <ol>
@@ -2616,7 +2616,7 @@
 <li>監看來自開發板的訊息。</li>
 </ol>
 <p>您不需要輸入編譯 command，只要在 VS Code 中按一下按鈕即可。</p>
-<h2 id="contents">目錄<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
+<h2 id="contents">目錄<a class="headerlink" href="#contents" title="Permanent link">#</a></h2>
 <ol>
 <li><a href="#1-key-words">關鍵詞彙</a></li>
 <li><a href="#2-build-configuration">Build configuration</a></li>
@@ -2634,7 +2634,7 @@
 <li><a href="#14-troubleshooting">疑難排解</a></li>
 </ol>
 <hr />
-<h2 id="1-key-words">1. 關鍵詞彙<a class="headerlink" href="#1-key-words" title="Permanent link">&para;</a></h2>
+<h2 id="1-key-words">1. 關鍵詞彙<a class="headerlink" href="#1-key-words" title="Permanent link">#</a></h2>
 <p>此表格說明本指南中使用的詞彙。請先閱讀此表格。</p>
 <table>
 <thead>
@@ -2679,7 +2679,7 @@
 </tbody>
 </table>
 <hr />
-<h2 id="2-build-configuration">2. Build configuration<a class="headerlink" href="#2-build-configuration" title="Permanent link">&para;</a></h2>
+<h2 id="2-build-configuration">2. Build configuration<a class="headerlink" href="#2-build-configuration" title="Permanent link">#</a></h2>
 <p>一個 <strong>build configuration</strong>（編譯設定）由三個選擇組成：專案、晶片/開發板，以及編譯類型。您可以在視窗底部的狀態列看到這三個選擇：</p>
 <div class="highlight"><pre><span></span><code>[icon] helloworld | RT582-EVB | Release     Build     Download     Serial
 </code></pre></div>
@@ -2694,7 +2694,7 @@
 <li>若您切換到<strong>不同的</strong>專案，extension 會先詢問您。
     這項切換會以新專案自己的 defconfig 取代 <code>.config</code>。</li>
 </ul>
-<h2 id="3-building">3. 編譯<a class="headerlink" href="#3-building" title="Permanent link">&para;</a></h2>
+<h2 id="3-building">3. 編譯<a class="headerlink" href="#3-building" title="Permanent link">#</a></h2>
 <ul>
 <li>按一下 <strong>Build</strong>。您可以在狀態列與側邊欄中找到此按鈕。或執行 <strong>Rafael: Build</strong>。這個步驟會先執行 CMake，再執行 Ninja。</li>
 <li>錯誤與警告會顯示在 <strong>Problems panel</strong> 中。按一下錯誤即可跳到
@@ -2714,7 +2714,7 @@
 </code></pre></div></li>
 </ul>
 <hr />
-<h2 id="4-the-kconfig-editor">4. Kconfig 編輯器<a class="headerlink" href="#4-the-kconfig-editor" title="Permanent link">&para;</a></h2>
+<h2 id="4-the-kconfig-editor">4. Kconfig 編輯器<a class="headerlink" href="#4-the-kconfig-editor" title="Permanent link">#</a></h2>
 <p>執行 <strong>Rafael: Open Kconfig Editor</strong>。您也可以從側邊欄的 <strong>Project</strong> 群組開啟。</p>
 <p>編輯器有三個部分：左側是類別清單，右側是該類別的選項，底部是詳細資訊面板。詳細資訊面板會顯示說明文字、選項的類型、目前的值，以及某個選項為何啟用或停用。</p>
 <p><strong>編輯器會變更的檔案：</strong></p>
@@ -2748,7 +2748,7 @@ default"</strong>。此 command 會將 <code>.config</code> 複製回該範例�
   若 Python 已安裝但找不到，請將 <code>rafael.kconfig.pythonPath</code> 設為
   其完整路徑，然後按一下 <strong>Reload</strong>。</li>
 </ul>
-<h2 id="5-creating-new-projects">5. 建立新專案<a class="headerlink" href="#5-creating-new-projects" title="Permanent link">&para;</a></h2>
+<h2 id="5-creating-new-projects">5. 建立新專案<a class="headerlink" href="#5-creating-new-projects" title="Permanent link">#</a></h2>
 <p>執行 <strong>Rafael: Create / Copy Project (template or example)</strong>。會開啟一個包含三個步驟的精靈：</p>
 <ol>
 <li>為您的專案輸入名稱。</li>
@@ -2757,12 +2757,12 @@ default"</strong>。此 command 會將 <code>.config</code> 複製回該範例�
 <li>選擇晶片。</li>
 </ol>
 <p>extension 會在 <code>user_project/&lt;name&gt;</code> 底下建立您的專案。這是編譯系統針對您自己的專案唯一支援的資料夾。extension 會為您設定 defconfig。您的新專案會立即成為作用中的 build configuration。</p>
-<h2 id="6-firmware-stamping-sha256">6. 韌體戳記（SHA256）<a class="headerlink" href="#6-firmware-stamping-sha256" title="Permanent link">&para;</a></h2>
+<h2 id="6-firmware-stamping-sha256">6. 韌體戳記（SHA256）<a class="headerlink" href="#6-firmware-stamping-sha256" title="Permanent link">#</a></h2>
 <p>每次編譯成功之後，extension 會在韌體映像檔中寫入兩個值：映像檔大小，以及整個映像檔的 SHA256 checksum。<code>.bin</code> 檔案與 <code>.hex</code> 檔案都會寫入這些值。此步驟是自動執行的，您不需要將它開啟。</p>
 <p>此步驟是安全的。它只會寫入已預留空白 <code>BUILD_INFO</code> 空間來存放這兩個值的映像檔。沒有 <code>Version_Information</code> 的專案不會被處理。已經蓋過戳記的映像檔也不會被處理。</p>
 <p>請在 Output 面板中查看 <code>SHA256 stamped: &lt;digest&gt;</code> 這一行。此行確認該步驟已執行。若只有 <code>.bin</code> 檔案能夠蓋上戳記，或您嘗試下載一個從未蓋過戳記的 <code>.hex</code> 檔案（Download 預設使用 <code>.hex</code> 檔案），您會看到警告。</p>
 <hr />
-<h2 id="7-downloading-programming-the-board">7. Downloading (programming the board)<a class="headerlink" href="#7-downloading-programming-the-board" title="Permanent link">&para;</a></h2>
+<h2 id="7-downloading-programming-the-board">7. Downloading (programming the board)<a class="headerlink" href="#7-downloading-programming-the-board" title="Permanent link">#</a></h2>
 <ul>
 <li>按一下 <strong>Download</strong>。這個步驟會將韌體傳送到開發板。它會依序顯示三個階段：erase（清除）、program（寫入）、verify（驗證）。</li>
 <li><strong>Set Download Target Binary</strong> 讓您選擇要傳送的其他檔案。</li>
@@ -2816,7 +2816,7 @@ extension 找不到任何探針，請執行 <strong>Rafael: Probe Diagnostics</s
 </table>
 <p>以上任何一種都不會清除 MP calibration sector。<strong>Erase Chip…</strong> 是另一個獨立的動作。它只會清除，不會寫入任何內容。</p>
 <hr />
-<h2 id="8-debugging">8. Debugging<a class="headerlink" href="#8-debugging" title="Permanent link">&para;</a></h2>
+<h2 id="8-debugging">8. Debugging<a class="headerlink" href="#8-debugging" title="Permanent link">#</a></h2>
 <p>按一下側邊欄中的 <strong>Debug</strong>。或執行 <strong>Rafael: Start Debug</strong>。</p>
 <ol>
 <li>extension 會自動尋找您所連接的探針。<strong>Debug</strong> 群組開啟期間，它每 3 秒會再檢查一次。</li>
@@ -2824,7 +2824,7 @@ extension 找不到任何探針，請執行 <strong>Rafael: Probe Diagnostics</s
 <li><code>cortex-debug</code> 是必要的。它會隨此 extension 一起自動安裝。若您已將它移除，<strong>Start Debug</strong> 會告知您，並提供一個按鈕讓您重新安裝。</li>
 </ol>
 <p><code>F5</code> 鍵也會啟動 debug 工作階段。它使用 SDK 自動寫入的範本檔案 <code>.vscode/launch.json</code>。但是 <code>F5</code> 不會選擇特定的探針。<strong>若連接了多個探針，請使用側邊欄的 Start Debug</strong>，而不要按 <code>F5</code>。</p>
-<h2 id="9-serial-monitor">9. Serial monitor<a class="headerlink" href="#9-serial-monitor" title="Permanent link">&para;</a></h2>
+<h2 id="9-serial-monitor">9. Serial monitor<a class="headerlink" href="#9-serial-monitor" title="Permanent link">#</a></h2>
 <p>按一下狀態列中的 <strong>Serial</strong>。或執行 <strong>Rafael: Open Serial Monitor</strong>。
 先選擇連接埠，再選擇鮑率。會開啟一個終端機分頁。您可以分割此分頁，或同時開啟多個連接埠。</p>
 <ul>
@@ -2835,15 +2835,15 @@ extension 找不到任何探針，請執行 <strong>Rafael: Probe Diagnostics</s
 <li><strong>Clear</strong> 只會清除畫面。連線與任何檔案記錄功能會繼續執行。</li>
 <li>按一下 <strong>Log</strong>（或執行 <strong>Rafael: Serial Monitor: Start/Stop Logging</strong>），即可將開發板傳送的所有內容寫入檔名含有時間戳記的檔案。您可以在記錄期間開啟此檔案閱讀。記錄進行中，請勿從編輯器<strong>儲存</strong>該檔案。儲存會取代檔案中已有的所有內容。</li>
 </ul>
-<h2 id="10-sdk-manager">10. SDK manager<a class="headerlink" href="#10-sdk-manager" title="Permanent link">&para;</a></h2>
+<h2 id="10-sdk-manager">10. SDK manager<a class="headerlink" href="#10-sdk-manager" title="Permanent link">#</a></h2>
 <p><strong>SDK Manager</strong> 側邊欄檢視會列出來自 GitHub 的 SDK 版本。您可以從這裡安裝某個版本、更新其 submodule、將它作為工作區開啟，或移除它。安裝位置來自 <strong>Rafael Settings</strong> 中的 <em>SDK Install Path</em>。</p>
 <p>若要切換版本，請開啟<strong>不同的資料夾</strong>。沒有任何按鈕可以就地變更目前的資料夾。請在某個版本上按一下滑鼠右鍵，然後選擇
 <strong>Open as Workspace</strong>（會開啟新視窗）或 <strong>Open SDK Folder in
 Explorer</strong>。每個視窗會記住自己的 build configuration。</p>
 <p><code>user_project/</code> 資料夾<strong>不會</strong>自行移到新的 SDK 版本。若您希望在較新的 SDK 版本上使用相同的自訂專案，請手動複製它們。</p>
-<h2 id="11-documentation-browser">11. Documentation browser<a class="headerlink" href="#11-documentation-browser" title="Permanent link">&para;</a></h2>
+<h2 id="11-documentation-browser">11. Documentation browser<a class="headerlink" href="#11-documentation-browser" title="Permanent link">#</a></h2>
 <p><strong>Documentation</strong> 側邊欄檢視會以兩層清單顯示 SDK 自己的 <code>docs/</code> 資料夾。此資料夾包含設定指南，以及 BLE、Zigbee 與周邊驅動程式的指南。按一下檔案即可在 VS Code 的 Markdown 預覽中開啟。在您開啟 SDK 資料夾之前，此檢視是空的。當 <code>docs/</code> 變更時，它會自行更新。</p>
-<h2 id="12-tools-toolchain-manager-and-settings-panel">12. Tools, toolchain manager, and Settings panel<a class="headerlink" href="#12-tools-toolchain-manager-and-settings-panel" title="Permanent link">&para;</a></h2>
+<h2 id="12-tools-toolchain-manager-and-settings-panel">12. Tools, toolchain manager, and Settings panel<a class="headerlink" href="#12-tools-toolchain-manager-and-settings-panel" title="Permanent link">#</a></h2>
 <p><strong>Tools</strong>（位於 <strong>Tools &amp; SDK</strong> 內）會列出所有使用中的工具：ARM GCC、CMake、
 Ninja、OpenOCD 與 SEGGER J-Link。每一列會顯示版本與來源
 （<strong>SDK bundled</strong>、<strong>from settings</strong> 或 <strong>from PATH</strong>）。在列上按一下滑鼠右鍵：</p>
@@ -2861,7 +2861,7 @@ zypper）安裝它們。此 command 不會安裝 ARM GCC。<strong>CMake 必須�
 <p><strong>Settings panel</strong> 可在同一頁編輯第 13 節的所有設定。請從 <strong>Rafael SDK</strong> 側邊欄群組中的齒輪圖示開啟，或執行
 <strong>Rafael: Open Settings Panel</strong>。</p>
 <hr />
-<h2 id="13-settings-reference-rafael">13. Settings reference (<code>rafael.*</code>)<a class="headerlink" href="#13-settings-reference-rafael" title="Permanent link">&para;</a></h2>
+<h2 id="13-settings-reference-rafael">13. Settings reference (<code>rafael.*</code>)<a class="headerlink" href="#13-settings-reference-rafael" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -2926,7 +2926,7 @@ zypper）安裝它們。此 command 不會安裝 ARM GCC。<strong>CMake 必須�
 </table>
 <p><strong>Settings panel</strong>（第 12 節）可在同一頁編輯所有這些設定。extension 仍會讀取舊的 <code>mcuBuild.*</code> 名稱下的舊設定（來自 extension 更名之前）。舊設定仍可繼續運作。</p>
 <hr />
-<h2 id="14-troubleshooting">14. Troubleshooting<a class="headerlink" href="#14-troubleshooting" title="Permanent link">&para;</a></h2>
+<h2 id="14-troubleshooting">14. Troubleshooting<a class="headerlink" href="#14-troubleshooting" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -3053,13 +3053,13 @@ zypper）安裝它們。此 command 不會安裝 ARM GCC。<strong>CMake 必須�
         
         
           
-          <a href="../../hardware/index.html" class="md-footer__link md-footer__link--next" aria-label="下一頁: 晶片總覽">
+          <a href="../../hardware/index.html" class="md-footer__link md-footer__link--next" aria-label="下一頁: 晶片選擇">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一頁
               </span>
               <div class="md-ellipsis">
-                晶片總覽
+                晶片選擇
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -3103,6 +3103,8 @@ zypper）安裝它們。此 command 不會安裝 ARM GCC。<strong>CMake 必須�
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

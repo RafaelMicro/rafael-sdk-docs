@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    編譯第一個範例
+    編譯並燒錄 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    燒錄與除錯
+    在 VS Code 除錯
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2588,8 +2588,8 @@
   
 
 
-<h1 id="rt58x-ble-sdk-ota-guide">RT58x BLE SDK OTA 指南<a class="headerlink" href="#rt58x-ble-sdk-ota-guide" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">簡介<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<h1 id="rt58x-ble-sdk-ota-guide">RT58x BLE SDK OTA 指南<a class="headerlink" href="#rt58x-ble-sdk-ota-guide" title="Permanent link">#</a></h1>
+<h2 id="introduction">簡介<a class="headerlink" href="#introduction" title="Permanent link">#</a></h2>
 <p>RT58x BLE SDK 使用雙 bank flash 執行韌體無線更新（firmware over-the-air，FOTA），確保隨時都有一份有效的
 映像檔（image）處於啟用狀態。Bank 0 是啟用中的 FW 區塊；Bank 1 是 FW 更新緩衝區，新韌體會先串流寫入此處，
 之後才會套用。</p>
@@ -2631,7 +2631,7 @@
    |                |                            |-- Write cmd ----------&gt;|
    |                |                            |   (transfer new FW over the air)
 </code></pre></div>
-<h2 id="1-running-fota-update-demo">1. 執行 FOTA 更新範例<a class="headerlink" href="#1-running-fota-update-demo" title="Permanent link">&para;</a></h2>
+<h2 id="1-running-fota-update-demo">1. 執行 FOTA 更新範例<a class="headerlink" href="#1-running-fota-update-demo" title="Permanent link">#</a></h2>
 <p>前置條件：目標 BLE 裝置必須已燒錄 bootloader 與 FOTA update service。提供此 service 的現成範例為
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/peripheral/periph-trsp-fota"><code>periph-trsp-fota</code></a>（廣播的裝置
 名稱為 <code>TRSP_FOTA_DEMO</code>），它整合了 TRSP 與 FOTA GATT service，並由
@@ -2641,7 +2641,7 @@
 <li>將新的 BLE <code>.bin</code> 檔案載入 PC 工具並輸入位址資訊；工具會將這些資料合併成 FOTA bin 檔案。</li>
 <li>使用手機 App 查詢 BLE 裝置目前的 FW 版本，並與 FOTA bin 檔案的版本比較，以決定是否執行更新。</li>
 </ol>
-<h3 id="11-build-the-ble-bin-file-with-ble-system-information">1.1 建立含有 BLE 系統資訊的 BLE bin 檔案<a class="headerlink" href="#11-build-the-ble-bin-file-with-ble-system-information" title="Permanent link">&para;</a></h3>
+<h3 id="11-build-the-ble-bin-file-with-ble-system-information">1.1 建立含有 BLE 系統資訊的 BLE bin 檔案<a class="headerlink" href="#11-build-the-ble-bin-file-with-ble-system-information" title="Permanent link">#</a></h3>
 <p>BLE 系統資訊是定義於
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/bluetooth/ble-host/fota/src/ble_fota.c"><code>components/network/bluetooth/ble-host/fota/src/ble_fota.c</code></a>
 的 <code>systeminfo</code> 陣列：</p>
@@ -2656,16 +2656,16 @@
 最多 16 位元組的自由格式版本／系統資訊（<code>BLE_VERSION</code>，預設為 <code>"sys ver 0001"</code>），以及 1 位元組的功能位元遮罩
 （目前只有 <code>BLE_FOTA_IMAGE_COMPRESS_SUPPORT = 0x01</code>）。PC 工具會在編譯產生的 <code>.bin</code> 中搜尋字串
 <code>"VerGet"</code> 以定位此結構——因此它不得出現在韌體映像檔的其他任何位置。</p>
-<h3 id="12-using-the-iot-evaluation-tool-to-get-a-fota-bin-file">1.2 使用 IOT Evaluation Tool 取得 FOTA bin 檔案<a class="headerlink" href="#12-using-the-iot-evaluation-tool-to-get-a-fota-bin-file" title="Permanent link">&para;</a></h3>
+<h3 id="12-using-the-iot-evaluation-tool-to-get-a-fota-bin-file">1.2 使用 IOT Evaluation Tool 取得 FOTA bin 檔案<a class="headerlink" href="#12-using-the-iot-evaluation-tool-to-get-a-fota-bin-file" title="Permanent link">#</a></h3>
 <p>開啟 IOT Evaluation Tool，點選「FOTA」圖示即可進入「FOTA update tool」頁面。</p>
-<h4 id="121-normal-mode">1.2.1 一般模式（Normal Mode）<a class="headerlink" href="#121-normal-mode" title="Permanent link">&para;</a></h4>
+<h4 id="121-normal-mode">1.2.1 一般模式（Normal Mode）<a class="headerlink" href="#121-normal-mode" title="Permanent link">#</a></h4>
 <ol>
 <li>設定啟用中 FW 的起始位址（預設為 <code>0x8000</code>）——通常維持不變。</li>
 <li>選擇已編譯完成的 <code>.bin</code> 檔案。</li>
 <li>點選「Output」以產生 FOTA bin 檔案。</li>
 </ol>
 <p>自 SDK v1.3.0 起，建議勾選「Compress(LZMA)」選項。</p>
-<h4 id="122-security-boot-mode">1.2.2 Secure Boot（Security Boot Mode）<a class="headerlink" href="#122-security-boot-mode" title="Permanent link">&para;</a></h4>
+<h4 id="122-security-boot-mode">1.2.2 Secure Boot（Security Boot Mode）<a class="headerlink" href="#122-security-boot-mode" title="Permanent link">#</a></h4>
 <p>Security Boot Mode 封裝了 <a href="http://slproweb.com/products/Win32OpenSSL.html">OpenSSL</a>，用來產生
 ECDSA（SHA-256）金鑰對並對韌體映像檔簽章，讓 bootloader 能在接受更新之前驗證簽章。此處選用 ECDSA 而非 RSA，
 是因為在同等安全強度下金鑰較短，且簽章／驗證速度較快。</p>
@@ -2717,7 +2717,7 @@ ECDSA（SHA-256）金鑰對並對韌體映像檔簽章，讓 bootloader 能在�
 </tr>
 </tbody>
 </table>
-<h4 id="123-complete-steps-to-operate-security-boot-mode">1.2.3 操作 Security Boot Mode 的完整步驟<a class="headerlink" href="#123-complete-steps-to-operate-security-boot-mode" title="Permanent link">&para;</a></h4>
+<h4 id="123-complete-steps-to-operate-security-boot-mode">1.2.3 操作 Security Boot Mode 的完整步驟<a class="headerlink" href="#123-complete-steps-to-operate-security-boot-mode" title="Permanent link">#</a></h4>
 <p>以下範例使用三個預先編譯好的二進位檔（<code>bootloader.bin</code>、
 <code>TRSP_FOTA_Periph_0001.bin</code>、<code>TRSP_FOTA_Periph_0002.bin</code>）與六個由工具產生的輸出檔：</p>
 <table>
@@ -2780,7 +2780,7 @@ ECDSA（SHA-256）金鑰對並對韌體映像檔簽章，讓 bootloader 能在�
 </ol>
 <p>進入安全模式後，使用手機 App 的 FOTA 功能將
 <code>TRSP_FOTA_Periph_0002_Signature_FOTA.bin</code> 傳送至 DUT——應可更新成功。傳送未簽章的 bin 檔案則會更新失敗。</p>
-<h3 id="13-start-the-fota-update-using-the-mobile-app">1.3 使用手機 App 開始 FOTA 更新<a class="headerlink" href="#13-start-the-fota-update-using-the-mobile-app" title="Permanent link">&para;</a></h3>
+<h3 id="13-start-the-fota-update-using-the-mobile-app">1.3 使用手機 App 開始 FOTA 更新<a class="headerlink" href="#13-start-the-fota-update-using-the-mobile-app" title="Permanent link">#</a></h3>
 <ol>
 <li>將產生的 FOTA bin 檔案放入手機的 <code>download/fota_bin</code> 資料夾。</li>
 <li>開啟「Rafael BLE」App，掃描並連線至 BLE 裝置。</li>
@@ -2796,7 +2796,7 @@ ECDSA（SHA-256）金鑰對並對韌體映像檔簽章，讓 bootloader 能在�
 <li><strong>Step 4</strong>——開始以無線方式傳輸 FW；App 會顯示進度與 log 資訊。</li>
 <li><strong>Step 5</strong>——裝置確認已完整收到 FW 後，會重新開機以套用新的 FW。</li>
 </ol>
-<h3 id="14-start-the-fota-update-for-multiple-devices-using-the-mobile-app">1.4 使用手機 App 對多部裝置開始 FOTA 更新<a class="headerlink" href="#14-start-the-fota-update-for-multiple-devices-using-the-mobile-app" title="Permanent link">&para;</a></h3>
+<h3 id="14-start-the-fota-update-for-multiple-devices-using-the-mobile-app">1.4 使用手機 App 對多部裝置開始 FOTA 更新<a class="headerlink" href="#14-start-the-fota-update-for-multiple-devices-using-the-mobile-app" title="Permanent link">#</a></h3>
 <p>一次更新多部裝置的方式：</p>
 <ol>
 <li>如上所述，將 FOTA bin 檔案放入 <code>download/fota_bin</code>。</li>
@@ -2819,7 +2819,7 @@ more devices? -&gt; yes: repeat / no: continue
 save log [download/fota_log]
 finish
 </code></pre></div>
-<h2 id="2-fota-communication-flow">2. FOTA 通訊流程<a class="headerlink" href="#2-fota-communication-flow" title="Permanent link">&para;</a></h2>
+<h2 id="2-fota-communication-flow">2. FOTA 通訊流程<a class="headerlink" href="#2-fota-communication-flow" title="Permanent link">#</a></h2>
 <p>BLE 裝置與手機配對後，完整的交握流程如下：</p>
 <div class="highlight"><pre><span></span><code>Smart phone                                              BLE device
     |&lt;----------------------- Adv_ind ------------------------------|   (x3)
@@ -2840,7 +2840,7 @@ finish
 <div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">ble_fota_cmd</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_data</span><span class="p">);</span>
 <span class="kt">void</span><span class="w"> </span><span class="nf">ble_fota_data</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">host_id</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">length</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_data</span><span class="p">);</span>
 </code></pre></div>
-<h3 id="21-fota-command">2.1 FOTA command<a class="headerlink" href="#21-fota-command" title="Permanent link">&para;</a></h3>
+<h3 id="21-fota-command">2.1 FOTA command<a class="headerlink" href="#21-fota-command" title="Permanent link">#</a></h3>
 <p><code>ble_fota_cmd()</code> 每次呼叫解析一個 command。payload 的第一個位元組為 command ID
 （<code>fota_cmd_t</code>，<code>ble_fota.h</code>）；每個 ID 後面接的資料各不相同。</p>
 <table>
@@ -2956,7 +2956,7 @@ parameter | CommandID | FW     | FW  | Notify   | FW   | Signature |
 </tr>
 </tbody>
 </table>
-<h3 id="22-fota-data">2.2 FOTA 資料<a class="headerlink" href="#22-fota-data" title="Permanent link">&para;</a></h3>
+<h3 id="22-fota-data">2.2 FOTA 資料<a class="headerlink" href="#22-fota-data" title="Permanent link">#</a></h3>
 <p><code>ble_fota_data()</code> 負責處理實際的 FW 傳輸。每個資料封包都以 4 位元組的標頭開頭：</p>
 <table>
 <thead>
@@ -3142,6 +3142,8 @@ parameter | CommandID | FW     | FW  | Notify   | FW   | Signature |
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2737,8 +2737,8 @@
   
 
 
-<h1 id="rt58x-ble-sdk-service-profile-guide">RT58x BLE SDK Service &amp; Profile Guide<a class="headerlink" href="#rt58x-ble-sdk-service-profile-guide" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<h1 id="rt58x-ble-sdk-service-profile-guide">RT58x BLE SDK Service &amp; Profile Guide<a class="headerlink" href="#rt58x-ble-sdk-service-profile-guide" title="Permanent link">#</a></h1>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">#</a></h2>
 <p>This is a reference for creating a custom BLE GATT service and combining services into a BLE
 profile with the Rafael RT58x BLE SDK. It covers how the SDK represents ATT/GATT attributes in
 code (<code>ble_att_param_t</code>), how to build a service table, and how services are combined into the
@@ -2748,17 +2748,17 @@ per-link profile a demo actually registers.</p>
 service and the
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/peripheral/periph-trsp"><code>periph-trsp</code></a> demo's profile wiring — the
 same service used as the reference example in the original guide.</p>
-<h2 id="1-att-and-gatt-introduction">1. ATT and GATT Introduction<a class="headerlink" href="#1-att-and-gatt-introduction" title="Permanent link">&para;</a></h2>
+<h2 id="1-att-and-gatt-introduction">1. ATT and GATT Introduction<a class="headerlink" href="#1-att-and-gatt-introduction" title="Permanent link">#</a></h2>
 <p>The Generic Attribute Profile (GATT) defines a service framework built on the Attribute Protocol
 (ATT). GATT defines the procedures and formats for discovering, reading, writing, notifying, and
 indicating characteristics, and for configuring characteristic broadcasts.</p>
-<h3 id="11-generic-attribute-profile-gatt">1.1 Generic Attribute Profile (GATT)<a class="headerlink" href="#11-generic-attribute-profile-gatt" title="Permanent link">&para;</a></h3>
+<h3 id="11-generic-attribute-profile-gatt">1.1 Generic Attribute Profile (GATT)<a class="headerlink" href="#11-generic-attribute-profile-gatt" title="Permanent link">#</a></h3>
 <p>A <strong>profile</strong> is composed of one or more <strong>services</strong> needed to fulfill a use case. A <strong>service</strong>
 is composed of <strong>characteristics</strong>, or references to other services. Each characteristic
 contains a value and optional descriptors. Services, characteristics, and their components are
 all represented as <strong>Attributes</strong> on the GATT server (Bluetooth Core Specification, Vol 3, Part
 G).</p>
-<h3 id="12-attribute-protocol-att">1.2 Attribute Protocol (ATT)<a class="headerlink" href="#12-attribute-protocol-att" title="Permanent link">&para;</a></h3>
+<h3 id="12-attribute-protocol-att">1.2 Attribute Protocol (ATT)<a class="headerlink" href="#12-attribute-protocol-att" title="Permanent link">#</a></h3>
 <p>An Attribute has four parts:</p>
 <ul>
 <li><strong>Attribute Handle</strong> — an index identifying a specific attribute.</li>
@@ -2773,9 +2773,9 @@ characteristic's properties), a Characteristic Value declaration, and optional d
 declarations (e.g. Client Characteristic Configuration for notify/indicate).</p>
 <p>Other declaration types not covered here (Include, Server Characteristic Configuration,
 Characteristic Presentation Format, etc.) are in the Bluetooth Core Specification, Vol 3, Part G.</p>
-<h2 id="2-create-a-customized-service">2. Create a Customized Service<a class="headerlink" href="#2-create-a-customized-service" title="Permanent link">&para;</a></h2>
+<h2 id="2-create-a-customized-service">2. Create a Customized Service<a class="headerlink" href="#2-create-a-customized-service" title="Permanent link">#</a></h2>
 <p>A profile is composed of one or more services, so services are built first.</p>
-<h3 id="21-design-the-service-hierarchy">2.1 Design the Service Hierarchy<a class="headerlink" href="#21-design-the-service-hierarchy" title="Permanent link">&para;</a></h3>
+<h3 id="21-design-the-service-hierarchy">2.1 Design the Service Hierarchy<a class="headerlink" href="#21-design-the-service-hierarchy" title="Permanent link">#</a></h3>
 <p>For each characteristic, decide its <strong>Properties</strong> — which determine how the characteristic
 value can be used:</p>
 <table>
@@ -2891,7 +2891,7 @@ A Characteristic Value declaration's value is only ever set to a fixed value whe
 include Read <strong>and</strong> the device is Peripheral — in that case the fixed value is returned directly
 on a Read Request. Otherwise (and in every service shipped in this SDK) the value is left at
 zero and the actual data is produced in the service's callback function.</p>
-<h3 id="22-the-ble_att_param_t-structure">2.2 The <code>ble_att_param_t</code> Structure<a class="headerlink" href="#22-the-ble_att_param_t-structure" title="Permanent link">&para;</a></h3>
+<h3 id="22-the-ble_att_param_t-structure">2.2 The <code>ble_att_param_t</code> Structure<a class="headerlink" href="#22-the-ble_att_param_t-structure" title="Permanent link">#</a></h3>
 <p>The SDK represents every Attribute — service declaration, characteristic declaration,
 characteristic value, or descriptor — as one <code>ble_att_param_t</code>
 (<code>components/network/bluetooth/ble-host/ble-cmd-api/include/ble_att_gatt.h</code>):</p>
@@ -2984,7 +2984,7 @@ characteristic value, or descriptor — as one <code>ble_att_param_t</code>
   Value declaration. Every other declaration sets this to <code>attr_null_access</code> (a no-op defined in
   <code>ble_service_common.c</code>), since it needs no callback.</li>
 </ul>
-<h3 id="23-worked-example-the-trsps-service">2.3 Worked Example: the TRSPS Service<a class="headerlink" href="#23-worked-example-the-trsps-service" title="Permanent link">&para;</a></h3>
+<h3 id="23-worked-example-the-trsps-service">2.3 Worked Example: the TRSPS Service<a class="headerlink" href="#23-worked-example-the-trsps-service" title="Permanent link">#</a></h3>
 <p>The real UUIDs and declarations from
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/bluetooth/ble-host/ble-service/trsps/src/ble_service_trsps.c"><code>ble_service_trsps.c</code></a>:</p>
 <div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">attr_uuid_trsps_primary_service</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w">        </span><span class="c1">// 128-bit UUID: 00112233445566778899AABBCCDDEEFF</span>
@@ -3089,7 +3089,7 @@ characteristic value, or descriptor — as one <code>ble_att_param_t</code>
 <span class="w">    </span><span class="n">ble_svcs_trsps_handler</span><span class="p">,</span>
 <span class="p">};</span>
 </code></pre></div>
-<h3 id="24-combine-into-a-service-table">2.4 Combine into a Service Table<a class="headerlink" href="#24-combine-into-a-service-table" title="Permanent link">&para;</a></h3>
+<h3 id="24-combine-into-a-service-table">2.4 Combine into a Service Table<a class="headerlink" href="#24-combine-into-a-service-table" title="Permanent link">#</a></h3>
 <p>The declarations above are combined, in ATT database order, into one macro
 (<code>ble_service_trsps.h</code>):</p>
 <div class="highlight"><pre><span></span><code><span class="cp">#define ATT_TRSPS_SERVICE                                    \</span>
@@ -3102,7 +3102,7 @@ characteristic value, or descriptor — as one <code>ble_att_param_t</code>
 <span class="cp">    &amp;att_trsps_characteristic_udatrw01,                      \</span>
 <span class="cp">    &amp;att_trsps_udatrw01</span>
 </code></pre></div>
-<h3 id="25-implement-the-services-definitions-and-callback">2.5 Implement the Service's Definitions and Callback<a class="headerlink" href="#25-implement-the-services-definitions-and-callback" title="Permanent link">&para;</a></h3>
+<h3 id="25-implement-the-services-definitions-and-callback">2.5 Implement the Service's Definitions and Callback<a class="headerlink" href="#25-implement-the-services-definitions-and-callback" title="Permanent link">#</a></h3>
 <p><strong>Event codes</strong> the service posts to the application (<code>ble_service_trsps.h</code>):</p>
 <div class="highlight"><pre><span></span><code><span class="cp">#define BLESERVICE_TRSPS_UDATR01_READ_EVENT                   0x01</span>
 <span class="cp">#define BLESERVICE_TRSPS_UDATR01_READ_RSP_EVENT               0x02</span>
@@ -3150,11 +3150,11 @@ event — e.g. a write to <code>UDATRW01</code> sets <code>p_param-&gt;event = B
 and forwards it to the application's own registered callback. <code>handle_trsps_client()</code> does the
 mirror image for the Client role (read responses, write responses, notifications,
 indications).</p>
-<h2 id="3-create-a-customized-profile">3. Create a Customized Profile<a class="headerlink" href="#3-create-a-customized-profile" title="Permanent link">&para;</a></h2>
+<h2 id="3-create-a-customized-profile">3. Create a Customized Profile<a class="headerlink" href="#3-create-a-customized-profile" title="Permanent link">#</a></h2>
 <p>A profile combines one or more services into the attribute database for a link. The tables below
 are from <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/peripheral/periph-trsp"><code>periph-trsp</code></a>'s
 <code>ble-app-profile/src/ble_profile_def.c</code> and <code>include/ble_profile.h</code>.</p>
-<h3 id="31-combine-services-into-a-profile-table">3.1 Combine Services into a Profile Table<a class="headerlink" href="#31-combine-services-into-a-profile-table" title="Permanent link">&para;</a></h3>
+<h3 id="31-combine-services-into-a-profile-table">3.1 Combine Services into a Profile Table<a class="headerlink" href="#31-combine-services-into-a-profile-table" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="cm">/** Service Combination #00</span>
 <span class="cm"> * @note included ATT_GAPS_SERVICE, ATT_GATTS_SERVICE, ATT_DIS_SERVICE, ATT_TRSPS_SERVICE</span>
 <span class="cm">*/</span>
@@ -3169,7 +3169,7 @@ are from <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/exampl
 </code></pre></div>
 <p><code>ATT_NULL_INVALID</code> is a mandatory placeholder at index 0 (attribute handle 0 is reserved/invalid
 per the ATT spec); every other entry is one service's <code>ATT_..._SERVICE</code> combination macro (§2.4).</p>
-<h3 id="32-ble-link-definition-table">3.2 BLE Link Definition Table<a class="headerlink" href="#32-ble-link-definition-table" title="Permanent link">&para;</a></h3>
+<h3 id="32-ble-link-definition-table">3.2 BLE Link Definition Table<a class="headerlink" href="#32-ble-link-definition-table" title="Permanent link">#</a></h3>
 <p>Each link gets a Client profile pointer and a Server profile pointer (either may be <code>0</code>/NULL if
 that role isn't used on that link):</p>
 <div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="n">ble_att_role_by_id_t</span><span class="w"> </span><span class="n">att_db_link</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
@@ -3181,7 +3181,7 @@ that role isn't used on that link):</p>
 <span class="w">    </span><span class="p">},</span>
 <span class="p">};</span>
 </code></pre></div>
-<h3 id="33-ble-link-mapping-table">3.3 BLE Link Mapping Table<a class="headerlink" href="#33-ble-link-mapping-table" title="Permanent link">&para;</a></h3>
+<h3 id="33-ble-link-mapping-table">3.3 BLE Link Mapping Table<a class="headerlink" href="#33-ble-link-mapping-table" title="Permanent link">#</a></h3>
 <p>At runtime, each attribute in <code>att_service_comb00[]</code> gets a corresponding runtime handle/data
 slot (<code>ble_att_handle_param_t</code>) — the array is sized to match the profile table it mirrors:</p>
 <div class="highlight"><pre><span></span><code><span class="n">ble_att_handle_param_t</span><span class="w"> </span><span class="n">att_hdl_para_links00</span><span class="p">[</span><span class="n">SIZE_ARRAY_ROW</span><span class="p">(</span><span class="n">att_service_comb00</span><span class="p">)];</span><span class="w"> </span><span class="c1">// Link 0 Server</span>
@@ -3195,7 +3195,7 @@ slot (<code>ble_att_handle_param_t</code>) — the array is sized to match the p
 <span class="w">    </span><span class="p">},</span>
 <span class="p">};</span>
 </code></pre></div>
-<h3 id="34-ble-link-mapping-size-table">3.4 BLE Link Mapping Size Table<a class="headerlink" href="#34-ble-link-mapping-size-table" title="Permanent link">&para;</a></h3>
+<h3 id="34-ble-link-mapping-size-table">3.4 BLE Link Mapping Size Table<a class="headerlink" href="#34-ble-link-mapping-size-table" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="n">ble_att_db_mapping_by_id_size_t</span><span class="w"> </span><span class="n">att_db_mapping_size</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="c1">// Link 0</span>
@@ -3205,18 +3205,18 @@ slot (<code>ble_att_handle_param_t</code>) — the array is sized to match the p
 <span class="w">    </span><span class="p">},</span>
 <span class="p">};</span>
 </code></pre></div>
-<h3 id="35-maximum-number-of-connections">3.5 Maximum Number of Connections<a class="headerlink" href="#35-maximum-number-of-connections" title="Permanent link">&para;</a></h3>
+<h3 id="35-maximum-number-of-connections">3.5 Maximum Number of Connections<a class="headerlink" href="#35-maximum-number-of-connections" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">max_num_conn_host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">SIZE_ARRAY_ROW</span><span class="p">(</span><span class="n">att_db_mapping_size</span><span class="p">));</span>
 </code></pre></div>
 <p>The number of links is driven by how many rows exist in <code>att_db_mapping_size[]</code> — one row per
 link, matching <code>att_db_link[]</code>/<code>att_db_mapping[]</code>. <code>periph-trsp</code> defines one link
 (<code>CONFIG_BLE_SUPPORT_NUM_CONN_MAX=1</code>, wired to <code>BLE_SUPPORT_NUM_CONN_MAX</code> at build time).</p>
-<h3 id="36-ble-host-connection-link-information">3.6 BLE Host Connection Link Information<a class="headerlink" href="#36-ble-host-connection-link-information" title="Permanent link">&para;</a></h3>
+<h3 id="36-ble-host-connection-link-information">3.6 BLE Host Connection Link Information<a class="headerlink" href="#36-ble-host-connection-link-information" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">param_rsv_host</span><span class="p">[</span><span class="n">SIZE_ARRAY_ROW</span><span class="p">(</span><span class="n">att_db_mapping_size</span><span class="p">)][(</span><span class="n">REF_SIZE_LE_HOST_PARA</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)];</span>
 </code></pre></div>
 <p>Reserved working memory for the host layer, sized per link. The application's own per-link
 state is separate from this — see <code>ble_info_link0_t</code>/<code>ble_app_link_info[]</code> below.</p>
-<h3 id="37-define-the-number-of-connection-links-for-each-service">3.7 Define the Number of Connection Links for Each Service<a class="headerlink" href="#37-define-the-number-of-connection-links-for-each-service" title="Permanent link">&para;</a></h3>
+<h3 id="37-define-the-number-of-connection-links-for-each-service">3.7 Define the Number of Connection Links for Each Service<a class="headerlink" href="#37-define-the-number-of-connection-links-for-each-service" title="Permanent link">#</a></h3>
 <p>Each service that supports more than one simultaneous instance needs its own connection-count
 define, referenced by that service's internal per-link bookkeeping arrays
 (<code>ble_profile.h</code>):</p>
@@ -3225,7 +3225,7 @@ define, referenced by that service's internal per-link bookkeeping arrays
 <span class="cp">#define MAX_NUM_CONN_DIS       1</span>
 <span class="cp">#define MAX_NUM_CONN_TRSPS     1</span>
 </code></pre></div>
-<h3 id="38-implement-the-profiles-application-data-and-callback">3.8 Implement the Profile's Application Data and Callback<a class="headerlink" href="#38-implement-the-profiles-application-data-and-callback" title="Permanent link">&para;</a></h3>
+<h3 id="38-implement-the-profiles-application-data-and-callback">3.8 Implement the Profile's Application Data and Callback<a class="headerlink" href="#38-implement-the-profiles-application-data-and-callback" title="Permanent link">#</a></h3>
 <p>The application's own per-link attribute-information struct groups every service's info struct
 for that link:</p>
 <div class="highlight"><pre><span></span><code><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">ble_info_link0_s</span>
@@ -3364,6 +3364,8 @@ needs on top of everything above.</p>
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

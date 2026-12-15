@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    編譯第一個範例
+    編譯並燒錄 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    燒錄與除錯
+    在 VS Code 除錯
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2497,8 +2497,8 @@
   
 
 
-<h1 id="zigbee-application-note">Zigbee 應用說明<a class="headerlink" href="#zigbee-application-note" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">簡介<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<h1 id="zigbee-application-note">Zigbee 應用說明<a class="headerlink" href="#zigbee-application-note" title="Permanent link">#</a></h1>
+<h2 id="introduction">簡介<a class="headerlink" href="#introduction" title="Permanent link">#</a></h2>
 <p>本文主要介紹使用 RT58x 平台開發 Zigbee 應用所需的資訊，包括：</p>
 <ul>
 <li>Rafael Zigbee 應用程式軟體流程</li>
@@ -2509,7 +2509,7 @@
 </ul>
 <p>本說明涵蓋 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee"><code>examples/zigbee/</code></a> 下的 Zigbee 裝置範例——
 燈具、開關、插座、門鎖與感測器。</p>
-<h2 id="rafael-zigbee-application-software-flow">Rafael Zigbee 應用程式軟體流程<a class="headerlink" href="#rafael-zigbee-application-software-flow" title="Permanent link">&para;</a></h2>
+<h2 id="rafael-zigbee-application-software-flow">Rafael Zigbee 應用程式軟體流程<a class="headerlink" href="#rafael-zigbee-application-software-flow" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code>  +---------------------------- User Application ----------------------------+
   |                                                                          |
   |   Application input: button / sensor / timer   (device_api.c)            |
@@ -2565,7 +2565,7 @@
 <p>應用程式事件路徑僅從兩處進入：範例本身的輸入處理，以及 <code>zboss_signal_handler()</code> 回報網路狀態變更。ZCL 訊息處理常式直接對 command 作出動作——更新屬性、驅動硬體並透過無線方式回應——而不是發出應用程式事件。</p>
 <p>最底層標示為 RT58X 硬體平台，代表依上述軟體 task 的指示，實際執行訊號傳輸、周邊運作與 RF 通訊的實體硬體元件與積體電路。</p>
 <p>Rafael Zigbee 應用程式軟體流程的設計，使 Zigbee 應用程式能有效率地將使用者操作轉換為具體的裝置行為，並與無線網路中的其他裝置通訊，達成智慧連網裝置應用的目標。</p>
-<h3 id="calling-zboss-apis-from-the-application-task">從應用程式 Task 呼叫 ZBOSS API<a class="headerlink" href="#calling-zboss-apis-from-the-application-task" title="Permanent link">&para;</a></h3>
+<h3 id="calling-zboss-apis-from-the-application-task">從應用程式 Task 呼叫 ZBOSS API<a class="headerlink" href="#calling-zboss-apis-from-the-application-task" title="Permanent link">#</a></h3>
 <p>Zigbee stack 在其自己的 task（zbStackTask）中執行，因此從 <code>app_main_loop</code>（或任何其他應用程式 task）呼叫的 ZBOSS API，
 必須與它進行序列化（serialise）。請將每一個此類呼叫包在
 <code>ZB_THREAD_SAFE()</code> 中，它會取得並釋放 stack lock（<code>zbLock()</code> / <code>zbUnlock()</code>）：</p>
@@ -2578,7 +2578,7 @@
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/zigbee/zboss_port/include/zigbee_platform.h"><code>components/network/zigbee/zboss_port/include/zigbee_platform.h</code></a>。
 已在 stack 情境中執行的程式碼——ZCL 訊息處理常式與 <code>zboss_signal_handler()</code>——
 本來就持有該 lock，不得再次取得。</p>
-<h2 id="zigbee-example-source-code-file-structure">Zigbee 範例原始碼檔案結構<a class="headerlink" href="#zigbee-example-source-code-file-structure" title="Permanent link">&para;</a></h2>
+<h2 id="zigbee-example-source-code-file-structure">Zigbee 範例原始碼檔案結構<a class="headerlink" href="#zigbee-example-source-code-file-structure" title="Permanent link">#</a></h2>
 <p><div class="highlight"><pre><span></span><code>examples/zigbee/lighting-app/
 ├── CMakeLists.txt
 ├── Kconfig
@@ -2664,7 +2664,7 @@
 大小、tick 頻率與 heap 設定。</p>
 </li>
 </ul>
-<h2 id="zigbee-device-examples">Zigbee 裝置範例<a class="headerlink" href="#zigbee-device-examples" title="Permanent link">&para;</a></h2>
+<h2 id="zigbee-device-examples">Zigbee 裝置範例<a class="headerlink" href="#zigbee-device-examples" title="Permanent link">#</a></h2>
 <p>下表列出 Zigbee 裝置範例，以及各範例在其 <code>zcl_construction.c</code> 中宣告的 endpoint 定義。每個範例另外還會宣告第二個 endpoint，其中只包含
 OTA Upgrade cluster，並支援全部五種 EVB 目標。Role 欄為所發布的 <code>default-*.config</code> 檔案中設定的角色；它由 <code>CONFIG_HOSAL_SOC_IDLE_SLEEP</code> 決定，因此這些範例中的任何一個都
 可以編譯成任一種角色。</p>
@@ -2742,7 +2742,7 @@ OTA Upgrade cluster，並支援全部五種 EVB 目標。Role 欄為所發布的
 </table>
 <p>若要建立新的裝置類型，請從 cluster 組合最接近目標裝置的範例開始，並修改 <code>zcl_construction.c</code>（屬性、cluster、endpoint）、<code>zigbee_zcl_msg_handler.c</code>
 （command 處理）與 <code>device_api.c</code>（硬體控制）。</p>
-<h2 id="rt58x-evaluation-board-operation">RT58x 開發板操作<a class="headerlink" href="#rt58x-evaluation-board-operation" title="Permanent link">&para;</a></h2>
+<h2 id="rt58x-evaluation-board-operation">RT58x 開發板操作<a class="headerlink" href="#rt58x-evaluation-board-operation" title="Permanent link">#</a></h2>
 <ul>
 <li>各晶片可用的 GPIO 列於
   <a href="../SDK_Overview/pin_out.html">GPIO pinout 表</a>。範例所驅動的腳位是其 <code>device_api.c</code> 中編譯時的
@@ -2754,7 +2754,7 @@ OTA Upgrade cluster，並支援全部五種 EVB 目標。Role 欄為所發布的
 <li>燒錄方式請參閱 <a href="../SDK_Setup/sdk_extension.html#download-flash-the-board">Download (Flash the Board)</a>。</li>
 <li>JLink 除錯請參閱 <a href="../SDK_Setup/sdk-setup-jlink.html">J-Link setup</a>。</li>
 </ul>
-<h2 id="compilation-and-image-update-procedure">編譯與映像檔更新程序<a class="headerlink" href="#compilation-and-image-update-procedure" title="Permanent link">&para;</a></h2>
+<h2 id="compilation-and-image-update-procedure">編譯與映像檔更新程序<a class="headerlink" href="#compilation-and-image-update-procedure" title="Permanent link">#</a></h2>
 <p>每個 Zigbee 範例都是透過讓 CMake 指向其中一個 <code>default-&lt;CHIP&gt;-EVB.config</code> 檔案來編譯：</p>
 <div class="highlight"><pre><span></span><code>cmake<span class="w"> </span>-DCUSTOM_CONFIG_DIR<span class="o">=</span><span class="s2">"examples/zigbee/lighting-app/default-RT582-EVB.config"</span><span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build_zigbee<span class="w"> </span>-G<span class="w"> </span>Ninja
 cmake<span class="w"> </span>--build<span class="w"> </span>build_zigbee<span class="w"> </span>-j16
@@ -2873,6 +2873,8 @@ cmake<span class="w"> </span>--build<span class="w"> </span>build_zigbee<span cl
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

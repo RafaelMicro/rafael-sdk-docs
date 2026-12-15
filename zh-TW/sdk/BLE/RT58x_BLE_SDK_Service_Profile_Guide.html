@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    編譯第一個範例
+    編譯並燒錄 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    燒錄與除錯
+    在 VS Code 除錯
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2737,8 +2737,8 @@
   
 
 
-<h1 id="rt58x-ble-sdk-service-profile-guide">RT58x BLE SDK Service 與 Profile 指南<a class="headerlink" href="#rt58x-ble-sdk-service-profile-guide" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">簡介<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<h1 id="rt58x-ble-sdk-service-profile-guide">RT58x BLE SDK Service 與 Profile 指南<a class="headerlink" href="#rt58x-ble-sdk-service-profile-guide" title="Permanent link">#</a></h1>
+<h2 id="introduction">簡介<a class="headerlink" href="#introduction" title="Permanent link">#</a></h2>
 <p>本文件是使用 Rafael RT58x BLE SDK 建立自訂 BLE GATT service，並將多個 service 組合成 BLE
 profile 的參考資料。內容涵蓋 SDK 如何在程式碼中表示 ATT/GATT 屬性（<code>ble_att_param_t</code>）、如何建立 service 表格，
 以及如何將 service 組合成範例實際註冊的每條連線（per-link）profile。</p>
@@ -2747,16 +2747,16 @@ profile 的參考資料。內容涵蓋 SDK 如何在程式碼中表示 ATT/GATT 
 service，以及
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/peripheral/periph-trsp"><code>periph-trsp</code></a> 範例的 profile 組態——
 與原始指南中作為參考範例的是同一個 service。</p>
-<h2 id="1-att-and-gatt-introduction">1. ATT 與 GATT 簡介<a class="headerlink" href="#1-att-and-gatt-introduction" title="Permanent link">&para;</a></h2>
+<h2 id="1-att-and-gatt-introduction">1. ATT 與 GATT 簡介<a class="headerlink" href="#1-att-and-gatt-introduction" title="Permanent link">#</a></h2>
 <p>Generic Attribute Profile（GATT）定義了一個建構在 Attribute Protocol（ATT）之上的 service 框架。GATT 定義了探索、
 讀取、寫入、notify 與 indicate characteristic，以及設定 characteristic 廣播的程序與格式。</p>
-<h3 id="11-generic-attribute-profile-gatt">1.1 Generic Attribute Profile (GATT)<a class="headerlink" href="#11-generic-attribute-profile-gatt" title="Permanent link">&para;</a></h3>
+<h3 id="11-generic-attribute-profile-gatt">1.1 Generic Attribute Profile (GATT)<a class="headerlink" href="#11-generic-attribute-profile-gatt" title="Permanent link">#</a></h3>
 <p><strong>Profile</strong> 由完成某個使用情境所需的一或多個 <strong>service</strong> 組成。<strong>Service</strong>
 由 <strong>characteristic</strong> 或對其他 service 的參照組成。每個 characteristic
 包含一個值與選用的 descriptor。Service、characteristic 及其組成部分在 GATT server 上
 全都以 <strong>Attribute</strong> 表示（Bluetooth Core Specification，Vol 3，Part
 G）。</p>
-<h3 id="12-attribute-protocol-att">1.2 Attribute Protocol (ATT)<a class="headerlink" href="#12-attribute-protocol-att" title="Permanent link">&para;</a></h3>
+<h3 id="12-attribute-protocol-att">1.2 Attribute Protocol (ATT)<a class="headerlink" href="#12-attribute-protocol-att" title="Permanent link">#</a></h3>
 <p>一個 Attribute 有四個部分：</p>
 <ul>
 <li><strong>Attribute Handle</strong>——用來識別特定 attribute 的索引。</li>
@@ -2771,9 +2771,9 @@ G）。</p>
 declaration（例如用於 notify/indicate 的 Client Characteristic Configuration）。</p>
 <p>本文未涵蓋的其他 declaration 類型（Include、Server Characteristic Configuration、
 Characteristic Presentation Format 等）請參閱 Bluetooth Core Specification，Vol 3，Part G。</p>
-<h2 id="2-create-a-customized-service">2. 建立自訂 Service<a class="headerlink" href="#2-create-a-customized-service" title="Permanent link">&para;</a></h2>
+<h2 id="2-create-a-customized-service">2. 建立自訂 Service<a class="headerlink" href="#2-create-a-customized-service" title="Permanent link">#</a></h2>
 <p>Profile 由一或多個 service 組成，因此要先建立 service。</p>
-<h3 id="21-design-the-service-hierarchy">2.1 設計 Service 階層<a class="headerlink" href="#21-design-the-service-hierarchy" title="Permanent link">&para;</a></h3>
+<h3 id="21-design-the-service-hierarchy">2.1 設計 Service 階層<a class="headerlink" href="#21-design-the-service-hierarchy" title="Permanent link">#</a></h3>
 <p>針對每個 characteristic，決定其 <strong>Properties</strong>——它們決定了 characteristic
 的值可以如何使用：</p>
 <table>
@@ -2888,7 +2888,7 @@ Descriptor（CCCD），讓 client 能啟用／停用它。</p>
 只有在 Characteristic Value declaration 的 Properties 包含 Read <strong>且</strong>裝置為 Peripheral 時，其值才會被設為固定值——
 此時收到 Read Request 時會直接回傳該固定值。否則（本 SDK 內附的所有 service 皆是如此）
 該值保持為零，實際資料由 service 的回呼函式產生。</p>
-<h3 id="22-the-ble_att_param_t-structure">2.2 <code>ble_att_param_t</code> 結構<a class="headerlink" href="#22-the-ble_att_param_t-structure" title="Permanent link">&para;</a></h3>
+<h3 id="22-the-ble_att_param_t-structure">2.2 <code>ble_att_param_t</code> 結構<a class="headerlink" href="#22-the-ble_att_param_t-structure" title="Permanent link">#</a></h3>
 <p>SDK 將每個 Attribute——service declaration、characteristic declaration、
 characteristic value 或 descriptor——都表示為一個 <code>ble_att_param_t</code>
 （<code>components/network/bluetooth/ble-host/ble-cmd-api/include/ble_att_gatt.h</code>）：</p>
@@ -2981,7 +2981,7 @@ characteristic value 或 descriptor——都表示為一個 <code>ble_att_param_
   其他所有 declaration 都將其設為 <code>attr_null_access</code>（定義於
   <code>ble_service_common.c</code> 的空操作函式），因為它們不需要回呼函式。</li>
 </ul>
-<h3 id="23-worked-example-the-trsps-service">2.3 實作範例：TRSPS Service<a class="headerlink" href="#23-worked-example-the-trsps-service" title="Permanent link">&para;</a></h3>
+<h3 id="23-worked-example-the-trsps-service">2.3 實作範例：TRSPS Service<a class="headerlink" href="#23-worked-example-the-trsps-service" title="Permanent link">#</a></h3>
 <p>取自
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/bluetooth/ble-host/ble-service/trsps/src/ble_service_trsps.c"><code>ble_service_trsps.c</code></a>
 的真實 UUID 與 declaration：</p>
@@ -3087,7 +3087,7 @@ characteristic value 或 descriptor——都表示為一個 <code>ble_att_param_
 <span class="w">    </span><span class="n">ble_svcs_trsps_handler</span><span class="p">,</span>
 <span class="p">};</span>
 </code></pre></div>
-<h3 id="24-combine-into-a-service-table">2.4 組合成 Service 表格<a class="headerlink" href="#24-combine-into-a-service-table" title="Permanent link">&para;</a></h3>
+<h3 id="24-combine-into-a-service-table">2.4 組合成 Service 表格<a class="headerlink" href="#24-combine-into-a-service-table" title="Permanent link">#</a></h3>
 <p>上述 declaration 會依 ATT 資料庫的順序，組合成一個巨集
 （<code>ble_service_trsps.h</code>）：</p>
 <div class="highlight"><pre><span></span><code><span class="cp">#define ATT_TRSPS_SERVICE                                    \</span>
@@ -3100,7 +3100,7 @@ characteristic value 或 descriptor——都表示為一個 <code>ble_att_param_
 <span class="cp">    &amp;att_trsps_characteristic_udatrw01,                      \</span>
 <span class="cp">    &amp;att_trsps_udatrw01</span>
 </code></pre></div>
-<h3 id="25-implement-the-services-definitions-and-callback">2.5 實作 Service 的定義與回呼函式<a class="headerlink" href="#25-implement-the-services-definitions-and-callback" title="Permanent link">&para;</a></h3>
+<h3 id="25-implement-the-services-definitions-and-callback">2.5 實作 Service 的定義與回呼函式<a class="headerlink" href="#25-implement-the-services-definitions-and-callback" title="Permanent link">#</a></h3>
 <p>Service 傳送給應用程式的<strong>事件碼</strong>（<code>ble_service_trsps.h</code>）：</p>
 <div class="highlight"><pre><span></span><code><span class="cp">#define BLESERVICE_TRSPS_UDATR01_READ_EVENT                   0x01</span>
 <span class="cp">#define BLESERVICE_TRSPS_UDATR01_READ_RSP_EVENT               0x02</span>
@@ -3148,11 +3148,11 @@ CCCD 的讀取／寫入則由
 並轉送給應用程式自己註冊的回呼函式。<code>handle_trsps_client()</code> 則針對 Client 角色做對應的處理
 （read response、write response、notification、
 indication）。</p>
-<h2 id="3-create-a-customized-profile">3. 建立自訂 Profile<a class="headerlink" href="#3-create-a-customized-profile" title="Permanent link">&para;</a></h2>
+<h2 id="3-create-a-customized-profile">3. 建立自訂 Profile<a class="headerlink" href="#3-create-a-customized-profile" title="Permanent link">#</a></h2>
 <p>Profile 將一或多個 service 組合成一條連線的 attribute 資料庫。以下表格取自
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/peripheral/periph-trsp"><code>periph-trsp</code></a> 的
 <code>ble-app-profile/src/ble_profile_def.c</code> 與 <code>include/ble_profile.h</code>。</p>
-<h3 id="31-combine-services-into-a-profile-table">3.1 將 Service 組合成 Profile 表格<a class="headerlink" href="#31-combine-services-into-a-profile-table" title="Permanent link">&para;</a></h3>
+<h3 id="31-combine-services-into-a-profile-table">3.1 將 Service 組合成 Profile 表格<a class="headerlink" href="#31-combine-services-into-a-profile-table" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="cm">/** Service Combination #00</span>
 <span class="cm"> * @note included ATT_GAPS_SERVICE, ATT_GATTS_SERVICE, ATT_DIS_SERVICE, ATT_TRSPS_SERVICE</span>
 <span class="cm">*/</span>
@@ -3167,7 +3167,7 @@ indication）。</p>
 </code></pre></div>
 <p><code>ATT_NULL_INVALID</code> 是位於 index 0 的必要佔位項目（依 ATT 規格，attribute handle 0 為保留／無效）；
 其他每個項目都是某個 service 的 <code>ATT_..._SERVICE</code> 組合巨集（§2.4）。</p>
-<h3 id="32-ble-link-definition-table">3.2 BLE 連線定義表格<a class="headerlink" href="#32-ble-link-definition-table" title="Permanent link">&para;</a></h3>
+<h3 id="32-ble-link-definition-table">3.2 BLE 連線定義表格<a class="headerlink" href="#32-ble-link-definition-table" title="Permanent link">#</a></h3>
 <p>每條連線都有一個 Client profile 指標與一個 Server profile 指標（若該連線未使用該角色，
 則可為 <code>0</code>/NULL）：</p>
 <div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="n">ble_att_role_by_id_t</span><span class="w"> </span><span class="n">att_db_link</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
@@ -3179,7 +3179,7 @@ indication）。</p>
 <span class="w">    </span><span class="p">},</span>
 <span class="p">};</span>
 </code></pre></div>
-<h3 id="33-ble-link-mapping-table">3.3 BLE 連線對應表格<a class="headerlink" href="#33-ble-link-mapping-table" title="Permanent link">&para;</a></h3>
+<h3 id="33-ble-link-mapping-table">3.3 BLE 連線對應表格<a class="headerlink" href="#33-ble-link-mapping-table" title="Permanent link">#</a></h3>
 <p>執行時，<code>att_service_comb00[]</code> 中的每個 attribute 都會對應到一個執行時期的 handle/資料
 槽位（<code>ble_att_handle_param_t</code>）——該陣列的大小與其所對應的 profile 表格一致：</p>
 <div class="highlight"><pre><span></span><code><span class="n">ble_att_handle_param_t</span><span class="w"> </span><span class="n">att_hdl_para_links00</span><span class="p">[</span><span class="n">SIZE_ARRAY_ROW</span><span class="p">(</span><span class="n">att_service_comb00</span><span class="p">)];</span><span class="w"> </span><span class="c1">// Link 0 Server</span>
@@ -3193,7 +3193,7 @@ indication）。</p>
 <span class="w">    </span><span class="p">},</span>
 <span class="p">};</span>
 </code></pre></div>
-<h3 id="34-ble-link-mapping-size-table">3.4 BLE 連線對應大小表格<a class="headerlink" href="#34-ble-link-mapping-size-table" title="Permanent link">&para;</a></h3>
+<h3 id="34-ble-link-mapping-size-table">3.4 BLE 連線對應大小表格<a class="headerlink" href="#34-ble-link-mapping-size-table" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="n">ble_att_db_mapping_by_id_size_t</span><span class="w"> </span><span class="n">att_db_mapping_size</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="c1">// Link 0</span>
@@ -3203,18 +3203,18 @@ indication）。</p>
 <span class="w">    </span><span class="p">},</span>
 <span class="p">};</span>
 </code></pre></div>
-<h3 id="35-maximum-number-of-connections">3.5 最大連線數<a class="headerlink" href="#35-maximum-number-of-connections" title="Permanent link">&para;</a></h3>
+<h3 id="35-maximum-number-of-connections">3.5 最大連線數<a class="headerlink" href="#35-maximum-number-of-connections" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">max_num_conn_host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">SIZE_ARRAY_ROW</span><span class="p">(</span><span class="n">att_db_mapping_size</span><span class="p">));</span>
 </code></pre></div>
 <p>連線數量由 <code>att_db_mapping_size[]</code> 中的列數決定——每條連線一列，與
 <code>att_db_link[]</code>/<code>att_db_mapping[]</code> 相符。<code>periph-trsp</code> 定義了一條連線
 （<code>CONFIG_BLE_SUPPORT_NUM_CONN_MAX=1</code>，於編譯時對應到 <code>BLE_SUPPORT_NUM_CONN_MAX</code>）。</p>
-<h3 id="36-ble-host-connection-link-information">3.6 BLE Host 連線資訊<a class="headerlink" href="#36-ble-host-connection-link-information" title="Permanent link">&para;</a></h3>
+<h3 id="36-ble-host-connection-link-information">3.6 BLE Host 連線資訊<a class="headerlink" href="#36-ble-host-connection-link-information" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">param_rsv_host</span><span class="p">[</span><span class="n">SIZE_ARRAY_ROW</span><span class="p">(</span><span class="n">att_db_mapping_size</span><span class="p">)][(</span><span class="n">REF_SIZE_LE_HOST_PARA</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)];</span>
 </code></pre></div>
 <p>供 host 層使用的保留工作記憶體，依每條連線決定大小。應用程式自己的每條連線狀態與此分開——
 請參閱下方的 <code>ble_info_link0_t</code>/<code>ble_app_link_info[]</code>。</p>
-<h3 id="37-define-the-number-of-connection-links-for-each-service">3.7 定義每個 Service 的連線數量<a class="headerlink" href="#37-define-the-number-of-connection-links-for-each-service" title="Permanent link">&para;</a></h3>
+<h3 id="37-define-the-number-of-connection-links-for-each-service">3.7 定義每個 Service 的連線數量<a class="headerlink" href="#37-define-the-number-of-connection-links-for-each-service" title="Permanent link">#</a></h3>
 <p>每個支援多個同時實例的 service 都需要自己的連線數量定義，
 供該 service 內部的每條連線管理陣列參照
 （<code>ble_profile.h</code>）：</p>
@@ -3223,7 +3223,7 @@ indication）。</p>
 <span class="cp">#define MAX_NUM_CONN_DIS       1</span>
 <span class="cp">#define MAX_NUM_CONN_TRSPS     1</span>
 </code></pre></div>
-<h3 id="38-implement-the-profiles-application-data-and-callback">3.8 實作 Profile 的應用程式資料與回呼函式<a class="headerlink" href="#38-implement-the-profiles-application-data-and-callback" title="Permanent link">&para;</a></h3>
+<h3 id="38-implement-the-profiles-application-data-and-callback">3.8 實作 Profile 的應用程式資料與回呼函式<a class="headerlink" href="#38-implement-the-profiles-application-data-and-callback" title="Permanent link">#</a></h3>
 <p>應用程式自己的每條連線 attribute 資訊結構，會將該連線上每個 service 的資訊結構集合在一起：</p>
 <div class="highlight"><pre><span></span><code><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">ble_info_link0_s</span>
 <span class="p">{</span>
@@ -3359,6 +3359,8 @@ ble_svcs_trsps_evt_handler)</code>），並實作 <code>ble_svcs_trsps_evt_handl
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2731,11 +2731,11 @@
   
 
 
-<h1 id="miu-ftd-example-guide">miu-ftd Example Guide<a class="headerlink" href="#miu-ftd-example-guide" title="Permanent link">&para;</a></h1>
-<h2 id="1-what-is-the-miu-ftd-example">1. What is the miu-ftd Example?<a class="headerlink" href="#1-what-is-the-miu-ftd-example" title="Permanent link">&para;</a></h2>
+<h1 id="miu-ftd-example-guide">miu-ftd Example Guide<a class="headerlink" href="#miu-ftd-example-guide" title="Permanent link">#</a></h1>
+<h2 id="1-what-is-the-miu-ftd-example">1. What is the miu-ftd Example?<a class="headerlink" href="#1-what-is-the-miu-ftd-example" title="Permanent link">#</a></h2>
 <p>The <code>miu-ftd</code> example serves as the reference implementation for an <strong>OpenThread FTD (Full Thread Device)</strong> within the Mesh It Up (MIU) SDK. It integrates Sub-GHz connectivity for robust and automatic mesh networking capabilities. This example demonstrates how to configure core network parameters, utilize OpenThread CLI commands, and establish application-level communication between devices.</p>
 <hr />
-<h2 id="2configuration-options">2.Configuration Options<a class="headerlink" href="#2configuration-options" title="Permanent link">&para;</a></h2>
+<h2 id="2configuration-options">2.Configuration Options<a class="headerlink" href="#2configuration-options" title="Permanent link">#</a></h2>
 <p>The behavior of the <code>miu-ftd</code> example is influenced by several build-time configuration options, typically found in the project's <code>sdk_config.h</code> or a similar configuration file.</p>
 <ul>
 <li><strong><code>CONFIG_APP_TASK_OTA_ENABLE</code></strong>:
@@ -2745,9 +2745,9 @@
 </li>
 </ul>
 <hr />
-<h2 id="3-application-structure-and-core-functions-app_taskc-deep-dive">3. Application Structure and Core Functions (app_task.c Deep Dive)<a class="headerlink" href="#3-application-structure-and-core-functions-app_taskc-deep-dive" title="Permanent link">&para;</a></h2>
+<h2 id="3-application-structure-and-core-functions-app_taskc-deep-dive">3. Application Structure and Core Functions (app_task.c Deep Dive)<a class="headerlink" href="#3-application-structure-and-core-functions-app_taskc-deep-dive" title="Permanent link">#</a></h2>
 <p>The <code>app_task.c</code> manages the main application lifecycle using FreeRTOS tasks.</p>
-<h3 id="31-task-synchronization-and-safety">3.1 Task Synchronization and Safety<a class="headerlink" href="#31-task-synchronization-and-safety" title="Permanent link">&para;</a></h3>
+<h3 id="31-task-synchronization-and-safety">3.1 Task Synchronization and Safety<a class="headerlink" href="#31-task-synchronization-and-safety" title="Permanent link">#</a></h3>
 <p>The application logic runs within the app_task. To ensure system stability, it employs a Notification mechanism and strict Thread-Safe wrappers.
 * <strong>Task Notification (ulTaskNotifyTake):</strong>   <br />
     The task remains in a blocked state until notified, reducing CPU usage.
@@ -2774,16 +2774,16 @@
 <ul>
 <li><strong><code>ot_stateChangeCallback</code></strong>: Triggered when the device's Thread role changes. It now directly notifies the app_task to handle state updates.</li>
 </ul>
-<h3 id="32-application-services">3.2 Application Services<a class="headerlink" href="#32-application-services" title="Permanent link">&para;</a></h3>
+<h3 id="32-application-services">3.2 Application Services<a class="headerlink" href="#32-application-services" title="Permanent link">#</a></h3>
 <p>The <code>app_task.c</code> integrates and utilizes the following MIU services (enabled via configuration flags):
 * <strong>OTA (app_ota.h)</strong>: Manages firmware updates.
 * <strong>LED Control (app_led.h)</strong>: Manages application-specific LED behaviors.
 * <strong>UDP Service (app_udp.h)</strong>: Manages application-specific UDP behaviors.
 * <strong>UART Control (app_uart.h)</strong>: Manages application-specific UART behaviors.</p>
 <hr />
-<h2 id="4-common-openthread-and-miu-cli-commands">4. Common OpenThread and MIU CLI Commands<a class="headerlink" href="#4-common-openthread-and-miu-cli-commands" title="Permanent link">&para;</a></h2>
+<h2 id="4-common-openthread-and-miu-cli-commands">4. Common OpenThread and MIU CLI Commands<a class="headerlink" href="#4-common-openthread-and-miu-cli-commands" title="Permanent link">#</a></h2>
 <p>The device supports both the standard OpenThread CLI and custom MIU application commands, all accessible via the serial port.</p>
-<h3 id="41-standard-openthread-commands">4.1 Standard OpenThread Commands<a class="headerlink" href="#41-standard-openthread-commands" title="Permanent link">&para;</a></h3>
+<h3 id="41-standard-openthread-commands">4.1 Standard OpenThread Commands<a class="headerlink" href="#41-standard-openthread-commands" title="Permanent link">#</a></h3>
 <p>The device supports standard OpenThread commands and custom MIU application commands.</p>
 <table>
 <thead>
@@ -2821,7 +2821,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="42-miu-application-commands-proprietary">4.2 MIU Application Commands (Proprietary)<a class="headerlink" href="#42-miu-application-commands-proprietary" title="Permanent link">&para;</a></h3>
+<h3 id="42-miu-application-commands-proprietary">4.2 MIU Application Commands (Proprietary)<a class="headerlink" href="#42-miu-application-commands-proprietary" title="Permanent link">#</a></h3>
 <p>The proprietary commands are available under the <code>app</code> namespace, implemented in <code>app_task.c</code> via the <code>_cli_cmd_miu_app</code> function. These commands are essential for leveraging the MIU proprietary services.</p>
 <table>
 <thead>
@@ -2854,7 +2854,7 @@
 </tbody>
 </table>
 <hr />
-<h2 id="5-network-parameter-settings">5. Network Parameter Settings<a class="headerlink" href="#5-network-parameter-settings" title="Permanent link">&para;</a></h2>
+<h2 id="5-network-parameter-settings">5. Network Parameter Settings<a class="headerlink" href="#5-network-parameter-settings" title="Permanent link">#</a></h2>
 <p>You can find the default network configuration in <code>app_task.c</code> inside the <code>otdatasetInit</code> function. The example uses the following <code>AppNetworkConfig</code> structure to define the initial Thread network parameters:</p>
 <div class="highlight"><pre><span></span><code><span class="n">AppNetworkConfig</span><span class="w"> </span><span class="n">netconfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="p">.</span><span class="n">networkName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Rafael Miu"</span><span class="p">,</span>
@@ -2872,7 +2872,7 @@
 <div class="highlight"><pre><span></span><code>factoryreset
 </code></pre></div>
 <hr />
-<h2 id="6-sub-ghz-frequency-data-rate-configuration">6. Sub-GHz Frequency &amp; Data Rate Configuration<a class="headerlink" href="#6-sub-ghz-frequency-data-rate-configuration" title="Permanent link">&para;</a></h2>
+<h2 id="6-sub-ghz-frequency-data-rate-configuration">6. Sub-GHz Frequency &amp; Data Rate Configuration<a class="headerlink" href="#6-sub-ghz-frequency-data-rate-configuration" title="Permanent link">#</a></h2>
 <p>The MIU SDK leverages the Rafael RT58x's Sub-GHz capabilities, allowing flexible configuration of frequency bands and data rates. These are defined at <strong>compile-time</strong> using specific configuration macros, typically found in <code>sdk_config.h</code> or the project's <code>CMakeLists.txt</code>.</p>
 <ul>
 <li>
@@ -2901,9 +2901,9 @@
 </ul>
 <p><strong>Important:</strong> For devices to communicate within the same mesh network, they <strong>must be configured with the same frequency band and data rate</strong> during compilation.</p>
 <hr />
-<h2 id="7-getting-started-forming-a-mesh-network-two-devices">7. Getting Started: Forming a Mesh Network (Two Devices)<a class="headerlink" href="#7-getting-started-forming-a-mesh-network-two-devices" title="Permanent link">&para;</a></h2>
+<h2 id="7-getting-started-forming-a-mesh-network-two-devices">7. Getting Started: Forming a Mesh Network (Two Devices)<a class="headerlink" href="#7-getting-started-forming-a-mesh-network-two-devices" title="Permanent link">#</a></h2>
 <p>This section demonstrates how to set up a basic Mesh network using two <code>miu-ftd</code> devices. Ensure both devices have the <code>miu-ftd.bin</code> firmware flashed (refer to the <a href="../Quick-start.html">Quick Start Guide</a> if needed).</p>
-<h3 id="71-device-1-becoming-the-leader">7.1 Device 1: Becoming the Leader<a class="headerlink" href="#71-device-1-becoming-the-leader" title="Permanent link">&para;</a></h3>
+<h3 id="71-device-1-becoming-the-leader">7.1 Device 1: Becoming the Leader<a class="headerlink" href="#71-device-1-becoming-the-leader" title="Permanent link">#</a></h3>
 <p>Upon booting Device 1, you will first see the default configuration output in the UART terminal:</p>
 <div class="highlight"><pre><span></span><code>Mesh It Up FTD
 Band             : SubG_915M
@@ -2926,7 +2926,7 @@ UDP PORT         : 0x162e
 <p>To initiate the mesh network, use the following OpenThread CLI command to promote Device 1 to a <strong>Leader</strong>:</p>
 <div class="highlight"><pre><span></span><code>state<span class="w"> </span>leader
 </code></pre></div>
-<h3 id="72-device-2-joining-the-mesh-network">7.2 Device 2: Joining the Mesh Network<a class="headerlink" href="#72-device-2-joining-the-mesh-network" title="Permanent link">&para;</a></h3>
+<h3 id="72-device-2-joining-the-mesh-network">7.2 Device 2: Joining the Mesh Network<a class="headerlink" href="#72-device-2-joining-the-mesh-network" title="Permanent link">#</a></h3>
 <p>Booting Device 2 will display the same initial configuration and detached role as Device 1:</p>
 <div class="highlight"><pre><span></span><code>Mesh It Up FTD
 Band             : SubG_915M
@@ -2958,9 +2958,9 @@ local IPv6 Address : fe80:0:0:0:0:0:0:0
 </code></pre></div>
 <p>At this point, you have successfully formed a two-device Thread Mesh network!</p>
 <hr />
-<h2 id="8-udp-communication-and-application-control-commands">8. UDP Communication and Application Control Commands<a class="headerlink" href="#8-udp-communication-and-application-control-commands" title="Permanent link">&para;</a></h2>
+<h2 id="8-udp-communication-and-application-control-commands">8. UDP Communication and Application Control Commands<a class="headerlink" href="#8-udp-communication-and-application-control-commands" title="Permanent link">#</a></h2>
 <p>The <code>miu-ftd</code> example includes basic UDP communication capabilities, allowing devices to send and receive data, including application-specific control commands. The MIU SDK provides specialized CLI commands to interact with these application-level features.</p>
-<h3 id="81-sending-raw-udp-data-app-udp-send">8.1 Sending Raw UDP Data (<code>app udp send</code>)<a class="headerlink" href="#81-sending-raw-udp-data-app-udp-send" title="Permanent link">&para;</a></h3>
+<h3 id="81-sending-raw-udp-data-app-udp-send">8.1 Sending Raw UDP Data (<code>app udp send</code>)<a class="headerlink" href="#81-sending-raw-udp-data-app-udp-send" title="Permanent link">#</a></h3>
 <p>You can send arbitrary hexadecimal or string data as a UDP payload to a specific IPv6 address. This is useful for testing raw data transfer.</p>
 <ul>
 <li><strong>Syntax:</strong>
@@ -2972,7 +2972,7 @@ app<span class="w"> </span>udp<span class="w"> </span>send<span class="w"> </spa
     <div class="highlight"><pre><span></span><code>app<span class="w"> </span>udp<span class="w"> </span>send<span class="w"> </span>fd00:db8:0:0:200:0:0:0<span class="w"> </span>-x<span class="w"> </span><span class="m">123456</span>
 </code></pre></div></li>
 </ul>
-<h3 id="82-other-application-commands-app-help">8.2 Other Application Commands (<code>app help</code>)<a class="headerlink" href="#82-other-application-commands-app-help" title="Permanent link">&para;</a></h3>
+<h3 id="82-other-application-commands-app-help">8.2 Other Application Commands (<code>app help</code>)<a class="headerlink" href="#82-other-application-commands-app-help" title="Permanent link">#</a></h3>
 <p>To see other basic application-level CLI commands, type <code>app help</code>:</p>
 <div class="highlight"><pre><span></span><code>app<span class="w"> </span><span class="nb">help</span>
 </code></pre></div>
@@ -2984,7 +2984,7 @@ app led &lt;on/off/toggle/flash&gt;
 app mem
 </code></pre></div>
 <hr />
-<h2 id="9-setting-network-parameters-via-cli">9. Setting Network Parameters via CLI<a class="headerlink" href="#9-setting-network-parameters-via-cli" title="Permanent link">&para;</a></h2>
+<h2 id="9-setting-network-parameters-via-cli">9. Setting Network Parameters via CLI<a class="headerlink" href="#9-setting-network-parameters-via-cli" title="Permanent link">#</a></h2>
 <p>Beyond the default configuration, you can dynamically adjust various Thread network parameters using the OpenThread CLI.</p>
 <div class="highlight"><pre><span></span><code>dataset<span class="w"> </span>panid<span class="w"> </span>0x1234
 dataset<span class="w"> </span>commit<span class="w"> </span>active
@@ -2998,7 +2998,7 @@ For a full list of available OpenThread CLI commands, refer to the <a href="http
 Common examples: <code>state</code>, <code>dataset</code>, <code>factoryreset</code>.</p>
 </blockquote>
 <hr />
-<h2 id="10-next-steps">10. Next Steps<a class="headerlink" href="#10-next-steps" title="Permanent link">&para;</a></h2>
+<h2 id="10-next-steps">10. Next Steps<a class="headerlink" href="#10-next-steps" title="Permanent link">#</a></h2>
 <p>Now that you've successfully created a basic Mesh network with <code>miu-ftd</code> devices, you can explore more advanced functionalities:</p>
 <ul>
 <li><strong>Explore other examples:</strong> Learn to run <code>miu-mtd</code> or <code>miu-sniffer</code> to understand different MIU example.<ul>
@@ -3113,6 +3113,8 @@ Common examples: <code>state</code>, <code>dataset</code>, <code>factoryreset</c
     
     
       <script src="../../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../../javascripts/chip-selector.js"></script>
       
     
   </body>

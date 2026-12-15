@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2576,8 +2576,8 @@
   
 
 
-<h1 id="rt58x-bootloader-fota-guide">RT58x Bootloader FOTA Guide<a class="headerlink" href="#rt58x-bootloader-fota-guide" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<h1 id="rt58x-bootloader-fota-guide">RT58x Bootloader FOTA Guide<a class="headerlink" href="#rt58x-bootloader-fota-guide" title="Permanent link">#</a></h1>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">#</a></h2>
 <p>This document describes the RT58x/RT584 bootloader's FOTA (firmware
 over-the-air) update flow: the memory layout it depends on, the shared
 <code>fota_information_t</code> "Upgrade Information" struct a host uses to stage an
@@ -2594,7 +2594,7 @@ guides, which did not match this implementation.</p>
 <code>#ifdef CONFIG_&lt;CHIP&gt;_NONE_OS</code>): <strong>RT582, RT583</strong> (Cortex-M3) and <strong>RT584H,
 RT584HA4, RT584L, RF1301</strong> (Cortex-M33). The two groups differ in memory layout
 and in whether a legacy (pre-secure-boot) silicon revision exists.</p>
-<h2 id="1-memory-map">1. Memory map<a class="headerlink" href="#1-memory-map" title="Permanent link">&para;</a></h2>
+<h2 id="1-memory-map">1. Memory map<a class="headerlink" href="#1-memory-map" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -2695,7 +2695,7 @@ since the buffer sits above the application partition:</p>
 </tr>
 </tbody>
 </table>
-<h2 id="2-fota_information_t-upgrade-information">2. <code>fota_information_t</code> (Upgrade Information)<a class="headerlink" href="#2-fota_information_t-upgrade-information" title="Permanent link">&para;</a></h2>
+<h2 id="2-fota_information_t-upgrade-information">2. <code>fota_information_t</code> (Upgrade Information)<a class="headerlink" href="#2-fota_information_t-upgrade-information" title="Permanent link">#</a></h2>
 <p>The structure at <code>FOTA_UPDATE_BANK_INFO_ADDRESS</code> is defined once in
 <code>fota_define.h</code> and shared by the host-side FOTA writer and the bootloader.
 Offsets below are the actual compiled layout (4-byte fields aligned to 4
@@ -2766,7 +2766,7 @@ bytes; no <code>packed</code> attribute is used):</p>
 </tr>
 </tbody>
 </table>
-<h3 id="21-example-values-by-mode">2.1 Example values by mode<a class="headerlink" href="#21-example-values-by-mode" title="Permanent link">&para;</a></h3>
+<h3 id="21-example-values-by-mode">2.1 Example values by mode<a class="headerlink" href="#21-example-values-by-mode" title="Permanent link">#</a></h3>
 <p>What a host is expected to write before setting <code>fotabank_ready</code>, for each
 combination of the <code>fota_image_info</code> bits (<code>0x8000</code>/<code>APP_START_ADDRESS</code> below
 stand for whatever this chip's <code>FOTA_UPDATE_BANK_INFO_ADDRESS</code>/
@@ -2832,7 +2832,7 @@ only apply to a build with secure boot enabled (§3.1) — that verification
 path runs unconditionally whenever <code>fotabank_ready</code> is set on such a build,
 so an unsigned image (<code>0x00</code>/<code>0x01</code>) staged there would simply fail ECDSA
 verification rather than being treated as unsigned-and-fine.</p>
-<h2 id="3-boot-sequence-mainc">3. Boot sequence (<code>main.c</code>)<a class="headerlink" href="#3-boot-sequence-mainc" title="Permanent link">&para;</a></h2>
+<h2 id="3-boot-sequence-mainc">3. Boot sequence (<code>main.c</code>)<a class="headerlink" href="#3-boot-sequence-mainc" title="Permanent link">#</a></h2>
 <p>This is a state machine, so it's drawn as a Mermaid state diagram rather than a
 flowchart: each <code>&lt;&lt;choice&gt;&gt;</code> pseudostate is a branch point, and the
 <code>Reboot -&gt; ISPLoop</code> restart is just an ordinary back-transition — a real
@@ -2888,7 +2888,7 @@ stateDiagram-v2
 <p>The <code>&lt;&lt;choice&gt;&gt;</code> boxes only carry a short edge label rather than the fuller
 condition detail (exact field names, magic values, etc.) — that detail is in
 §3.1–§3.4 below.</p>
-<h3 id="31-isp-loop-then-boot-decision">3.1 ISP loop, then boot decision<a class="headerlink" href="#31-isp-loop-then-boot-decision" title="Permanent link">&para;</a></h3>
+<h3 id="31-isp-loop-then-boot-decision">3.1 ISP loop, then boot decision<a class="headerlink" href="#31-isp-loop-then-boot-decision" title="Permanent link">#</a></h3>
 <p><code>bootloader_uart_init()</code> + <code>bootloader_run_loop()</code> run first and implement a
 UART-based In-System-Programming mode (§5) driven by a watchdog
 (<code>keep_alive_set(&amp;g_keep_alive_init_cfg, 50)</code> in <code>bootloader.c</code>); once the
@@ -2900,7 +2900,7 @@ secure boot at all. All builds then read the secure-info page and check for
 <code>PK_MAGIC_PATTERN</code> (<code>0x72A34B50</code>); its absence also disables secure boot for
 that boot. In both "no secure boot" cases <code>fota_check</code> is set true
 unconditionally — an unsigned, unverified FOTA image will be applied.</p>
-<h3 id="32-fota-image-pre-verification-secure-boot-only">3.2 FOTA image pre-verification (secure boot only)<a class="headerlink" href="#32-fota-image-pre-verification-secure-boot-only" title="Permanent link">&para;</a></h3>
+<h3 id="32-fota-image-pre-verification-secure-boot-only">3.2 FOTA image pre-verification (secure boot only)<a class="headerlink" href="#32-fota-image-pre-verification-secure-boot-only" title="Permanent link">#</a></h3>
 <p>When secure boot is enabled and <code>fotabank_ready</code> indicates a pending image, the
 bootloader validates the <strong>staged FOTA image itself</strong> before flagging it
 eligible for the update step:</p>
@@ -2923,7 +2923,7 @@ eligible for the update step:</p>
   (<code>fota_check = true</code>); any failure writes the corresponding
   <code>FOTA_RESULT_ERR_*</code> code and the update step is skipped this boot.</li>
 </ul>
-<h3 id="33-fota-update-execution">3.3 FOTA update execution<a class="headerlink" href="#33-fota-update-execution" title="Permanent link">&para;</a></h3>
+<h3 id="33-fota-update-execution">3.3 FOTA update execution<a class="headerlink" href="#33-fota-update-execution" title="Permanent link">#</a></h3>
 <p>This step runs whenever <code>fota_check</code> is true — whether because secure boot is
 disabled (image applied without any signature check) or because §3.2 already
 verified the image. It re-checks <code>fotabank_ready</code>, that <code>fota_result</code> is still
@@ -2932,7 +2932,7 @@ staged image, and that <code>target_startaddr</code> is not below <code>APP_STAR
 <code>fota_image_info</code> bit0 is set, the image is LZMA-decompressed (64 KB
 dictionary) directly into <code>target_startaddr</code>; otherwise it is erased and
 copied byte-for-byte. The outcome is written back to <code>fota_result</code>.</p>
-<h3 id="34-application-verification-and-handoff">3.4 Application verification and handoff<a class="headerlink" href="#34-application-verification-and-handoff" title="Permanent link">&para;</a></h3>
+<h3 id="34-application-verification-and-handoff">3.4 Application verification and handoff<a class="headerlink" href="#34-application-verification-and-handoff" title="Permanent link">#</a></h3>
 <p>If secure boot is not supported, the bootloader jumps straight to
 <code>APP_START_ADDRESS</code>. If it is supported, the bootloader re-runs the same
 size/magic/ECDSA checks against the application image now sitting at
@@ -2941,7 +2941,7 @@ leads to <code>jump_to_application()</code>. Failure triggers <code>NVIC_SystemR
 freshly-applied-but-broken update gets one automatic retry pass — if a FOTA
 image had just been verified this boot; otherwise the bootloader hangs in an
 infinite loop rather than boot an unverified image.</p>
-<h2 id="4-fota_result-codes">4. <code>fota_result</code> codes<a class="headerlink" href="#4-fota_result-codes" title="Permanent link">&para;</a></h2>
+<h2 id="4-fota_result-codes">4. <code>fota_result</code> codes<a class="headerlink" href="#4-fota_result-codes" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -3003,7 +3003,7 @@ infinite loop rather than boot an unverified image.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="5-isp-in-system-programming-protocol">5. ISP (in-system programming) protocol<a class="headerlink" href="#5-isp-in-system-programming-protocol" title="Permanent link">&para;</a></h2>
+<h2 id="5-isp-in-system-programming-protocol">5. ISP (in-system programming) protocol<a class="headerlink" href="#5-isp-in-system-programming-protocol" title="Permanent link">#</a></h2>
 <p>Before the boot logic in §3 runs, <code>bootloader_run_loop()</code> polls UART1/UART2
 (2 Mbaud, interrupt-driven RX into a ring buffer) for a host programmer:</p>
 <ol>
@@ -3145,7 +3145,7 @@ infinite loop rather than boot an unverified image.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="6-source-files">6. Source files<a class="headerlink" href="#6-source-files" title="Permanent link">&para;</a></h2>
+<h2 id="6-source-files">6. Source files<a class="headerlink" href="#6-source-files" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -3282,6 +3282,8 @@ infinite loop rather than boot an unverified image.</p>
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

@@ -568,7 +568,7 @@
   
   
   <span class="md-ellipsis">
-    编译第一个范例
+    编译并烧录 Hello World
     
   </span>
   
@@ -591,7 +591,7 @@
   
   
   <span class="md-ellipsis">
-    烧录与调试
+    在 VS Code 调试
     
   </span>
   
@@ -1084,7 +1084,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2539,27 +2539,27 @@
   
 
 
-<h1 id="windows-wsl-windows-subsystem-for-linux-setup">Windows WSL（Windows Subsystem for Linux）设置<a class="headerlink" href="#windows-wsl-windows-subsystem-for-linux-setup" title="Permanent link">&para;</a></h1>
+<h1 id="windows-wsl-windows-subsystem-for-linux-setup">Windows WSL（Windows Subsystem for Linux）设置<a class="headerlink" href="#windows-wsl-windows-subsystem-for-linux-setup" title="Permanent link">#</a></h1>
 <p>本指南说明如何在 Windows 上设置更快速的编译环境。它会在 WSL（Windows Subsystem for Linux）内运行 toolchain，而 VS Code 本身仍留在 Windows 上。请勿在 WSL 内另外安装一份 VS Code。VS Code 内置的 <strong>Remote - WSL</strong> 功能会将您的 Windows VS Code 窗口连接到 Ubuntu 的文件系统与 shell，之后 Rafael extension 便通过这个 WSL 连接运行。</p>
 <p>请先在 Windows 上安装 VS Code。请参阅<a href="sdk_setup.html">设置指南</a>的步骤 1。然后改在此处运行该指南的步骤 3 与步骤 4。请将 ARM toolchain 与 Rafael extension 安装在 WSL 内，而不是 Windows 上。</p>
-<h2 id="windows-version-requirements">Windows 版本需求<a class="headerlink" href="#windows-version-requirements" title="Permanent link">&para;</a></h2>
+<h2 id="windows-version-requirements">Windows 版本需求<a class="headerlink" href="#windows-version-requirements" title="Permanent link">#</a></h2>
 <ul>
 <li>Windows 10 version 2004（Build 19041）或更新版本</li>
 <li>Windows 11</li>
 </ul>
-<h2 id="1-open-command-prompt">1. 打开命令提示符<a class="headerlink" href="#1-open-command-prompt" title="Permanent link">&para;</a></h2>
+<h2 id="1-open-command-prompt">1. 打开命令提示符<a class="headerlink" href="#1-open-command-prompt" title="Permanent link">#</a></h2>
 <ol>
 <li>按下 <strong>Win + R</strong>。这会打开「运行」对话框。</li>
 <li>在文本字段中输入 <code>cmd</code>。</li>
 <li>按下 <strong>Enter</strong>，或按一下 <strong>OK</strong>。命令提示符窗口便会打开。</li>
 </ol>
 <p><img src="../../../sdk/SDK_Setup/picture/wsl/wsl-win-r.jpg" alt="drawing" style="width:200px  height=200"/></p>
-<h2 id="2-check-your-wsl-version">2. 检查您的 WSL 版本<a class="headerlink" href="#2-check-your-wsl-version" title="Permanent link">&para;</a></h2>
+<h2 id="2-check-your-wsl-version">2. 检查您的 WSL 版本<a class="headerlink" href="#2-check-your-wsl-version" title="Permanent link">#</a></h2>
 <p>运行以下 command：</p>
 <div class="highlight"><pre><span></span><code>wsl --version
 </code></pre></div>
 <p><img src="../../../sdk/SDK_Setup/picture/wsl/wsl-version.jpg" alt="drawing" style="width:200px  height=200"/></p>
-<h2 id="3-install-a-linux-distribution">3. 安装 Linux 发行版<a class="headerlink" href="#3-install-a-linux-distribution" title="Permanent link">&para;</a></h2>
+<h2 id="3-install-a-linux-distribution">3. 安装 Linux 发行版<a class="headerlink" href="#3-install-a-linux-distribution" title="Permanent link">#</a></h2>
 <p>列出可用的发行版：</p>
 <div class="highlight"><pre><span></span><code>wsl --list --online
 </code></pre></div>
@@ -2568,7 +2568,7 @@
 <div class="highlight"><pre><span></span><code>wsl --install -d Ubuntu-22.04
 </code></pre></div>
 <p><img src="../../../sdk/SDK_Setup/picture/wsl/wsl-install.jpg" alt="drawing" style="width:200px  height=200"/></p>
-<h2 id="4-install-the-wsl-extension-in-vs-code">4. 在 VS Code 中安装 WSL extension<a class="headerlink" href="#4-install-the-wsl-extension-in-vs-code" title="Permanent link">&para;</a></h2>
+<h2 id="4-install-the-wsl-extension-in-vs-code">4. 在 VS Code 中安装 WSL extension<a class="headerlink" href="#4-install-the-wsl-extension-in-vs-code" title="Permanent link">#</a></h2>
 <ol>
 <li>按一下 Extensions 图标。</li>
 <li>搜索「WSL」。</li>
@@ -2576,26 +2576,26 @@
 </ol>
 <p><img src="../../../sdk/SDK_Setup/picture/wsl/wsl-vscode-install-wsl1.jpg" alt="drawing" style="width:200px  height=200"/>
 <img src="../../../sdk/SDK_Setup/picture/wsl/wsl-remote-explorer.jpg" alt="drawing" style="width:200px  height=200"/></p>
-<h2 id="5-open-the-sdk-folder-in-wsl">5. 在 WSL 中打开 SDK 文件夹<a class="headerlink" href="#5-open-the-sdk-folder-in-wsl" title="Permanent link">&para;</a></h2>
+<h2 id="5-open-the-sdk-folder-in-wsl">5. 在 WSL 中打开 SDK 文件夹<a class="headerlink" href="#5-open-the-sdk-folder-in-wsl" title="Permanent link">#</a></h2>
 <ol>
 <li>按下 <strong>Ctrl+Shift+P</strong>。</li>
 <li>选取 <strong>WSL: Open Folder in WSL</strong>。</li>
 <li>选取 SDK 文件夹。</li>
 </ol>
 <p><img src="../../../sdk/SDK_Setup/picture/wsl/wsl-open-folder-wsl.jpg" alt="drawing" style="width:200px  height=200"/></p>
-<h2 id="6-install-the-rafael-extension">6. 安装 Rafael extension<a class="headerlink" href="#6-install-the-rafael-extension" title="Permanent link">&para;</a></h2>
+<h2 id="6-install-the-rafael-extension">6. 安装 Rafael extension<a class="headerlink" href="#6-install-the-rafael-extension" title="Permanent link">#</a></h2>
 <p>运行以下 command：</p>
 <div class="highlight"><pre><span></span><code>code<span class="w"> </span>--install-extension<span class="w"> </span>tools/rafael_extension/rafael-iot-&lt;version&gt;.vsix
 </code></pre></div>
 <p><img src="../../../sdk/SDK_Setup/picture/wsl/wsl-install-rafael-extension-v2.jpg" alt="drawing" style="width:200px  height=200"/></p>
 <p>若看到错误消息，请先运行 <code>sudo apt update</code>，然后再运行一次安装 command。</p>
 <p><img src="../../../sdk/SDK_Setup/picture/wsl/wsl-install-rafaelextension-error.jpg" alt="drawing" style="width:200px  height=200"/></p>
-<h2 id="7-install-packages-in-ubuntu">7. 在 Ubuntu 中安装套件<a class="headerlink" href="#7-install-packages-in-ubuntu" title="Permanent link">&para;</a></h2>
+<h2 id="7-install-packages-in-ubuntu">7. 在 Ubuntu 中安装套件<a class="headerlink" href="#7-install-packages-in-ubuntu" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
 sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>python3<span class="w"> </span>python3-pip
 </code></pre></div>
 <p><img src="../../../sdk/SDK_Setup/picture/wsl/wsl-sudo-update.jpg" alt="drawing" style="width:200px  height=200"/></p>
-<h2 id="8-install-the-arm-toolchain-and-add-it-to-the-path">8. 安装 ARM toolchain 并加入 PATH<a class="headerlink" href="#8-install-the-arm-toolchain-and-add-it-to-the-path" title="Permanent link">&para;</a></h2>
+<h2 id="8-install-the-arm-toolchain-and-add-it-to-the-path">8. 安装 ARM toolchain 并加入 PATH<a class="headerlink" href="#8-install-the-arm-toolchain-and-add-it-to-the-path" title="Permanent link">#</a></h2>
 <p>WSL 有自己的 PATH，与 Windows 的 PATH 是分开的。若您将 toolchain 安装在 Windows 端，WSL 内将看不到它。</p>
 <p>请下载 ARM GNU Toolchain、CMake 与 Ninja。下载链接请参阅 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/toolchain/README.md">toolchain/README.md</a>。请将它们安装在您的 WSL 文件系统内，并将每个工具的 <code>bin</code> 目录加入 PATH，例如加入 <code>~/.bashrc</code> 中。</p>
 <p>要确认安装是否成功，请运行以下 command：</p>
@@ -2603,13 +2603,13 @@ sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> <
 cmake<span class="w"> </span>--version
 ninja<span class="w"> </span>--version
 </code></pre></div>
-<h2 id="9-optional-install-kconfig-menuconfig-support">9. 选用：安装 Kconfig menuconfig 支持<a class="headerlink" href="#9-optional-install-kconfig-menuconfig-support" title="Permanent link">&para;</a></h2>
+<h2 id="9-optional-install-kconfig-menuconfig-support">9. 选用：安装 Kconfig menuconfig 支持<a class="headerlink" href="#9-optional-install-kconfig-menuconfig-support" title="Permanent link">#</a></h2>
 <p>此步骤为选用。只有在使用 Kconfig 编辑器的完整 <code>menuconfig</code> 模式时才需要。没有它，较简易的文本模式仍可运作。</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3-tk<span class="w"> </span>python3-kconfiglib
 </code></pre></div>
 <p><img src="../../../sdk/SDK_Setup/picture/wsl/wsl-sudo-python3-kconfiglib.jpg" alt="drawing" style="width:200px  height=200"/>
 <img src="../../../sdk/SDK_Setup/picture/wsl/wsl-sudo-python3-tk.jpg" alt="drawing" style="width:200px  height=200"/></p>
-<h2 id="next-step">下一步<a class="headerlink" href="#next-step" title="Permanent link">&para;</a></h2>
+<h2 id="next-step">下一步<a class="headerlink" href="#next-step" title="Permanent link">#</a></h2>
 <p>如何编译、烧录与 debug，请参阅 <a href="sdk_extension.html">Rafael Extension</a>。</p>
 
 
@@ -2713,6 +2713,8 @@ ninja<span class="w"> </span>--version
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

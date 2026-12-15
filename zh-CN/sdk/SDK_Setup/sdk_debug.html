@@ -22,7 +22,7 @@
     
     
       
-        <title>烧录与调试 - Rafael IoT SDK</title>
+        <title>在 VS Code 调试 - Rafael IoT SDK</title>
       
     
     
@@ -105,7 +105,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              烧录与调试
+              在 VS Code 调试
             
           </span>
         </div>
@@ -568,7 +568,7 @@
   
   
   <span class="md-ellipsis">
-    编译第一个范例
+    编译并烧录 Hello World
     
   </span>
   
@@ -600,7 +600,7 @@
   
   
   <span class="md-ellipsis">
-    烧录与调试
+    在 VS Code 调试
     
   </span>
   
@@ -613,7 +613,7 @@
   
   
   <span class="md-ellipsis">
-    烧录与调试
+    在 VS Code 调试
     
   </span>
   
@@ -1010,7 +1010,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2393,9 +2393,9 @@
   
 
 
-<h1 id="vs-code-debug-reference">VS Code Debug 参考<a class="headerlink" href="#vs-code-debug-reference" title="Permanent link">&para;</a></h1>
+<h1 id="vs-code-debug-reference">VS Code Debug 参考<a class="headerlink" href="#vs-code-debug-reference" title="Permanent link">#</a></h1>
 <p>要开始 debug 工作阶段，请使用 Rafael extension。请参阅 <a href="sdk_extension.html#debug">Rafael Extension，「Debug」</a>。本页列出工作阶段运行时会出现的 debug 工具列按钮与面板。</p>
-<h2 id="debug-toolbar">Debug 工具列<a class="headerlink" href="#debug-toolbar" title="Permanent link">&para;</a></h2>
+<h2 id="debug-toolbar">Debug 工具列<a class="headerlink" href="#debug-toolbar" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -2442,7 +2442,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="debug-panels">Debug 面板<a class="headerlink" href="#debug-panels" title="Permanent link">&para;</a></h2>
+<h2 id="debug-panels">Debug 面板<a class="headerlink" href="#debug-panels" title="Permanent link">#</a></h2>
 <ul>
 <li><strong>Variables</strong> — 显示目前范围内的变量值。程序运行时，您可以查看或修改这些值。</li>
 <li><strong>Watch</strong> — 追踪您所选变量或表达式的值。</li>
@@ -2451,7 +2451,7 @@
 <li><strong>XPeripherals</strong> — 依名称显示 MCU 周边寄存器的值。它会从芯片的 SVD 文件读取寄存器名称。</li>
 <li><strong>Debug Console</strong> — 用于输入 debugger command 及查看程序输出的交互式主控台。</li>
 </ul>
-<h2 id="optional-extras">选用的额外工具<a class="headerlink" href="#optional-extras" title="Permanent link">&para;</a></h2>
+<h2 id="optional-extras">选用的额外工具<a class="headerlink" href="#optional-extras" title="Permanent link">#</a></h2>
 <p>这些额外工具并非必要。</p>
 <ul>
 <li><strong>Memory View</strong> — 十六进位内存查看器。若您需要的功能超出 Debug Console 的 <code>-exec x/10x &lt;addr&gt;</code> command，请使用它。它需要另外安装 <code>mcu-debug.memory-view</code> extension。</li>
@@ -2492,7 +2492,7 @@
       <nav class="md-footer__inner md-grid" aria-label="页脚" >
         
           
-          <a href="sdk_build_examples.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 编译第一个范例">
+          <a href="sdk_build_examples.html" class="md-footer__link md-footer__link--prev" aria-label="上一页: 编译并烧录 Hello World">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2502,7 +2502,7 @@
                 上一页
               </span>
               <div class="md-ellipsis">
-                编译第一个范例
+                编译并烧录 Hello World
               </div>
             </div>
           </a>
@@ -2559,6 +2559,8 @@
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

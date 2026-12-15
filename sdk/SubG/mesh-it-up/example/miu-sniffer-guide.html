@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2683,15 +2683,15 @@
   
 
 
-<h1 id="miu-sniffer-example">miu-sniffer Example<a class="headerlink" href="#miu-sniffer-example" title="Permanent link">&para;</a></h1>
-<h2 id="1-what-is-the-miu-sniffer-example">1. What is the miu-sniffer Example?<a class="headerlink" href="#1-what-is-the-miu-sniffer-example" title="Permanent link">&para;</a></h2>
+<h1 id="miu-sniffer-example">miu-sniffer Example<a class="headerlink" href="#miu-sniffer-example" title="Permanent link">#</a></h1>
+<h2 id="1-what-is-the-miu-sniffer-example">1. What is the miu-sniffer Example?<a class="headerlink" href="#1-what-is-the-miu-sniffer-example" title="Permanent link">#</a></h2>
 <p>The <code>miu-sniffer</code> example is based on the OpenThread RCP (Radio Co-Processor). In this example, it is used as a sniffer to capture Thread network packets and display them in Wireshark. The following sections describe how to configure and use this setup.</p>
 <p>In the <code>ncp.c</code> file, you will find the following configuration:</p>
 <div class="highlight"><pre><span></span><code><span class="n">CONFIG_APP_OT_NCP_OPERATION_UART_PORT</span>
 </code></pre></div>
 <p>By default, this is set to UART0. However, users can change it to <code>1</code> to use UART1 for communication with Wireshark.</p>
 <hr />
-<h2 id="2-sub-ghz-frequency-data-rate-configuration">2. Sub-GHz Frequency &amp; Data Rate Configuration<a class="headerlink" href="#2-sub-ghz-frequency-data-rate-configuration" title="Permanent link">&para;</a></h2>
+<h2 id="2-sub-ghz-frequency-data-rate-configuration">2. Sub-GHz Frequency &amp; Data Rate Configuration<a class="headerlink" href="#2-sub-ghz-frequency-data-rate-configuration" title="Permanent link">#</a></h2>
 <p>The MIU SDK leverages the Rafael RT58x's Sub-GHz capabilities, allowing flexible configuration of frequency bands and data rates. These are defined at <strong>compile-time</strong> using specific configuration macros, typically found in <code>sdk_config.h</code> or the project's <code>CMakeLists.txt</code>.</p>
 <ul>
 <li>
@@ -2720,7 +2720,7 @@ The default is often <code>HOSAL_RF_PHY_DATA_RATE_300K</code>.</li>
 </ul>
 <p><strong>Important:</strong> For devices to communicate within the same mesh network, they <strong>must be configured with the same frequency band and data rate</strong> during compilation.</p>
 <hr />
-<h2 id="3-required-tools">3. Required Tools<a class="headerlink" href="#3-required-tools" title="Permanent link">&para;</a></h2>
+<h2 id="3-required-tools">3. Required Tools<a class="headerlink" href="#3-required-tools" title="Permanent link">#</a></h2>
 <p>Please download and install the following tools:</p>
 <ul>
 <li>
@@ -2732,7 +2732,7 @@ The default is often <code>HOSAL_RF_PHY_DATA_RATE_300K</code>.</li>
   <a href="https://www.wireshark.org/download.html">https://www.wireshark.org/download.html</a></p>
 </li>
 </ul>
-<h3 id="environment-setup">Environment Setup<a class="headerlink" href="#environment-setup" title="Permanent link">&para;</a></h3>
+<h3 id="environment-setup">Environment Setup<a class="headerlink" href="#environment-setup" title="Permanent link">#</a></h3>
 <p>Instead of manually installing dependencies and copying files, you can use the provided automated script:</p>
 <ol>
 <li>Clone or download the repository from <a href="https://github.com/RafaelMicro/pyspinel.git">https://github.com/RafaelMicro/pyspinel.git</a>.</li>
@@ -2743,19 +2743,19 @@ The default is often <code>HOSAL_RF_PHY_DATA_RATE_300K</code>.</li>
 </ul>
 </li>
 </ol>
-<h3 id="figure-1-extcap-directory">Figure 1: Extcap Directory<a class="headerlink" href="#figure-1-extcap-directory" title="Permanent link">&para;</a></h3>
+<h3 id="figure-1-extcap-directory">Figure 1: Extcap Directory<a class="headerlink" href="#figure-1-extcap-directory" title="Permanent link">#</a></h3>
 <p align="center">
     <img src="../picture/miu-sniffer-extcap-directory.jpg" alt="MIU Sniffer Extcap Directory" width="600"/>
   </p>
 
 <p>After setup, restart Wireshark and check if the "sniffer" interface appears. If not, go to <strong>Capture → Refresh Interfaces</strong> to rescan available interfaces.</p>
-<h3 id="figure-2-capture-interfaces">Figure 2: Capture Interfaces<a class="headerlink" href="#figure-2-capture-interfaces" title="Permanent link">&para;</a></h3>
+<h3 id="figure-2-capture-interfaces">Figure 2: Capture Interfaces<a class="headerlink" href="#figure-2-capture-interfaces" title="Permanent link">#</a></h3>
 <p align="center">
     <img src="../picture/miu-sniffer-capture-interfaces.jpg" alt="MIU Sniffer Capture Interfaces" width="600"/>
   </p>
 
 <hr />
-<h2 id="4-wireshark-options-settings">4. Wireshark Options Settings<a class="headerlink" href="#4-wireshark-options-settings" title="Permanent link">&para;</a></h2>
+<h2 id="4-wireshark-options-settings">4. Wireshark Options Settings<a class="headerlink" href="#4-wireshark-options-settings" title="Permanent link">#</a></h2>
 <p>Click the <strong>Gear icon</strong> next to the "OpenThread Sniffer" interface to open the configuration menu:</p>
 <ol>
 <li><strong>Min/Max Channel</strong>: Set the boundary according to your compiled Sub-GHz frequency band (e.g., set Min to <code>1</code> and Max to <code>10</code> for 915MHz).</li>
@@ -2769,43 +2769,43 @@ The default is often <code>HOSAL_RF_PHY_DATA_RATE_300K</code>.</li>
 <p><strong>Troubleshooting:</strong>
 If you receive a pop-up error stating <code>[ERROR] Channel X is out of range!</code>, please verify that your chosen Channel falls strictly within the defined Min Channel and Max Channel limits.</p>
 </blockquote>
-<h3 id="figure-3-channel">Figure 3: Channel<a class="headerlink" href="#figure-3-channel" title="Permanent link">&para;</a></h3>
+<h3 id="figure-3-channel">Figure 3: Channel<a class="headerlink" href="#figure-3-channel" title="Permanent link">#</a></h3>
 <p align="center">
     <img src="../picture/miu-sniffer-channel.jpg" alt="MIU Sniffer Channel" width="600"/>
   </p>
 
 <hr />
-<h2 id="5-thread-protocol-configuration-in-wireshark">5. Thread Protocol Configuration in Wireshark<a class="headerlink" href="#5-thread-protocol-configuration-in-wireshark" title="Permanent link">&para;</a></h2>
+<h2 id="5-thread-protocol-configuration-in-wireshark">5. Thread Protocol Configuration in Wireshark<a class="headerlink" href="#5-thread-protocol-configuration-in-wireshark" title="Permanent link">#</a></h2>
 <p>Navigate to <strong>Preferences → Protocols</strong> in Wireshark to configure protocol settings.</p>
-<h3 id="51-ieee-802154">5.1 IEEE 802.15.4<a class="headerlink" href="#51-ieee-802154" title="Permanent link">&para;</a></h3>
+<h3 id="51-ieee-802154">5.1 IEEE 802.15.4<a class="headerlink" href="#51-ieee-802154" title="Permanent link">#</a></h3>
 <ol>
 <li>Click the <code>+</code> button to add a new decryption key.</li>
 <li>Enter the <strong>Thread Network Master Key</strong> in the <strong>Decryption Key</strong> field.</li>
 <li>Set the <strong>Decryption Key Index</strong> to <code>1</code>.</li>
 <li>Set <strong>Key Hash</strong> to <code>Thread hash</code>.</li>
 </ol>
-<h3 id="figure-4-ieee802154-key">Figure 4: IEEE802.15.4 key<a class="headerlink" href="#figure-4-ieee802154-key" title="Permanent link">&para;</a></h3>
+<h3 id="figure-4-ieee802154-key">Figure 4: IEEE802.15.4 key<a class="headerlink" href="#figure-4-ieee802154-key" title="Permanent link">#</a></h3>
 <p align="center">
     <img src="../picture/miu-sniffer-IEEE802.15.4-key.jpg" alt="MIU Sniffer IEEE802.15.4 Key" width="600"/>
   </p>
 
-<h3 id="52-thread">5.2 Thread<a class="headerlink" href="#52-thread" title="Permanent link">&para;</a></h3>
+<h3 id="52-thread">5.2 Thread<a class="headerlink" href="#52-thread" title="Permanent link">#</a></h3>
 <ol>
 <li>Set the <strong>Thread sequence counter</strong> to <code>00000000</code>.</li>
 <li>Uncheck <strong>Use PAN ID as first two octets of master key</strong>.</li>
 <li>Check <strong>Automatically acquire Thread sequence counter</strong>.</li>
 </ol>
-<h3 id="figure-5-thread">Figure 5: Thread<a class="headerlink" href="#figure-5-thread" title="Permanent link">&para;</a></h3>
+<h3 id="figure-5-thread">Figure 5: Thread<a class="headerlink" href="#figure-5-thread" title="Permanent link">#</a></h3>
 <p align="center">
     <img src="../picture/miu-sniffer-thread.jpg" alt="MIU Sniffer Thread" width="600"/>
   </p>
 
-<h3 id="53-coap">5.3 CoAP<a class="headerlink" href="#53-coap" title="Permanent link">&para;</a></h3>
+<h3 id="53-coap">5.3 CoAP<a class="headerlink" href="#53-coap" title="Permanent link">#</a></h3>
 <ol>
 <li>Set the <strong>UDP port</strong> to <code>61631</code>.</li>
 <li>Set the <strong>TCP port</strong> to <code>5683</code>.</li>
 </ol>
-<h3 id="figure-6-udp">Figure 6: UDP<a class="headerlink" href="#figure-6-udp" title="Permanent link">&para;</a></h3>
+<h3 id="figure-6-udp">Figure 6: UDP<a class="headerlink" href="#figure-6-udp" title="Permanent link">#</a></h3>
 <p align="center">
     <img src="../picture/miu-sniffer-coap.jpg" alt="MIU Sniffer Coap" width="600"/>
   </p>
@@ -2813,7 +2813,7 @@ If you receive a pop-up error stating <code>[ERROR] Channel X is out of range!</
 <p>After completing these steps, you will be able to view Thread network packets in Wireshark.</p>
 <p>These settings typically only need to be configured once. However, if certain parameters change (such as the IEEE 802.15.4 network key), you will need to update the corresponding settings again.</p>
 <hr />
-<h2 id="6-next-steps">6. Next Steps<a class="headerlink" href="#6-next-steps" title="Permanent link">&para;</a></h2>
+<h2 id="6-next-steps">6. Next Steps<a class="headerlink" href="#6-next-steps" title="Permanent link">#</a></h2>
 <p>Now that you've successfully created a basic Mesh network with <code>miu-sniffer</code> devices, you can explore more advanced functionalities:</p>
 <ul>
 <li><strong>Explore other examples:</strong> Learn to run <code>miu-ftd</code> or <code>miu-mtd</code> to understand different MIU example.<ul>
@@ -2928,6 +2928,8 @@ If you receive a pop-up error stating <code>[ERROR] Channel X is out of range!</
     
     
       <script src="../../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../../javascripts/chip-selector.js"></script>
       
     
   </body>

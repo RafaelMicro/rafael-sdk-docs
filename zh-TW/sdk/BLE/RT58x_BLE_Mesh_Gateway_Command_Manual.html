@@ -565,7 +565,7 @@
   
   
   <span class="md-ellipsis">
-    編譯第一個範例
+    編譯並燒錄 Hello World
     
   </span>
   
@@ -588,7 +588,7 @@
   
   
   <span class="md-ellipsis">
-    燒錄與除錯
+    在 VS Code 除錯
     
   </span>
   
@@ -935,7 +935,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -3573,8 +3573,8 @@
   
 
 
-<h1 id="rt58x-ble-mesh-gateway-command-manual">RT58x BLE Mesh Gateway Command Manual<a class="headerlink" href="#rt58x-ble-mesh-gateway-command-manual" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<h1 id="rt58x-ble-mesh-gateway-command-manual">RT58x BLE Mesh Gateway Command Manual<a class="headerlink" href="#rt58x-ble-mesh-gateway-command-manual" title="Permanent link">#</a></h1>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">#</a></h2>
 <p>This document specifies the binary UART command protocol used to control a BLE Mesh gateway
 module. It covers Mesh Network management (provisioning, keys), Device Configuration (the
 standard Bluetooth Mesh Configuration and Health Foundation Models), and Device Application
@@ -3583,10 +3583,10 @@ commands (the standard Bluetooth Mesh Generic/Sensor/Time/Scene/Scheduler/Lighti
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/mesh/gateway"><code>gateway</code></a> — see <code>ble_mesh_gateway_cmd_handle.c</code> for
 the command dispatch tables and <code>ble_mesh_gateway.h</code> for the command-ID/opcode definitions. The
 underlying mesh stack lives under <code>components/network/bluetooth/ble-mesh/</code>.</p>
-<h2 id="hardware-interface-setup">Hardware Interface Setup<a class="headerlink" href="#hardware-interface-setup" title="Permanent link">&para;</a></h2>
+<h2 id="hardware-interface-setup">Hardware Interface Setup<a class="headerlink" href="#hardware-interface-setup" title="Permanent link">#</a></h2>
 <p>The gateway module is connected to the host control unit over UART. Default settings: 115200
 baud, 8-bit data, no parity, 1 stop bit.</p>
-<h2 id="command-data-format">Command Data Format<a class="headerlink" href="#command-data-format" title="Permanent link">&para;</a></h2>
+<h2 id="command-data-format">Command Data Format<a class="headerlink" href="#command-data-format" title="Permanent link">#</a></h2>
 <p>Commands and events share the same little-endian frame:</p>
 <table>
 <thead>
@@ -3692,8 +3692,8 @@ baud, 8-bit data, no parity, 1 stop bit.</p>
   Confirmed via source (<code>_gateway_checksum_calc()</code>, computed over <code>&amp;hdr-&gt;len</code> through
   <code>hdr-&gt;len + 2</code> bytes — the <code>+2</code> accounts for the 2-byte Length field itself).</li>
 </ul>
-<h2 id="4-supplemental-parameter-requirements">4. Supplemental Parameter Requirements<a class="headerlink" href="#4-supplemental-parameter-requirements" title="Permanent link">&para;</a></h2>
-<h3 id="41-key-index-packing">4.1 Key Index Packing<a class="headerlink" href="#41-key-index-packing" title="Permanent link">&para;</a></h3>
+<h2 id="4-supplemental-parameter-requirements">4. Supplemental Parameter Requirements<a class="headerlink" href="#4-supplemental-parameter-requirements" title="Permanent link">#</a></h2>
+<h3 id="41-key-index-packing">4.1 Key Index Packing<a class="headerlink" href="#41-key-index-packing" title="Permanent link">#</a></h3>
 <p>All key indexes (Network Key Index and App Key Index) are 12 bits long. Two key indexes are
 packed into three octets: the 8 LSbs of the first key index go into the first octet, its
 remaining 4 MSbs go into the 4 LSbs of the second octet, the first 4 LSbs of the second key
@@ -3703,7 +3703,7 @@ go into the third octet.</p>
 of three octets as above, and the last key index alone is packed into two octets: 8 LSbs into
 the first octet, remaining 4 MSbs into the 4 LSbs of the second octet, with the top 4 bits of the
 second octet set to 0.</p>
-<h3 id="42-publish-period-format">4.2 Publish Period Format<a class="headerlink" href="#42-publish-period-format" title="Permanent link">&para;</a></h3>
+<h3 id="42-publish-period-format">4.2 Publish Period Format<a class="headerlink" href="#42-publish-period-format" title="Permanent link">#</a></h3>
 <p>A 1-octet value: a 2-bit Step Resolution field + a 6-bit Number of Steps field.</p>
 <table>
 <thead>
@@ -3751,7 +3751,7 @@ second octet set to 0.</p>
 </table>
 <p><code>Publish Period = Step Resolution × Number of Steps</code> (e.g. Step Resolution <code>0b10</code> and Number of
 Steps <code>0x31</code> → 490 seconds).</p>
-<h3 id="43-transition-time-format">4.3 Transition Time Format<a class="headerlink" href="#43-transition-time-format" title="Permanent link">&para;</a></h3>
+<h3 id="43-transition-time-format">4.3 Transition Time Format<a class="headerlink" href="#43-transition-time-format" title="Permanent link">#</a></h3>
 <p>A 1-octet value: a 2-bit Step Resolution field (same encoding as Publish Period above) + a 6-bit
 Number of Steps field.</p>
 <table>
@@ -3776,17 +3776,17 @@ Number of Steps field.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="5-mesh-network-service">5. Mesh Network Service<a class="headerlink" href="#5-mesh-network-service" title="Permanent link">&para;</a></h2>
+<h2 id="5-mesh-network-service">5. Mesh Network Service<a class="headerlink" href="#5-mesh-network-service" title="Permanent link">#</a></h2>
 <p>Command ID <code>0x1000-0000</code>. There is no Sub-Header (only a 1-octet Opcode).</p>
 <p>Get/Set commands are sent by the host; the corresponding Status/indication messages are
 generated by the gateway and are <strong>not accepted as inbound host commands</strong> — confirmed via
 source (<code>prcss_mesh_nwk_cmd[]</code> dispatch table, <code>ble_mesh_gateway_cmd_handle.c</code>: opcodes <code>0x02</code>,
 <code>0x03</code>, <code>0x05</code>, and the reserved range <code>0x06</code>–<code>0x0F</code> all route to a no-op stub when received
 <em>from</em> the host).</p>
-<h3 id="51-unprovisioned-device-scan-get-0x00">5.1 Unprovisioned Device Scan Get — <code>0x00</code><a class="headerlink" href="#51-unprovisioned-device-scan-get-0x00" title="Permanent link">&para;</a></h3>
+<h3 id="51-unprovisioned-device-scan-get-0x00">5.1 Unprovisioned Device Scan Get — <code>0x00</code><a class="headerlink" href="#51-unprovisioned-device-scan-get-0x00" title="Permanent link">#</a></h3>
 <p>No parameters. Acknowledged; gets the unprovisioned-device scan state. Response: Unprovisioned
 Device Scan Status.</p>
-<h3 id="52-unprovisioned-device-scan-set-0x01">5.2 Unprovisioned Device Scan Set — <code>0x01</code><a class="headerlink" href="#52-unprovisioned-device-scan-set-0x01" title="Permanent link">&para;</a></h3>
+<h3 id="52-unprovisioned-device-scan-set-0x01">5.2 Unprovisioned Device Scan Set — <code>0x01</code><a class="headerlink" href="#52-unprovisioned-device-scan-set-0x01" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -3805,7 +3805,7 @@ Device Scan Status.</p>
 </table>
 <p>Acknowledged. Response: Unprovisioned Device Scan Status. Calls
 <code>ble_mesh_find_unprov_device_start()</code> / <code>_stop()</code>.</p>
-<h3 id="53-unprovisioned-device-scan-status-0x02">5.3 Unprovisioned Device Scan Status — <code>0x02</code><a class="headerlink" href="#53-unprovisioned-device-scan-status-0x02" title="Permanent link">&para;</a></h3>
+<h3 id="53-unprovisioned-device-scan-status-0x02">5.3 Unprovisioned Device Scan Status — <code>0x02</code><a class="headerlink" href="#53-unprovisioned-device-scan-status-0x02" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -3823,7 +3823,7 @@ Device Scan Status.</p>
 </tbody>
 </table>
 <p>Unacknowledged; gateway → host only.</p>
-<h3 id="54-unprovisioned-device-indication-0x03">5.4 Unprovisioned Device Indication — <code>0x03</code><a class="headerlink" href="#54-unprovisioned-device-indication-0x03" title="Permanent link">&para;</a></h3>
+<h3 id="54-unprovisioned-device-indication-0x03">5.4 Unprovisioned Device Indication — <code>0x03</code><a class="headerlink" href="#54-unprovisioned-device-indication-0x03" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -3852,7 +3852,7 @@ Device Scan Status.</p>
 </table>
 <p>Unacknowledged; gateway → host only, one per discovered device, raised from
 <code>TYPE_MESH_UNPROV_DEVICE_IDC</code>.</p>
-<h3 id="55-device-provision-set-0x04">5.5 Device Provision Set — <code>0x04</code><a class="headerlink" href="#55-device-provision-set-0x04" title="Permanent link">&para;</a></h3>
+<h3 id="55-device-provision-set-0x04">5.5 Device Provision Set — <code>0x04</code><a class="headerlink" href="#55-device-provision-set-0x04" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -3876,7 +3876,7 @@ Device Scan Status.</p>
 </table>
 <p>Acknowledged; provisions the selected device into the mesh network. Response: Device Provision
 Status. Calls <code>ble_mesh_select_unprovisioned_device()</code>.</p>
-<h3 id="56-device-provision-status-0x05">5.6 Device Provision Status — <code>0x05</code><a class="headerlink" href="#56-device-provision-status-0x05" title="Permanent link">&para;</a></h3>
+<h3 id="56-device-provision-status-0x05">5.6 Device Provision Status — <code>0x05</code><a class="headerlink" href="#56-device-provision-status-0x05" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -3915,9 +3915,9 @@ Status. Calls <code>ble_mesh_select_unprovisioned_device()</code>.</p>
 </table>
 <p>Unacknowledged; gateway → host only, raised from <code>TYPE_MESH_PROVISION_COMPLETE_IDC</code>. Only the
 Status field is present if Status is not "Success" (<code>0x00</code>).</p>
-<h3 id="57-mesh-network-key-get-0x10">5.7 Mesh Network Key Get — <code>0x10</code><a class="headerlink" href="#57-mesh-network-key-get-0x10" title="Permanent link">&para;</a></h3>
+<h3 id="57-mesh-network-key-get-0x10">5.7 Mesh Network Key Get — <code>0x10</code><a class="headerlink" href="#57-mesh-network-key-get-0x10" title="Permanent link">#</a></h3>
 <p>No parameters. Acknowledged. Response: Mesh Network Key Status.</p>
-<h3 id="58-mesh-network-key-set-0x11">5.8 Mesh Network Key Set — <code>0x11</code><a class="headerlink" href="#58-mesh-network-key-set-0x11" title="Permanent link">&para;</a></h3>
+<h3 id="58-mesh-network-key-set-0x11">5.8 Mesh Network Key Set — <code>0x11</code><a class="headerlink" href="#58-mesh-network-key-set-0x11" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -3935,7 +3935,7 @@ Status field is present if Status is not "Success" (<code>0x00</code>).</p>
 </tbody>
 </table>
 <p>Acknowledged. Response: Mesh Network Key Status.</p>
-<h3 id="59-mesh-network-key-status-0x12">5.9 Mesh Network Key Status — <code>0x12</code><a class="headerlink" href="#59-mesh-network-key-status-0x12" title="Permanent link">&para;</a></h3>
+<h3 id="59-mesh-network-key-status-0x12">5.9 Mesh Network Key Status — <code>0x12</code><a class="headerlink" href="#59-mesh-network-key-status-0x12" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -3957,7 +3957,7 @@ Status field is present if Status is not "Success" (<code>0x00</code>).</p>
 </tr>
 </tbody>
 </table>
-<h3 id="510-mesh-application-key-get-0x13">5.10 Mesh Application Key Get — <code>0x13</code><a class="headerlink" href="#510-mesh-application-key-get-0x13" title="Permanent link">&para;</a></h3>
+<h3 id="510-mesh-application-key-get-0x13">5.10 Mesh Application Key Get — <code>0x13</code><a class="headerlink" href="#510-mesh-application-key-get-0x13" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -3975,7 +3975,7 @@ Status field is present if Status is not "Success" (<code>0x00</code>).</p>
 </tbody>
 </table>
 <p>Acknowledged. Response: Mesh Application Key Status.</p>
-<h3 id="511-mesh-application-key-set-0x14">5.11 Mesh Application Key Set — <code>0x14</code><a class="headerlink" href="#511-mesh-application-key-set-0x14" title="Permanent link">&para;</a></h3>
+<h3 id="511-mesh-application-key-set-0x14">5.11 Mesh Application Key Set — <code>0x14</code><a class="headerlink" href="#511-mesh-application-key-set-0x14" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -3998,7 +3998,7 @@ Status field is present if Status is not "Success" (<code>0x00</code>).</p>
 </tbody>
 </table>
 <p>Acknowledged. Response: Mesh Application Key Status.</p>
-<h3 id="512-mesh-application-key-status-0x15">5.12 Mesh Application Key Status — <code>0x15</code><a class="headerlink" href="#512-mesh-application-key-status-0x15" title="Permanent link">&para;</a></h3>
+<h3 id="512-mesh-application-key-status-0x15">5.12 Mesh Application Key Status — <code>0x15</code><a class="headerlink" href="#512-mesh-application-key-status-0x15" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -4025,9 +4025,9 @@ Status field is present if Status is not "Success" (<code>0x00</code>).</p>
 </tr>
 </tbody>
 </table>
-<h3 id="513-mesh-device-key-get-0x16">5.13 Mesh Device Key Get — <code>0x16</code><a class="headerlink" href="#513-mesh-device-key-get-0x16" title="Permanent link">&para;</a></h3>
+<h3 id="513-mesh-device-key-get-0x16">5.13 Mesh Device Key Get — <code>0x16</code><a class="headerlink" href="#513-mesh-device-key-get-0x16" title="Permanent link">#</a></h3>
 <p>No parameters. Acknowledged. Response: Mesh Device Key Status.</p>
-<h3 id="514-mesh-device-key-set-0x17">5.14 Mesh Device Key Set — <code>0x17</code><a class="headerlink" href="#514-mesh-device-key-set-0x17" title="Permanent link">&para;</a></h3>
+<h3 id="514-mesh-device-key-set-0x17">5.14 Mesh Device Key Set — <code>0x17</code><a class="headerlink" href="#514-mesh-device-key-set-0x17" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -4045,7 +4045,7 @@ Status field is present if Status is not "Success" (<code>0x00</code>).</p>
 </tbody>
 </table>
 <p>Acknowledged. Response: Mesh Device Key Status.</p>
-<h3 id="515-mesh-device-key-status-0x18">5.15 Mesh Device Key Status — <code>0x18</code><a class="headerlink" href="#515-mesh-device-key-status-0x18" title="Permanent link">&para;</a></h3>
+<h3 id="515-mesh-device-key-status-0x18">5.15 Mesh Device Key Status — <code>0x18</code><a class="headerlink" href="#515-mesh-device-key-status-0x18" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -4067,8 +4067,8 @@ Status field is present if Status is not "Success" (<code>0x00</code>).</p>
 </tr>
 </tbody>
 </table>
-<h3 id="516-code-definitions">5.16 Code Definitions<a class="headerlink" href="#516-code-definitions" title="Permanent link">&para;</a></h3>
-<h4 id="5161-provision-status-code">5.16.1 Provision Status Code<a class="headerlink" href="#5161-provision-status-code" title="Permanent link">&para;</a></h4>
+<h3 id="516-code-definitions">5.16 Code Definitions<a class="headerlink" href="#516-code-definitions" title="Permanent link">#</a></h3>
+<h4 id="5161-provision-status-code">5.16.1 Provision Status Code<a class="headerlink" href="#5161-provision-status-code" title="Permanent link">#</a></h4>
 <table>
 <thead>
 <tr>
@@ -4105,7 +4105,7 @@ Status field is present if Status is not "Success" (<code>0x00</code>).</p>
 </tr>
 </tbody>
 </table>
-<h4 id="5162-mesh-network-status-code">5.16.2 Mesh Network Status Code<a class="headerlink" href="#5162-mesh-network-status-code" title="Permanent link">&para;</a></h4>
+<h4 id="5162-mesh-network-status-code">5.16.2 Mesh Network Status Code<a class="headerlink" href="#5162-mesh-network-status-code" title="Permanent link">#</a></h4>
 <table>
 <thead>
 <tr>
@@ -4140,7 +4140,7 @@ Status field is present if Status is not "Success" (<code>0x00</code>).</p>
 </tr>
 </tbody>
 </table>
-<h2 id="6-device-configuration-service">6. Device Configuration Service<a class="headerlink" href="#6-device-configuration-service" title="Permanent link">&para;</a></h2>
+<h2 id="6-device-configuration-service">6. Device Configuration Service<a class="headerlink" href="#6-device-configuration-service" title="Permanent link">#</a></h2>
 <p>Command ID <code>0x1000-1000</code>. Sub-Header is Address (2 octets) + Opcode. This section implements the
 standard Bluetooth Mesh Configuration Model and Health Model — confirmed against source
 (<code>components/network/bluetooth/ble-mesh/lib-ble-mesh/profile/config-model/</code> and
@@ -4148,7 +4148,7 @@ standard Bluetooth Mesh Configuration Model and Health Model — confirmed again
 mesh stack (no opcode allowlisting), and the server-side dispatch tables
 (<code>cfg_mdl_data.c</code>) implement essentially the full standard Config Foundation Model opcode set, so
 every message below is genuinely reachable end-to-end.</p>
-<h3 id="61-network-management">6.1 Network Management<a class="headerlink" href="#61-network-management" title="Permanent link">&para;</a></h3>
+<h3 id="61-network-management">6.1 Network Management<a class="headerlink" href="#61-network-management" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -4551,7 +4551,7 @@ every message below is genuinely reachable end-to-end.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="62-heartbeat-state-management">6.2 Heartbeat State Management<a class="headerlink" href="#62-heartbeat-state-management" title="Permanent link">&para;</a></h3>
+<h3 id="62-heartbeat-state-management">6.2 Heartbeat State Management<a class="headerlink" href="#62-heartbeat-state-management" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -4600,7 +4600,7 @@ every message below is genuinely reachable end-to-end.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="63-device-health-management">6.3 Device Health Management<a class="headerlink" href="#63-device-health-management" title="Permanent link">&para;</a></h3>
+<h3 id="63-device-health-management">6.3 Device Health Management<a class="headerlink" href="#63-device-health-management" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -4706,8 +4706,8 @@ every message below is genuinely reachable end-to-end.</p>
 <p>Health model server logic is implemented separately from the Config model
 (<code>components/network/bluetooth/ble-mesh/lib-ble-mesh/profile/upper-layer/src/ht_main.c</code>) but
 reuses the same Command ID <code>0x1000-1000</code> gateway framing.</p>
-<h3 id="64-code-definitions">6.4 Code Definitions<a class="headerlink" href="#64-code-definitions" title="Permanent link">&para;</a></h3>
-<h4 id="641-message-status-code">6.4.1 Message Status Code<a class="headerlink" href="#641-message-status-code" title="Permanent link">&para;</a></h4>
+<h3 id="64-code-definitions">6.4 Code Definitions<a class="headerlink" href="#64-code-definitions" title="Permanent link">#</a></h3>
+<h4 id="641-message-status-code">6.4.1 Message Status Code<a class="headerlink" href="#641-message-status-code" title="Permanent link">#</a></h4>
 <table>
 <thead>
 <tr>
@@ -4794,7 +4794,7 @@ reuses the same Command ID <code>0x1000-1000</code> gateway framing.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="642-health-test-fault-status-code">6.4.2 Health Test Fault Status Code<a class="headerlink" href="#642-health-test-fault-status-code" title="Permanent link">&para;</a></h4>
+<h4 id="642-health-test-fault-status-code">6.4.2 Health Test Fault Status Code<a class="headerlink" href="#642-health-test-fault-status-code" title="Permanent link">#</a></h4>
 <table>
 <thead>
 <tr>
@@ -4981,13 +4981,13 @@ reuses the same Command ID <code>0x1000-1000</code> gateway framing.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="7-device-application-service">7. Device Application Service<a class="headerlink" href="#7-device-application-service" title="Permanent link">&para;</a></h2>
+<h2 id="7-device-application-service">7. Device Application Service<a class="headerlink" href="#7-device-application-service" title="Permanent link">#</a></h2>
 <p>Command ID <code>0x1000-2000</code>. Sub-Header is Address (2 octets) + App key index (2 octets) + Opcode.
 This section covers the standard Bluetooth Mesh Generic, Sensor, Time, Scene, Scheduler, and
 Lighting models. The gateway forwards these commands generically to whichever mesh node the
 Address field identifies — the target device does not need to run this SDK, so every message
 below is documented regardless of which models this SDK's own mesh stack implements locally.</p>
-<h3 id="71-generic-onoff">7.1 Generic OnOff<a class="headerlink" href="#71-generic-onoff" title="Permanent link">&para;</a></h3>
+<h3 id="71-generic-onoff">7.1 Generic OnOff<a class="headerlink" href="#71-generic-onoff" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -5024,7 +5024,7 @@ below is documented regardless of which models this SDK's own mesh stack impleme
 </tr>
 </tbody>
 </table>
-<h3 id="72-generic-level">7.2 Generic Level<a class="headerlink" href="#72-generic-level" title="Permanent link">&para;</a></h3>
+<h3 id="72-generic-level">7.2 Generic Level<a class="headerlink" href="#72-generic-level" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -5085,7 +5085,7 @@ below is documented regardless of which models this SDK's own mesh stack impleme
 </tr>
 </tbody>
 </table>
-<h3 id="73-generic-default-transition-time">7.3 Generic Default Transition Time<a class="headerlink" href="#73-generic-default-transition-time" title="Permanent link">&para;</a></h3>
+<h3 id="73-generic-default-transition-time">7.3 Generic Default Transition Time<a class="headerlink" href="#73-generic-default-transition-time" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -5122,7 +5122,7 @@ below is documented regardless of which models this SDK's own mesh stack impleme
 </tr>
 </tbody>
 </table>
-<h3 id="74-generic-onpowerup">7.4 Generic OnPowerUp<a class="headerlink" href="#74-generic-onpowerup" title="Permanent link">&para;</a></h3>
+<h3 id="74-generic-onpowerup">7.4 Generic OnPowerUp<a class="headerlink" href="#74-generic-onpowerup" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -5159,7 +5159,7 @@ below is documented regardless of which models this SDK's own mesh stack impleme
 </tr>
 </tbody>
 </table>
-<h3 id="75-generic-power-level">7.5 Generic Power Level<a class="headerlink" href="#75-generic-power-level" title="Permanent link">&para;</a></h3>
+<h3 id="75-generic-power-level">7.5 Generic Power Level<a class="headerlink" href="#75-generic-power-level" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -5256,7 +5256,7 @@ below is documented regardless of which models this SDK's own mesh stack impleme
 </tr>
 </tbody>
 </table>
-<h3 id="76-generic-battery">7.6 Generic Battery<a class="headerlink" href="#76-generic-battery" title="Permanent link">&para;</a></h3>
+<h3 id="76-generic-battery">7.6 Generic Battery<a class="headerlink" href="#76-generic-battery" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -5281,7 +5281,7 @@ below is documented regardless of which models this SDK's own mesh stack impleme
 </tr>
 </tbody>
 </table>
-<h3 id="77-generic-location">7.7 Generic Location<a class="headerlink" href="#77-generic-location" title="Permanent link">&para;</a></h3>
+<h3 id="77-generic-location">7.7 Generic Location<a class="headerlink" href="#77-generic-location" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -5342,7 +5342,7 @@ below is documented regardless of which models this SDK's own mesh stack impleme
 </tr>
 </tbody>
 </table>
-<h3 id="78-generic-manufacturer-property">7.8 Generic Manufacturer Property<a class="headerlink" href="#78-generic-manufacturer-property" title="Permanent link">&para;</a></h3>
+<h3 id="78-generic-manufacturer-property">7.8 Generic Manufacturer Property<a class="headerlink" href="#78-generic-manufacturer-property" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -5391,7 +5391,7 @@ below is documented regardless of which models this SDK's own mesh stack impleme
 </tr>
 </tbody>
 </table>
-<h3 id="79-generic-admin-property">7.9 Generic Admin Property<a class="headerlink" href="#79-generic-admin-property" title="Permanent link">&para;</a></h3>
+<h3 id="79-generic-admin-property">7.9 Generic Admin Property<a class="headerlink" href="#79-generic-admin-property" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -5440,7 +5440,7 @@ below is documented regardless of which models this SDK's own mesh stack impleme
 </tr>
 </tbody>
 </table>
-<h3 id="710-generic-user-property">7.10 Generic User Property<a class="headerlink" href="#710-generic-user-property" title="Permanent link">&para;</a></h3>
+<h3 id="710-generic-user-property">7.10 Generic User Property<a class="headerlink" href="#710-generic-user-property" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -5489,7 +5489,7 @@ below is documented regardless of which models this SDK's own mesh stack impleme
 </tr>
 </tbody>
 </table>
-<h3 id="711-generic-client-property">7.11 Generic Client Property<a class="headerlink" href="#711-generic-client-property" title="Permanent link">&para;</a></h3>
+<h3 id="711-generic-client-property">7.11 Generic Client Property<a class="headerlink" href="#711-generic-client-property" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -5514,7 +5514,7 @@ below is documented regardless of which models this SDK's own mesh stack impleme
 </tr>
 </tbody>
 </table>
-<h3 id="712-sensor">7.12 Sensor<a class="headerlink" href="#712-sensor" title="Permanent link">&para;</a></h3>
+<h3 id="712-sensor">7.12 Sensor<a class="headerlink" href="#712-sensor" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -5635,7 +5635,7 @@ below is documented regardless of which models this SDK's own mesh stack impleme
 </tr>
 </tbody>
 </table>
-<h3 id="713-time">7.13 Time<a class="headerlink" href="#713-time" title="Permanent link">&para;</a></h3>
+<h3 id="713-time">7.13 Time<a class="headerlink" href="#713-time" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -5720,7 +5720,7 @@ below is documented regardless of which models this SDK's own mesh stack impleme
 </tr>
 </tbody>
 </table>
-<h3 id="714-scene">7.14 Scene<a class="headerlink" href="#714-scene" title="Permanent link">&para;</a></h3>
+<h3 id="714-scene">7.14 Scene<a class="headerlink" href="#714-scene" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -5793,7 +5793,7 @@ below is documented regardless of which models this SDK's own mesh stack impleme
 </tr>
 </tbody>
 </table>
-<h3 id="715-scheduler">7.15 Scheduler<a class="headerlink" href="#715-scheduler" title="Permanent link">&para;</a></h3>
+<h3 id="715-scheduler">7.15 Scheduler<a class="headerlink" href="#715-scheduler" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -5842,7 +5842,7 @@ below is documented regardless of which models this SDK's own mesh stack impleme
 </tr>
 </tbody>
 </table>
-<h3 id="716-light-lightness">7.16 Light Lightness<a class="headerlink" href="#716-light-lightness" title="Permanent link">&para;</a></h3>
+<h3 id="716-light-lightness">7.16 Light Lightness<a class="headerlink" href="#716-light-lightness" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -5963,7 +5963,7 @@ below is documented regardless of which models this SDK's own mesh stack impleme
 </tr>
 </tbody>
 </table>
-<h3 id="717-light-ctl">7.17 Light CTL<a class="headerlink" href="#717-light-ctl" title="Permanent link">&para;</a></h3>
+<h3 id="717-light-ctl">7.17 Light CTL<a class="headerlink" href="#717-light-ctl" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -6072,7 +6072,7 @@ below is documented regardless of which models this SDK's own mesh stack impleme
 </tr>
 </tbody>
 </table>
-<h3 id="718-light-hsl">7.18 Light HSL<a class="headerlink" href="#718-light-hsl" title="Permanent link">&para;</a></h3>
+<h3 id="718-light-hsl">7.18 Light HSL<a class="headerlink" href="#718-light-hsl" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -6217,7 +6217,7 @@ below is documented regardless of which models this SDK's own mesh stack impleme
 </tr>
 </tbody>
 </table>
-<h3 id="719-light-xyl">7.19 Light xyL<a class="headerlink" href="#719-light-xyl" title="Permanent link">&para;</a></h3>
+<h3 id="719-light-xyl">7.19 Light xyL<a class="headerlink" href="#719-light-xyl" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -6314,7 +6314,7 @@ below is documented regardless of which models this SDK's own mesh stack impleme
 </tr>
 </tbody>
 </table>
-<h3 id="720-light-lc">7.20 Light LC<a class="headerlink" href="#720-light-lc" title="Permanent link">&para;</a></h3>
+<h3 id="720-light-lc">7.20 Light LC<a class="headerlink" href="#720-light-lc" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -6423,8 +6423,8 @@ below is documented regardless of which models this SDK's own mesh stack impleme
 </tr>
 </tbody>
 </table>
-<h3 id="721-application-model-status">7.21 Application Model Status<a class="headerlink" href="#721-application-model-status" title="Permanent link">&para;</a></h3>
-<h4 id="7211-status-code">7.21.1 Status Code<a class="headerlink" href="#7211-status-code" title="Permanent link">&para;</a></h4>
+<h3 id="721-application-model-status">7.21 Application Model Status<a class="headerlink" href="#721-application-model-status" title="Permanent link">#</a></h3>
+<h4 id="7211-status-code">7.21.1 Status Code<a class="headerlink" href="#7211-status-code" title="Permanent link">#</a></h4>
 <table>
 <thead>
 <tr>
@@ -6456,7 +6456,7 @@ below is documented regardless of which models this SDK's own mesh stack impleme
 </tr>
 </tbody>
 </table>
-<h4 id="7212-scene-status-code">7.21.2 Scene Status Code<a class="headerlink" href="#7212-scene-status-code" title="Permanent link">&para;</a></h4>
+<h4 id="7212-scene-status-code">7.21.2 Scene Status Code<a class="headerlink" href="#7212-scene-status-code" title="Permanent link">#</a></h4>
 <table>
 <thead>
 <tr>
@@ -6483,18 +6483,18 @@ below is documented regardless of which models this SDK's own mesh stack impleme
 </tr>
 </tbody>
 </table>
-<h2 id="8-commands-for-provision-and-control-device">8. Commands for Provision and Control Device<a class="headerlink" href="#8-commands-for-provision-and-control-device" title="Permanent link">&para;</a></h2>
+<h2 id="8-commands-for-provision-and-control-device">8. Commands for Provision and Control Device<a class="headerlink" href="#8-commands-for-provision-and-control-device" title="Permanent link">#</a></h2>
 <p>This section is a pure diagram in the source PDF (no extractable text). It has been transcribed
 below and cross-checked against the actual gateway/CLI implementation
 (<code>examples/bluetooth-le/mesh/gateway/gateway/src/main.c</code>,
 <code>examples/bluetooth-le/mesh/gateway/cli/src/cli_cmd_gateway.c</code>) for the underlying function calls.</p>
 <p>Actors: <strong>UART tool</strong> (host), <strong>gateway</strong>, <strong>device</strong> (the mesh node being provisioned).</p>
-<h3 id="81-configure-the-rt58x-gateway">8.1 Configure the RT58x gateway<a class="headerlink" href="#81-configure-the-rt58x-gateway" title="Permanent link">&para;</a></h3>
+<h3 id="81-configure-the-rt58x-gateway">8.1 Configure the RT58x gateway<a class="headerlink" href="#81-configure-the-rt58x-gateway" title="Permanent link">#</a></h3>
 <ol>
 <li>UART tool → gateway: Mesh Application Key Set (§5.11), App key index <code>0</code>, App key
    <code>ffeeddccbbaa998877665544332211ff</code>.</li>
 </ol>
-<h3 id="82-scan-for-unprovisioned-devices">8.2 Scan for unprovisioned devices<a class="headerlink" href="#82-scan-for-unprovisioned-devices" title="Permanent link">&para;</a></h3>
+<h3 id="82-scan-for-unprovisioned-devices">8.2 Scan for unprovisioned devices<a class="headerlink" href="#82-scan-for-unprovisioned-devices" title="Permanent link">#</a></h3>
 <ol>
 <li>Device broadcasts a Mesh Provisioning ADV containing its device UUID (the device itself
    begins mesh provisioning).</li>
@@ -6504,7 +6504,7 @@ below and cross-checked against the actual gateway/CLI implementation
 <li>UART tool → gateway: Unprovisioned Device Scan Set (§5.2), scan flag <code>0</code>, to stop scanning
    once the target device has been identified.</li>
 </ol>
-<h3 id="83-provision-the-device">8.3 Provision the device<a class="headerlink" href="#83-provision-the-device" title="Permanent link">&para;</a></h3>
+<h3 id="83-provision-the-device">8.3 Provision the device<a class="headerlink" href="#83-provision-the-device" title="Permanent link">#</a></h3>
 <ol>
 <li>UART tool → gateway: Device Provision Set (§5.5), device UUID, element address <code>0x0100</code>.
    The gateway calls <code>ble_mesh_select_unprovisioned_device()</code> to start the provisioning
@@ -6513,7 +6513,7 @@ below and cross-checked against the actual gateway/CLI implementation
    UUID, element address <code>0x0100</code>, element count <code>1</code>, device key
    <code>0102030405060708090a0b0c0d0e0f</code>. Raised from <code>TYPE_MESH_PROVISION_COMPLETE_IDC</code>.</li>
 </ol>
-<h3 id="84-configure-the-device">8.4 Configure the device<a class="headerlink" href="#84-configure-the-device" title="Permanent link">&para;</a></h3>
+<h3 id="84-configure-the-device">8.4 Configure the device<a class="headerlink" href="#84-configure-the-device" title="Permanent link">#</a></h3>
 <ol>
 <li>UART tool → gateway: Mesh Device Key Set (§5.14), device key
    <code>0102030405060708090a0b0c0d0e0f</code> — loads the newly-provisioned device's device key so the
@@ -6530,7 +6530,7 @@ below and cross-checked against the actual gateway/CLI implementation
    gateway → UART tool: Config Model App Status (§6.1), status <code>0</code>, element address <code>0x0100</code>,
    app key index <code>0</code>, model ID <code>0x1000</code> (Generic OnOff model).</li>
 </ol>
-<h3 id="85-control-the-device">8.5 Control the device<a class="headerlink" href="#85-control-the-device" title="Permanent link">&para;</a></h3>
+<h3 id="85-control-the-device">8.5 Control the device<a class="headerlink" href="#85-control-the-device" title="Permanent link">#</a></h3>
 <ol>
 <li>UART tool → gateway: Generic OnOff Set (§7.1), OnOff <code>1</code>, TID <code>1</code> → device: Generic OnOff
    model message exchange → gateway → UART tool: Generic OnOff Status (§7.1), present OnOff
@@ -6641,6 +6641,8 @@ below and cross-checked against the actual gateway/CLI implementation
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

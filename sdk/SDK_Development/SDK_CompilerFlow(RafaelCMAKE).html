@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2319,109 +2319,109 @@
   
 
 
-<h1 id="compiler-flow-rafael-cmake">Compiler Flow (Rafael CMake)<a class="headerlink" href="#compiler-flow-rafael-cmake" title="Permanent link">&para;</a></h1>
+<h1 id="compiler-flow-rafael-cmake">Compiler Flow (Rafael CMake)<a class="headerlink" href="#compiler-flow-rafael-cmake" title="Permanent link">#</a></h1>
 <p>CMake is a versatile cross-platform build system generator that simplifies the management of project build processes in a compiler-independent manner. It supports a wide range of compilers and operating systems, making it an essential tool for developers who must maintain consistent build environments across different platforms. One of the key advantages of using CMake is its ability to generate native build tool files, such as Ninja or Makefiles, which can then be used to perform efficient builds. This flexibility allows developers to choose the most suitable tool for their workflow.</p>
 <p>The IoT SDK utilizes CMake as its primary build tool, specifically tailored to support the Rafael Micro compilation environment. This setup includes a range of CMake functions and macros and a specific compilation process to efficiently build IoT SDK firmware. By leveraging CMake, developers can easily create makefiles and project files, ensuring a seamless and consistent compilation experience across multiple platforms. This enhances the portability and robustness of their applications, making it easier to manage complex build configurations and dependencies.</p>
 <p>Additionally, IoT SDK provides recommended examples and components that serve as templates, enabling developers to quickly get started with their projects. These examples and components are designed to showcase best practices and typical use cases, helping developers understand and utilize the full capabilities of the SDK. With CMake's robust build management and tailored support for Rafael Micro's environment, developers can streamline their development process, reduce setup times, and focus more on creating innovative IoT solutions.</p>
 <p>This guide is divided into two main sections: instructions on creating an application example and detailed steps for developing components within the IoT SDK.</p>
 <hr />
-<h1 id="sdk-cmake-api">SDK CMake API<a class="headerlink" href="#sdk-cmake-api" title="Permanent link">&para;</a></h1>
+<h1 id="sdk-cmake-api">SDK CMake API<a class="headerlink" href="#sdk-cmake-api" title="Permanent link">#</a></h1>
 <p>This document provides an overview of the custom CMake functions and macros used in the Rafael IoT SDK for managing component tagging, library creation, source file addition, and various other build-related tasks</p>
-<h2 id="project-basic-apis">Project basic APIs<a class="headerlink" href="#project-basic-apis" title="Permanent link">&para;</a></h2>
+<h2 id="project-basic-apis">Project basic APIs<a class="headerlink" href="#project-basic-apis" title="Permanent link">#</a></h2>
 <p>The Project Basic category contains essential functions and macros for setting up and managing projects. These include generating component tags, creating libraries, and defining main source files.</p>
-<h3 id="sdk_generate_component_tag">sdk_generate_component_tag<a class="headerlink" href="#sdk_generate_component_tag" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_generate_component_tag">sdk_generate_component_tag<a class="headerlink" href="#sdk_generate_component_tag" title="Permanent link">#</a></h3>
 <p>Generates a component tag for the current directory or a specified component name.</p>
 <p>example: 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_generate_component_tag</span><span class="p">()</span>
 <span class="nb">sdk_generate_component_tag</span><span class="p">(</span><span class="o">$&lt;</span><span class="nv">component_name</span><span class="o">&gt;</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_generate_library">sdk_generate_library<a class="headerlink" href="#sdk_generate_library" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_generate_library">sdk_generate_library<a class="headerlink" href="#sdk_generate_library" title="Permanent link">#</a></h3>
 <p>Generates a static library for the current directory or a specified library name.</p>
 <p>example: 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_generate_library</span><span class="p">()</span>
 <span class="nb">sdk_generate_library</span><span class="p">(</span><span class="o">$&lt;</span><span class="nv">library_name</span><span class="o">&gt;</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_set_main_file">sdk_set_main_file<a class="headerlink" href="#sdk_set_main_file" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_set_main_file">sdk_set_main_file<a class="headerlink" href="#sdk_set_main_file" title="Permanent link">#</a></h3>
 <p>Sets the main file for the project.</p>
 <p>example: 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_set_main_file</span><span class="p">(</span><span class="o">${</span><span class="nv">CMAKE_CURRENT_LIST_DIR</span><span class="o">}</span><span class="s">/main.c</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="setup_project">setup_project<a class="headerlink" href="#setup_project" title="Permanent link">&para;</a></h3>
+<h3 id="setup_project">setup_project<a class="headerlink" href="#setup_project" title="Permanent link">#</a></h3>
 <p>Sets up a project with specified configurations and links it with the SDK interface library.</p>
 <p>example: 
 <div class="highlight"><pre><span></span><code><span class="nb">setup_project</span><span class="p">(</span><span class="o">$&lt;</span><span class="nv">project_name</span><span class="o">&gt;</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_use_app_lib">sdk_use_app_lib<a class="headerlink" href="#sdk_use_app_lib" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_use_app_lib">sdk_use_app_lib<a class="headerlink" href="#sdk_use_app_lib" title="Permanent link">#</a></h3>
 <p>Adds and links the application library to the SDK interface library.</p>
 <p>example: 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_use_app_lib</span><span class="p">()</span>
 </code></pre></div></p>
-<h3 id="public-apis">Public APIs<a class="headerlink" href="#public-apis" title="Permanent link">&para;</a></h3>
+<h3 id="public-apis">Public APIs<a class="headerlink" href="#public-apis" title="Permanent link">#</a></h3>
 <p>The Public category includes functions for adding sources, including directories, and compiling definitions that are accessible across the SDK. These functions help manage public-facing components and dependencies.</p>
-<h3 id="sdk_ifndef">sdk_ifndef<a class="headerlink" href="#sdk_ifndef" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_ifndef">sdk_ifndef<a class="headerlink" href="#sdk_ifndef" title="Permanent link">#</a></h3>
 <p>Sets a default value for a variable if it is not already defined.</p>
 <p>example: 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_ifndef</span><span class="p">(</span><span class="s">CONFIG_SAMPLE</span><span class="w"> </span><span class="s">false</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_add_compile_definitions">sdk_add_compile_definitions<a class="headerlink" href="#sdk_add_compile_definitions" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_add_compile_definitions">sdk_add_compile_definitions<a class="headerlink" href="#sdk_add_compile_definitions" title="Permanent link">#</a></h3>
 <p>Adds compile definitions to the SDK interface library.</p>
 <p>example: 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_add_compile_definitions</span><span class="p">(</span><span class="s">-DSIMPLE=1</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_add_compile_definitions_ifdef">sdk_add_compile_definitions_ifdef<a class="headerlink" href="#sdk_add_compile_definitions_ifdef" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_add_compile_definitions_ifdef">sdk_add_compile_definitions_ifdef<a class="headerlink" href="#sdk_add_compile_definitions_ifdef" title="Permanent link">#</a></h3>
 <p>Adds compile definitions to the SDK interface library if a specified feature is enabled.</p>
 <p>example: 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_add_compile_definitions</span><span class="p">(</span><span class="s">CONFIG_SAMPLE</span><span class="w"> </span><span class="s">-DSIMPLE=1</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_library_add_sources">sdk_library_add_sources<a class="headerlink" href="#sdk_library_add_sources" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_library_add_sources">sdk_library_add_sources<a class="headerlink" href="#sdk_library_add_sources" title="Permanent link">#</a></h3>
 <p>Adds source files to the current static library.</p>
 <p>example: 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_library_add_sources</span><span class="p">(</span><span class="s">src/main.c</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_library_add_sources_ifdef">sdk_library_add_sources_ifdef<a class="headerlink" href="#sdk_library_add_sources_ifdef" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_library_add_sources_ifdef">sdk_library_add_sources_ifdef<a class="headerlink" href="#sdk_library_add_sources_ifdef" title="Permanent link">#</a></h3>
 <p>Adds source files to the current static library if a specified feature is enabled</p>
 <p>example: 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_library_add_sources_ifdef</span><span class="p">(</span><span class="s">CONFIG_SAMPLE</span><span class="w"> </span><span class="s">src/main.c</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_add_include_directories">sdk_add_include_directories<a class="headerlink" href="#sdk_add_include_directories" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_add_include_directories">sdk_add_include_directories<a class="headerlink" href="#sdk_add_include_directories" title="Permanent link">#</a></h3>
 <p>Adds include directories to the SDK interface library.</p>
 <p>example: 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_add_include_directories</span><span class="p">(</span><span class="s">inc</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_add_system_include_directories">sdk_add_system_include_directories<a class="headerlink" href="#sdk_add_system_include_directories" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_add_system_include_directories">sdk_add_system_include_directories<a class="headerlink" href="#sdk_add_system_include_directories" title="Permanent link">#</a></h3>
 <p>Adds system include directories to the SDK interface library.</p>
 <p>example: 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_add_system_include_directories</span><span class="p">(</span><span class="s">inc</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_add_include_directories_ifdef">sdk_add_include_directories_ifdef<a class="headerlink" href="#sdk_add_include_directories_ifdef" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_add_include_directories_ifdef">sdk_add_include_directories_ifdef<a class="headerlink" href="#sdk_add_include_directories_ifdef" title="Permanent link">#</a></h3>
 <p>Adds include directories to the SDK interface library if a specified feature is enabled.</p>
 <p>example: 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_add_include_directories_ifdef</span><span class="p">(</span><span class="s">CONFIG_SAMPLE</span><span class="w"> </span><span class="s">inc</span><span class="p">)</span>
 </code></pre></div></p>
-<h2 id="private-apis">Private APIs<a class="headerlink" href="#private-apis" title="Permanent link">&para;</a></h2>
+<h2 id="private-apis">Private APIs<a class="headerlink" href="#private-apis" title="Permanent link">#</a></h2>
 <p>The Private category features functions for handling internal components, such as private including directories and compile definitions. These functions ensure that internal project details are kept encapsulated.</p>
-<h3 id="sdk_add_private_include_directories">sdk_add_private_include_directories<a class="headerlink" href="#sdk_add_private_include_directories" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_add_private_include_directories">sdk_add_private_include_directories<a class="headerlink" href="#sdk_add_private_include_directories" title="Permanent link">#</a></h3>
 <p>Adds private include directories to the current static library.</p>
 <p>example: 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_add_private_include_directories</span><span class="p">(</span><span class="s">inc</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_add_private_include_directories_ifdef">sdk_add_private_include_directories_ifdef<a class="headerlink" href="#sdk_add_private_include_directories_ifdef" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_add_private_include_directories_ifdef">sdk_add_private_include_directories_ifdef<a class="headerlink" href="#sdk_add_private_include_directories_ifdef" title="Permanent link">#</a></h3>
 <p>Adds private include directories to the current static library if a specified feature is enabled.</p>
 <p>example: 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_add_private_include_directories_ifdef</span><span class="p">(</span><span class="s">CONFIG_SAMPLE</span><span class="w"> </span><span class="s">inc</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_add_private_compile_definitions">sdk_add_private_compile_definitions<a class="headerlink" href="#sdk_add_private_compile_definitions" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_add_private_compile_definitions">sdk_add_private_compile_definitions<a class="headerlink" href="#sdk_add_private_compile_definitions" title="Permanent link">#</a></h3>
 <p>Adds private compile definitions to the current static library.</p>
 <p>example: 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_add_private_compile_definitions</span><span class="p">(</span><span class="s">-DSIMPLE=1</span><span class="p">)</span>
 </code></pre></div></p>
-<h3 id="sdk_add_private_compile_definitions_ifdef">sdk_add_private_compile_definitions_ifdef<a class="headerlink" href="#sdk_add_private_compile_definitions_ifdef" title="Permanent link">&para;</a></h3>
+<h3 id="sdk_add_private_compile_definitions_ifdef">sdk_add_private_compile_definitions_ifdef<a class="headerlink" href="#sdk_add_private_compile_definitions_ifdef" title="Permanent link">#</a></h3>
 <p>Adds private compile definitions to the current static library if a specified feature is enabled.</p>
 <p>example: 
 <div class="highlight"><pre><span></span><code><span class="nb">sdk_add_private_compile_definitions_ifdef</span><span class="p">(</span><span class="s">CONFIG_SAMPLE</span><span class="w"> </span><span class="s">-DSIMPLE=1</span><span class="p">)</span>
 </code></pre></div></p>
 <hr />
-<h1 id="application-example-guide">Application Example Guide<a class="headerlink" href="#application-example-guide" title="Permanent link">&para;</a></h1>
+<h1 id="application-example-guide">Application Example Guide<a class="headerlink" href="#application-example-guide" title="Permanent link">#</a></h1>
 <ul>
 <li>Example Project</li>
 </ul>
@@ -2437,7 +2437,7 @@
 <span class="nb">setup_project</span><span class="p">(</span><span class="s">helloworld</span><span class="p">)</span>
 </code></pre></div></p>
 <hr />
-<h1 id="components-guide">Components Guide<a class="headerlink" href="#components-guide" title="Permanent link">&para;</a></h1>
+<h1 id="components-guide">Components Guide<a class="headerlink" href="#components-guide" title="Permanent link">#</a></h1>
 <ul>
 <li>Middle CMakefile</li>
 </ul>
@@ -2585,6 +2585,8 @@ sdk_add_include_directories( . )
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

@@ -22,7 +22,7 @@
     
     
       
-        <title>RT584 (RT584H / RT584L / RT584HA4 / RF1301) - Rafael IoT SDK</title>
+        <title>RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301) - Rafael IoT SDK</title>
       
     
     
@@ -70,7 +70,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#rt584rt584h-rt584l-rt584ha4-rf1301" class="md-skip">
+        <a href="#rt584rt584h-rt584l-rt584ha4-rt584lc4-rf1301" class="md-skip">
           跳转至
         </a>
       
@@ -105,7 +105,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+              RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
             
           </span>
         </div>
@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    编译第一个范例
+    编译并烧录 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    烧录与调试
+    在 VS Code 调试
     
   </span>
   
@@ -947,7 +947,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -960,7 +960,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2390,9 +2390,9 @@
   
 
 
-<h1 id="rt584rt584h-rt584l-rt584ha4-rf1301">RT584（RT584H / RT584L / RT584HA4 / RF1301）<a class="headerlink" href="#rt584rt584h-rt584l-rt584ha4-rf1301" title="Permanent link">&para;</a></h1>
-<p>RF1301 使用 RT584 平台代码（同一套 driver、SVD 与 OpenOCD target），只有 linker script 与 Flash 大小不同。</p>
-<h2 id="_1">主要规格<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h1 id="rt584rt584h-rt584l-rt584ha4-rt584lc4-rf1301">RT584（RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301）<a class="headerlink" href="#rt584rt584h-rt584l-rt584ha4-rt584lc4-rf1301" title="Permanent link">#</a></h1>
+<p>RF1301 使用 RT584 平台代码（同一套 driver），linker script、Flash 大小、SVD 与 OpenOCD target 则是自己的。</p>
+<h2 id="_1">主要规格<a class="headerlink" href="#_1" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -2400,6 +2400,7 @@
 <th>RT584H</th>
 <th>RT584L</th>
 <th>RT584HA4</th>
+<th>RT584LC4</th>
 <th>RF1301</th>
 </tr>
 </thead>
@@ -2410,11 +2411,13 @@
 <td>Cortex-M33</td>
 <td>Cortex-M33</td>
 <td>Cortex-M33</td>
+<td>Cortex-M33</td>
 </tr>
 <tr>
 <td>Flash</td>
 <td>2 MB</td>
 <td>2 MB</td>
+<td>4 MB</td>
 <td>4 MB</td>
 <td>1 MB</td>
 </tr>
@@ -2423,10 +2426,12 @@
 <td>1920 KB</td>
 <td>1920 KB</td>
 <td>1984 KB</td>
+<td>1984 KB</td>
 <td>896 KB</td>
 </tr>
 <tr>
 <td>Bootloader</td>
+<td>64 KB</td>
 <td>64 KB</td>
 <td>64 KB</td>
 <td>64 KB</td>
@@ -2438,23 +2443,19 @@
 <td>192 KB</td>
 <td>192 KB</td>
 <td>192 KB</td>
+<td>192 KB</td>
 </tr>
 <tr>
 <td>系统时钟</td>
-<td>32 / 48 / 64 MHz，缺省 48 MHz</td>
+<td>32 / 48 / 64 MHz，App 没设 <code>SET_SYS_CLK</code> 时为 32 MHz</td>
 <td>同左</td>
 <td>同左</td>
 <td>同左</td>
-</tr>
-<tr>
-<td>封装</td>
-<td>5x5</td>
-<td>4x4</td>
-<td>待补</td>
-<td>待补</td>
+<td>同左</td>
 </tr>
 <tr>
 <td>Secure Boot</td>
+<td>有</td>
 <td>有</td>
 <td>有</td>
 <td>有</td>
@@ -2465,27 +2466,20 @@
 <td><code>rt584H.ld</code></td>
 <td><code>rt584L.ld</code></td>
 <td><code>rt584HA4.ld</code></td>
+<td><code>rt584LC4.ld</code></td>
 <td><code>rf1301.ld</code></td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>RT584HA4：<code>0x10200000</code>（2 MB）以上的程序无法可靠运行，所以 App 区只到 1984 KB，上半部 Flash 放 OTA bank。见 <a href="../sdk/SDK_Overview/Flash_Layout_Overview.html">Flash 配置</a>。</li>
+<li>RT584HA4、RT584LC4：<code>0x10200000</code>（2 MB）以上的程序无法可靠运行，所以 App 区只到 1984 KB，上半部 Flash 放 OTA bank。见 <a href="../sdk/SDK_Overview/Flash_Layout_Overview.html">Flash 配置</a>。</li>
+<li>封装：RT584H 5x5、RT584L 4x4。</li>
+<li>RT584LC4：RT584L 芯片加 4 MB Flash，Flash 配置与 RT584HA4 相同。</li>
 <li>RF1301：Sub-GHz 射频。可用 GPIO：0、1、4–11、14–17、20–23、28–31（共 22 支）。</li>
 </ul>
-<div class="admonition warning">
-<p class="admonition-title">待补</p>
-<ul>
-<li>RT584HA4 的封装与 GPIO 可用引脚。</li>
-<li>RT584HA4 额外 RAM：linker script 在 RAM 顶端保留了 16 KB 给 communication subsystem — 请确认 RAM 总量。</li>
-<li>RF1301 的封装与支持的 Sub-GHz 频段。</li>
-<li>工作电压、电流、RF 发射功率与接收灵敏度（datasheet）。</li>
-<li>Datasheet 下载链接。</li>
-</ul>
-</div>
-<h2 id="gpio-and-pin-functions">GPIO 与引脚功能<a class="headerlink" href="#gpio-and-pin-functions" title="Permanent link">&para;</a></h2>
+<h2 id="gpio-and-pin-functions">GPIO 与引脚功能<a class="headerlink" href="#gpio-and-pin-functions" title="Permanent link">#</a></h2>
 <p>各封装可用引脚、开机 strap 脚、AIO 与缺省功能见 <a href="../sdk/SDK_Overview/pin_out.html#rt584-rf1301-pin-functions">RT584 / RF1301 引脚功能</a>。</p>
-<h2 id="_2">相关文档<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_2">相关文档<a class="headerlink" href="#_2" title="Permanent link">#</a></h2>
 <ul>
 <li><a href="../sdk/SDK_Overview/Flash_Layout_Overview.html">Flash 配置</a></li>
 <li><a href="../sdk/SDK_Overview/pin_out.html">GPIO 可用引脚</a></li>
@@ -2594,6 +2588,8 @@
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

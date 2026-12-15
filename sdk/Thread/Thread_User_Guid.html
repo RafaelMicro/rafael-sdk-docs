@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2527,7 +2527,7 @@
   
 
 
-<h1 id="thread-user-guide">Thread User Guide<a class="headerlink" href="#thread-user-guide" title="Permanent link">&para;</a></h1>
+<h1 id="thread-user-guide">Thread User Guide<a class="headerlink" href="#thread-user-guide" title="Permanent link">#</a></h1>
 <p>This document provides an overview of the Thread SDK architecture and points you to usage examples for different Thread device roles:</p>
 <ul>
 <li><a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/thread/ot-cli-ftd"><code>ot-cli-ftd</code></a>: Full Thread Device</li>
@@ -2535,17 +2535,17 @@
 <li><a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/thread/ot-cli-ncp"><code>ot-cli-ncp</code></a>: Network Co-Processor</li>
 </ul>
 <hr />
-<h2 id="what-is-thread">📘 What is Thread?<a class="headerlink" href="#what-is-thread" title="Permanent link">&para;</a></h2>
+<h2 id="what-is-thread">📘 What is Thread?<a class="headerlink" href="#what-is-thread" title="Permanent link">#</a></h2>
 <p><a href="https://openthread.io/">Thread</a> is a low-power, secure, and IPv6-based wireless mesh networking protocol for IoT and smart home applications. It supports self-healing mesh topology, low-latency communication, and is designed to work reliably even in harsh RF environments.</p>
 <hr />
-<h2 id="sdk-architecture-overview">🧱 SDK Architecture Overview<a class="headerlink" href="#sdk-architecture-overview" title="Permanent link">&para;</a></h2>
+<h2 id="sdk-architecture-overview">🧱 SDK Architecture Overview<a class="headerlink" href="#sdk-architecture-overview" title="Permanent link">#</a></h2>
 <p>The Thread SDK typically contains the following example applications under <code>examples/thread/</code>:</p>
 <div class="highlight"><pre><span></span><code>examples/thread/
 ├── ot-cli-ftd/   # Full Thread Device example
 ├── ot-cli-mtd/   # Minimal Thread Device example
 └── ot-cli-ncp/   # Network Co-Processor example
 </code></pre></div>
-<h3 id="thread-device-types">Thread Device Types<a class="headerlink" href="#thread-device-types" title="Permanent link">&para;</a></h3>
+<h3 id="thread-device-types">Thread Device Types<a class="headerlink" href="#thread-device-types" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -2573,7 +2573,7 @@
 </tbody>
 </table>
 <hr />
-<h2 id="ot-cli-ftd">🔍 ot-cli-ftd<a class="headerlink" href="#ot-cli-ftd" title="Permanent link">&para;</a></h2>
+<h2 id="ot-cli-ftd">🔍 ot-cli-ftd<a class="headerlink" href="#ot-cli-ftd" title="Permanent link">#</a></h2>
 <p><code>ot-cli-ftd</code> is a Full Thread Device example that can operate as a Leader, Router, or Child. It is always on and suitable for devices that need to maintain full mesh routing capabilities.</p>
 <p>📄 Full usage guide: <code>examples/thread/ot-cli-ftd/README.md</code></p>
 <p><strong>Note:</strong></p>
@@ -2582,7 +2582,7 @@
 <li>Not suitable for low-power devices.</li>
 </ul>
 <hr />
-<h2 id="ot-cli-mtd">💥 ot-cli-mtd<a class="headerlink" href="#ot-cli-mtd" title="Permanent link">&para;</a></h2>
+<h2 id="ot-cli-mtd">💥 ot-cli-mtd<a class="headerlink" href="#ot-cli-mtd" title="Permanent link">#</a></h2>
 <p><code>ot-cli-mtd</code> is a Minimal Thread Device example. MTDs are designed for low-power, battery-operated devices and only function as Child nodes.</p>
 <p>📄 Full usage guide: <code>examples/thread/ot-cli-mtd-sleep/README.md</code></p>
 <p><strong>Note:</strong></p>
@@ -2591,7 +2591,7 @@
 <li>MTD cannot route traffic and relies on FTD routers.</li>
 </ul>
 <hr />
-<h2 id="ot-cli-ncp">🔌 ot-cli-ncp<a class="headerlink" href="#ot-cli-ncp" title="Permanent link">&para;</a></h2>
+<h2 id="ot-cli-ncp">🔌 ot-cli-ncp<a class="headerlink" href="#ot-cli-ncp" title="Permanent link">#</a></h2>
 <p><code>ot-cli-ncp</code> is a Network Co-Processor example used when the Thread stack runs on a separate MCU (NCP), controlled by a host system via the Spinel protocol.</p>
 <p>📄 Full usage guide: <code>examples/thread/ot-cli-ncp/README.md</code></p>
 <p><strong>Note:</strong></p>
@@ -2599,14 +2599,14 @@
 <li>Use tools like <code>wpantund</code> or <code>pyspinel</code> on the host to communicate with NCP.</li>
 <li>Ensure UART/SPI is properly configured between host and NCP.</li>
 </ul>
-<h3 id="system-diagram">System Diagram<a class="headerlink" href="#system-diagram" title="Permanent link">&para;</a></h3>
+<h3 id="system-diagram">System Diagram<a class="headerlink" href="#system-diagram" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code>+----------------+         UART/SPI         +----------------+
 |   Host System  | &lt;----------------------&gt; |   NCP (RT58x)  |
 |  (Linux/RTOS)  |      Spinel Protocol     |  ot-cli-ncp     |
 +----------------+                          +----------------+
 </code></pre></div>
 <hr />
-<h2 id="related-resources">📌 Related Resources<a class="headerlink" href="#related-resources" title="Permanent link">&para;</a></h2>
+<h2 id="related-resources">📌 Related Resources<a class="headerlink" href="#related-resources" title="Permanent link">#</a></h2>
 <ul>
 <li><a href="https://github.com/openthread/openthread/blob/main/src/cli/README.md">OpenThread CLI Reference</a></li>
 <li><a href="https://github.com/openthread/openthread">OpenThread GitHub</a></li>
@@ -2715,6 +2715,8 @@
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

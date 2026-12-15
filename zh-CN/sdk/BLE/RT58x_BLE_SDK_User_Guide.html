@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    编译第一个范例
+    编译并烧录 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    烧录与调试
+    在 VS Code 调试
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -3121,11 +3121,11 @@
   
 
 
-<h1 id="rt58x-ble-sdk-user-guide">RT58x BLE SDK 用户指南<a class="headerlink" href="#rt58x-ble-sdk-user-guide" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">简介<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<h1 id="rt58x-ble-sdk-user-guide">RT58x BLE SDK 用户指南<a class="headerlink" href="#rt58x-ble-sdk-user-guide" title="Permanent link">#</a></h1>
+<h2 id="introduction">简介<a class="headerlink" href="#introduction" title="Permanent link">#</a></h2>
 <p>本文档是使用 Rafael RT58x BLE SDK 开发 BLE 应用程序的参考数据。</p>
 <hr />
-<h2 id="table-of-contents">目录<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h2>
+<h2 id="table-of-contents">目录<a class="headerlink" href="#table-of-contents" title="Permanent link">#</a></h2>
 <ol>
 <li><a href="#1-ble-sdk-architecture">BLE SDK 架构</a></li>
 <li><a href="#11-ble-sdk-folder-hierarchy">BLE SDK 文件夹阶层</a><ol>
@@ -3161,7 +3161,7 @@
 <li><a href="#410-ble-l2cap-apis">BLE L2CAP API</a></li>
 </ol>
 <hr />
-<h2 id="1-ble-sdk-architecture">1. BLE SDK 架构<a class="headerlink" href="#1-ble-sdk-architecture" title="Permanent link">&para;</a></h2>
+<h2 id="1-ble-sdk-architecture">1. BLE SDK 架构<a class="headerlink" href="#1-ble-sdk-architecture" title="Permanent link">#</a></h2>
 <p>BLE 上层——BLE application 与 BLE Host——通过 HCI 层中的 HCI command 与 BLE Controller 通信：</p>
 <div class="highlight"><pre><span></span><code> ┌─────────────────────────────┐
  │      BLE Application        │   examples/bluetooth-le/**
@@ -3183,8 +3183,8 @@ BLE Host core 以此预先编译的函数库形式提供——其原代码不包
 这些文件夹是应用程序实际应该针对其开发的 API 接口（<code>ble_cmd_*</code> /
 <code>ble_svcs_*</code>，于本文档中说明）。</p>
 <p>本节介绍 Rafael RT58x BLE SDK 的文件夹阶层，以及 BLE 应用程序所使用的 FreeRTOS task 阶层。</p>
-<h3 id="11-ble-sdk-folder-hierarchy">1.1 BLE SDK 文件夹阶层<a class="headerlink" href="#11-ble-sdk-folder-hierarchy" title="Permanent link">&para;</a></h3>
-<h4 id="111-ble-sources">1.1.1 BLE 原代码<a class="headerlink" href="#111-ble-sources" title="Permanent link">&para;</a></h4>
+<h3 id="11-ble-sdk-folder-hierarchy">1.1 BLE SDK 文件夹阶层<a class="headerlink" href="#11-ble-sdk-folder-hierarchy" title="Permanent link">#</a></h3>
+<h4 id="111-ble-sources">1.1.1 BLE 原代码<a class="headerlink" href="#111-ble-sources" title="Permanent link">#</a></h4>
 <p>BLE stack 原代码位于
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/bluetooth/ble-host"><code>components/network/bluetooth/ble-host/</code></a> 底下：</p>
 <div class="highlight"><pre><span></span><code>components/network/bluetooth/
@@ -3215,7 +3215,7 @@ BLE Host core 以此预先编译的函数库形式提供——其原代码不包
 <p>预先编译的函数库是通过
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/bluetooth/ble-host/CMakeLists.txt"><code>components/network/bluetooth/ble-host/CMakeLists.txt</code></a>
 中的 <code>sdk_generate_library(...)</code> 依各芯片家族产生的。</p>
-<h4 id="112-ble-demo-projects">1.1.2 BLE 范例项目<a class="headerlink" href="#112-ble-demo-projects" title="Permanent link">&para;</a></h4>
+<h4 id="112-ble-demo-projects">1.1.2 BLE 范例项目<a class="headerlink" href="#112-ble-demo-projects" title="Permanent link">#</a></h4>
 <p>BLE 范例／范例项目位于
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le"><code>examples/bluetooth-le/</code></a> 底下，分为 5 个类别：</p>
 <div class="highlight"><pre><span></span><code>examples/bluetooth-le/
@@ -3259,10 +3259,10 @@ BLE Host core 以此预先编译的函数库形式提供——其原代码不包
 <code>sdk_add_compile_options(...)</code> 传递给编译器。</p>
 <p>关于如何编译与运行各个范例的更多细节，请参阅
 <code>RT58x_BLE_SDK_Application_Guide.md</code>（见 <code>docs/BLE/RT58x_BLE_SDK_Application_Guide.md</code>）。</p>
-<h3 id="12-ble-system-architecture">1.2 BLE 系统架构<a class="headerlink" href="#12-ble-system-architecture" title="Permanent link">&para;</a></h3>
+<h3 id="12-ble-system-architecture">1.2 BLE 系统架构<a class="headerlink" href="#12-ble-system-architecture" title="Permanent link">#</a></h3>
 <p>BLE SDK 会创建数个 FreeRTOS task，用来处理 RF/HCI 处理、BLE host 处理、
 command 传输，以及应用程序本身。</p>
-<h4 id="121-ble-task-definition-and-priority">1.2.1 BLE Task 定义与优先权<a class="headerlink" href="#121-ble-task-definition-and-priority" title="Permanent link">&para;</a></h4>
+<h4 id="121-ble-task-definition-and-priority">1.2.1 BLE Task 定义与优先权<a class="headerlink" href="#121-ble-task-definition-and-priority" title="Permanent link">#</a></h4>
 <table>
 <thead>
 <tr>
@@ -3304,16 +3304,16 @@ command 传输，以及应用程序本身。</p>
 </code></pre></div>
 <p>（<code>ble_task_priority_t</code> 定义于
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/bluetooth/ble-host/ble-cmd-api/include/ble_api.h"><code>ble-host/ble-cmd-api/include/ble_api.h</code></a>。）</p>
-<h5 id="1211-rf-hci-processing-hoasl-rf">1.2.1.1 RF / HCI 处理（<code>hoasl-rf</code>）<a class="headerlink" href="#1211-rf-hci-processing-hoasl-rf" title="Permanent link">&para;</a></h5>
+<h5 id="1211-rf-hci-processing-hoasl-rf">1.2.1.1 RF / HCI 处理（<code>hoasl-rf</code>）<a class="headerlink" href="#1211-rf-hci-processing-hoasl-rf" title="Permanent link">#</a></h5>
 <p>在平台 HAL 层级处理 RF/Link-Layer 中断、HCI command、ACL 数据与事件。</p>
-<h5 id="1212-ble-host-task-host_subsystem">1.2.1.2 BLE Host Task（<code>HOST_SUBSYSTEM</code>）<a class="headerlink" href="#1212-ble-host-task-host_subsystem" title="Permanent link">&para;</a></h5>
+<h5 id="1212-ble-host-task-host_subsystem">1.2.1.2 BLE Host Task（<code>HOST_SUBSYSTEM</code>）<a class="headerlink" href="#1212-ble-host-task-host_subsystem" title="Permanent link">#</a></h5>
 <p>BLE Host 子系统：GAP/L2CAP/ATT/GATT/SMP 处理（<code>ble_host_subsystem_handle</code>）。</p>
-<h5 id="1213-ble-cmd-transport-task-host_tx">1.2.1.3 BLE cmd transport Task（<code>Host_TX</code>）<a class="headerlink" href="#1213-ble-cmd-transport-task-host_tx" title="Permanent link">&para;</a></h5>
+<h5 id="1213-ble-cmd-transport-task-host_tx">1.2.1.3 BLE cmd transport Task（<code>Host_TX</code>）<a class="headerlink" href="#1213-ble-cmd-transport-task-host_tx" title="Permanent link">#</a></h5>
 <p>将应用程序的 command／ACL 数据从 host 发送至 HCI 层（<code>task_tx_handle</code>）。</p>
-<h5 id="1214-ble-application-task-main-running-app_main_task">1.2.1.4 BLE Application Task（运行 <code>app_main_task()</code> 的 <code>"main"</code>）<a class="headerlink" href="#1214-ble-application-task-main-running-app_main_task" title="Permanent link">&para;</a></h5>
+<h5 id="1214-ble-application-task-main-running-app_main_task">1.2.1.4 BLE Application Task（运行 <code>app_main_task()</code> 的 <code>"main"</code>）<a class="headerlink" href="#1214-ble-application-task-main-running-app_main_task" title="Permanent link">#</a></h5>
 <p>同时处理应用程序请求（<code>APP_REQUEST_*</code>）与 BLE general/service/L2CAP 事件，通过
 同一个消息队列分派——请参阅 <a href="#23-ble-main-loop">2.3</a>。</p>
-<h4 id="122-ble-task-architecture">1.2.2 BLE Task 架构<a class="headerlink" href="#122-ble-task-architecture" title="Permanent link">&para;</a></h4>
+<h4 id="122-ble-task-architecture">1.2.2 BLE Task 架构<a class="headerlink" href="#122-ble-task-architecture" title="Permanent link">#</a></h4>
 <p>接收路径——RF/HCI 事件向上传递至应用程序：</p>
 <div class="highlight"><pre><span></span><code> hosal_rf.c ("hoasl-rf")
      │  RF/Link-Layer ISR → HCI events
@@ -3348,7 +3348,7 @@ command 传输，以及应用程序本身。</p>
      ▼
  hosal_rf.c ("hoasl-rf")  →  RF/Link-Layer  →  over the air
 </code></pre></div>
-<h4 id="123-ble-event-handling-flow">1.2.3 BLE 事件处理流程<a class="headerlink" href="#123-ble-event-handling-flow" title="Permanent link">&para;</a></h4>
+<h4 id="123-ble-event-handling-flow">1.2.3 BLE 事件处理流程<a class="headerlink" href="#123-ble-event-handling-flow" title="Permanent link">#</a></h4>
 <p>RF/HCI 处理 task 负责处理来自 BLE controller 的 BLE 事件（由 ISR 驱动，注册于
 平台 HAL 中）。<code>HOST_SUBSYSTEM</code> task 处理该事件、运行相关的 host 端
 设置，并且——若该事件需要传递给应用程序——会调用已注册的回调函数
@@ -3360,11 +3360,11 @@ command 传输，以及应用程序本身。</p>
 特定 service 的处理函数，则是通过 <code>ble_profile_def.c</code> 中产生的 <code>att_db_link[]</code> 表格完成
 （请参阅 <a href="#32-step-3-implement-user-data-for-ble-profiles">3.2</a>）。</p>
 <hr />
-<h2 id="2-ble-application-development">2. BLE 应用程序开发<a class="headerlink" href="#2-ble-application-development" title="Permanent link">&para;</a></h2>
+<h2 id="2-ble-application-development">2. BLE 应用程序开发<a class="headerlink" href="#2-ble-application-development" title="Permanent link">#</a></h2>
 <p>本节以 <code>periph-trsp</code>（BLE TRSP Peripheral）范例
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/peripheral/periph-trsp/periph-trsp/src/main.c"><code>examples/bluetooth-le/peripheral/periph-trsp/periph-trsp/src/main.c</code></a>
 作为具体范例，介绍 Rafael RT58x BLE SDK 中实作的 BLE 应用程序流程。</p>
-<h3 id="21-ble-application-flow">2.1 BLE 应用程序流程<a class="headerlink" href="#21-ble-application-flow" title="Permanent link">&para;</a></h3>
+<h3 id="21-ble-application-flow">2.1 BLE 应用程序流程<a class="headerlink" href="#21-ble-application-flow" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code>main()
  └─ xTaskCreate(app_main_entry, "main", ..., E_TASK_PRIORITY_APP, NULL)
       └─ app_main_entry()
@@ -3385,7 +3385,7 @@ command 传输，以及应用程序本身。</p>
 <code>QUEUE_TYPE_OTHERS</code> 消息会交给 <code>ble_evt_handler()</code>，标记为
 <code>APP_SERVICE_EVENT</code> 的消息则会通过 <code>att_db_link[]</code> 路由至已注册的各 service 处理函数。第三种标记
 <code>APP_L2CAP_DATA_EVENT</code> 保留给 L2CAP 数据使用，但 <code>periph-trsp</code> 范例中尚未处理。</p>
-<h3 id="22-ble-initialization">2.2 BLE 初始化<a class="headerlink" href="#22-ble-initialization" title="Permanent link">&para;</a></h3>
+<h3 id="22-ble-initialization">2.2 BLE 初始化<a class="headerlink" href="#22-ble-initialization" title="Permanent link">#</a></h3>
 <p>RT58x BLE 一般初始化，实作于 <code>ble_init()</code>（<code>main.c:1210</code>）：</p>
 <ol>
 <li>使用 <code>ble_host_callback_set(APP_GENERAL_EVENT | APP_SERVICE_EVENT | APP_L2CAP_DATA_EVENT, ...)</code>
@@ -3447,7 +3447,7 @@ command 传输，以及应用程序本身。</p>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">status</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
-<h3 id="23-ble-main-loop">2.3 BLE 主循环<a class="headerlink" href="#23-ble-main-loop" title="Permanent link">&para;</a></h3>
+<h3 id="23-ble-main-loop">2.3 BLE 主循环<a class="headerlink" href="#23-ble-main-loop" title="Permanent link">#</a></h3>
 <p><code>app_main_task()</code>（位于 <code>main.c</code>）运行应用程序的主循环，并通过
 <code>ble_app_request_set()</code> 对自己发送应用程序请求，供稍后处理。</p>
 <p>应用程序请求的定义（可依各应用程序自订），位于 <code>main.c</code>：</p>
@@ -3538,7 +3538,7 @@ command 传输，以及应用程序本身。</p>
 <span class="w">    </span><span class="n">app_peripheral_handler</span><span class="p">(</span><span class="n">p_param</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
-<h3 id="24-ble-event-handler">2.4 BLE 事件处理函数<a class="headerlink" href="#24-ble-event-handler" title="Permanent link">&para;</a></h3>
+<h3 id="24-ble-event-handler">2.4 BLE 事件处理函数<a class="headerlink" href="#24-ble-event-handler" title="Permanent link">#</a></h3>
 <p><code>ble_evt_handler()</code> 依事件类型分派；每个 case 都被拆成一个小型的具名处理
 函数，以保持分派函数本身简短：</p>
 <div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">ble_evt_handler</span><span class="p">(</span><span class="n">ble_evt_param_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_param</span><span class="p">)</span>
@@ -3577,7 +3577,7 @@ command 传输，以及应用程序本身。</p>
 </code></pre></div>
 <p>事件定义位于 <code>ble_event.h</code>
 （<code>components/network/bluetooth/ble-host/ble-cmd-api/include/ble_event.h</code>）。</p>
-<h3 id="25-ble-service-event-handle-optional">2.5 BLE Service 事件处理（选用）<a class="headerlink" href="#25-ble-service-event-handle-optional" title="Permanent link">&para;</a></h3>
+<h3 id="25-ble-service-event-handle-optional">2.5 BLE Service 事件处理（选用）<a class="headerlink" href="#25-ble-service-event-handle-optional" title="Permanent link">#</a></h3>
 <p>若应用程序支持需要处理 service 事件的 BLE service，请实作 BLE service 处理函数。
 请通过该 service 自己的 <code>_init()</code> 调用来注册处理函数，例如
 <code>ble_svcs_trsps_init(host_id, role, &amp;info, ble_svcs_trsps_evt_handler)</code>。在处理函数中，可通过 <code>p_param</code> 取得
@@ -3625,14 +3625,14 @@ command 传输，以及应用程序本身。</p>
 <span class="p">}</span>
 </code></pre></div>
 <hr />
-<h2 id="3-ble-profile-implementation">3. BLE Profile 实作<a class="headerlink" href="#3-ble-profile-implementation" title="Permanent link">&para;</a></h2>
+<h2 id="3-ble-profile-implementation">3. BLE Profile 实作<a class="headerlink" href="#3-ble-profile-implementation" title="Permanent link">#</a></h2>
 <p>在应用程序中实作 BLE profile 有三个步骤：</p>
 <ul>
 <li><strong>步骤 1</strong>：实作 BLE service（<code>ble_service_xxx.c</code> / <code>ble_service_xxx.h</code>）。</li>
 <li><strong>步骤 2</strong>：实作 BLE profile 定义（<code>ble_profile_def.c</code>）。</li>
 <li><strong>步骤 3</strong>：实作 BLE profile 的用户数据（<code>ble_profile_app.c</code> / <code>ble_profile.h</code>）。</li>
 </ul>
-<h3 id="31-step-1-2-implement-services-and-profiles">3.1 步骤 1 与 2：实作 Service 与 Profile<a class="headerlink" href="#31-step-1-2-implement-services-and-profiles" title="Permanent link">&para;</a></h3>
+<h3 id="31-step-1-2-implement-services-and-profiles">3.1 步骤 1 与 2：实作 Service 与 Profile<a class="headerlink" href="#31-step-1-2-implement-services-and-profiles" title="Permanent link">#</a></h3>
 <p><a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/bluetooth/ble-host/ble-service"><code>components/network/bluetooth/ble-host/ble-service/</code></a> 底下可用的 BLE service：</p>
 <table>
 <thead>
@@ -3703,13 +3703,13 @@ command 传输，以及应用程序本身。</p>
 <p>关于创建自订 BLE service 与 profile 的说明，请参阅
 <code>RT58x_BLE_SDK_Service_Profile_Guide.md</code>
 （<code>docs/BLE/RT58x_BLE_SDK_Service_Profile_Guide.md</code>）。</p>
-<h3 id="32-step-3-implement-user-data-for-ble-profiles">3.2 步骤 3：实作 BLE Profile 的用户数据<a class="headerlink" href="#32-step-3-implement-user-data-for-ble-profiles" title="Permanent link">&para;</a></h3>
+<h3 id="32-step-3-implement-user-data-for-ble-profiles">3.2 步骤 3：实作 BLE Profile 的用户数据<a class="headerlink" href="#32-step-3-implement-user-data-for-ble-profiles" title="Permanent link">#</a></h3>
 <p>在 <code>ble_profile_app.c</code> / <code>ble_profile.h</code> 中实作应用程序相关的 profile 定义
 （位于各范例自己的 <code>ble-app-profile/</code> 文件夹底下，例如
 <code>examples/bluetooth-le/peripheral/periph-trsp/ble-app-profile/</code>）。请为每个 service 定义最少的
 连接数量、为每条连接定义数据结构，若 BLE GATT 角色为 <code>BLE_GATT_ROLE_CLIENT</code>，
 还需实作 <code>link0_svcs_handles_get()</code>。</p>
-<h4 id="321-step-31-max-number-of-connection-links-per-service">3.2.1 步骤 3.1：每个 Service 的最大连接数<a class="headerlink" href="#321-step-31-max-number-of-connection-links-per-service" title="Permanent link">&para;</a></h4>
+<h4 id="321-step-31-max-number-of-connection-links-per-service">3.2.1 步骤 3.1：每个 Service 的最大连接数<a class="headerlink" href="#321-step-31-max-number-of-connection-links-per-service" title="Permanent link">#</a></h4>
 <p><code>periph-trsp</code> 范例（TRSP Peripheral）支持一条连接（host id 0），GAP/GATT/DIS/TRSPS 全部在其上激活，
 定义于 <code>ble_profile.h</code>：</p>
 <div class="highlight"><pre><span></span><code><span class="cm">/** Define the maximum number of BLE GAPS link. */</span>
@@ -3722,7 +3722,7 @@ command 传输，以及应用程序本身。</p>
 <span class="cp">#define MAX_NUM_CONN_TRSPS     1</span>
 </code></pre></div>
 <p>（多角色／多连接范例——例如 <code>multi-1c1p</code>——会依角色分别定义这些值。）</p>
-<h4 id="322-step-32-define-user-data-and-data-structures-for-each-link">3.2.2 步骤 3.2：为每条连接定义用户数据与数据结构<a class="headerlink" href="#322-step-32-define-user-data-and-data-structures-for-each-link" title="Permanent link">&para;</a></h4>
+<h4 id="322-step-32-define-user-data-and-data-structures-for-each-link">3.2.2 步骤 3.2：为每条连接定义用户数据与数据结构<a class="headerlink" href="#322-step-32-define-user-data-and-data-structures-for-each-link" title="Permanent link">#</a></h4>
 <p><code>ble_profile.h</code>：</p>
 <div class="highlight"><pre><span></span><code><span class="cm">/** BLE Application Link 0 Profile Attribute Information Structure.*/</span>
 <span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">ble_info_link0_s</span>
@@ -3798,7 +3798,7 @@ command 传输，以及应用程序本身。</p>
 <span class="w">    </span><span class="p">},</span>
 <span class="p">};</span>
 </code></pre></div>
-<h4 id="323-step-33-implement-profile-related-functions">3.2.3 步骤 3.3：实作 Profile 相关函数<a class="headerlink" href="#323-step-33-implement-profile-related-functions" title="Permanent link">&para;</a></h4>
+<h4 id="323-step-33-implement-profile-related-functions">3.2.3 步骤 3.3：实作 Profile 相关函数<a class="headerlink" href="#323-step-33-implement-profile-related-functions" title="Permanent link">#</a></h4>
 <p>在 <code>ble_profile_app.c</code> 中为 BLE profile 实作自订函数。对于 <strong>central</strong>
 角色，当 GATT 角色为 <code>BLE_GATT_ROLE_CLIENT</code> 时，请在收到 <code>BLE_ATT_GATT_EVT_DB_PARSE_COMPLETE</code>
 事件后实作 <code>link0_svcs_handles_get()</code>（请参阅 <code>central-trsp</code> 范例）。其目的是
@@ -3837,12 +3837,12 @@ command 传输，以及应用程序本身。</p>
 若任何一个调用失败，表示在对端的 GATT 数据库中找不到对应 service 的 handle，
 而 <code>status</code> 会回报是哪一个调用跳出了 <code>do { } while (0)</code> 这条串接流程。</p>
 <hr />
-<h2 id="4-ble-sdk-apis">4. BLE SDK API<a class="headerlink" href="#4-ble-sdk-apis" title="Permanent link">&para;</a></h2>
+<h2 id="4-ble-sdk-apis">4. BLE SDK API<a class="headerlink" href="#4-ble-sdk-apis" title="Permanent link">#</a></h2>
 <p>Rafael RT58x BLE SDK 的 command API 声明于
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/bluetooth/ble-host/ble-cmd-api/include"><code>components/network/bluetooth/ble-host/ble-cmd-api/include/</code></a>
 中的各个标头档内，分为 10 个群组：Common、Advertising、Scan、GAP、ATT/GATT、Security、Privacy、Connect
 CTE、Extended &amp; Periodic Advertising，以及 L2CAP。</p>
-<h3 id="41-ble-common-apis">4.1 BLE Common API<a class="headerlink" href="#41-ble-common-apis" title="Permanent link">&para;</a></h3>
+<h3 id="41-ble-common-apis">4.1 BLE Common API<a class="headerlink" href="#41-ble-common-apis" title="Permanent link">#</a></h3>
 <p>标头档：<code>ble_common.h</code>。</p>
 <table>
 <thead>
@@ -3890,7 +3890,7 @@ CTE、Extended &amp; Periodic Advertising，以及 L2CAP。</p>
 </tr>
 </tbody>
 </table>
-<h3 id="42-ble-advertising-apis">4.2 BLE Advertising API<a class="headerlink" href="#42-ble-advertising-apis" title="Permanent link">&para;</a></h3>
+<h3 id="42-ble-advertising-apis">4.2 BLE Advertising API<a class="headerlink" href="#42-ble-advertising-apis" title="Permanent link">#</a></h3>
 <p>标头档：<code>ble_advertising.h</code>。</p>
 <table>
 <thead>
@@ -3928,7 +3928,7 @@ CTE、Extended &amp; Periodic Advertising，以及 L2CAP。</p>
 </tr>
 </tbody>
 </table>
-<h3 id="43-ble-scan-apis">4.3 BLE Scan API<a class="headerlink" href="#43-ble-scan-apis" title="Permanent link">&para;</a></h3>
+<h3 id="43-ble-scan-apis">4.3 BLE Scan API<a class="headerlink" href="#43-ble-scan-apis" title="Permanent link">#</a></h3>
 <p>标头档：<code>ble_scan.h</code>。</p>
 <table>
 <thead>
@@ -3961,7 +3961,7 @@ CTE、Extended &amp; Periodic Advertising，以及 L2CAP。</p>
 </tr>
 </tbody>
 </table>
-<h3 id="44-ble-gap-apis">4.4 BLE GAP API<a class="headerlink" href="#44-ble-gap-apis" title="Permanent link">&para;</a></h3>
+<h3 id="44-ble-gap-apis">4.4 BLE GAP API<a class="headerlink" href="#44-ble-gap-apis" title="Permanent link">#</a></h3>
 <p>标头档：<code>ble_gap.h</code>。</p>
 <table>
 <thead>
@@ -4049,7 +4049,7 @@ CTE、Extended &amp; Periodic Advertising，以及 L2CAP。</p>
 </tr>
 </tbody>
 </table>
-<h3 id="45-ble-att-and-gatt-apis">4.5 BLE ATT 与 GATT API<a class="headerlink" href="#45-ble-att-and-gatt-apis" title="Permanent link">&para;</a></h3>
+<h3 id="45-ble-att-and-gatt-apis">4.5 BLE ATT 与 GATT API<a class="headerlink" href="#45-ble-att-and-gatt-apis" title="Permanent link">#</a></h3>
 <p>标头档：<code>ble_att_gatt.h</code>。</p>
 <table>
 <thead>
@@ -4159,7 +4159,7 @@ CTE、Extended &amp; Periodic Advertising，以及 L2CAP。</p>
 </tr>
 </tbody>
 </table>
-<h3 id="46-ble-security-apis">4.6 BLE Security API<a class="headerlink" href="#46-ble-security-apis" title="Permanent link">&para;</a></h3>
+<h3 id="46-ble-security-apis">4.6 BLE Security API<a class="headerlink" href="#46-ble-security-apis" title="Permanent link">#</a></h3>
 <p>标头档：<code>ble_security_manager.h</code>。</p>
 <table>
 <thead>
@@ -4217,7 +4217,7 @@ CTE、Extended &amp; Periodic Advertising，以及 L2CAP。</p>
 </tr>
 </tbody>
 </table>
-<h3 id="47-ble-privacy-apis">4.7 BLE Privacy API<a class="headerlink" href="#47-ble-privacy-apis" title="Permanent link">&para;</a></h3>
+<h3 id="47-ble-privacy-apis">4.7 BLE Privacy API<a class="headerlink" href="#47-ble-privacy-apis" title="Permanent link">#</a></h3>
 <p>标头档：<code>ble_privacy.h</code>。</p>
 <table>
 <thead>
@@ -4237,7 +4237,7 @@ CTE、Extended &amp; Periodic Advertising，以及 L2CAP。</p>
 </tr>
 </tbody>
 </table>
-<h3 id="48-ble-connect-cte-apis">4.8 BLE Connect CTE API<a class="headerlink" href="#48-ble-connect-cte-apis" title="Permanent link">&para;</a></h3>
+<h3 id="48-ble-connect-cte-apis">4.8 BLE Connect CTE API<a class="headerlink" href="#48-ble-connect-cte-apis" title="Permanent link">#</a></h3>
 <p>标头档：<code>ble_connect_cte.h</code>。</p>
 <table>
 <thead>
@@ -4272,7 +4272,7 @@ CTE、Extended &amp; Periodic Advertising，以及 L2CAP。</p>
 </table>
 <p>同一条 connection-CTE 事件路径也会传递 <code>BLE_CTE_EVT_IQ_REPORT</code> 与
 <code>BLE_CTE_EVT_CTE_REQ_FAILED</code> 事件。</p>
-<h3 id="49-ble-extended-periodic-advertising-apis">4.9 BLE Extended 与 Periodic Advertising API<a class="headerlink" href="#49-ble-extended-periodic-advertising-apis" title="Permanent link">&para;</a></h3>
+<h3 id="49-ble-extended-periodic-advertising-apis">4.9 BLE Extended 与 Periodic Advertising API<a class="headerlink" href="#49-ble-extended-periodic-advertising-apis" title="Permanent link">#</a></h3>
 <p>标头档：<code>ble_extended_advertising.h</code>（实作于 <code>ble_cmd_extended_advertising.c</code>）——SDK 的
 Bluetooth 5 Extended/Periodic Advertising 接口。</p>
 <table>
@@ -4376,7 +4376,7 @@ Bluetooth 5 Extended/Periodic Advertising 接口。</p>
 （<code>ble_common.h</code>、<code>ble_hci_event.h</code>）——尚无专属的 <code>ble_cmd_iso*</code> command 群组，因此
 在应用编程文档中不应宣称已完整支持 ISO channel。</p>
 </blockquote>
-<h3 id="410-ble-l2cap-apis">4.10 BLE L2CAP API<a class="headerlink" href="#410-ble-l2cap-apis" title="Permanent link">&para;</a></h3>
+<h3 id="410-ble-l2cap-apis">4.10 BLE L2CAP API<a class="headerlink" href="#410-ble-l2cap-apis" title="Permanent link">#</a></h3>
 <p>标头档：<code>ble_l2cap.h</code>（实作于 <code>ble_cmd_l2cap.c</code>）——L2CAP connection-oriented channel 支持。数据
 会通过 <code>ble_l2cap_data_cb()</code> / <code>APP_L2CAP_DATA_EVENT</code> 传递给应用程序，说明请见
 <a href="#21-ble-application-flow">2.1</a>。</p>
@@ -4500,6 +4500,8 @@ Bluetooth 5 Extended/Periodic Advertising 接口。</p>
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

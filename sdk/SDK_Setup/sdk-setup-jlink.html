@@ -568,7 +568,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -591,7 +591,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -1043,7 +1043,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2459,8 +2459,8 @@
   
 
 
-<h1 id="j-link-setup-guide">J-Link Setup Guide<a class="headerlink" href="#j-link-setup-guide" title="Permanent link">&para;</a></h1>
-<h2 id="recommended-version">Recommended Version<a class="headerlink" href="#recommended-version" title="Permanent link">&para;</a></h2>
+<h1 id="j-link-setup-guide">J-Link Setup Guide<a class="headerlink" href="#j-link-setup-guide" title="Permanent link">#</a></h1>
+<h2 id="recommended-version">Recommended Version<a class="headerlink" href="#recommended-version" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -2477,10 +2477,10 @@
 </tr>
 </tbody>
 </table>
-<h2 id="download-and-install-j-link">Download and Install J-Link<a class="headerlink" href="#download-and-install-j-link" title="Permanent link">&para;</a></h2>
+<h2 id="download-and-install-j-link">Download and Install J-Link<a class="headerlink" href="#download-and-install-j-link" title="Permanent link">#</a></h2>
 <p>J-Link website: https://www.segger.com/downloads/jlink</p>
 <p><img alt="drawing" src="picture/tool/DownloadJLinkPage.jpg" style="width:700px"/></p>
-<h3 id="installation-steps">Installation steps<a class="headerlink" href="#installation-steps" title="Permanent link">&para;</a></h3>
+<h3 id="installation-steps">Installation steps<a class="headerlink" href="#installation-steps" title="Permanent link">#</a></h3>
 <ol>
 <li>Run the installer.</li>
 <li>Check <strong>Install J-Link Software and Documentation</strong>.</li>
@@ -2488,7 +2488,7 @@
 <li>Keep all other options at their default value.</li>
 <li>Click <strong>Install</strong>.</li>
 </ol>
-<h3 id="verify-the-installed-version-windows-or-linux">Verify the installed version (Windows or Linux)<a class="headerlink" href="#verify-the-installed-version-windows-or-linux" title="Permanent link">&para;</a></h3>
+<h3 id="verify-the-installed-version-windows-or-linux">Verify the installed version (Windows or Linux)<a class="headerlink" href="#verify-the-installed-version-windows-or-linux" title="Permanent link">#</a></h3>
 <ol>
 <li>Open a terminal. On Windows, use Command Prompt. On Linux, use Terminal.</li>
 <li>Run this command:</li>
@@ -2498,7 +2498,7 @@
 <p>The command prints this output:</p>
 <div class="highlight"><pre><span></span><code>SEGGER J-Link Commander Vx.xx (Compiled Sep xx xx:xx:xx)
 </code></pre></div>
-<h3 id="update-jlinkdevicesxml">Update JLinkDevices.xml<a class="headerlink" href="#update-jlinkdevicesxml" title="Permanent link">&para;</a></h3>
+<h3 id="update-jlinkdevicesxml">Update JLinkDevices.xml<a class="headerlink" href="#update-jlinkdevicesxml" title="Permanent link">#</a></h3>
 <p>You have two ways to add the SDK's chip definitions to J-Link.</p>
 <p><strong>Option A: Replace the file</strong></p>
 <p>Copy the SDK's <code>JLinkDevices.xml</code> file over the existing J-Link file:</p>
@@ -2517,7 +2517,7 @@ not, this replacement removes J-Link support for those other devices.</p>
 </ol>
 <p>This keeps your other devices, and adds the RT58x and RT584 series definitions.</p>
 <p><img src="picture/tool/jlink_devicexml.jpg" alt="drawing" style="width:700px"/></p>
-<h2 id="set-the-j-link-path-in-vs-code">Set the J-Link path in VS Code<a class="headerlink" href="#set-the-j-link-path-in-vs-code" title="Permanent link">&para;</a></h2>
+<h2 id="set-the-j-link-path-in-vs-code">Set the J-Link path in VS Code<a class="headerlink" href="#set-the-j-link-path-in-vs-code" title="Permanent link">#</a></h2>
 <ol>
 <li>Open your SDK folder.</li>
 <li>Open the file <code>.vscode/settings.json</code>.</li>
@@ -2562,7 +2562,7 @@ not, this replacement removes J-Link support for those other devices.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="sdk_debug.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Flash and Debug">
+          <a href="sdk_debug.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Debug in VS Code">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2572,7 +2572,7 @@ not, this replacement removes J-Link support for those other devices.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Flash and Debug
+                Debug in VS Code
               </div>
             </div>
           </a>
@@ -2629,6 +2629,8 @@ not, this replacement removes J-Link support for those other devices.</p>
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

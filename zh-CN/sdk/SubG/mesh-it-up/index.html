@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    编译第一个范例
+    编译并烧录 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    烧录与调试
+    在 VS Code 调试
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2416,12 +2416,12 @@
   
 
 
-<h1 id="mesh-it-up-miu-sdk-overview">Mesh It Up (MIU) SDK 概览<a class="headerlink" href="#mesh-it-up-miu-sdk-overview" title="Permanent link">&para;</a></h1>
+<h1 id="mesh-it-up-miu-sdk-overview">Mesh It Up (MIU) SDK 概览<a class="headerlink" href="#mesh-it-up-miu-sdk-overview" title="Permanent link">#</a></h1>
 <p>本文档提供 <strong>Mesh It Up (MIU) SDK</strong> 的高端概览，涵盖其内核功能、底层架构，以及 MIU 所支持的独特 Sub-GHz 网络特性。</p>
 <hr />
-<h2 id="1-core-features-and-objectives">1. 内核功能与目标<a class="headerlink" href="#1-core-features-and-objectives" title="Permanent link">&para;</a></h2>
+<h2 id="1-core-features-and-objectives">1. 内核功能与目标<a class="headerlink" href="#1-core-features-and-objectives" title="Permanent link">#</a></h2>
 <p><strong>Mesh It Up (MIU)</strong> 是以 <strong><a href="https://openthread.io/guides/thread-primer">OpenThread</a> over Sub-GHz</strong> 为基础的开发 SDK，旨在协助开发人员快速建构长距离、低功耗的<strong>多跃点（multi-hop）mesh 网络</strong>解决方案。</p>
-<h3 id="key-miu-technological-highlights">MIU 主要技术亮点：<a class="headerlink" href="#key-miu-technological-highlights" title="Permanent link">&para;</a></h3>
+<h3 id="key-miu-technological-highlights">MIU 主要技术亮点：<a class="headerlink" href="#key-miu-technological-highlights" title="Permanent link">#</a></h3>
 <ul>
 <li><strong>长距离 Sub-GHz 支持：</strong> 支持全球 Sub-GHz 频段（例如 <strong>433、470、868、915 MHz</strong>），提供更佳的涵盖范围与传输距离。</li>
 <li><strong>弹性的 Data Rate：</strong> 支持多种 data rate（<strong>50、100、150、200、250、300 kbps</strong>），可在性能与距离之间取得最佳平衡。</li>
@@ -2429,11 +2429,11 @@
 </ul>
 <p>MIU 是智能电表、工业物联网（IIoT）及其他需要<strong>长距离、可靠 mesh 网络</strong>之应用情境的理想选择。</p>
 <hr />
-<h2 id="2-in-depth-sdk-architecture-and-components">2. SDK 架构与组件深入说明<a class="headerlink" href="#2-in-depth-sdk-architecture-and-components" title="Permanent link">&para;</a></h2>
+<h2 id="2-in-depth-sdk-architecture-and-components">2. SDK 架构与组件深入说明<a class="headerlink" href="#2-in-depth-sdk-architecture-and-components" title="Permanent link">#</a></h2>
 <p>MIU SDK 采用严谨的模块化结构，明确划分为<strong>组件层（Components Layer）</strong>与<strong>应用范例层（Application Examples Layer）</strong>。</p>
-<h3 id="figure-1-miu-sdk-layered-architecture">图 1：MIU SDK 分层架构<a class="headerlink" href="#figure-1-miu-sdk-layered-architecture" title="Permanent link">&para;</a></h3>
+<h3 id="figure-1-miu-sdk-layered-architecture">图 1：MIU SDK 分层架构<a class="headerlink" href="#figure-1-miu-sdk-layered-architecture" title="Permanent link">#</a></h3>
 <p><img alt="MIU SDK 架构" src="../../../../sdk/SubG/mesh-it-up/picture/miu_protocol_stack.jpg" /></p>
-<h3 id="21-core-components-layer">2.1 内核组件层<a class="headerlink" href="#21-core-components-layer" title="Permanent link">&para;</a></h3>
+<h3 id="21-core-components-layer">2.1 内核组件层<a class="headerlink" href="#21-core-components-layer" title="Permanent link">#</a></h3>
 <p>这些组件位于 <code>components/network/mesh-it-up/</code>，构成 MIU 网络功能的<strong>内核实作与基础架构</strong>：</p>
 <table>
 <thead>
@@ -2457,7 +2457,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="22-application-examples-layer">2.2 应用范例层<a class="headerlink" href="#22-application-examples-layer" title="Permanent link">&para;</a></h3>
+<h3 id="22-application-examples-layer">2.2 应用范例层<a class="headerlink" href="#22-application-examples-layer" title="Permanent link">#</a></h3>
 <p>这些范例位于 <code>examples/sub-g/mesh-it-up/</code>，提供预先编译的应用程序，示范如何使用内核组件：</p>
 <table>
 <thead>
@@ -2490,15 +2490,15 @@
 </tbody>
 </table>
 <hr />
-<h2 id="3-related-resources-and-next-steps">3. 相关资源与后续步骤<a class="headerlink" href="#3-related-resources-and-next-steps" title="Permanent link">&para;</a></h2>
-<h3 id="further-reading-document-links-are-within-the-docssubgmesh-it-up-folder">延伸阅读（文档链接位于 <code>docs/SubG/mesh-it-up/</code> 文件夹内）<a class="headerlink" href="#further-reading-document-links-are-within-the-docssubgmesh-it-up-folder" title="Permanent link">&para;</a></h3>
+<h2 id="3-related-resources-and-next-steps">3. 相关资源与后续步骤<a class="headerlink" href="#3-related-resources-and-next-steps" title="Permanent link">#</a></h2>
+<h3 id="further-reading-document-links-are-within-the-docssubgmesh-it-up-folder">延伸阅读（文档链接位于 <code>docs/SubG/mesh-it-up/</code> 文件夹内）<a class="headerlink" href="#further-reading-document-links-are-within-the-docssubgmesh-it-up-folder" title="Permanent link">#</a></h3>
 <ul>
 <li><a href="Quick-start.html"><code>Quick-start.md</code></a>：逐步说明如何设置开发环境、编译并运行您的第一个 MIU 范例。</li>
 <li><strong>范例指南：</strong> <a href="example/miu-ftd-guide.html"><code>miu-ftd-guide.md</code></a>、<a href="example/miu-mtd-guide.html"><code>miu-mtd-guide.md</code></a>、<a href="example/miu-sniffer-guide.html"><code>miu-sniffer-guide.md</code></a></li>
 <li><strong>OTA 指南：</strong> <a href="OTA-guide.html"><code>OTA-guide.md</code></a>：OTA 设计与操作说明。</li>
 <li><a href="topology-guide.html"><code>topology-guide.md</code></a>：使用 MiuTool 扫描运作中的 mesh——拓朴图、链接质量、逐设备 ping，以及 CSV/PNG 导出。</li>
 </ul>
-<h3 id="external-resources">外部资源<a class="headerlink" href="#external-resources" title="Permanent link">&para;</a></h3>
+<h3 id="external-resources">外部资源<a class="headerlink" href="#external-resources" title="Permanent link">#</a></h3>
 <ul>
 <li><a href="https://openthread.io/">OpenThread 官方文档</a></li>
 <li><a href="https://github.com/openthread/openthread">OpenThread GitHub 保存库</a></li>
@@ -2605,6 +2605,8 @@
     
     
       <script src="../../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../../javascripts/chip-selector.js"></script>
       
     
   </body>

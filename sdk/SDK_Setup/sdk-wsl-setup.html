@@ -568,7 +568,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -591,7 +591,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -1084,7 +1084,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2539,7 +2539,7 @@
   
 
 
-<h1 id="windows-wsl-windows-subsystem-for-linux-setup">Windows WSL (Windows Subsystem for Linux) Setup<a class="headerlink" href="#windows-wsl-windows-subsystem-for-linux-setup" title="Permanent link">&para;</a></h1>
+<h1 id="windows-wsl-windows-subsystem-for-linux-setup">Windows WSL (Windows Subsystem for Linux) Setup<a class="headerlink" href="#windows-wsl-windows-subsystem-for-linux-setup" title="Permanent link">#</a></h1>
 <p>This guide sets up a faster build on Windows. It runs the toolchain inside WSL (Windows Subsystem
 for Linux). VS Code itself stays on Windows. Do not install a separate copy of VS Code inside
 WSL. VS Code's built-in <strong>Remote - WSL</strong> feature connects your Windows VS Code window to the
@@ -2547,24 +2547,24 @@ Ubuntu file system and shell. The Rafael extension then runs through this WSL co
 <p>First install VS Code on Windows. See step 1 of the <a href="sdk_setup.html">Setup guide</a>. Then do steps 3
 and 4 of that guide here instead. Install the ARM toolchain and the Rafael extension inside WSL,
 not on Windows.</p>
-<h2 id="windows-version-requirements">Windows version requirements<a class="headerlink" href="#windows-version-requirements" title="Permanent link">&para;</a></h2>
+<h2 id="windows-version-requirements">Windows version requirements<a class="headerlink" href="#windows-version-requirements" title="Permanent link">#</a></h2>
 <ul>
 <li>Windows 10, version 2004 (Build 19041) or later</li>
 <li>Windows 11</li>
 </ul>
-<h2 id="1-open-command-prompt">1. Open Command Prompt<a class="headerlink" href="#1-open-command-prompt" title="Permanent link">&para;</a></h2>
+<h2 id="1-open-command-prompt">1. Open Command Prompt<a class="headerlink" href="#1-open-command-prompt" title="Permanent link">#</a></h2>
 <ol>
 <li>Press <strong>Win + R</strong>. This opens the Run dialog box.</li>
 <li>Type <code>cmd</code> in the text field.</li>
 <li>Press <strong>Enter</strong>, or click <strong>OK</strong>. The Command Prompt window opens.</li>
 </ol>
 <p><img src="../SDK_Setup/picture/wsl/wsl-win-r.jpg" alt="drawing" style="width:200px  height=200"/></p>
-<h2 id="2-check-your-wsl-version">2. Check your WSL version<a class="headerlink" href="#2-check-your-wsl-version" title="Permanent link">&para;</a></h2>
+<h2 id="2-check-your-wsl-version">2. Check your WSL version<a class="headerlink" href="#2-check-your-wsl-version" title="Permanent link">#</a></h2>
 <p>Run this command:</p>
 <div class="highlight"><pre><span></span><code>wsl --version
 </code></pre></div>
 <p><img src="../SDK_Setup/picture/wsl/wsl-version.jpg" alt="drawing" style="width:200px  height=200"/></p>
-<h2 id="3-install-a-linux-distribution">3. Install a Linux distribution<a class="headerlink" href="#3-install-a-linux-distribution" title="Permanent link">&para;</a></h2>
+<h2 id="3-install-a-linux-distribution">3. Install a Linux distribution<a class="headerlink" href="#3-install-a-linux-distribution" title="Permanent link">#</a></h2>
 <p>List the available distributions:</p>
 <div class="highlight"><pre><span></span><code>wsl --list --online
 </code></pre></div>
@@ -2573,7 +2573,7 @@ not on Windows.</p>
 <div class="highlight"><pre><span></span><code>wsl --install -d Ubuntu-22.04
 </code></pre></div>
 <p><img src="../SDK_Setup/picture/wsl/wsl-install.jpg" alt="drawing" style="width:200px  height=200"/></p>
-<h2 id="4-install-the-wsl-extension-in-vs-code">4. Install the WSL extension in VS Code<a class="headerlink" href="#4-install-the-wsl-extension-in-vs-code" title="Permanent link">&para;</a></h2>
+<h2 id="4-install-the-wsl-extension-in-vs-code">4. Install the WSL extension in VS Code<a class="headerlink" href="#4-install-the-wsl-extension-in-vs-code" title="Permanent link">#</a></h2>
 <ol>
 <li>Click the Extensions icon.</li>
 <li>Search for "WSL".</li>
@@ -2581,26 +2581,26 @@ not on Windows.</p>
 </ol>
 <p><img src="../SDK_Setup/picture/wsl/wsl-vscode-install-wsl1.jpg" alt="drawing" style="width:200px  height=200"/>
 <img src="../SDK_Setup/picture/wsl/wsl-remote-explorer.jpg" alt="drawing" style="width:200px  height=200"/></p>
-<h2 id="5-open-the-sdk-folder-in-wsl">5. Open the SDK folder in WSL<a class="headerlink" href="#5-open-the-sdk-folder-in-wsl" title="Permanent link">&para;</a></h2>
+<h2 id="5-open-the-sdk-folder-in-wsl">5. Open the SDK folder in WSL<a class="headerlink" href="#5-open-the-sdk-folder-in-wsl" title="Permanent link">#</a></h2>
 <ol>
 <li>Press <strong>Ctrl+Shift+P</strong>.</li>
 <li>Select <strong>WSL: Open Folder in WSL</strong>.</li>
 <li>Select the SDK folder.</li>
 </ol>
 <p><img src="../SDK_Setup/picture/wsl/wsl-open-folder-wsl.jpg" alt="drawing" style="width:200px  height=200"/></p>
-<h2 id="6-install-the-rafael-extension">6. Install the Rafael extension<a class="headerlink" href="#6-install-the-rafael-extension" title="Permanent link">&para;</a></h2>
+<h2 id="6-install-the-rafael-extension">6. Install the Rafael extension<a class="headerlink" href="#6-install-the-rafael-extension" title="Permanent link">#</a></h2>
 <p>Run this command:</p>
 <div class="highlight"><pre><span></span><code>code<span class="w"> </span>--install-extension<span class="w"> </span>tools/rafael_extension/rafael-iot-&lt;version&gt;.vsix
 </code></pre></div>
 <p><img src="../SDK_Setup/picture/wsl/wsl-install-rafael-extension-v2.jpg" alt="drawing" style="width:200px  height=200"/></p>
 <p>If you see an error message, run <code>sudo apt update</code>, then run the install command again.</p>
 <p><img src="../SDK_Setup/picture/wsl/wsl-install-rafaelextension-error.jpg" alt="drawing" style="width:200px  height=200"/></p>
-<h2 id="7-install-packages-in-ubuntu">7. Install packages in Ubuntu<a class="headerlink" href="#7-install-packages-in-ubuntu" title="Permanent link">&para;</a></h2>
+<h2 id="7-install-packages-in-ubuntu">7. Install packages in Ubuntu<a class="headerlink" href="#7-install-packages-in-ubuntu" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
 sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>python3<span class="w"> </span>python3-pip
 </code></pre></div>
 <p><img src="../SDK_Setup/picture/wsl/wsl-sudo-update.jpg" alt="drawing" style="width:200px  height=200"/></p>
-<h2 id="8-install-the-arm-toolchain-and-add-it-to-the-path">8. Install the ARM toolchain and add it to the PATH<a class="headerlink" href="#8-install-the-arm-toolchain-and-add-it-to-the-path" title="Permanent link">&para;</a></h2>
+<h2 id="8-install-the-arm-toolchain-and-add-it-to-the-path">8. Install the ARM toolchain and add it to the PATH<a class="headerlink" href="#8-install-the-arm-toolchain-and-add-it-to-the-path" title="Permanent link">#</a></h2>
 <p>WSL has its own PATH. This PATH is separate from the Windows PATH. If you install the toolchain
 on the Windows side, it is not visible inside WSL.</p>
 <p>Download the ARM GNU Toolchain, CMake, and Ninja. See
@@ -2612,14 +2612,14 @@ your WSL file system. Add each tool's <code>bin</code> directory to the PATH. Fo
 cmake<span class="w"> </span>--version
 ninja<span class="w"> </span>--version
 </code></pre></div>
-<h2 id="9-optional-install-kconfig-menuconfig-support">9. Optional: install Kconfig menuconfig support<a class="headerlink" href="#9-optional-install-kconfig-menuconfig-support" title="Permanent link">&para;</a></h2>
+<h2 id="9-optional-install-kconfig-menuconfig-support">9. Optional: install Kconfig menuconfig support<a class="headerlink" href="#9-optional-install-kconfig-menuconfig-support" title="Permanent link">#</a></h2>
 <p>This step is optional. It is only needed for the Kconfig editor's full <code>menuconfig</code> mode. A
 simpler text mode works without it.</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3-tk<span class="w"> </span>python3-kconfiglib
 </code></pre></div>
 <p><img src="../SDK_Setup/picture/wsl/wsl-sudo-python3-kconfiglib.jpg" alt="drawing" style="width:200px  height=200"/>
 <img src="../SDK_Setup/picture/wsl/wsl-sudo-python3-tk.jpg" alt="drawing" style="width:200px  height=200"/></p>
-<h2 id="next-step">Next step<a class="headerlink" href="#next-step" title="Permanent link">&para;</a></h2>
+<h2 id="next-step">Next step<a class="headerlink" href="#next-step" title="Permanent link">#</a></h2>
 <p>See <a href="sdk_extension.html">Rafael Extension</a> for how to build, flash, and debug.</p>
 
 
@@ -2723,6 +2723,8 @@ simpler text mode works without it.</p>
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

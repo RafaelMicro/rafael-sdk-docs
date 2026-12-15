@@ -557,7 +557,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -580,7 +580,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -927,7 +927,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2328,10 +2328,10 @@
   
 
 
-<h1 id="soc-platform-getting-started">SoC Platform — Getting Started<a class="headerlink" href="#soc-platform-getting-started" title="Permanent link">&para;</a></h1>
+<h1 id="soc-platform-getting-started">SoC Platform — Getting Started<a class="headerlink" href="#soc-platform-getting-started" title="Permanent link">#</a></h1>
 <p>This page tells you how to set up your development environment. It also explains how the SDK is
 organized, and how to build your first project.</p>
-<h2 id="supported-chips">Supported chips<a class="headerlink" href="#supported-chips" title="Permanent link">&para;</a></h2>
+<h2 id="supported-chips">Supported chips<a class="headerlink" href="#supported-chips" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -2369,7 +2369,7 @@ organized, and how to build your first project.</p>
 </tbody>
 </table>
 <p>The SDK supports these protocols: BLE, BLE Mesh, Zigbee, OpenThread, Sub-G, and multi-protocol RCP.</p>
-<h2 id="1-what-you-need">1. What you need<a class="headerlink" href="#1-what-you-need" title="Permanent link">&para;</a></h2>
+<h2 id="1-what-you-need">1. What you need<a class="headerlink" href="#1-what-you-need" title="Permanent link">#</a></h2>
 <ul>
 <li>A debug probe. Use a SEGGER J-Link adapter, or a Rafael CMSIS-DAP probe.</li>
 <li>An EVK for your target chip. Connect the EVK to the probe with the 20-pin SWD connector.</li>
@@ -2379,7 +2379,7 @@ organized, and how to build your first project.</p>
 </ul>
 <p>For full, step-by-step instructions with pictures, see the <a href="../SDK_Setup/sdk_setup.html">Setup guide</a>.
 If you use a J-Link probe, also see <a href="../SDK_Setup/sdk-setup-jlink.html">J-Link setup</a>.</p>
-<h2 id="2-how-the-sdk-is-organized">2. How the SDK is organized<a class="headerlink" href="#2-how-the-sdk-is-organized" title="Permanent link">&para;</a></h2>
+<h2 id="2-how-the-sdk-is-organized">2. How the SDK is organized<a class="headerlink" href="#2-how-the-sdk-is-organized" title="Permanent link">#</a></h2>
 <p>The SDK has four software layers:</p>
 <div class="highlight"><pre><span></span><code>Application            your example or project code
         |
@@ -2403,7 +2403,7 @@ directly. This lets the same application code run on different chips.</p>
 ├── tools/             flashing, debugging, and production tools, plus the Rafael VS Code extension
 └── user_project/      your own project, outside the examples directory
 </code></pre></div>
-<h2 id="3-build-flash-and-debug">3. Build, flash, and debug<a class="headerlink" href="#3-build-flash-and-debug" title="Permanent link">&para;</a></h2>
+<h2 id="3-build-flash-and-debug">3. Build, flash, and debug<a class="headerlink" href="#3-build-flash-and-debug" title="Permanent link">#</a></h2>
 <p>Do these steps in the Rafael extension sidebar:</p>
 <ol>
 <li>In <strong>Build Configuration</strong>, select your project, your chip, and your board.</li>
@@ -2417,7 +2417,7 @@ Ninja build for you. You can also build from the command line, without the exten
 <a href="../SDK_Setup/sdk_build_examples.html#building-from-the-command-line">Building examples, "Building from the command line"</a>.</p>
 <p>For an example, see <a href="../SDK_Setup/sdk_build_examples.html">Building examples</a>. It shows how to
 build and flash the <code>helloworld</code> example.</p>
-<h2 id="4-start-your-own-application">4. Start your own application<a class="headerlink" href="#4-start-your-own-application" title="Permanent link">&para;</a></h2>
+<h2 id="4-start-your-own-application">4. Start your own application<a class="headerlink" href="#4-start-your-own-application" title="Permanent link">#</a></h2>
 <p>Flash the bootloader before you flash an application. An empty chip cannot start an application
 image without a bootloader.</p>
 <ol>
@@ -2504,6 +2504,8 @@ your own project in <code>user_project/</code>. Only SDK maintainers do this tas
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

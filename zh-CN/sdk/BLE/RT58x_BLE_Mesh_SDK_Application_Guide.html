@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    编译第一个范例
+    编译并烧录 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    烧录与调试
+    在 VS Code 调试
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2563,8 +2563,8 @@
   
 
 
-<h1 id="rt58x-ble-mesh-sdk-application-guide">RT58x BLE Mesh SDK 应用指南<a class="headerlink" href="#rt58x-ble-mesh-sdk-application-guide" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">简介<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<h1 id="rt58x-ble-mesh-sdk-application-guide">RT58x BLE Mesh SDK 应用指南<a class="headerlink" href="#rt58x-ble-mesh-sdk-application-guide" title="Permanent link">#</a></h1>
+<h2 id="introduction">简介<a class="headerlink" href="#introduction" title="Permanent link">#</a></h2>
 <p>RT58x 系列以 ARM Cortex-M CPU 为内核，可同时运行多种无线协定，包括 Bluetooth LE、Bluetooth Mesh、Zigbee、
 802.15.4 以及 2.4GHz 专有链接（proprietary links）。</p>
 <p>本文档涵盖
@@ -2572,7 +2572,7 @@
 范例（具备 lightness element 与 vendor 透通数据 model 的 mesh 节点），以及
 <code>gateway</code> 范例（provisioner／网络管理者，可由调试主控台 CLI 或二进位 UART command set 驱动）。gateway 的 UART 线路协定另于
 <a href="RT58x_BLE_Mesh_Gateway_Command_Manual.html"><code>RT58x_BLE_Mesh_Gateway_Command_Manual.md</code></a> 中说明。</p>
-<h2 id="1-lightness-trsp-mesh-server-demo">1. lightness-trsp — Mesh Server 范例<a class="headerlink" href="#1-lightness-trsp-mesh-server-demo" title="Permanent link">&para;</a></h2>
+<h2 id="1-lightness-trsp-mesh-server-demo">1. lightness-trsp — Mesh Server 范例<a class="headerlink" href="#1-lightness-trsp-mesh-server-demo" title="Permanent link">#</a></h2>
 <p>路径：<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/mesh/lightness-trsp"><code>examples/bluetooth-le/mesh/lightness-trsp/</code></a>。
 广播的设备名称：<code>BLE_MESH</code>（<code>lightness-trsp/src/main.c</code>，<code>DEVICE_NAME</code>）。</p>
 <p>此范例节点对外提供<strong>两个 element</strong>——已通过
@@ -2591,12 +2591,12 @@
 <li><strong>Element 1</strong>——3 个 model：一个独立的 Generic OnOff Server（未扩展）、Scene Server 与
   Scene Setup Server，用来控制第二个独立的开／关输出。</li>
 </ul>
-<h3 id="11-lightness-model">1.1 Lightness Model<a class="headerlink" href="#11-lightness-model" title="Permanent link">&para;</a></h3>
+<h3 id="11-lightness-model">1.1 Lightness Model<a class="headerlink" href="#11-lightness-model" title="Permanent link">#</a></h3>
 <p>Element 0 的 Light Lightness server 由 Generic OnOff 与 Generic Level server 扩展——
 设置任一扩展 model 的状态时，都会调用 lightness model 的扩展回调函数
 （<code>mmdl_light_lightness_ex_cb</code>，<code>ble_mesh_element_def.c:75,96</code>），使这三个 model 共用同一份
 底层状态。</p>
-<h3 id="12-vendor-model-rafael-trsp">1.2 Vendor Model（"Rafael TRSP"）<a class="headerlink" href="#12-vendor-model-rafael-trsp" title="Permanent link">&para;</a></h3>
+<h3 id="12-vendor-model-rafael-trsp">1.2 Vendor Model（"Rafael TRSP"）<a class="headerlink" href="#12-vendor-model-rafael-trsp" title="Permanent link">#</a></h3>
 <p>定义于 <code>components/network/bluetooth/ble-mesh/model/vendor/include/mmdl_trsp_common.h</code>。
 Company ID 为 <code>0x0864</code>。Model ID 宏将 model 编号放在高 16 比特，
 Company ID 放在低 16 比特：</p>
@@ -2660,7 +2660,7 @@ segment，并重传直到收到确认；实际的延迟公式已于 <code>lib-bl
 <li>32 个 segment 的消息（377 字节 payload 所需的最大值）：<code>200 + (50 × 4 × 32 × 5)</code> =
   <strong>32200 ms</strong></li>
 </ul>
-<h3 id="13-handling-lightnessonoff-data-received-over-ble-mesh">1.3 处理通过 BLE Mesh 接收的 Lightness/OnOff 数据<a class="headerlink" href="#13-handling-lightnessonoff-data-received-over-ble-mesh" title="Permanent link">&para;</a></h3>
+<h3 id="13-handling-lightnessonoff-data-received-over-ble-mesh">1.3 处理通过 BLE Mesh 接收的 Lightness/OnOff 数据<a class="headerlink" href="#13-handling-lightnessonoff-data-received-over-ble-mesh" title="Permanent link">#</a></h3>
 <p>回调函数的注册位于
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/mesh/lightness-trsp/ble-mesh-element/src/ble_mesh_element_def.c"><code>ble-mesh-element/src/ble_mesh_element_def.c</code></a>；
 回调函数本身则定义于
@@ -2742,7 +2742,7 @@ segment，并重传直到收到确认；实际的延迟公式已于 <code>lib-bl
 </code></pre></div>
 <p>每个 element 的 model 数量都是在编译时以 <code>sizeof(list)/sizeof(list[0])</code> 计算，因此一定与其 model list 的长度一致——
 它不是手动维护的常数，不会与上方的数组脱节。</p>
-<h3 id="14-handling-vendor-data-received-over-ble-mesh">1.4 处理通过 BLE Mesh 接收的 Vendor 数据<a class="headerlink" href="#14-handling-vendor-data-received-over-ble-mesh" title="Permanent link">&para;</a></h3>
+<h3 id="14-handling-vendor-data-received-over-ble-mesh">1.4 处理通过 BLE Mesh 接收的 Vendor 数据<a class="headerlink" href="#14-handling-vendor-data-received-over-ble-mesh" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">app_process_element_raf_trsp_sr_model_state</span><span class="p">(</span><span class="n">raf_trsp_cb_params_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_raf_trsp_cb_params</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Get Rafael TRSP data from address 0x%04x</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">p_raf_trsp_cb_params</span><span class="o">-&gt;</span><span class="n">src_addr</span><span class="p">);</span>
@@ -2760,7 +2760,7 @@ segment，并重传直到收到确认；实际的延迟公式已于 <code>lib-bl
 <code>el0_raf_trsp_cl_model</code> 的回调字段为 <code>NULL</code>（<code>ble_mesh_element_def.c:166</code>）；代码中任何地方都没有
 <code>app_process_element_raf_trsp_cl_model_state()</code> 函数。Client 角色只会发出 Set/Set-Unacknowledged 请求
 （<code>model/vendor/src/mmdl_trsp_cl_main.c</code>）；它不需要应用程序回调函数来接收 Server 自动回送的 Status。</p>
-<h3 id="15-running-the-lightness-trsp-demo">1.5 运行 "lightness-trsp" 范例<a class="headerlink" href="#15-running-the-lightness-trsp-demo" title="Permanent link">&para;</a></h3>
+<h3 id="15-running-the-lightness-trsp-demo">1.5 运行 "lightness-trsp" 范例<a class="headerlink" href="#15-running-the-lightness-trsp-demo" title="Permanent link">#</a></h3>
 <ol>
 <li>连接 EVK 板的 USB 连接端口，并以 115200 baud 启动串行终端机（PuTTY 或 Tera Term）。</li>
 <li>通过板上按钮（<code>app_button_handler()</code>，<code>lightness-trsp/src/main.c</code>）将设备 reset 为出厂状态（factory-new）并开始 provisioning：</li>
@@ -2810,12 +2810,12 @@ Send Rafael TRSP set, dst addr 0x0003
 Get Rafael TRSP status from address 0x0003
 31 32 33 34 35
 </code></pre></div>
-<h2 id="2-gateway-mesh-provisionernetwork-manager-demo">2. gateway — Mesh Provisioner/Network Manager 范例<a class="headerlink" href="#2-gateway-mesh-provisionernetwork-manager-demo" title="Permanent link">&para;</a></h2>
+<h2 id="2-gateway-mesh-provisionernetwork-manager-demo">2. gateway — Mesh Provisioner/Network Manager 范例<a class="headerlink" href="#2-gateway-mesh-provisionernetwork-manager-demo" title="Permanent link">#</a></h2>
 <p>路径：<a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/bluetooth-le/mesh/gateway"><code>examples/bluetooth-le/mesh/gateway/</code></a>。
 gateway 范例提供两个独立的控制接口：调试主控台 CLI（UART0），以及供主机 MCU 使用的二进位
 UART command set（UART1）——完整的 UART 线路协定请参阅
 <a href="RT58x_BLE_Mesh_Gateway_Command_Manual.html"><code>RT58x_BLE_Mesh_Gateway_Command_Manual.md</code></a>。</p>
-<h3 id="21-running-the-demo-with-cli-commands">2.1 使用 CLI command 运行范例<a class="headerlink" href="#21-running-the-demo-with-cli-commands" title="Permanent link">&para;</a></h3>
+<h3 id="21-running-the-demo-with-cli-commands">2.1 使用 CLI command 运行范例<a class="headerlink" href="#21-running-the-demo-with-cli-commands" title="Permanent link">#</a></h3>
 <ol>
 <li>连接 EVK 板的 USB 连接端口。</li>
 <li>启动串行终端机（PuTTY 或 Tera Term）。</li>
@@ -2951,7 +2951,7 @@ set onoff status 1 to node 0x0100
 App key index: 0
 present onoff: 1
 </code></pre></div>
-<h3 id="22-running-the-demo-with-uart-command">2.2 使用 UART command 运行范例<a class="headerlink" href="#22-running-the-demo-with-uart-command" title="Permanent link">&para;</a></h3>
+<h3 id="22-running-the-demo-with-uart-command">2.2 使用 UART command 运行范例<a class="headerlink" href="#22-running-the-demo-with-uart-command" title="Permanent link">#</a></h3>
 <p>将 UART 转 USB 转接器连接至 EVK 板的 UART1 连接端口，并从主机应用程序发送二进位 command frame。
 完整的 command／事件参考请参阅
 <a href="RT58x_BLE_Mesh_Gateway_Command_Manual.html"><code>RT58x_BLE_Mesh_Gateway_Command_Manual.md</code></a>。</p>
@@ -3057,6 +3057,8 @@ present onoff: 1
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

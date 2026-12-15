@@ -565,7 +565,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -588,7 +588,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -935,7 +935,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -6639,8 +6639,8 @@
   
 
 
-<h1 id="rt58x-zigbee-gateway-command-manual">RT58x Zigbee Gateway Command Manual<a class="headerlink" href="#rt58x-zigbee-gateway-command-manual" title="Permanent link">&para;</a></h1>
-<h2 id="about-this-document">About This Document<a class="headerlink" href="#about-this-document" title="Permanent link">&para;</a></h2>
+<h1 id="rt58x-zigbee-gateway-command-manual">RT58x Zigbee Gateway Command Manual<a class="headerlink" href="#rt58x-zigbee-gateway-command-manual" title="Permanent link">#</a></h1>
+<h2 id="about-this-document">About This Document<a class="headerlink" href="#about-this-document" title="Permanent link">#</a></h2>
 <p>This document specifies the binary UART command protocol used to drive an RT58x Zigbee
 coordinator module as a gateway. It covers Zigbee network and device management (ZDO discovery,
 binding, permit-join, network formation, install codes), OTA image distribution, and the
@@ -6680,7 +6680,7 @@ Level Control, Color Control, Door Lock, IAS Zone, custom clusters).</p>
 </table>
 <p>The module also exposes a human-readable CLI over the debug UART (<code>src/zigbee_cli.c</code>) for the same
 operations; that CLI is not part of this protocol.</p>
-<h2 id="implementation-status">Implementation Status<a class="headerlink" href="#implementation-status" title="Permanent link">&para;</a></h2>
+<h2 id="implementation-status">Implementation Status<a class="headerlink" href="#implementation-status" title="Permanent link">#</a></h2>
 <p>Every command specified in this document is implemented by
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee/gateway-module"><code>examples/zigbee/gateway-module</code></a>, verified against its
 command dispatch (<code>g_zb_cmd_func[]</code> in <code>src/zigbee_cmd_nwk.c</code>, the per-cluster handlers in
@@ -6700,7 +6700,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </ul>
 <p><code>GW_CMD_APP_SRV_GET_LOG_RECORD</code> (<code>0x0024-0003</code>) exists in the Door Lock enumeration in
 <code>zigbee_cmd_app.h</code> but has no handler case and is not specified here.</p>
-<h2 id="table-of-contents">Table of Contents<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h2>
+<h2 id="table-of-contents">Table of Contents<a class="headerlink" href="#table-of-contents" title="Permanent link">#</a></h2>
 <ul>
 <li><a href="#1-introduction">1. Introduction</a></li>
 <li><a href="#2-hardware-interface-setup">2. Hardware Interface Setup</a></li>
@@ -6742,12 +6742,12 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 <li><a href="#112-custom-command-response-0xfc00-8000">11.2 Custom command response (0xFC00-8000)</a></li>
 <li><a href="#12-application-service-management-status-enumeration-description">12. Application Service Management Status Enumeration Description</a></li>
 </ul>
-<h2 id="1-introduction">1. Introduction<a class="headerlink" href="#1-introduction" title="Permanent link">&para;</a></h2>
+<h2 id="1-introduction">1. Introduction<a class="headerlink" href="#1-introduction" title="Permanent link">#</a></h2>
 <p>This document is the command sets for implementing the Zigbee gateway function with coordinator module. It includes the Zigbee network management and application service commands.</p>
-<h2 id="2-hardware-interface-setup">2. Hardware Interface Setup<a class="headerlink" href="#2-hardware-interface-setup" title="Permanent link">&para;</a></h2>
+<h2 id="2-hardware-interface-setup">2. Hardware Interface Setup<a class="headerlink" href="#2-hardware-interface-setup" title="Permanent link">#</a></h2>
 <p>The coordinator module is connected to host control unit by UART port. The default baud rate is 115200 with 8-bit data length, no parity bit, and 1 stop bit format.</p>
-<h2 id="3-command-data-format">3. Command Data Format<a class="headerlink" href="#3-command-data-format" title="Permanent link">&para;</a></h2>
-<h3 id="31-command-structure">3.1 Command Structure<a class="headerlink" href="#31-command-structure" title="Permanent link">&para;</a></h3>
+<h2 id="3-command-data-format">3. Command Data Format<a class="headerlink" href="#3-command-data-format" title="Permanent link">#</a></h2>
+<h3 id="31-command-structure">3.1 Command Structure<a class="headerlink" href="#31-command-structure" title="Permanent link">#</a></h3>
 <p>The Zigbee gateway command is constructed as the following format. It uses the little endian format:</p>
 <table>
 <thead>
@@ -6785,13 +6785,13 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="header-field">Header field<a class="headerlink" href="#header-field" title="Permanent link">&para;</a></h4>
+<h4 id="header-field">Header field<a class="headerlink" href="#header-field" title="Permanent link">#</a></h4>
 <p>The command header is 4 bytes long and should be formatted as 0xFF 0xFC 0xFC 0xFF.</p>
-<h4 id="length-field">Length field<a class="headerlink" href="#length-field" title="Permanent link">&para;</a></h4>
+<h4 id="length-field">Length field<a class="headerlink" href="#length-field" title="Permanent link">#</a></h4>
 <p>The command data length value is the length sum of command id, address, address mode, endpoint(if present) and parameter.</p>
-<h4 id="command-id-field">Command id field<a class="headerlink" href="#command-id-field" title="Permanent link">&para;</a></h4>
+<h4 id="command-id-field">Command id field<a class="headerlink" href="#command-id-field" title="Permanent link">#</a></h4>
 <p>The command id is 4 bytes long and will be defined in the following command description.</p>
-<h4 id="address-field">Address field<a class="headerlink" href="#address-field" title="Permanent link">&para;</a></h4>
+<h4 id="address-field">Address field<a class="headerlink" href="#address-field" title="Permanent link">#</a></h4>
 <p>Address data is 2 bytes long and could be unicast or group address identified by address mode field. Some special addresses are defined as broadcast address and the address mode data will be ignored if these addresses are used.</p>
 <p>0xFFFF: Broadcast to all devices in PAN.</p>
 <p>0xFFFE: Reserved.</p>
@@ -6803,15 +6803,15 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 <p>Please note that the ‘Address field’ here will represent different meanings depending on the direction of the command transmission: When the command is initiated by the user and sent to the gateway module, the 'Address field’ represents the address of the target device(destination address); when the gateway receives the relevant message and reports back to the user's upper layer, the 'Address field’ represents the address of the issuer device(source address).</p>
 <p>Direction A: Address field is 0xAABB (destination address to the zigbee device)</p>
 <p>Direction B: Address field is 0xAABB (source address from the zigbee device)</p>
-<h4 id="address-mode-field">Address mode field<a class="headerlink" href="#address-mode-field" title="Permanent link">&para;</a></h4>
+<h4 id="address-mode-field">Address mode field<a class="headerlink" href="#address-mode-field" title="Permanent link">#</a></h4>
 <p>Address mode is 1-byte long. Mode value is defined as follow. Mode value 0: the address field is a unicast address. Mode value 1: the address field is a group address.</p>
-<h4 id="endpoint-field">Endpoint field<a class="headerlink" href="#endpoint-field" title="Permanent link">&para;</a></h4>
+<h4 id="endpoint-field">Endpoint field<a class="headerlink" href="#endpoint-field" title="Permanent link">#</a></h4>
 <p>For “Device and Network Management Service”, the “Endpoint” filed will not present. For “Application Management Service”, the “Endpoint” field should present for specific endpoint and its application.</p>
-<h4 id="parameter-field">Parameter field<a class="headerlink" href="#parameter-field" title="Permanent link">&para;</a></h4>
+<h4 id="parameter-field">Parameter field<a class="headerlink" href="#parameter-field" title="Permanent link">#</a></h4>
 <p>The parameter is variable bytes and used for command to configure the devices. The following command description has more detail information.</p>
-<h4 id="checksum-field">Checksum field<a class="headerlink" href="#checksum-field" title="Permanent link">&para;</a></h4>
+<h4 id="checksum-field">Checksum field<a class="headerlink" href="#checksum-field" title="Permanent link">#</a></h4>
 <p>The checksum is 1-byte long and to confirm the received data correctly. Its value is bitwise not(~) of the sum of all command data fields but header field excluded. Checksum value = ~(length[0]+command id[0]+ command id[1]+ command id[2]+ command id[3]+address[0]+address[1]+address mode[0]+enpoint[0]+ parameter[0]+parameter[1]+…….+parameter[n-1]).</p>
-<h3 id="32-command-example">3.2 Command Example<a class="headerlink" href="#32-command-example" title="Permanent link">&para;</a></h3>
+<h3 id="32-command-example">3.2 Command Example<a class="headerlink" href="#32-command-example" title="Permanent link">#</a></h3>
 <p>Assume host sends a “Device and Network Management Service” command to group devices with group address is 0x5566, command id is 0x12005678, parameter is 2-octet short integer 0x3567. The command data should be formatted as flowing byte stream in little endian style. The endpoint field is not presented.</p>
 <p>Header: 0xFF 0xFC 0xFC 0xFF</p>
 <p>Length: 0x09</p>
@@ -6830,9 +6830,9 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 <p>Endpoint: 0x0C</p>
 <p>Parameters: 0x67 0x35</p>
 <p>Checksum: ~(0x0A+0x78+0x56+0x00+0x12+0x66+0x55+0x00+0x0C+0x67+0x35) = 0xB2 Then the command should be {0xFF 0xFC 0xFC 0xFF 0x0A 0x78 0x56 0x00 0x12 0x66 0x55 0x00 0x0C 0x67 0x35 0xB2}</p>
-<h2 id="4-device-and-network-management-service">4. Device and Network Management Service<a class="headerlink" href="#4-device-and-network-management-service" title="Permanent link">&para;</a></h2>
-<h3 id="41-device-and-service-discovery">4.1 Device and Service Discovery<a class="headerlink" href="#41-device-and-service-discovery" title="Permanent link">&para;</a></h3>
-<h4 id="network-address-request-0x0000-0000">Network address request (0x0000-0000)<a class="headerlink" href="#network-address-request-0x0000-0000" title="Permanent link">&para;</a></h4>
+<h2 id="4-device-and-network-management-service">4. Device and Network Management Service<a class="headerlink" href="#4-device-and-network-management-service" title="Permanent link">#</a></h2>
+<h3 id="41-device-and-service-discovery">4.1 Device and Service Discovery<a class="headerlink" href="#41-device-and-service-discovery" title="Permanent link">#</a></h3>
+<h4 id="network-address-request-0x0000-0000">Network address request (0x0000-0000)<a class="headerlink" href="#network-address-request-0x0000-0000" title="Permanent link">#</a></h4>
 <p>The network address request is generated for wishing to inquire as to the 16-bit address of the Remote Device based on its known IEEE address. The destination addressing on this command shall be unicast or broadcast to all devices for which macRxOnWhenIdle = TRUE.</p>
 <p><strong>Command Id</strong></p>
 <p><code>0x0000-0000</code></p>
@@ -6887,7 +6887,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 <p>A NWK_addr_resp command shall be generated and sent back to the local device with the Status field set to SUCCESS, the IEEEAddrRemoteDev field set to the IEEE address of the request; the NWKAddrRemoteDev field set to the NWK address of the discovered device; and the NumAssocDev, StartIndex, and NWKAddrAssocDevList fields shall not be included.</p>
 <p>Request type: Extended response</p>
 <p>The Remote Device is either the ZigBee coordinator or router, a NWK_addr_resp command shall be generated and sent back to the local device with the Status field set to SUCCESS, the IEEEAddrRemoteDev field set to the IEEE address of the device itself, and the NWKAddrRemoteDev field set to the NWK address of the device itself. The Remote Device shall also supply a list of all 16-bit NWK addresses in the NWKAddrAssocDevList field, starting with the entry StartIndex and continuing with whole entries until the packet maximum length reached.</p>
-<h4 id="network-address-response-0x0000-8000">Network address response (0x0000-8000)<a class="headerlink" href="#network-address-response-0x0000-8000" title="Permanent link">&para;</a></h4>
+<h4 id="network-address-response-0x0000-8000">Network address response (0x0000-8000)<a class="headerlink" href="#network-address-response-0x0000-8000" title="Permanent link">#</a></h4>
 <p>The network address response is a Remote Device in response to a network address request command inquiring as to the NWK address of the Remote Device or the NWK address of an address held in the neighbor table</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-8000</code></p>
@@ -6974,7 +6974,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="ieee-address-request-0x0000-0001">IEEE address request (0x0000-0001)<a class="headerlink" href="#ieee-address-request-0x0000-0001" title="Permanent link">&para;</a></h4>
+<h4 id="ieee-address-request-0x0000-0001">IEEE address request (0x0000-0001)<a class="headerlink" href="#ieee-address-request-0x0000-0001" title="Permanent link">#</a></h4>
 <p>The IEEE address request is generated for wishing to inquire as to the 64-bit IEEE address of the Remote Device based on their known 16-bit address. The destination addressing on this command shall be unicast or broadcast to all devices for which macRxOnWhenIdle = TRUE.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-0001</code></p>
@@ -7025,7 +7025,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="ieee-address-response-0x0000-8001">IEEE address response (0x0000-8001)<a class="headerlink" href="#ieee-address-response-0x0000-8001" title="Permanent link">&para;</a></h4>
+<h4 id="ieee-address-response-0x0000-8001">IEEE address response (0x0000-8001)<a class="headerlink" href="#ieee-address-response-0x0000-8001" title="Permanent link">#</a></h4>
 <p>The IEEE address response is in response to an IEEE address request command inquiring as to the 64-bit IEEE address of the Remote Device or the 64-bit IEEE address of an address held in the neighbor table.</p>
 <p><strong>Command Id</strong></p>
 <p><code>0x0000-8001</code></p>
@@ -7112,7 +7112,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="node-descriptor-request-0x0000-0002">Node descriptor request (0x0000-0002)<a class="headerlink" href="#node-descriptor-request-0x0000-0002" title="Permanent link">&para;</a></h4>
+<h4 id="node-descriptor-request-0x0000-0002">Node descriptor request (0x0000-0002)<a class="headerlink" href="#node-descriptor-request-0x0000-0002" title="Permanent link">#</a></h4>
 <p>The Node descriptor request command is generated for wishing to inquire as to the node descriptor of a remote device. This command shall be unicast either to the remote device itself or to an alternative device that contains the discovery information of the remote device.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-0002</code></p>
@@ -7147,7 +7147,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="node-descriptor-response-0x0000-8002">Node descriptor response (0x0000-8002)<a class="headerlink" href="#node-descriptor-response-0x0000-8002" title="Permanent link">&para;</a></h4>
+<h4 id="node-descriptor-response-0x0000-8002">Node descriptor response (0x0000-8002)<a class="headerlink" href="#node-descriptor-response-0x0000-8002" title="Permanent link">#</a></h4>
 <p>The node descriptor response is in response to a node descriptor request directed to the remote device. This command shall be unicast to the originator of the node descriptor request command.</p>
 <p><strong>Command id</strong></p>
 <p>0x0000-80002</p>
@@ -7213,7 +7213,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="power-descriptor-request-0x0000-0003">Power descriptor request (0x0000-0003)<a class="headerlink" href="#power-descriptor-request-0x0000-0003" title="Permanent link">&para;</a></h4>
+<h4 id="power-descriptor-request-0x0000-0003">Power descriptor request (0x0000-0003)<a class="headerlink" href="#power-descriptor-request-0x0000-0003" title="Permanent link">#</a></h4>
 <p>The Power descriptor request command is generated for wishing to inquire as to the power descriptor of a remote device. This command shall be unicast either to the remote device itself or to an alternative device that contains the discovery information of the remote device.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-0003</code></p>
@@ -7248,7 +7248,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="power-descriptor-response-0x0000-8003">Power descriptor response (0x0000-8003)<a class="headerlink" href="#power-descriptor-response-0x0000-8003" title="Permanent link">&para;</a></h4>
+<h4 id="power-descriptor-response-0x0000-8003">Power descriptor response (0x0000-8003)<a class="headerlink" href="#power-descriptor-response-0x0000-8003" title="Permanent link">#</a></h4>
 <p>The power descriptor response is in response to a power descriptor request directed to the remote device. This command shall be unicast to the originator of the power descriptor request command.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-8003</code></p>
@@ -7314,7 +7314,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="simple-descriptor-request-0x0000-0004">Simple descriptor request (0x0000-0004)<a class="headerlink" href="#simple-descriptor-request-0x0000-0004" title="Permanent link">&para;</a></h4>
+<h4 id="simple-descriptor-request-0x0000-0004">Simple descriptor request (0x0000-0004)<a class="headerlink" href="#simple-descriptor-request-0x0000-0004" title="Permanent link">#</a></h4>
 <p>The Simple descriptor request command is generated for wishing to inquire as to the simple descriptor of a remote device on a specified endpoint. This command shall be unicast either to the remote device itself or to an alternative device that contains the discovery information of the remote device.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-0004</code></p>
@@ -7357,7 +7357,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="simple-descriptor-response-0x0000-8004">Simple descriptor response (0x0000-8004)<a class="headerlink" href="#simple-descriptor-response-0x0000-8004" title="Permanent link">&para;</a></h4>
+<h4 id="simple-descriptor-response-0x0000-8004">Simple descriptor response (0x0000-8004)<a class="headerlink" href="#simple-descriptor-response-0x0000-8004" title="Permanent link">#</a></h4>
 <p>The simple descriptor response is in response to a simple descriptor request directed to the remote device. This command shall be unicast to the originator of the simple descriptor request command.</p>
 <p><strong>Command id</strong></p>
 <p>0x0000-80004</p>
@@ -7435,7 +7435,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="active-endpoint-request-0x0000-0005">Active endpoint request (0x0000-0005)<a class="headerlink" href="#active-endpoint-request-0x0000-0005" title="Permanent link">&para;</a></h4>
+<h4 id="active-endpoint-request-0x0000-0005">Active endpoint request (0x0000-0005)<a class="headerlink" href="#active-endpoint-request-0x0000-0005" title="Permanent link">#</a></h4>
 <p>The Active endpoint request command is generated for wishing to acquire the list of endpoints on a remote device with simple descriptors. This command shall be unicast either to the remote device itself or to an alternative device that contains the discovery information of the remote device.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-0005</code></p>
@@ -7470,7 +7470,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="active-endpoint-response-0x0000-8005">Active endpoint response (0x0000-8005)<a class="headerlink" href="#active-endpoint-response-0x0000-8005" title="Permanent link">&para;</a></h4>
+<h4 id="active-endpoint-response-0x0000-8005">Active endpoint response (0x0000-8005)<a class="headerlink" href="#active-endpoint-response-0x0000-8005" title="Permanent link">#</a></h4>
 <p>The active endpoint response is in response to an active endpoint request directed to the remote device. This command shall be unicast to the originator of the active endpoint request command.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-8005</code></p>
@@ -7529,7 +7529,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="device-announce-indication-0x0000-0013">Device announce indication (0x0000-0013)<a class="headerlink" href="#device-announce-indication-0x0000-0013" title="Permanent link">&para;</a></h4>
+<h4 id="device-announce-indication-0x0000-0013">Device announce indication (0x0000-0013)<a class="headerlink" href="#device-announce-indication-0x0000-0013" title="Permanent link">#</a></h4>
 <p>The Device announce indication is provided to notify upper layer that the device has joined or re-joined the network, identifying the device’s 64-bit IEEE address and new 16-bit NWK address, and informing the Remote Devices of the capability of the ZigBee device .</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-0013</code></p>
@@ -7612,7 +7612,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tbody>
 </table>
 <p>Bit 0: 1, node is capable of becoming a PAN coordinator. Otherwise, 0. Bit 1: 1, node is full function device(FFD). 0, node is reduced function device. Bit 2: 1, the power source is mains power. Otherwise, 0. Bit 3: 1, the device does not disable its receiver to conserve power during idle periods. Otherwise, 0. Bit 6: 1, the device is capable of sending and receiving frames secured using the security suite specified in IEEE 802.15.4-2015. Otherwise, 0. Bit 7: 1, the device is wishing to allocate a network address. Otherwise, 0.</p>
-<h4 id="device-leave-indication-0x0000-0014">Device leave indication (0x0000-0014)<a class="headerlink" href="#device-leave-indication-0x0000-0014" title="Permanent link">&para;</a></h4>
+<h4 id="device-leave-indication-0x0000-0014">Device leave indication (0x0000-0014)<a class="headerlink" href="#device-leave-indication-0x0000-0014" title="Permanent link">#</a></h4>
 <p>The Device leave indication is provided to notify upper layer that the device has permanently leave current network. .</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-0014</code></p>
@@ -7647,8 +7647,8 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h3 id="42-device-bind-management">4.2 Device Bind Management<a class="headerlink" href="#42-device-bind-management" title="Permanent link">&para;</a></h3>
-<h4 id="bind-request-0x0000-0021">Bind request (0x0000-0021)<a class="headerlink" href="#bind-request-0x0000-0021" title="Permanent link">&para;</a></h4>
+<h3 id="42-device-bind-management">4.2 Device Bind Management<a class="headerlink" href="#42-device-bind-management" title="Permanent link">#</a></h3>
+<h4 id="bind-request-0x0000-0021">Bind request (0x0000-0021)<a class="headerlink" href="#bind-request-0x0000-0021" title="Permanent link">#</a></h4>
 <p>The bind request is for wishing to create a Binding Table entry for the source and destination addresses contained as parameters. The destination addressing on this command shall be unicast only.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-0021</code></p>
@@ -7723,7 +7723,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="bind-response-0x0000-8021">Bind response (0x0000-8021)<a class="headerlink" href="#bind-response-0x0000-8021" title="Permanent link">&para;</a></h4>
+<h4 id="bind-response-0x0000-8021">Bind response (0x0000-8021)<a class="headerlink" href="#bind-response-0x0000-8021" title="Permanent link">#</a></h4>
 <p>The bind response is in response to a bind request. If the bind request is processed and the Binding Table entry committed on the Remote Device, a Status of SUCCESS is returned.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-8021</code></p>
@@ -7758,7 +7758,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="unbind-request-0x0000-0022">Unbind request (0x0000-0022)<a class="headerlink" href="#unbind-request-0x0000-0022" title="Permanent link">&para;</a></h4>
+<h4 id="unbind-request-0x0000-0022">Unbind request (0x0000-0022)<a class="headerlink" href="#unbind-request-0x0000-0022" title="Permanent link">#</a></h4>
 <p>The unbind request is for wishing to remove a Binding Table entry for the source and destination addresses contained as parameters. The destination addressing on this command shall be unicast only.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-0022</code></p>
@@ -7845,7 +7845,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="unbind-response-0x0000-8022">Unbind response (0x0000-8022)<a class="headerlink" href="#unbind-response-0x0000-8022" title="Permanent link">&para;</a></h4>
+<h4 id="unbind-response-0x0000-8022">Unbind response (0x0000-8022)<a class="headerlink" href="#unbind-response-0x0000-8022" title="Permanent link">#</a></h4>
 <p>The unbind response is in response to an unbind request. If the unbind request is processed and the corresponding Binding Table entry is removed from the Remote Device, a Status of SUCCESS is returned.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-8022</code></p>
@@ -7880,8 +7880,8 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h3 id="43-network-management">4.3 Network Management<a class="headerlink" href="#43-network-management" title="Permanent link">&para;</a></h3>
-<h4 id="device-binding-information-request-0x0000-0033">Device binding information request (0x0000-0033)<a class="headerlink" href="#device-binding-information-request-0x0000-0033" title="Permanent link">&para;</a></h4>
+<h3 id="43-network-management">4.3 Network Management<a class="headerlink" href="#43-network-management" title="Permanent link">#</a></h3>
+<h4 id="device-binding-information-request-0x0000-0033">Device binding information request (0x0000-0033)<a class="headerlink" href="#device-binding-information-request-0x0000-0033" title="Permanent link">#</a></h4>
 <p>The device binding information request is for wishing to retrieve the contents of the Binding Table from the Remote Device. The destination addressing on this command shall be unicast only.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-0033</code></p>
@@ -7916,7 +7916,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="device-binding-information-response-0x0000-8033">Device binding information response (0x0000-8033)<a class="headerlink" href="#device-binding-information-response-0x0000-8033" title="Permanent link">&para;</a></h4>
+<h4 id="device-binding-information-response-0x0000-8033">Device binding information response (0x0000-8033)<a class="headerlink" href="#device-binding-information-response-0x0000-8033" title="Permanent link">#</a></h4>
 <p>The device binding information response is in response to a device binding information request. If this management command is not supported, a status of NOT_SUPPORTED shall be returned and all parameter fields after the Status field shall be omitted.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-8033</code></p>
@@ -8032,7 +8032,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="device-leave-request-0x0000-0034">Device leave request (0x0000-0034)<a class="headerlink" href="#device-leave-request-0x0000-0034" title="Permanent link">&para;</a></h4>
+<h4 id="device-leave-request-0x0000-0034">Device leave request (0x0000-0034)<a class="headerlink" href="#device-leave-request-0x0000-0034" title="Permanent link">#</a></h4>
 <p>The device leave request is for requesting that a Remote Device leave the network.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-0034</code></p>
@@ -8083,7 +8083,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="device-leave-response-0x0000-8034">Device leave response (0x0000-8034)<a class="headerlink" href="#device-leave-response-0x0000-8034" title="Permanent link">&para;</a></h4>
+<h4 id="device-leave-response-0x0000-8034">Device leave response (0x0000-8034)<a class="headerlink" href="#device-leave-response-0x0000-8034" title="Permanent link">#</a></h4>
 <p>The device leave response is in response to a device leave request. If this management command is not supported, a status of NOT_SUPPORTED shall be returned.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-8034</code></p>
@@ -8118,7 +8118,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="permit-join-request-0x0000-0036">Permit join request (0x0000-0036)<a class="headerlink" href="#permit-join-request-0x0000-0036" title="Permanent link">&para;</a></h4>
+<h4 id="permit-join-request-0x0000-0036">Permit join request (0x0000-0036)<a class="headerlink" href="#permit-join-request-0x0000-0036" title="Permanent link">#</a></h4>
 <p>The permit join request is requesting that a remote device or devices allow or disallow association. If the remote device is the Trust Center and TC_Significance is set to 1, the Trust Center authentication policy will be affected. The addressing may be unicast or broadcast to all routers for request remote device, unicast with address value 0x0000 to request Zigbee coordinator enable permit duration.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-0036</code></p>
@@ -8161,7 +8161,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="permit-join-response-0x0000-8036">Permit join response (0x0000-8036)<a class="headerlink" href="#permit-join-response-0x0000-8036" title="Permanent link">&para;</a></h4>
+<h4 id="permit-join-response-0x0000-8036">Permit join response (0x0000-8036)<a class="headerlink" href="#permit-join-response-0x0000-8036" title="Permanent link">#</a></h4>
 <p>The permit join response is in response to a unicast permit join request. In the description which follows, note that no response shall be sent if the permit join request was received as a broadcast to all routers.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-8036</code></p>
@@ -8196,13 +8196,13 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="permit-join-timeout-notification-0x0000-8037">Permit join timeout notification (0x0000-8037)<a class="headerlink" href="#permit-join-timeout-notification-0x0000-8037" title="Permanent link">&para;</a></h4>
+<h4 id="permit-join-timeout-notification-0x0000-8037">Permit join timeout notification (0x0000-8037)<a class="headerlink" href="#permit-join-timeout-notification-0x0000-8037" title="Permanent link">#</a></h4>
 <p>When the user receives this command, it indicates that the previously executed permit join request has expired, and the device currently has its permit join set to disabled.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-8037</code></p>
 <p><strong>Parameter</strong></p>
 <p>None</p>
-<h4 id="network-update-request-0x0000-0038">Network update request (0x0000-0038)<a class="headerlink" href="#network-update-request-0x0000-0038" title="Permanent link">&para;</a></h4>
+<h4 id="network-update-request-0x0000-0038">Network update request (0x0000-0038)<a class="headerlink" href="#network-update-request-0x0000-0038" title="Permanent link">#</a></h4>
 <p>This command is provided to allow updating of network configuration parameters or to request information from devices on network conditions in the local operating environment. The destination addressing on this primitive shall be unicast or broadcast to all devices for which macRxOnWhenIdle = TRUE.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-0038</code></p>
@@ -8269,7 +8269,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="network-update-notify-0x0000-8038">Network update notify (0x0000-8038)<a class="headerlink" href="#network-update-notify-0x0000-8038" title="Permanent link">&para;</a></h4>
+<h4 id="network-update-notify-0x0000-8038">Network update notify (0x0000-8038)<a class="headerlink" href="#network-update-notify-0x0000-8038" title="Permanent link">#</a></h4>
 <p>The network update notify is provided to enable ZigBee devices to report the condition on local channels to a network manager. When sent in response to a network update request command the status field shall represent the status of the request.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-8038</code></p>
@@ -8344,7 +8344,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="gateway-start-0x0000-0039">Gateway start (0x0000-0039)<a class="headerlink" href="#gateway-start-0x0000-0039" title="Permanent link">&para;</a></h4>
+<h4 id="gateway-start-0x0000-0039">Gateway start (0x0000-0039)<a class="headerlink" href="#gateway-start-0x0000-0039" title="Permanent link">#</a></h4>
 <p>Start the Gateway to from a network.</p>
 <p>Please be noted that when constructing this command, the “Address” and “Address mode” fields should set to 0x0000 and 0x00, and it should not contain the “Endpoint” information in the command struct.</p>
 <p><strong>Command id</strong></p>
@@ -8366,7 +8366,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="gateway-start-response-0x0000-8039">Gateway start response (0x0000-8039)<a class="headerlink" href="#gateway-start-response-0x0000-8039" title="Permanent link">&para;</a></h4>
+<h4 id="gateway-start-response-0x0000-8039">Gateway start response (0x0000-8039)<a class="headerlink" href="#gateway-start-response-0x0000-8039" title="Permanent link">#</a></h4>
 <p>The gateway start response is in response to a gateway start. If this command is sent before, a status of FAILURE shall be returned.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-8039</code></p>
@@ -8401,14 +8401,14 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="channel-energy-scan-0x0000-003a">Channel energy scan (0x0000-003A)<a class="headerlink" href="#channel-energy-scan-0x0000-003a" title="Permanent link">&para;</a></h4>
+<h4 id="channel-energy-scan-0x0000-003a">Channel energy scan (0x0000-003A)<a class="headerlink" href="#channel-energy-scan-0x0000-003a" title="Permanent link">#</a></h4>
 <p>The user can use this command to check the channel status before the Gateway starting to from a zigbee network. This command performs the energy scan for each zigbee channel from CH11(2405 MHz), CH12(2410 MHz) …. CH26(2480 MHz), and based on the result of Channel energy scan response (0x0000-803A) to help the user to select the suitable channel to start the zigbee network.</p>
 <p>Please be noted that this command can only be performed before starting the zigbee network.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-003A</code></p>
 <p><strong>Parameter</strong></p>
 <p>None</p>
-<h4 id="channel-energy-scan-response0x0000-803a">Channel energy scan response(0x0000-803A)<a class="headerlink" href="#channel-energy-scan-response0x0000-803a" title="Permanent link">&para;</a></h4>
+<h4 id="channel-energy-scan-response0x0000-803a">Channel energy scan response(0x0000-803A)<a class="headerlink" href="#channel-energy-scan-response0x0000-803a" title="Permanent link">#</a></h4>
 <p>This command returns the result of executing the "Channel energy scan" command. The response returns the energy level obtained for each Zigbee channel. This value provides a reference for the user on the energy distribution of the channels in the current environment. Please note that the smaller the value, the greater the energy of the corresponding channel. It is recommended to select the channel with the largest value(channel with lower energy distribution) as the channel to be used for the Zigbee network.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-803A</code></p>
@@ -8553,14 +8553,14 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="network-address-table-update-0x0000-003b">Network address table update (0x0000-003B)<a class="headerlink" href="#network-address-table-update-0x0000-003b" title="Permanent link">&para;</a></h4>
+<h4 id="network-address-table-update-0x0000-003b">Network address table update (0x0000-003B)<a class="headerlink" href="#network-address-table-update-0x0000-003b" title="Permanent link">#</a></h4>
 <p>This command is used to obtain the network addresses of each node currently present in the Zigbee network. This information will be updated in the address list table. When the user wants to obtain the network address information of the current network nodes, they must first use this command (0x0000003B) to obtain the latest network address information of the current network and then use 0x0000003C command to obtain the network address table content.</p>
 <p>Please refer to the latter part of the 'Get network address list response (0x0000- 803C)' section, which provides relevant usage examples.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-003B</code></p>
 <p><strong>Parameter</strong></p>
 <p>None</p>
-<h4 id="network-address-table-update-response-0x0000-803b">Network address table update response (0x0000-803B)<a class="headerlink" href="#network-address-table-update-response-0x0000-803b" title="Permanent link">&para;</a></h4>
+<h4 id="network-address-table-update-response-0x0000-803b">Network address table update response (0x0000-803B)<a class="headerlink" href="#network-address-table-update-response-0x0000-803b" title="Permanent link">#</a></h4>
 <p>After the device executes the 0x0000003B command, it will return the status of the command execution, including the Addr_count and Group_count. When Addr_count and Group_count are greater than 0, the user can use this information along with the 0x0000003C command to obtain the network address of each node.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-803B</code></p>
@@ -8611,7 +8611,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="get-network-address-list-0x0000-003c">Get network address list (0x0000-003C)<a class="headerlink" href="#get-network-address-list-0x0000-003c" title="Permanent link">&para;</a></h4>
+<h4 id="get-network-address-list-0x0000-003c">Get network address list (0x0000-003C)<a class="headerlink" href="#get-network-address-list-0x0000-003c" title="Permanent link">#</a></h4>
 <p>When the user updates the network address table using the 0x0000003B command, they can determine the current number of network nodes based on Addr_count. By using the content of Group_idx along with the command 0x0000- 003C from this section, they can obtain the network address list. Each time this command is executed, up to 10 network addresses can be retrieved. For example, when using the 0x0000003B command to get Addr_count=0x0C and Group_count=0x02, it means there are 12 nodes in the network (with 12 network addresses). You can use the 0x0000003C command with Group_idx=1 to obtain the first 10 network addresses, and use the 0x0000003C command with Group_idx=2 to obtain the remaining 2 network addresses.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-003C</code></p>
@@ -8628,7 +8628,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="get-network-address-list-response-0x0000-803c">Get network address list response (0x0000-803C)<a class="headerlink" href="#get-network-address-list-response-0x0000-803c" title="Permanent link">&para;</a></h4>
+<h4 id="get-network-address-list-response-0x0000-803c">Get network address list response (0x0000-803C)<a class="headerlink" href="#get-network-address-list-response-0x0000-803c" title="Permanent link">#</a></h4>
 <p>Using this response message, users can retrieve the network address list corresponding to the specified Group_idx.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-803C</code></p>
@@ -8750,7 +8750,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 <p>Step2: got Network address table update response FF FC FC FF 0A 3B 80 00 00 00 00 00 00 02 01 37 00: status succeeded. 02: 2 nodes on the netowk 01: Group count is 1</p>
 <p>Step3: get network address list with Group_idx = 1 FF FC FC FF 08 3C 00 00 00 00 00 00 01 BA</p>
 <p>Step4: got network address list response FF FC FC FF 1E 3C 80 00 00 00 00 00 00 02 01 00 00 1C A8 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF 6E 00 02 01: network address available, 2 network address included, Group_idx=1 00 00: 1st network address 0x0000 1C A8: 2nd network address 0xA81C</p>
-<h4 id="gateway-reset-0x0000-0040">Gateway reset (0x0000-0040)<a class="headerlink" href="#gateway-reset-0x0000-0040" title="Permanent link">&para;</a></h4>
+<h4 id="gateway-reset-0x0000-0040">Gateway reset (0x0000-0040)<a class="headerlink" href="#gateway-reset-0x0000-0040" title="Permanent link">#</a></h4>
 <p>Software reset Gateway.</p>
 <p>Please be noted that when constructing this command, the “Address” and “Address mode” fields should set to 0x0000 and 0x00, and it should not contain the “Endpoint” information in the command struct.</p>
 <p><strong>Command id</strong></p>
@@ -8768,7 +8768,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="gateway-reset-response-0x0000-8040">Gateway reset response (0x0000-8040)<a class="headerlink" href="#gateway-reset-response-0x0000-8040" title="Permanent link">&para;</a></h4>
+<h4 id="gateway-reset-response-0x0000-8040">Gateway reset response (0x0000-8040)<a class="headerlink" href="#gateway-reset-response-0x0000-8040" title="Permanent link">#</a></h4>
 <p>The gateway start response is in response to a gateway start. If this command is sent before, a status of FAILURE shall be returned.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-8040</code></p>
@@ -8803,14 +8803,14 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="gateway-extended-address-request-0x0000-0041">Gateway extended address request (0x0000-0041)<a class="headerlink" href="#gateway-extended-address-request-0x0000-0041" title="Permanent link">&para;</a></h4>
+<h4 id="gateway-extended-address-request-0x0000-0041">Gateway extended address request (0x0000-0041)<a class="headerlink" href="#gateway-extended-address-request-0x0000-0041" title="Permanent link">#</a></h4>
 <p>The Gateway extended address request command is generated for obtaining gateway its own extended address</p>
 <p>Please be noted that when constructing this command, the “Address” and “Address mode” fields should set to 0x0000 and 0x00, and it should not contain the “Endpoint” information in the command struct.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-0041</code></p>
 <p><strong>Parameter</strong></p>
 <p>None</p>
-<h4 id="gateway-extended-address-response-0x0000-8041">Gateway extended address response (0x0000-8041)<a class="headerlink" href="#gateway-extended-address-response-0x0000-8041" title="Permanent link">&para;</a></h4>
+<h4 id="gateway-extended-address-response-0x0000-8041">Gateway extended address response (0x0000-8041)<a class="headerlink" href="#gateway-extended-address-response-0x0000-8041" title="Permanent link">#</a></h4>
 <p>The Gateway extended address response is in response to a Gateway extended address request.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-8041</code></p>
@@ -8847,14 +8847,14 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="gateway-permit-join-status-request-0x0000-0042">Gateway permit join status request (0x0000-0042)<a class="headerlink" href="#gateway-permit-join-status-request-0x0000-0042" title="Permanent link">&para;</a></h4>
+<h4 id="gateway-permit-join-status-request-0x0000-0042">Gateway permit join status request (0x0000-0042)<a class="headerlink" href="#gateway-permit-join-status-request-0x0000-0042" title="Permanent link">#</a></h4>
 <p>The Gateway permit join status request command is generated for obtaining gateway its own association permit status.</p>
 <p>Please be noted that when constructing this command, the “Address” and “Address mode” fields should set to 0x0000 and 0x00, and it should not contain the “Endpoint” information in the command struct.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-0042</code></p>
 <p><strong>Parameter</strong></p>
 <p>None</p>
-<h4 id="gateway-permit-join-status-response-0x0000-8042">Gateway permit join status response (0x0000-8042)<a class="headerlink" href="#gateway-permit-join-status-response-0x0000-8042" title="Permanent link">&para;</a></h4>
+<h4 id="gateway-permit-join-status-response-0x0000-8042">Gateway permit join status response (0x0000-8042)<a class="headerlink" href="#gateway-permit-join-status-response-0x0000-8042" title="Permanent link">#</a></h4>
 <p>The Gateway permit join status response is in response to a Gateway permit join status request.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-8042</code></p>
@@ -8897,14 +8897,14 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="gateway-panid-channel-request-0x0000-0043">Gateway PanID Channel request (0x0000-0043)<a class="headerlink" href="#gateway-panid-channel-request-0x0000-0043" title="Permanent link">&para;</a></h4>
+<h4 id="gateway-panid-channel-request-0x0000-0043">Gateway PanID Channel request (0x0000-0043)<a class="headerlink" href="#gateway-panid-channel-request-0x0000-0043" title="Permanent link">#</a></h4>
 <p>The Gateway PanID Channel request command is generated for obtaining the gateway firmed PanID and Channel information.</p>
 <p>Please be noted that when constructing this command, the “Address” and “Address mode” fields should set to 0x0000 and 0x00, and it should not contain the “Endpoint” information in the command struct.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-0043</code></p>
 <p><strong>Parameter</strong></p>
 <p>None</p>
-<h4 id="gateway-panid-channel-response-0x0000-8043">Gateway PanID Channel response (0x0000-8043)<a class="headerlink" href="#gateway-panid-channel-response-0x0000-8043" title="Permanent link">&para;</a></h4>
+<h4 id="gateway-panid-channel-response-0x0000-8043">Gateway PanID Channel response (0x0000-8043)<a class="headerlink" href="#gateway-panid-channel-response-0x0000-8043" title="Permanent link">#</a></h4>
 <p>The Gateway PanID Channel response is in response to a Gateway PanID Channel request.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-8043</code></p>
@@ -8955,7 +8955,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="gateway-install-code-set-request-0x0000-0044">Gateway Install Code Set request (0x0000-0044)<a class="headerlink" href="#gateway-install-code-set-request-0x0000-0044" title="Permanent link">&para;</a></h4>
+<h4 id="gateway-install-code-set-request-0x0000-0044">Gateway Install Code Set request (0x0000-0044)<a class="headerlink" href="#gateway-install-code-set-request-0x0000-0044" title="Permanent link">#</a></h4>
 <p>The Gateway Install Code Set request command is generated for setting the installation code for the device to be joined in the zigbee network.</p>
 <p>Please be noted that when constructing this command, the “Address” and “Address mode” fields should set to 0x0000 and 0x00, and it should not contain the “Endpoint” information in the command struct.</p>
 <p><strong>Command id</strong></p>
@@ -9077,7 +9077,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tbody>
 </table>
 <p>The gateway command example: 1. The install code type is 0x00, device IEEE address is 4d:36:6f:30:38:33:39:30 and the install code(8 bytes) is 83 FE D3 40 7A 93 2B 70 The gateway command will be FF FC FC FF 18 44 00 00 00 00 00 00 00 30 39 33 38 30 6F 36 4D 83 FE D3 40 7A 93 2B 70 71 2. The install code type is 0x03, device IEEE address is 4d:36:6f:30:38:33:39:30 and the install code(8 bytes) is 83 FE D3 40 7A 93 97 23 A5 C6 39 B2 69 16 D5 05 C3 B5 The gateway command will be FF FC FC FF 22 44 00 00 00 00 00 00 03 30 39 33 38 30 6F 36 4D 83 FE D3 40 7A 93 97 23 A5 C6 39 B2 69 16 D5 05 C3 B5 1E</p>
-<h4 id="gateway-install-code-set-response-0x0000-8044">Gateway Install Code Set response (0x0000-8044)<a class="headerlink" href="#gateway-install-code-set-response-0x0000-8044" title="Permanent link">&para;</a></h4>
+<h4 id="gateway-install-code-set-response-0x0000-8044">Gateway Install Code Set response (0x0000-8044)<a class="headerlink" href="#gateway-install-code-set-response-0x0000-8044" title="Permanent link">#</a></h4>
 <p>The Gateway Install Code Set response is in response to a Gateway Install Code Set request.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-8044</code></p>
@@ -9112,7 +9112,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="gateway-remove-install-code-request-0x0000-0045">Gateway Remove Install Code request (0x0000-0045)<a class="headerlink" href="#gateway-remove-install-code-request-0x0000-0045" title="Permanent link">&para;</a></h4>
+<h4 id="gateway-remove-install-code-request-0x0000-0045">Gateway Remove Install Code request (0x0000-0045)<a class="headerlink" href="#gateway-remove-install-code-request-0x0000-0045" title="Permanent link">#</a></h4>
 <p>The Gateway Remove Install Code request command is used to remove the install code of specific IEEE address.</p>
 <p>Please be noted that when constructing this command, the “Address” and “Address mode” fields should set to 0x0000 and 0x00, and it should not contain the “Endpoint” information in the command struct.</p>
 <p><strong>Command id</strong></p>
@@ -9149,7 +9149,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="gateway-remove-install-code-response-0x0000-8045">Gateway Remove Install Code response (0x0000-8045)<a class="headerlink" href="#gateway-remove-install-code-response-0x0000-8045" title="Permanent link">&para;</a></h4>
+<h4 id="gateway-remove-install-code-response-0x0000-8045">Gateway Remove Install Code response (0x0000-8045)<a class="headerlink" href="#gateway-remove-install-code-response-0x0000-8045" title="Permanent link">#</a></h4>
 <p>The Gateway Install Code Remove response is in response to a Gateway Remove Install Code request.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-8045</code></p>
@@ -9184,14 +9184,14 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="gateway-remove-all-install-code-request-0x0000-0046">Gateway Remove All Install Code request (0x0000-0046)<a class="headerlink" href="#gateway-remove-all-install-code-request-0x0000-0046" title="Permanent link">&para;</a></h4>
+<h4 id="gateway-remove-all-install-code-request-0x0000-0046">Gateway Remove All Install Code request (0x0000-0046)<a class="headerlink" href="#gateway-remove-all-install-code-request-0x0000-0046" title="Permanent link">#</a></h4>
 <p>The Gateway Remove All Install Code request command is used to remove install code for all devices.</p>
 <p>Please be noted that when constructing this command, the “Address” and “Address mode” fields should set to 0x0000 and 0x00, and it should not contain the “Endpoint” information in the command struct.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-0046</code></p>
 <p><strong>Parameter</strong></p>
 <p>None</p>
-<h4 id="gateway-remove-all-install-code-response-0x0000-8046">Gateway Remove All Install Code response (0x0000-8046)<a class="headerlink" href="#gateway-remove-all-install-code-response-0x0000-8046" title="Permanent link">&para;</a></h4>
+<h4 id="gateway-remove-all-install-code-response-0x0000-8046">Gateway Remove All Install Code response (0x0000-8046)<a class="headerlink" href="#gateway-remove-all-install-code-response-0x0000-8046" title="Permanent link">#</a></h4>
 <p>The Gateway Remove All Install Code response is in response to a Gateway Remove All Install Code request.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-8046</code></p>
@@ -9226,7 +9226,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="gateway-standard-time-set-0x0000-0047">Gateway Standard Time Set (0x0000-0047)<a class="headerlink" href="#gateway-standard-time-set-0x0000-0047" title="Permanent link">&para;</a></h4>
+<h4 id="gateway-standard-time-set-0x0000-0047">Gateway Standard Time Set (0x0000-0047)<a class="headerlink" href="#gateway-standard-time-set-0x0000-0047" title="Permanent link">#</a></h4>
 <p>The command is used to set time attribute of Time cluster on gateway, after the time is set, the attribute will automatically increment by one every second.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0000-0047</code></p>
@@ -9261,7 +9261,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h3 id="44-device-and-network-management-service-status-enumeration-description">4.4 Device and Network Management Service Status Enumeration Description<a class="headerlink" href="#44-device-and-network-management-service-status-enumeration-description" title="Permanent link">&para;</a></h3>
+<h3 id="44-device-and-network-management-service-status-enumeration-description">4.4 Device and Network Management Service Status Enumeration Description<a class="headerlink" href="#44-device-and-network-management-service-status-enumeration-description" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -9353,8 +9353,8 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h2 id="5-over-the-airota-upgrade-management">5. Over the Air(OTA) Upgrade Management<a class="headerlink" href="#5-over-the-airota-upgrade-management" title="Permanent link">&para;</a></h2>
-<h3 id="51-ota-file-upload-flow">5.1 OTA file upload flow<a class="headerlink" href="#51-ota-file-upload-flow" title="Permanent link">&para;</a></h3>
+<h2 id="5-over-the-airota-upgrade-management">5. Over the Air(OTA) Upgrade Management<a class="headerlink" href="#5-over-the-airota-upgrade-management" title="Permanent link">#</a></h2>
+<h3 id="51-ota-file-upload-flow">5.1 OTA file upload flow<a class="headerlink" href="#51-ota-file-upload-flow" title="Permanent link">#</a></h3>
 <p>Following diagram shows how to upload OTA image from server to gateway module. First, file server sends OTA Start Request to gateway module, upon receives the message, gateway module would erase flash bank for the coming OTA image and send OTA Start Response. After server side receive OTA Start Response, it should start sending OTA Image Block Request, image information (file type, manufacture code...etc.) should be include in first packet. Server side must send next block after receiving OTA Image Response. After last block is sent, gateway module would sent OTA end response to server side.</p>
 <p>The upload is stop-and-wait, and the gateway checks it as follows:</p>
 <ul>
@@ -9366,9 +9366,9 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 <li><strong>Inserted image.</strong> OTA Upload Start Request erases the image currently inserted in the OTA server. From then on, no new device is allowed to start an update (OTA File Info Response reports Server Ready <code>0x00</code>). This lasts until a new image is uploaded and inserted with OTA File Insert Request.</li>
 <li><strong>Timing.</strong> OTA Upload Start Response comes after the whole OTA flash bank is erased, and OTA Upload End Response comes after the image is read back. Both can take several seconds, so allow them a longer timeout than the other block responses.</li>
 </ul>
-<h3 id="52-ota-upgrade-command-list">5.2 OTA Upgrade command list<a class="headerlink" href="#52-ota-upgrade-command-list" title="Permanent link">&para;</a></h3>
+<h3 id="52-ota-upgrade-command-list">5.2 OTA Upgrade command list<a class="headerlink" href="#52-ota-upgrade-command-list" title="Permanent link">#</a></h3>
 <p>Address field, Address mode field are not cared for commands in this section, End point field should be omitted</p>
-<h4 id="ota-upload-start-request0xf000-0000">OTA Upload Start Request(0xF000-0000)<a class="headerlink" href="#ota-upload-start-request0xf000-0000" title="Permanent link">&para;</a></h4>
+<h4 id="ota-upload-start-request0xf000-0000">OTA Upload Start Request(0xF000-0000)<a class="headerlink" href="#ota-upload-start-request0xf000-0000" title="Permanent link">#</a></h4>
 <p>The command is used to notify gateway to receive OTA image file. Once gateway receive this command, it will erase flash bank for the coming OTA image.</p>
 <p><strong>Command id</strong></p>
 <p><code>0xF000-0000</code></p>
@@ -9401,7 +9401,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="ota-upload-start-response0xf000-8000">OTA Upload Start Response(0xF000-8000)<a class="headerlink" href="#ota-upload-start-response0xf000-8000" title="Permanent link">&para;</a></h4>
+<h4 id="ota-upload-start-response0xf000-8000">OTA Upload Start Response(0xF000-8000)<a class="headerlink" href="#ota-upload-start-response0xf000-8000" title="Permanent link">#</a></h4>
 <p>The command is used to indicate that gateway is ready for receiving OTA image.</p>
 <p><strong>Command id</strong></p>
 <p><code>0xF000-8000</code></p>
@@ -9436,7 +9436,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="ota-image-block-request0xf000-0001">OTA Image Block Request(0xF000-0001)<a class="headerlink" href="#ota-image-block-request0xf000-0001" title="Permanent link">&para;</a></h4>
+<h4 id="ota-image-block-request0xf000-0001">OTA Image Block Request(0xF000-0001)<a class="headerlink" href="#ota-image-block-request0xf000-0001" title="Permanent link">#</a></h4>
 <p>The command is used to send OTA image blocks to gateway. The OTA image should be split into many blocks and send by this command. Gateway would store the OTA image in flash.</p>
 <p><strong>Command id</strong></p>
 <p><code>0xF000-0001</code></p>
@@ -9527,7 +9527,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 <li>The data received so far must not exceed Image size.</li>
 </ul>
 <p>Each frame carries at most 255 octets after the length field, so Data length can be at most 226.</p>
-<h4 id="ota-image-block-response0xf000-8001">OTA Image Block Response(0xF000-8001)<a class="headerlink" href="#ota-image-block-response0xf000-8001" title="Permanent link">&para;</a></h4>
+<h4 id="ota-image-block-response0xf000-8001">OTA Image Block Response(0xF000-8001)<a class="headerlink" href="#ota-image-block-response0xf000-8001" title="Permanent link">#</a></h4>
 <p>The command is sent by gateway module, indicate OTA Image Block Request status.</p>
 <p><strong>Command id</strong></p>
 <p><code>0xF000-8001</code></p>
@@ -9560,7 +9560,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="ota-upload-end-response0xf000-8002">OTA Upload End Response(0xF000-8002)<a class="headerlink" href="#ota-upload-end-response0xf000-8002" title="Permanent link">&para;</a></h4>
+<h4 id="ota-upload-end-response0xf000-8002">OTA Upload End Response(0xF000-8002)<a class="headerlink" href="#ota-upload-end-response0xf000-8002" title="Permanent link">#</a></h4>
 <p>The command is sent by gateway module in response to the last OTA Image Block Request. It indicates that OTA Image Block process is finished.</p>
 <p><strong>Command id</strong></p>
 <p><code>0xF000-8002</code></p>
@@ -9596,7 +9596,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tbody>
 </table>
 <p>Older gateway firmware sends this response without a parameter and does not verify the image.</p>
-<h4 id="ota-file-insert-request0xf000-0003">OTA File Insert Request(0xF000-0003)<a class="headerlink" href="#ota-file-insert-request0xf000-0003" title="Permanent link">&para;</a></h4>
+<h4 id="ota-file-insert-request0xf000-0003">OTA File Insert Request(0xF000-0003)<a class="headerlink" href="#ota-file-insert-request0xf000-0003" title="Permanent link">#</a></h4>
 <p>After the OTA image file has been uploaded to the gateway, the user can use this command to configure the gateway to start the entire OTA server update process, including broadcasting the Image Notify packet and responding to the image request packet from the target device. Once the device receives a notification of an available update, the gateway and the device will automatically begin the OTA update process.</p>
 <blockquote>
 <p><strong>Note:</strong> Set the OTA candidate with Insert OTA Candidate Request (<code>0xF000-0005</code>) <strong>before</strong> sending this command. The gateway broadcasts Image Notify as soon as the file is inserted, and devices may send Query Next Image Request within milliseconds. A query that arrives before the candidate is set is answered with <code>NO_IMAGE_AVAILABLE</code> (<code>0x98</code>), and the device will not try again until its next periodic query. The candidate address is <code>0x0000</code> (no device allowed) after every gateway reset, so it must be set again after each reset.</p>
@@ -9605,7 +9605,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 <p><code>0xF000-0003</code></p>
 <p><strong>Parameter</strong></p>
 <p>None</p>
-<h4 id="ota-file-insert-response-0xf000-8003">OTA File Insert Response (0xF000-8003)<a class="headerlink" href="#ota-file-insert-response-0xf000-8003" title="Permanent link">&para;</a></h4>
+<h4 id="ota-file-insert-response-0xf000-8003">OTA File Insert Response (0xF000-8003)<a class="headerlink" href="#ota-file-insert-response-0xf000-8003" title="Permanent link">#</a></h4>
 <p>The command is in response to OTA File Insert Request command. After verifying the OTA image used in the gateway, reply with the status to notify the user.</p>
 <p><strong>Command id</strong></p>
 <p><code>0xF000-8003</code></p>
@@ -9640,13 +9640,13 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="ota-file-remove-request0xf000-0004">OTA File Remove Request(0xF000-0004)<a class="headerlink" href="#ota-file-remove-request0xf000-0004" title="Permanent link">&para;</a></h4>
+<h4 id="ota-file-remove-request0xf000-0004">OTA File Remove Request(0xF000-0004)<a class="headerlink" href="#ota-file-remove-request0xf000-0004" title="Permanent link">#</a></h4>
 <p>The user can use this command to remove inserted OTA file.</p>
 <p><strong>Command id</strong></p>
 <p><code>0xF000-0004</code></p>
 <p><strong>Parameter</strong></p>
 <p>None</p>
-<h4 id="ota-file-remove-response-0xf000-8004">OTA File Remove response (0xF000-8004)<a class="headerlink" href="#ota-file-remove-response-0xf000-8004" title="Permanent link">&para;</a></h4>
+<h4 id="ota-file-remove-response-0xf000-8004">OTA File Remove response (0xF000-8004)<a class="headerlink" href="#ota-file-remove-response-0xf000-8004" title="Permanent link">#</a></h4>
 <p>The command is in response to OTA File Remove Request command.</p>
 <p><strong>Command id</strong></p>
 <p><code>0xF000-8004</code></p>
@@ -9681,7 +9681,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="insert-ota-candidate-request-0xf000-0005">Insert OTA Candidate Request (0xF000-0005)<a class="headerlink" href="#insert-ota-candidate-request-0xf000-0005" title="Permanent link">&para;</a></h4>
+<h4 id="insert-ota-candidate-request-0xf000-0005">Insert OTA Candidate Request (0xF000-0005)<a class="headerlink" href="#insert-ota-candidate-request-0xf000-0005" title="Permanent link">#</a></h4>
 <p>This command allows the user to authorize devices on the Zigbee network to perform firmware updates via OTA (Over-the-Air) upgrade. The candidate address can be set to either a specific unicast address or the broadcast address 0xFFFF. When a unicast address is specified, only the device with that address is permitted to receive the OTA update. When set to 0xFFFF, the OTA Upgrade Server will permit all OTA-capable devices in the network to concurrently initiate the firmware download process.</p>
 <p>Send this command before OTA File Insert Request (<code>0xF000-0003</code>); see the note there. The candidate setting is not saved to flash and is reset to <code>0x0000</code> when the gateway resets.</p>
 <p><strong>Command id</strong></p>
@@ -9717,7 +9717,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="insert-ota-candidate-response-0xf000-8005">Insert OTA Candidate response (0xF000-8005)<a class="headerlink" href="#insert-ota-candidate-response-0xf000-8005" title="Permanent link">&para;</a></h4>
+<h4 id="insert-ota-candidate-response-0xf000-8005">Insert OTA Candidate response (0xF000-8005)<a class="headerlink" href="#insert-ota-candidate-response-0xf000-8005" title="Permanent link">#</a></h4>
 <p>The command is in response to Insert OTA Candidate Request command.</p>
 <p><strong>Command id</strong></p>
 <p><code>0xF000-8005</code></p>
@@ -9752,13 +9752,13 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="remove-ota-candidate-request-0xf000-0006">Remove OTA Candidate Request (0xF000-0006)<a class="headerlink" href="#remove-ota-candidate-request-0xf000-0006" title="Permanent link">&para;</a></h4>
+<h4 id="remove-ota-candidate-request-0xf000-0006">Remove OTA Candidate Request (0xF000-0006)<a class="headerlink" href="#remove-ota-candidate-request-0xf000-0006" title="Permanent link">#</a></h4>
 <p>This command is used to clear the OTA candidate setting; the candidate address will be set to 0x0000.</p>
 <p><strong>Command id</strong></p>
 <p><code>0xF000-0006</code></p>
 <p><strong>Parameter</strong></p>
 <p>None</p>
-<h4 id="remove-ota-candidate-response-0xf000-8006">Remove OTA Candidate Response (0xF000-8006)<a class="headerlink" href="#remove-ota-candidate-response-0xf000-8006" title="Permanent link">&para;</a></h4>
+<h4 id="remove-ota-candidate-response-0xf000-8006">Remove OTA Candidate Response (0xF000-8006)<a class="headerlink" href="#remove-ota-candidate-response-0xf000-8006" title="Permanent link">#</a></h4>
 <p>The command is in response to Remove OTA Candidate Request command.</p>
 <p><strong>Command id</strong></p>
 <p><code>0xF000-8006</code></p>
@@ -9793,13 +9793,13 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="get-ota-candidate-request-0xf000-0007">Get OTA Candidate Request (0xF000-0007)<a class="headerlink" href="#get-ota-candidate-request-0xf000-0007" title="Permanent link">&para;</a></h4>
+<h4 id="get-ota-candidate-request-0xf000-0007">Get OTA Candidate Request (0xF000-0007)<a class="headerlink" href="#get-ota-candidate-request-0xf000-0007" title="Permanent link">#</a></h4>
 <p>This command allows the user to query the currently configured OTA candidate address.</p>
 <p><strong>Command id</strong></p>
 <p><code>0xF000-0007</code></p>
 <p><strong>Parameter</strong></p>
 <p>None</p>
-<h4 id="get-ota-candidate-response0xf000-8007">Get OTA Candidate Response(0xF000-8007)<a class="headerlink" href="#get-ota-candidate-response0xf000-8007" title="Permanent link">&para;</a></h4>
+<h4 id="get-ota-candidate-response0xf000-8007">Get OTA Candidate Response(0xF000-8007)<a class="headerlink" href="#get-ota-candidate-response0xf000-8007" title="Permanent link">#</a></h4>
 <p>The command is in response to Get OTA Candidate Request, indicated the current candidate address.</p>
 <p><strong>Command id</strong></p>
 <p><code>0xF000-8007</code></p>
@@ -9834,7 +9834,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="ota-update-status-response0xf000-8008">OTA Update Status Response(0xF000-8008)<a class="headerlink" href="#ota-update-status-response0xf000-8008" title="Permanent link">&para;</a></h4>
+<h4 id="ota-update-status-response0xf000-8008">OTA Update Status Response(0xF000-8008)<a class="headerlink" href="#ota-update-status-response0xf000-8008" title="Permanent link">#</a></h4>
 <p>While a device is undergoing the OTA update process, the user may receive this command to monitor the current OTA status of the device. The reported status may include the following: 1. The current completion percentage of the image update 2. Whether the update was successful 3. OTA update was aborted by the OTA server 4. OTA update was aborted by the OTA client</p>
 <p><strong>Command id</strong></p>
 <p><code>0xF000-8008</code></p>
@@ -9885,7 +9885,7 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="device-query-image-info0xf000-8009">Device Query Image Info(0xF000-8009)<a class="headerlink" href="#device-query-image-info0xf000-8009" title="Permanent link">&para;</a></h4>
+<h4 id="device-query-image-info0xf000-8009">Device Query Image Info(0xF000-8009)<a class="headerlink" href="#device-query-image-info0xf000-8009" title="Permanent link">#</a></h4>
 <p>The user can use this command to retrieve the device's current OTA-related information, including the device address, manufacturer code, image type, and image version. When the user identifies that a firmware update is available for the device, they can initiate the OTA update process using the appropriate OTA commands for the target device.</p>
 <p><strong>Command id</strong></p>
 <p><code>0xF000-8009</code></p>
@@ -9944,13 +9944,13 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h4 id="ota-file-info-request0xf000-000a">OTA File Info Request(0xF000-000A)<a class="headerlink" href="#ota-file-info-request0xf000-000a" title="Permanent link">&para;</a></h4>
+<h4 id="ota-file-info-request0xf000-000a">OTA File Info Request(0xF000-000A)<a class="headerlink" href="#ota-file-info-request0xf000-000a" title="Permanent link">#</a></h4>
 <p>Once the OTA image has been uploaded to the Zigbee gateway, the user can use this command to obtain information about the OTA image currently stored in the gateway and verify the integrity of the OTA image.</p>
 <p><strong>Command id</strong></p>
 <p><code>0xF000-000A</code></p>
 <p><strong>Parameter</strong></p>
 <p>None</p>
-<h4 id="ota-file-info-response-0xf000-800a">OTA File Info response (0xF000-800A)<a class="headerlink" href="#ota-file-info-response-0xf000-800a" title="Permanent link">&para;</a></h4>
+<h4 id="ota-file-info-response-0xf000-800a">OTA File Info response (0xF000-800A)<a class="headerlink" href="#ota-file-info-response-0xf000-800a" title="Permanent link">#</a></h4>
 <p>The Gateway Get OTA File Info response is in response to a Gateway Get OTA File Info command. Providing the OTA image information stored in the zigbee gateway.</p>
 <p><strong>Command id</strong></p>
 <p><code>0xF000-800A</code></p>
@@ -10025,11 +10025,11 @@ request/response (<code>0x0000-0031</code> / <code>0x0000-8031</code>) and Routi
 </tr>
 </tbody>
 </table>
-<h3 id="53-ota-command-example">5.3 OTA Command Example<a class="headerlink" href="#53-ota-command-example" title="Permanent link">&para;</a></h3>
+<h3 id="53-ota-command-example">5.3 OTA Command Example<a class="headerlink" href="#53-ota-command-example" title="Permanent link">#</a></h3>
 <p>The command IDs used below are the ones defined in section 5.2 and implemented by the firmware.
 The frames are network-management style: header, length, command ID (little endian), address,
 address mode, parameters, checksum — no endpoint field.</p>
-<h4 id="upload-the-ota-file">Upload the OTA File<a class="headerlink" href="#upload-the-ota-file" title="Permanent link">&para;</a></h4>
+<h4 id="upload-the-ota-file">Upload the OTA File<a class="headerlink" href="#upload-the-ota-file" title="Permanent link">#</a></h4>
 <ol>
 <li><strong>OTA Upload Start (<code>0xF000-0000</code>)</strong> with the CRC32 of the whole OTA file (<code>0x1A2B3C4D</code> in this
    example):</li>
@@ -10058,7 +10058,7 @@ address mode, parameters, checksum — no endpoint field.</p>
 <p>Verification failed (the image is not valid; restart from step 1):</p>
 <div class="highlight"><pre><span></span><code>FF FC FC FF 0B 02 80 00 F0 00 00 00 FF FF FF FF 86
 </code></pre></div>
-<h4 id="insertremove-the-ota-file">Insert/Remove the OTA File<a class="headerlink" href="#insertremove-the-ota-file" title="Permanent link">&para;</a></h4>
+<h4 id="insertremove-the-ota-file">Insert/Remove the OTA File<a class="headerlink" href="#insertremove-the-ota-file" title="Permanent link">#</a></h4>
 <p>After the OTA image has been uploaded to the Zigbee module (OTA Upload Start Request followed by
 OTA Image Block Requests), first set the OTA target with Insert OTA Candidate (<code>0xF000-0005</code>, see
 <em>Add/Remove the OTA Target</em> below), then issue <strong>OTA File Insert (<code>0xF000-0003</code>)</strong> to insert the image.
@@ -10076,7 +10076,7 @@ unset, the gateway answers <code>NO_IMAGE_AVAILABLE</code> (<code>0x98</code>) a
 <p>When this command is executed, the OTA image file is no longer recognised as a valid image on the
 server side, and the ongoing OTA process is terminated. Issue OTA File Insert again to restart the
 OTA process.</p>
-<h4 id="addremove-the-ota-target">Add/Remove the OTA Target<a class="headerlink" href="#addremove-the-ota-target" title="Permanent link">&para;</a></h4>
+<h4 id="addremove-the-ota-target">Add/Remove the OTA Target<a class="headerlink" href="#addremove-the-ota-target" title="Permanent link">#</a></h4>
 <p><strong>Insert OTA Candidate (<code>0xF000-0005</code>)</strong> designates a specific device on the Zigbee network to
 perform an OTA update; its parameter is the 2-octet short address. <strong>Remove OTA Candidate
 (<code>0xF000-0006</code>)</strong> clears the currently set target device address.</p>
@@ -10106,7 +10106,7 @@ aborted, OTA File Remove (<code>0xF000-0004</code>) must be used to terminate it
 </tr>
 </tbody>
 </table>
-<h4 id="ota-update-status-response-payload">OTA Update Status Response Payload<a class="headerlink" href="#ota-update-status-response-payload" title="Permanent link">&para;</a></h4>
+<h4 id="ota-update-status-response-payload">OTA Update Status Response Payload<a class="headerlink" href="#ota-update-status-response-payload" title="Permanent link">#</a></h4>
 <p><strong>OTA Update Status Response (<code>0xF000-8008</code>)</strong> carries a 4-octet parameter: the device's 2-octet
 short address, a status octet and a progress octet.</p>
 <table>
@@ -10140,7 +10140,7 @@ short address, a status octet and a progress octet.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="starting-the-ota-firmware-update-process">Starting The OTA Firmware Update Process<a class="headerlink" href="#starting-the-ota-firmware-update-process" title="Permanent link">&para;</a></h4>
+<h4 id="starting-the-ota-firmware-update-process">Starting The OTA Firmware Update Process<a class="headerlink" href="#starting-the-ota-firmware-update-process" title="Permanent link">#</a></h4>
 <p>The following example shows the sequence of commands involved in the OTA update process, from
 start to finish. The target device address is <code>0xCBA9</code> and the OTA image has already been uploaded
 to the Zigbee module.</p>
@@ -10174,7 +10174,7 @@ to the Zigbee module.</p>
 </ol>
 <div class="highlight"><pre><span></span><code>FF FC FC FF 0B 08 80 00 F0 00 00 00 A9 CB 01 64 A3
 </code></pre></div>
-<h4 id="aborting-the-ota-update-process">Aborting the OTA Update Process<a class="headerlink" href="#aborting-the-ota-update-process" title="Permanent link">&para;</a></h4>
+<h4 id="aborting-the-ota-update-process">Aborting the OTA Update Process<a class="headerlink" href="#aborting-the-ota-update-process" title="Permanent link">#</a></h4>
 <p>During the OTA update process the server can abort the ongoing update. The device update can be
 re-initiated afterwards by sending the insert command again.</p>
 <ol>
@@ -10209,14 +10209,14 @@ re-initiated afterwards by sending the insert command again.</p>
 </ol>
 <div class="highlight"><pre><span></span><code>FF FC FC FF 07 03 00 00 F0 00 00 00 05
 </code></pre></div>
-<h2 id="6-application-service-management">6. Application Service Management<a class="headerlink" href="#6-application-service-management" title="Permanent link">&para;</a></h2>
-<h3 id="61-device-information">6.1 Device Information<a class="headerlink" href="#61-device-information" title="Permanent link">&para;</a></h3>
-<h4 id="get-device-version-info-0x0001-0000">Get device version info (0x0001-0000)<a class="headerlink" href="#get-device-version-info-0x0001-0000" title="Permanent link">&para;</a></h4>
+<h2 id="6-application-service-management">6. Application Service Management<a class="headerlink" href="#6-application-service-management" title="Permanent link">#</a></h2>
+<h3 id="61-device-information">6.1 Device Information<a class="headerlink" href="#61-device-information" title="Permanent link">#</a></h3>
+<h4 id="get-device-version-info-0x0001-0000">Get device version info (0x0001-0000)<a class="headerlink" href="#get-device-version-info-0x0001-0000" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0001-0000</code></p>
 <p><strong>Parameter</strong></p>
 <p>None</p>
-<h4 id="get-device-version-info-response-0x0001-8000">Get device version info response (0x0001-8000)<a class="headerlink" href="#get-device-version-info-response-0x0001-8000" title="Permanent link">&para;</a></h4>
+<h4 id="get-device-version-info-response-0x0001-8000">Get device version info response (0x0001-8000)<a class="headerlink" href="#get-device-version-info-response-0x0001-8000" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0001-8000</code></p>
 <p><strong>Parameter</strong></p>
@@ -10274,12 +10274,12 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="get-device-manufacture-name-0x0001-0001">Get device manufacture name (0x0001-0001)<a class="headerlink" href="#get-device-manufacture-name-0x0001-0001" title="Permanent link">&para;</a></h4>
+<h4 id="get-device-manufacture-name-0x0001-0001">Get device manufacture name (0x0001-0001)<a class="headerlink" href="#get-device-manufacture-name-0x0001-0001" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0001-0001</code></p>
 <p><strong>Parameter</strong></p>
 <p>None</p>
-<h4 id="get-device-manufacture-name-response-0x0001-8001">Get device manufacture name response (0x0001-8001)<a class="headerlink" href="#get-device-manufacture-name-response-0x0001-8001" title="Permanent link">&para;</a></h4>
+<h4 id="get-device-manufacture-name-response-0x0001-8001">Get device manufacture name response (0x0001-8001)<a class="headerlink" href="#get-device-manufacture-name-response-0x0001-8001" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0001-8001</code></p>
 <p><strong>Parameter</strong></p>
@@ -10297,12 +10297,12 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="get-device-model-id-0x0001-0002">Get device model id (0x0001-0002)<a class="headerlink" href="#get-device-model-id-0x0001-0002" title="Permanent link">&para;</a></h4>
+<h4 id="get-device-model-id-0x0001-0002">Get device model id (0x0001-0002)<a class="headerlink" href="#get-device-model-id-0x0001-0002" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0001-0002</code></p>
 <p><strong>Parameter</strong></p>
 <p>None</p>
-<h4 id="get-device-model-id-response-0x0001-8002">Get device model id response (0x0001-8002)<a class="headerlink" href="#get-device-model-id-response-0x0001-8002" title="Permanent link">&para;</a></h4>
+<h4 id="get-device-model-id-response-0x0001-8002">Get device model id response (0x0001-8002)<a class="headerlink" href="#get-device-model-id-response-0x0001-8002" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0001-8002</code></p>
 <p><strong>Parameter</strong></p>
@@ -10320,12 +10320,12 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="get-device-date-code-0x0001-0003">Get device date code (0x0001-0003)<a class="headerlink" href="#get-device-date-code-0x0001-0003" title="Permanent link">&para;</a></h4>
+<h4 id="get-device-date-code-0x0001-0003">Get device date code (0x0001-0003)<a class="headerlink" href="#get-device-date-code-0x0001-0003" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0001-0003</code></p>
 <p><strong>Parameter</strong></p>
 <p>None</p>
-<h4 id="get-device-date-code-response-0x0001-8003">Get device date code response (0x0001-8003)<a class="headerlink" href="#get-device-date-code-response-0x0001-8003" title="Permanent link">&para;</a></h4>
+<h4 id="get-device-date-code-response-0x0001-8003">Get device date code response (0x0001-8003)<a class="headerlink" href="#get-device-date-code-response-0x0001-8003" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0001-8003</code></p>
 <p><strong>Parameter</strong></p>
@@ -10343,12 +10343,12 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="get-software-build-id-0x0001-0004">Get software build id (0x0001-0004)<a class="headerlink" href="#get-software-build-id-0x0001-0004" title="Permanent link">&para;</a></h4>
+<h4 id="get-software-build-id-0x0001-0004">Get software build id (0x0001-0004)<a class="headerlink" href="#get-software-build-id-0x0001-0004" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0001-0004</code></p>
 <p><strong>Parameter</strong></p>
 <p>None</p>
-<h4 id="get-software-build-id-response-0x0001-8004">Get software build id response (0x0001-8004)<a class="headerlink" href="#get-software-build-id-response-0x0001-8004" title="Permanent link">&para;</a></h4>
+<h4 id="get-software-build-id-response-0x0001-8004">Get software build id response (0x0001-8004)<a class="headerlink" href="#get-software-build-id-response-0x0001-8004" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0001-8004</code></p>
 <p><strong>Parameter</strong></p>
@@ -10366,7 +10366,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="default-response-0x0001-8800">Default Response (0x0001-8800)<a class="headerlink" href="#default-response-0x0001-8800" title="Permanent link">&para;</a></h4>
+<h4 id="default-response-0x0001-8800">Default Response (0x0001-8800)<a class="headerlink" href="#default-response-0x0001-8800" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0001-8800</code></p>
 <p><strong>Parameter</strong></p>
@@ -10391,7 +10391,7 @@ re-initiated afterwards by sending the insert command again.</p>
 <p>corresponding cluster.</p>
 <p>Status: The execution status of the command. 0 indicates success; any other</p>
 <p>value indicates failure.</p>
-<h4 id="read-device-attributes-0x0002-0000">Read device attributes (0x0002-0000)<a class="headerlink" href="#read-device-attributes-0x0002-0000" title="Permanent link">&para;</a></h4>
+<h4 id="read-device-attributes-0x0002-0000">Read device attributes (0x0002-0000)<a class="headerlink" href="#read-device-attributes-0x0002-0000" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0002-0000</code></p>
 <p><strong>Parameter</strong></p>
@@ -10409,7 +10409,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="read-device-attributes-response-0x0002-8000">Read device attributes response (0x0002-8000)<a class="headerlink" href="#read-device-attributes-response-0x0002-8000" title="Permanent link">&para;</a></h4>
+<h4 id="read-device-attributes-response-0x0002-8000">Read device attributes response (0x0002-8000)<a class="headerlink" href="#read-device-attributes-response-0x0002-8000" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0002-8000</code></p>
 <p><strong>Parameter</strong></p>
@@ -10485,7 +10485,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="write-device-attributes-0x0002-0001">Write device attributes (0x0002-0001)<a class="headerlink" href="#write-device-attributes-0x0002-0001" title="Permanent link">&para;</a></h4>
+<h4 id="write-device-attributes-0x0002-0001">Write device attributes (0x0002-0001)<a class="headerlink" href="#write-device-attributes-0x0002-0001" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0002-0001</code></p>
 <p><strong>Parameter</strong></p>
@@ -10508,7 +10508,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>Length of data value field depends on data type If data type is 0x41 or 0x42(octet string or character string), the first byte in data value filed is the length of the string If data type is 0x43(long octet), the first two bytes in data value filed is the length of the string</p>
-<h4 id="write-device-attributes-response-0x0002-8001">Write device attributes response (0x0002-8001)<a class="headerlink" href="#write-device-attributes-response-0x0002-8001" title="Permanent link">&para;</a></h4>
+<h4 id="write-device-attributes-response-0x0002-8001">Write device attributes response (0x0002-8001)<a class="headerlink" href="#write-device-attributes-response-0x0002-8001" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0002-8001</code></p>
 <p><strong>Parameter</strong></p>
@@ -10527,7 +10527,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>Attribute id field is omitted if status=0(success)</p>
-<h4 id="configure-reporting-0x0002-0002">Configure reporting (0x0002-0002)<a class="headerlink" href="#configure-reporting-0x0002-0002" title="Permanent link">&para;</a></h4>
+<h4 id="configure-reporting-0x0002-0002">Configure reporting (0x0002-0002)<a class="headerlink" href="#configure-reporting-0x0002-0002" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0002-0002</code></p>
 <p><strong>Parameter</strong></p>
@@ -10566,7 +10566,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>Reportable change field represent minimum changes to the attributes that would reports. For attributes with analog data type, data length is the same as the attribute data type (e.g. current level). For attributes of 'discrete' data type, this field is omitted (e.g. onoff).</p>
-<h4 id="configure-reporting-response-0x0002-8002">Configure reporting response (0x0002-8002)<a class="headerlink" href="#configure-reporting-response-0x0002-8002" title="Permanent link">&para;</a></h4>
+<h4 id="configure-reporting-response-0x0002-8002">Configure reporting response (0x0002-8002)<a class="headerlink" href="#configure-reporting-response-0x0002-8002" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0002-8002</code></p>
 <p><strong>Parameter</strong></p>
@@ -10589,7 +10589,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>Direction and attribute id field are omitted if status=0(success)</p>
-<h4 id="report-attribute-data-0x0002-8800">Report attribute data (0x0002-8800)<a class="headerlink" href="#report-attribute-data-0x0002-8800" title="Permanent link">&para;</a></h4>
+<h4 id="report-attribute-data-0x0002-8800">Report attribute data (0x0002-8800)<a class="headerlink" href="#report-attribute-data-0x0002-8800" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0002-8800</code></p>
 <p><strong>Parameter</strong></p>
@@ -10630,7 +10630,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="read-device-custom-cluster-attributes-0x0002-0003">Read device custom cluster attributes (0x0002-0003)<a class="headerlink" href="#read-device-custom-cluster-attributes-0x0002-0003" title="Permanent link">&para;</a></h4>
+<h4 id="read-device-custom-cluster-attributes-0x0002-0003">Read device custom cluster attributes (0x0002-0003)<a class="headerlink" href="#read-device-custom-cluster-attributes-0x0002-0003" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0002-0003</code></p>
 <p><strong>Parameter</strong></p>
@@ -10651,7 +10651,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>The command is used to read custom cluster attribute</p>
-<h4 id="write-device-custom-cluster-attributes-0x0002-0004">Write device custom cluster attributes (0x0002-0004)<a class="headerlink" href="#write-device-custom-cluster-attributes-0x0002-0004" title="Permanent link">&para;</a></h4>
+<h4 id="write-device-custom-cluster-attributes-0x0002-0004">Write device custom cluster attributes (0x0002-0004)<a class="headerlink" href="#write-device-custom-cluster-attributes-0x0002-0004" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0002-0004</code></p>
 <p><strong>Parameter</strong></p>
@@ -10676,7 +10676,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>Length of data value field depends on data type If data type is 0x41 or 0x42(octet string or character string), the first byte in data value filed is the length of the string If data type is 0x43(long octet), the first two bytes in data value filed is the length of the string</p>
-<h4 id="aps-acknowledge-indication-0x0002-8005">APS acknowledge indication (0x0002-8005)<a class="headerlink" href="#aps-acknowledge-indication-0x0002-8005" title="Permanent link">&para;</a></h4>
+<h4 id="aps-acknowledge-indication-0x0002-8005">APS acknowledge indication (0x0002-8005)<a class="headerlink" href="#aps-acknowledge-indication-0x0002-8005" title="Permanent link">#</a></h4>
 <p>This command is used to determine whether the related ZCL command has been sent to the target device. When the target device receives the ZCL command, it will return this acknowledgment packet to confirm successful receipt of the ZCL command.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0002-8005</code></p>
@@ -10695,8 +10695,8 @@ re-initiated afterwards by sending the insert command again.</p>
 </table>
 <p>Status: 0 indicates success; any other value indicates failure.</p>
 <p>If this acknowledgment message is not received after sending the command, it can be assumed that the device did not successfully receive the command. The upper layer may resend the command based on the situation.</p>
-<h3 id="62-device-identify">6.2 Device Identify<a class="headerlink" href="#62-device-identify" title="Permanent link">&para;</a></h3>
-<h4 id="identify-0x0004-0000">Identify (0x0004-0000)<a class="headerlink" href="#identify-0x0004-0000" title="Permanent link">&para;</a></h4>
+<h3 id="62-device-identify">6.2 Device Identify<a class="headerlink" href="#62-device-identify" title="Permanent link">#</a></h3>
+<h4 id="identify-0x0004-0000">Identify (0x0004-0000)<a class="headerlink" href="#identify-0x0004-0000" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0004-0000</code></p>
 <p><strong>Parameter</strong></p>
@@ -10714,12 +10714,12 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="identify-query-0x0004-0001">Identify query (0x0004-0001)<a class="headerlink" href="#identify-query-0x0004-0001" title="Permanent link">&para;</a></h4>
+<h4 id="identify-query-0x0004-0001">Identify query (0x0004-0001)<a class="headerlink" href="#identify-query-0x0004-0001" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0004-0001</code></p>
 <p><strong>Parameter</strong></p>
 <p>None</p>
-<h4 id="identify-trigger-effect-0x0004-0002">Identify trigger effect (0x0004-0002)<a class="headerlink" href="#identify-trigger-effect-0x0004-0002" title="Permanent link">&para;</a></h4>
+<h4 id="identify-trigger-effect-0x0004-0002">Identify trigger effect (0x0004-0002)<a class="headerlink" href="#identify-trigger-effect-0x0004-0002" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0004-0002</code></p>
 <p><strong>Parameter</strong></p>
@@ -10777,7 +10777,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="identify-query-response-0x0004-8001">Identify query response (0x0004-8001)<a class="headerlink" href="#identify-query-response-0x0004-8001" title="Permanent link">&para;</a></h4>
+<h4 id="identify-query-response-0x0004-8001">Identify query response (0x0004-8001)<a class="headerlink" href="#identify-query-response-0x0004-8001" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0004-8001</code></p>
 <p><strong>Parameter</strong></p>
@@ -10793,8 +10793,8 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="63-group-management">6.3 Group Management<a class="headerlink" href="#63-group-management" title="Permanent link">&para;</a></h3>
-<h4 id="add-group-0x0005-0000">Add group (0x0005-0000)<a class="headerlink" href="#add-group-0x0005-0000" title="Permanent link">&para;</a></h4>
+<h3 id="63-group-management">6.3 Group Management<a class="headerlink" href="#63-group-management" title="Permanent link">#</a></h3>
+<h4 id="add-group-0x0005-0000">Add group (0x0005-0000)<a class="headerlink" href="#add-group-0x0005-0000" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0005-0000</code></p>
 <p><strong>Parameter</strong></p>
@@ -10810,7 +10810,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="add-group-response-0x0005-8000">Add group response (0x0005-8000)<a class="headerlink" href="#add-group-response-0x0005-8000" title="Permanent link">&para;</a></h4>
+<h4 id="add-group-response-0x0005-8000">Add group response (0x0005-8000)<a class="headerlink" href="#add-group-response-0x0005-8000" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0005-8000</code></p>
 <p><strong>Parameter</strong></p>
@@ -10828,7 +10828,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="view-group-0x0005-0001">View group (0x0005-0001)<a class="headerlink" href="#view-group-0x0005-0001" title="Permanent link">&para;</a></h4>
+<h4 id="view-group-0x0005-0001">View group (0x0005-0001)<a class="headerlink" href="#view-group-0x0005-0001" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0005-0001</code></p>
 <p><strong>Parameter</strong></p>
@@ -10844,7 +10844,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="view-group-response-0x0005-8001">View group response (0x0005-8001)<a class="headerlink" href="#view-group-response-0x0005-8001" title="Permanent link">&para;</a></h4>
+<h4 id="view-group-response-0x0005-8001">View group response (0x0005-8001)<a class="headerlink" href="#view-group-response-0x0005-8001" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0005-8001</code></p>
 <p><strong>Parameter</strong></p>
@@ -10862,7 +10862,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="get-group-membership-0x0005-0002">Get group membership (0x0005-0002)<a class="headerlink" href="#get-group-membership-0x0005-0002" title="Permanent link">&para;</a></h4>
+<h4 id="get-group-membership-0x0005-0002">Get group membership (0x0005-0002)<a class="headerlink" href="#get-group-membership-0x0005-0002" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0005-0002</code></p>
 <p><strong>Parameter</strong></p>
@@ -10880,7 +10880,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="get-group-membership-response-0x0005-8002">Get group membership response (0x0005-8002)<a class="headerlink" href="#get-group-membership-response-0x0005-8002" title="Permanent link">&para;</a></h4>
+<h4 id="get-group-membership-response-0x0005-8002">Get group membership response (0x0005-8002)<a class="headerlink" href="#get-group-membership-response-0x0005-8002" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0005-8002</code></p>
 <p><strong>Parameter</strong></p>
@@ -10900,7 +10900,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="remove-group-0x0005-0003">Remove group (0x0005-0003)<a class="headerlink" href="#remove-group-0x0005-0003" title="Permanent link">&para;</a></h4>
+<h4 id="remove-group-0x0005-0003">Remove group (0x0005-0003)<a class="headerlink" href="#remove-group-0x0005-0003" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0005-0003</code></p>
 <p><strong>Parameter</strong></p>
@@ -10916,7 +10916,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="remove-group-response-0x0005-8003">Remove group response (0x0005-8003)<a class="headerlink" href="#remove-group-response-0x0005-8003" title="Permanent link">&para;</a></h4>
+<h4 id="remove-group-response-0x0005-8003">Remove group response (0x0005-8003)<a class="headerlink" href="#remove-group-response-0x0005-8003" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0005-8003</code></p>
 <p><strong>Parameter</strong></p>
@@ -10934,7 +10934,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="remove-all-groups-0x0005-0004">Remove all groups (0x0005-0004)<a class="headerlink" href="#remove-all-groups-0x0005-0004" title="Permanent link">&para;</a></h4>
+<h4 id="remove-all-groups-0x0005-0004">Remove all groups (0x0005-0004)<a class="headerlink" href="#remove-all-groups-0x0005-0004" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0005-0004</code></p>
 <p><strong>Parameter</strong></p>
@@ -10950,7 +10950,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="add-group-if-identifying-0x0005-0005">Add group if identifying (0x0005-0005)<a class="headerlink" href="#add-group-if-identifying-0x0005-0005" title="Permanent link">&para;</a></h4>
+<h4 id="add-group-if-identifying-0x0005-0005">Add group if identifying (0x0005-0005)<a class="headerlink" href="#add-group-if-identifying-0x0005-0005" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0005-0005</code></p>
 <p><strong>Parameter</strong></p>
@@ -10968,8 +10968,8 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="64-scene-management">6.4 Scene Management<a class="headerlink" href="#64-scene-management" title="Permanent link">&para;</a></h3>
-<h4 id="add-scene-0x0006-0000">Add scene (0x0006-0000)<a class="headerlink" href="#add-scene-0x0006-0000" title="Permanent link">&para;</a></h4>
+<h3 id="64-scene-management">6.4 Scene Management<a class="headerlink" href="#64-scene-management" title="Permanent link">#</a></h3>
+<h4 id="add-scene-0x0006-0000">Add scene (0x0006-0000)<a class="headerlink" href="#add-scene-0x0006-0000" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0006-0000</code></p>
 <p><strong>Parameter</strong></p>
@@ -11196,7 +11196,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="add-scene-response-0x0006-8000">Add scene response (0x0006-8000)<a class="headerlink" href="#add-scene-response-0x0006-8000" title="Permanent link">&para;</a></h4>
+<h4 id="add-scene-response-0x0006-8000">Add scene response (0x0006-8000)<a class="headerlink" href="#add-scene-response-0x0006-8000" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0006-8000</code></p>
 <p><strong>Parameter</strong></p>
@@ -11216,7 +11216,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="view-scene-0x0006-0001">View scene (0x0006-0001)<a class="headerlink" href="#view-scene-0x0006-0001" title="Permanent link">&para;</a></h4>
+<h4 id="view-scene-0x0006-0001">View scene (0x0006-0001)<a class="headerlink" href="#view-scene-0x0006-0001" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0006-0001</code></p>
 <p><strong>Parameter</strong></p>
@@ -11234,7 +11234,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="view-scene-response-0x0006-8001">View scene response (0x0006-8001)<a class="headerlink" href="#view-scene-response-0x0006-8001" title="Permanent link">&para;</a></h4>
+<h4 id="view-scene-response-0x0006-8001">View scene response (0x0006-8001)<a class="headerlink" href="#view-scene-response-0x0006-8001" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0006-8001</code></p>
 <p><strong>Parameter</strong></p>
@@ -11485,7 +11485,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="remove-scene-0x0006-0002">Remove scene (0x0006-0002)<a class="headerlink" href="#remove-scene-0x0006-0002" title="Permanent link">&para;</a></h4>
+<h4 id="remove-scene-0x0006-0002">Remove scene (0x0006-0002)<a class="headerlink" href="#remove-scene-0x0006-0002" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0006-0002</code></p>
 <p><strong>Parameter</strong></p>
@@ -11503,7 +11503,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="remove-scene-response-0x0006-8002">Remove scene response (0x0006-8002)<a class="headerlink" href="#remove-scene-response-0x0006-8002" title="Permanent link">&para;</a></h4>
+<h4 id="remove-scene-response-0x0006-8002">Remove scene response (0x0006-8002)<a class="headerlink" href="#remove-scene-response-0x0006-8002" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0006-8002</code></p>
 <p><strong>Parameter</strong></p>
@@ -11523,7 +11523,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="remove-all-scene-0x0006-0003">Remove all scene (0x0006-0003)<a class="headerlink" href="#remove-all-scene-0x0006-0003" title="Permanent link">&para;</a></h4>
+<h4 id="remove-all-scene-0x0006-0003">Remove all scene (0x0006-0003)<a class="headerlink" href="#remove-all-scene-0x0006-0003" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0006-0003</code></p>
 <p><strong>Parameter</strong></p>
@@ -11539,7 +11539,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="remove-all-scene-response-0x0006-8003">Remove all scene response (0x0006-8003)<a class="headerlink" href="#remove-all-scene-response-0x0006-8003" title="Permanent link">&para;</a></h4>
+<h4 id="remove-all-scene-response-0x0006-8003">Remove all scene response (0x0006-8003)<a class="headerlink" href="#remove-all-scene-response-0x0006-8003" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0006-8003</code></p>
 <p><strong>Parameter</strong></p>
@@ -11557,7 +11557,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="store-scene-0x0006-0004">Store scene (0x0006-0004)<a class="headerlink" href="#store-scene-0x0006-0004" title="Permanent link">&para;</a></h4>
+<h4 id="store-scene-0x0006-0004">Store scene (0x0006-0004)<a class="headerlink" href="#store-scene-0x0006-0004" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0006-0004</code></p>
 <p><strong>Parameter</strong></p>
@@ -11575,7 +11575,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="store-scene-response-0x0006-8004">Store scene response (0x0006-8004)<a class="headerlink" href="#store-scene-response-0x0006-8004" title="Permanent link">&para;</a></h4>
+<h4 id="store-scene-response-0x0006-8004">Store scene response (0x0006-8004)<a class="headerlink" href="#store-scene-response-0x0006-8004" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0006-8004</code></p>
 <p><strong>Parameter</strong></p>
@@ -11595,7 +11595,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="recall-scene-0x0006-0005">Recall scene (0x0006-0005)<a class="headerlink" href="#recall-scene-0x0006-0005" title="Permanent link">&para;</a></h4>
+<h4 id="recall-scene-0x0006-0005">Recall scene (0x0006-0005)<a class="headerlink" href="#recall-scene-0x0006-0005" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0006-0005</code></p>
 <p><strong>Parameter</strong></p>
@@ -11617,7 +11617,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="get-scene-membership-0x0006-0006">Get scene membership (0x0006-0006)<a class="headerlink" href="#get-scene-membership-0x0006-0006" title="Permanent link">&para;</a></h4>
+<h4 id="get-scene-membership-0x0006-0006">Get scene membership (0x0006-0006)<a class="headerlink" href="#get-scene-membership-0x0006-0006" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0006-0006</code></p>
 <p><strong>Parameter</strong></p>
@@ -11633,7 +11633,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="get-scene-membership-response-0x0006-8006">Get scene membership response (0x0006-8006)<a class="headerlink" href="#get-scene-membership-response-0x0006-8006" title="Permanent link">&para;</a></h4>
+<h4 id="get-scene-membership-response-0x0006-8006">Get scene membership response (0x0006-8006)<a class="headerlink" href="#get-scene-membership-response-0x0006-8006" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0006-8006</code></p>
 <p><strong>Parameter</strong></p>
@@ -11657,7 +11657,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="enhanced-add-scene-0x0006-0040">Enhanced add scene (0x0006-0040)<a class="headerlink" href="#enhanced-add-scene-0x0006-0040" title="Permanent link">&para;</a></h4>
+<h4 id="enhanced-add-scene-0x0006-0040">Enhanced add scene (0x0006-0040)<a class="headerlink" href="#enhanced-add-scene-0x0006-0040" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0006-0040</code></p>
 <p><strong>Parameter</strong></p>
@@ -11895,7 +11895,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="add-scene-response-0x0006-8040">Add scene response (0x0006-8040)<a class="headerlink" href="#add-scene-response-0x0006-8040" title="Permanent link">&para;</a></h4>
+<h4 id="add-scene-response-0x0006-8040">Add scene response (0x0006-8040)<a class="headerlink" href="#add-scene-response-0x0006-8040" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0006-8040</code></p>
 <p><strong>Parameter</strong></p>
@@ -11915,7 +11915,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="enhanced-view-scene-0x0006-0041">Enhanced view scene (0x0006-0041)<a class="headerlink" href="#enhanced-view-scene-0x0006-0041" title="Permanent link">&para;</a></h4>
+<h4 id="enhanced-view-scene-0x0006-0041">Enhanced view scene (0x0006-0041)<a class="headerlink" href="#enhanced-view-scene-0x0006-0041" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0006-0041</code></p>
 <p><strong>Parameter</strong></p>
@@ -11933,7 +11933,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="enhanced-view-scene-response-0x0006-8041">Enhanced view scene response (0x0006-8041)<a class="headerlink" href="#enhanced-view-scene-response-0x0006-8041" title="Permanent link">&para;</a></h4>
+<h4 id="enhanced-view-scene-response-0x0006-8041">Enhanced view scene response (0x0006-8041)<a class="headerlink" href="#enhanced-view-scene-response-0x0006-8041" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0006-8041</code></p>
 <p><strong>Parameter</strong></p>
@@ -12184,7 +12184,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="copy-scene-0x0006-0042">Copy scene (0x0006-0042)<a class="headerlink" href="#copy-scene-0x0006-0042" title="Permanent link">&para;</a></h4>
+<h4 id="copy-scene-0x0006-0042">Copy scene (0x0006-0042)<a class="headerlink" href="#copy-scene-0x0006-0042" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0006-0042</code></p>
 <p><strong>Parameter</strong></p>
@@ -12222,8 +12222,8 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="65-onoff-control">6.5 On/Off Control<a class="headerlink" href="#65-onoff-control" title="Permanent link">&para;</a></h3>
-<h4 id="off-0x0007-0000">Off (0x0007-0000)<a class="headerlink" href="#off-0x0007-0000" title="Permanent link">&para;</a></h4>
+<h3 id="65-onoff-control">6.5 On/Off Control<a class="headerlink" href="#65-onoff-control" title="Permanent link">#</a></h3>
+<h4 id="off-0x0007-0000">Off (0x0007-0000)<a class="headerlink" href="#off-0x0007-0000" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0007-0000</code></p>
 <p><strong>Parameter</strong></p>
@@ -12257,7 +12257,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="on-0x0007-0001">On (0x0007-0001)<a class="headerlink" href="#on-0x0007-0001" title="Permanent link">&para;</a></h4>
+<h4 id="on-0x0007-0001">On (0x0007-0001)<a class="headerlink" href="#on-0x0007-0001" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0007-0001</code></p>
 <p><strong>Parameter</strong></p>
@@ -12303,7 +12303,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="toggle-0x0007-0002">Toggle (0x0007-0002)<a class="headerlink" href="#toggle-0x0007-0002" title="Permanent link">&para;</a></h4>
+<h4 id="toggle-0x0007-0002">Toggle (0x0007-0002)<a class="headerlink" href="#toggle-0x0007-0002" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0007-0002</code></p>
 <p><strong>Parameter</strong></p>
@@ -12337,7 +12337,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="off-with-effect-0x0007-0003">Off with effect (0x0007-0003)<a class="headerlink" href="#off-with-effect-0x0007-0003" title="Permanent link">&para;</a></h4>
+<h4 id="off-with-effect-0x0007-0003">Off with effect (0x0007-0003)<a class="headerlink" href="#off-with-effect-0x0007-0003" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0007-0003</code></p>
 <p>Parameter</p>
@@ -12431,7 +12431,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="on-with-recall-global-scene-0x0007-0004">On with recall global scene (0x0007-0004)<a class="headerlink" href="#on-with-recall-global-scene-0x0007-0004" title="Permanent link">&para;</a></h4>
+<h4 id="on-with-recall-global-scene-0x0007-0004">On with recall global scene (0x0007-0004)<a class="headerlink" href="#on-with-recall-global-scene-0x0007-0004" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0007-0004</code></p>
 <p><strong>Parameter</strong></p>
@@ -12465,7 +12465,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="on-with-timed-off-0x0007-0005">On with timed off (0x0007-0005)<a class="headerlink" href="#on-with-timed-off-0x0007-0005" title="Permanent link">&para;</a></h4>
+<h4 id="on-with-timed-off-0x0007-0005">On with timed off (0x0007-0005)<a class="headerlink" href="#on-with-timed-off-0x0007-0005" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0007-0005</code></p>
 <p><strong>Parameter</strong></p>
@@ -12505,8 +12505,8 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="66-level-control">6.6 Level Control<a class="headerlink" href="#66-level-control" title="Permanent link">&para;</a></h3>
-<h4 id="move-to-level-0x0009-0000">Move to level (0x0009-0000)<a class="headerlink" href="#move-to-level-0x0009-0000" title="Permanent link">&para;</a></h4>
+<h3 id="66-level-control">6.6 Level Control<a class="headerlink" href="#66-level-control" title="Permanent link">#</a></h3>
+<h4 id="move-to-level-0x0009-0000">Move to level (0x0009-0000)<a class="headerlink" href="#move-to-level-0x0009-0000" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0009-0000</code></p>
 <p><strong>Parameter</strong></p>
@@ -12549,7 +12549,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>The OptionsMask &amp; OptionsOverride fields set to “0” as the default value to interpret missing fields from legacy device. On receipt of this command, a device SHALL move from its current level to the value given in the Level field. The movement SHALL be as continuous as technically practical, i.e., not a step function, and the time taken to move to the new level SHALL be equal to the value of the Transition time field, in tenths of a second, or as close to this as the device is able.</p>
-<h4 id="move-0x0009-0001">Move (0x0009-0001)<a class="headerlink" href="#move-0x0009-0001" title="Permanent link">&para;</a></h4>
+<h4 id="move-0x0009-0001">Move (0x0009-0001)<a class="headerlink" href="#move-0x0009-0001" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0009-0001</code></p>
 <p><strong>Parameter</strong></p>
@@ -12622,7 +12622,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>The OptionsMask &amp; OptionsOverride fields set to “0” as the default value to interpret missing fields from legacy device. The Rate field specifies the rate of movement in units per second. The actual rate of movement SHOULD be as close to this rate as the device is able.</p>
-<h4 id="step-0x0009-0002">Step (0x0009-0002)<a class="headerlink" href="#step-0x0009-0002" title="Permanent link">&para;</a></h4>
+<h4 id="step-0x0009-0002">Step (0x0009-0002)<a class="headerlink" href="#step-0x0009-0002" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0009-0002</code></p>
 <p><strong>Parameter</strong></p>
@@ -12685,7 +12685,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>The OptionsMask &amp; OptionsOverride fields set to “0” as the default value to interpret missing fields from legacy device. The Transition time field specifies the time that SHALL be taken to perform the step, in tenths of a second. A step is a change in the CurrentLevel of 'Step size' units.</p>
-<h4 id="stop-0x0009-0003">Stop (0x0009-0003)<a class="headerlink" href="#stop-0x0009-0003" title="Permanent link">&para;</a></h4>
+<h4 id="stop-0x0009-0003">Stop (0x0009-0003)<a class="headerlink" href="#stop-0x0009-0003" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0009-0003</code></p>
 <p><strong>Parameter</strong></p>
@@ -12724,7 +12724,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>The OptionsMask &amp; OptionsOverride fields set to “0” as the default value to interpret missing fields from legacy device. Upon receipt of this command, any Move to Level, Move or Step command currently in process SHALL be terminated.</p>
-<h4 id="move-to-level-with-onoff-0x0009-0004">Move to level (with On/Off) (0x0009-0004)<a class="headerlink" href="#move-to-level-with-onoff-0x0009-0004" title="Permanent link">&para;</a></h4>
+<h4 id="move-to-level-with-onoff-0x0009-0004">Move to level (with On/Off) (0x0009-0004)<a class="headerlink" href="#move-to-level-with-onoff-0x0009-0004" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0009-0004</code></p>
 <p><strong>Parameter</strong></p>
@@ -12749,7 +12749,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>Same command usage as “Move to level” command.</p>
-<h4 id="move-with-onoff-0x0009-0005">Move (with On/Off) (0x0009-0005)<a class="headerlink" href="#move-with-onoff-0x0009-0005" title="Permanent link">&para;</a></h4>
+<h4 id="move-with-onoff-0x0009-0005">Move (with On/Off) (0x0009-0005)<a class="headerlink" href="#move-with-onoff-0x0009-0005" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0009-0005</code></p>
 <p><strong>Parameter</strong></p>
@@ -12774,7 +12774,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>Same command usage as “Move” command.</p>
-<h4 id="step-with-onoff-0x0009-0006">Step (with On/Off) (0x0009-0006)<a class="headerlink" href="#step-with-onoff-0x0009-0006" title="Permanent link">&para;</a></h4>
+<h4 id="step-with-onoff-0x0009-0006">Step (with On/Off) (0x0009-0006)<a class="headerlink" href="#step-with-onoff-0x0009-0006" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0009-0006</code></p>
 <p><strong>Parameter</strong></p>
@@ -12801,8 +12801,8 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>Same command usage as “Step” command.</p>
-<h3 id="67-alarm">6.7 Alarm<a class="headerlink" href="#67-alarm" title="Permanent link">&para;</a></h3>
-<h4 id="alarm-command-0x000a-8000">Alarm Command (0x000A-8000)<a class="headerlink" href="#alarm-command-0x000a-8000" title="Permanent link">&para;</a></h4>
+<h3 id="67-alarm">6.7 Alarm<a class="headerlink" href="#67-alarm" title="Permanent link">#</a></h3>
+<h4 id="alarm-command-0x000a-8000">Alarm Command (0x000A-8000)<a class="headerlink" href="#alarm-command-0x000a-8000" title="Permanent link">#</a></h4>
 <p>The alarm command signals an alarm situation on the sending device.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x000A-8000</code></p>
@@ -12821,9 +12821,9 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="7-lighting-application-service">7. Lighting Application Service<a class="headerlink" href="#7-lighting-application-service" title="Permanent link">&para;</a></h2>
-<h3 id="71-color-control">7.1 Color Control<a class="headerlink" href="#71-color-control" title="Permanent link">&para;</a></h3>
-<h4 id="move-to-hue-0x0021-0000">Move to hue (0x0021-0000)<a class="headerlink" href="#move-to-hue-0x0021-0000" title="Permanent link">&para;</a></h4>
+<h2 id="7-lighting-application-service">7. Lighting Application Service<a class="headerlink" href="#7-lighting-application-service" title="Permanent link">#</a></h2>
+<h3 id="71-color-control">7.1 Color Control<a class="headerlink" href="#71-color-control" title="Permanent link">#</a></h3>
+<h4 id="move-to-hue-0x0021-0000">Move to hue (0x0021-0000)<a class="headerlink" href="#move-to-hue-0x0021-0000" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0021-0000</code></p>
 <p><strong>Parameter</strong></p>
@@ -12899,7 +12899,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>The Transition Time field specifies, in 1/10ths of a second, the time that SHALL be taken to move to the new hue.</p>
-<h4 id="move-hue-0x0021-0001">Move hue (0x0021-0001)<a class="headerlink" href="#move-hue-0x0021-0001" title="Permanent link">&para;</a></h4>
+<h4 id="move-hue-0x0021-0001">Move hue (0x0021-0001)<a class="headerlink" href="#move-hue-0x0021-0001" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0021-0001</code></p>
 <p><strong>Parameter</strong></p>
@@ -12979,7 +12979,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>The Rate field specifies the rate of movement in steps per second. A step is a change in the device’s hue of one unit.</p>
-<h4 id="step-hue-0x0021-0002">Step hue (0x0021-0002)<a class="headerlink" href="#step-hue-0x0021-0002" title="Permanent link">&para;</a></h4>
+<h4 id="step-hue-0x0021-0002">Step hue (0x0021-0002)<a class="headerlink" href="#step-hue-0x0021-0002" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0021-0002</code></p>
 <p><strong>Parameter</strong></p>
@@ -13061,7 +13061,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>The Step size field specifies, to be added to (or subtracted from) the current value of the device’s hue. The Transition Time field specifies, in 1/10ths of a second, the time that SHALL be taken to perform the step. A step is a change in the device’s hue of ‘Step size’ units.</p>
-<h4 id="move-to-saturation-0x0021-0003">Move to saturation (0x0021-0003)<a class="headerlink" href="#move-to-saturation-0x0021-0003" title="Permanent link">&para;</a></h4>
+<h4 id="move-to-saturation-0x0021-0003">Move to saturation (0x0021-0003)<a class="headerlink" href="#move-to-saturation-0x0021-0003" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0021-0003</code></p>
 <p><strong>Parameter</strong></p>
@@ -13104,7 +13104,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>The OptionsMask &amp; OptionsOverride fields set to “0” as the default value to interpret missing fields from legacy device. On receipt of this command, a device set the ColorMode attribute to the value 0x00 and SHALL then move from its current saturation to the value given in the Saturation field. The movement SHALL be continuous, i.e., not a step function, and the time taken to move to the new saturation SHALL be equal to the Transition Time field, in 1/10ths of a second.</p>
-<h4 id="move-saturation-0x0021-0004">Move saturation (0x0021-0004)<a class="headerlink" href="#move-saturation-0x0021-0004" title="Permanent link">&para;</a></h4>
+<h4 id="move-saturation-0x0021-0004">Move saturation (0x0021-0004)<a class="headerlink" href="#move-saturation-0x0021-0004" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0021-0004</code></p>
 <p><strong>Parameter</strong></p>
@@ -13184,7 +13184,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>The Rate field specifies the rate of movement in steps per second. A step is a change in the device’s saturation of one unit.</p>
-<h4 id="step-saturation-0x0021-0005">Step saturation (0x0021-0005)<a class="headerlink" href="#step-saturation-0x0021-0005" title="Permanent link">&para;</a></h4>
+<h4 id="step-saturation-0x0021-0005">Step saturation (0x0021-0005)<a class="headerlink" href="#step-saturation-0x0021-0005" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0021-0005</code></p>
 <p><strong>Parameter</strong></p>
@@ -13266,7 +13266,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>The Step size change to be added to (or subtracted from) the current value of the device’s saturation. The Transition Time field specifies, in 1/10ths of a second, the time that SHALL be taken to perform the step. A step is a change in the device’s saturation of ‘Step size’ units.</p>
-<h4 id="move-to-hue-and-saturation-0x0021-0006">Move to hue and saturation (0x0021-0006)<a class="headerlink" href="#move-to-hue-and-saturation-0x0021-0006" title="Permanent link">&para;</a></h4>
+<h4 id="move-to-hue-and-saturation-0x0021-0006">Move to hue and saturation (0x0021-0006)<a class="headerlink" href="#move-to-hue-and-saturation-0x0021-0006" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0021-0006</code></p>
 <p><strong>Parameter</strong></p>
@@ -13323,7 +13323,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>The OptionsMask &amp; OptionsOverride fields set to “0” as the default value to interpret missing fields from legacy device. On receipt of this command, a device shall move from its current hue and saturation to the values given in the Hue and Saturation fields. The movement SHALL be continuous, i.e., not a step function, and the time taken to move to the new color SHALL be equal to the Transition Time field, in 1/10ths of a second.</p>
-<h4 id="move-to-color-0x0021-0007">Move to color (0x0021-0007)<a class="headerlink" href="#move-to-color-0x0021-0007" title="Permanent link">&para;</a></h4>
+<h4 id="move-to-color-0x0021-0007">Move to color (0x0021-0007)<a class="headerlink" href="#move-to-color-0x0021-0007" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0021-0007</code></p>
 <p><strong>Parameter</strong></p>
@@ -13368,7 +13368,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>The OptionsMask &amp; OptionsOverride fields set to “0” as the default value to interpret missing fields from legacy device. On receipt of this command, a device SHALL move from its current color to the color given in the ColorX and ColorY fields. The movement SHALL be continuous, i.e., not a step function, and the time taken to move to the new color SHALL be equal to the Transition Time field, in 1/10ths of a second.</p>
-<h4 id="move-color-0x0021-0008">Move color (0x0021-0008)<a class="headerlink" href="#move-color-0x0021-0008" title="Permanent link">&para;</a></h4>
+<h4 id="move-color-0x0021-0008">Move color (0x0021-0008)<a class="headerlink" href="#move-color-0x0021-0008" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0021-0008</code></p>
 <p><strong>Parameter</strong></p>
@@ -13411,7 +13411,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>The OptionsMask &amp; OptionsOverride fields set to “0” as the default value to interpret missing fields from legacy device. The RateX field specifies the rate of movement in steps per second. A step is a change in the device's CurrentX attribute of one unit. The RateY field specifies the rate of movement in steps per second. A step is a change in the device's CurrentY attribute of one unit.</p>
-<h4 id="step-color-0x0021-0009">Step color (0x0021-0009)<a class="headerlink" href="#step-color-0x0021-0009" title="Permanent link">&para;</a></h4>
+<h4 id="step-color-0x0021-0009">Step color (0x0021-0009)<a class="headerlink" href="#step-color-0x0021-0009" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0021-0009</code></p>
 <p><strong>Parameter</strong></p>
@@ -13456,7 +13456,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>The OptionsMask &amp; OptionsOverride fields set to “0” as the default value to interpret missing fields from legacy device. The StepX and StepY fields specify the change to be added to the device's CurrentX attribute and CurrentY attribute respectively. The Transition Time field specifies, in 1/10ths of a second, the time that SHALL be taken to perform the color change.</p>
-<h4 id="move-to-color-temperature-0x0021-000a">Move to color temperature (0x0021-000A)<a class="headerlink" href="#move-to-color-temperature-0x0021-000a" title="Permanent link">&para;</a></h4>
+<h4 id="move-to-color-temperature-0x0021-000a">Move to color temperature (0x0021-000A)<a class="headerlink" href="#move-to-color-temperature-0x0021-000a" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0021-000A</code></p>
 <p><strong>Parameter</strong></p>
@@ -13499,7 +13499,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>The OptionsMask &amp; OptionsOverride fields set to “0” as the default value to interpret missing fields from legacy device. On receipt of this command, a device SHALL move from its current color to the color given by the Color Temperature Mireds field. The movement SHALL be continuous, i.e., not a step function, and the time taken to move to the new color SHALL be equal to the Transition Time field, in 1/10ths of a second.</p>
-<h4 id="stop-move-step-0x0021-0047">Stop Move Step (0x0021-0047)<a class="headerlink" href="#stop-move-step-0x0021-0047" title="Permanent link">&para;</a></h4>
+<h4 id="stop-move-step-0x0021-0047">Stop Move Step (0x0021-0047)<a class="headerlink" href="#stop-move-step-0x0021-0047" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0021-0047</code></p>
 <p><strong>Parameter</strong></p>
@@ -13520,7 +13520,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>The OptionsMask &amp; OptionsOverride fields set to “0” as the default value to interpret missing fields from legacy device. On receipt of this command, any Move to, Move or Step command currently in process SHALL be terminated. The values of the CurrentHue, EnhancedCurrentHue, and CurrentSaturation attributes SHALL be left at their present value upon receipt of the Stop Move Step command, and the RemainingTime attribute SHALL be set to zero.</p>
-<h4 id="move-color-temperature-0x0021-004b">Move color temperature (0x0021-004B)<a class="headerlink" href="#move-color-temperature-0x0021-004b" title="Permanent link">&para;</a></h4>
+<h4 id="move-color-temperature-0x0021-004b">Move color temperature (0x0021-004B)<a class="headerlink" href="#move-color-temperature-0x0021-004b" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0021-004B</code></p>
 <p><strong>Parameter</strong></p>
@@ -13614,7 +13614,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p>The Rate field is 16-bits in length and specifies the rate of movement in steps per second. A step is a change in the color temperature of a device by one unit. The Color Temperature Minimum Mireds field is 16-bits in length and specifies a lower bound on the ColorTemperatureMireds attribute. The Color Temperature Maximum Mireds field is 16-bits in length and specifies an upper bound on the ColorTemperatureMireds attribute.</p>
-<h4 id="step-color-temperature-0x0021-004c">Step color temperature (0x0021-004C)<a class="headerlink" href="#step-color-temperature-0x0021-004c" title="Permanent link">&para;</a></h4>
+<h4 id="step-color-temperature-0x0021-004c">Step color temperature (0x0021-004C)<a class="headerlink" href="#step-color-temperature-0x0021-004c" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0021-004C</code></p>
 <p><strong>Parameter</strong></p>
@@ -13722,8 +13722,8 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="8-sensor-application-cluster-information">8. Sensor Application Cluster Information<a class="headerlink" href="#8-sensor-application-cluster-information" title="Permanent link">&para;</a></h2>
-<h3 id="81-illuminance-measurement-cluster-id-0x0400">8.1 Illuminance Measurement (Cluster ID: 0x0400)<a class="headerlink" href="#81-illuminance-measurement-cluster-id-0x0400" title="Permanent link">&para;</a></h3>
+<h2 id="8-sensor-application-cluster-information">8. Sensor Application Cluster Information<a class="headerlink" href="#8-sensor-application-cluster-information" title="Permanent link">#</a></h2>
+<h3 id="81-illuminance-measurement-cluster-id-0x0400">8.1 Illuminance Measurement (Cluster ID: 0x0400)<a class="headerlink" href="#81-illuminance-measurement-cluster-id-0x0400" title="Permanent link">#</a></h3>
 <p><strong>Cluster ID: 0x0400</strong></p>
 <p><strong>Attribute Set</strong></p>
 <table>
@@ -13814,7 +13814,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="82-temperature-measurement-cluster-id-0x0402">8.2 Temperature Measurement (Cluster ID: 0x0402)<a class="headerlink" href="#82-temperature-measurement-cluster-id-0x0402" title="Permanent link">&para;</a></h3>
+<h3 id="82-temperature-measurement-cluster-id-0x0402">8.2 Temperature Measurement (Cluster ID: 0x0402)<a class="headerlink" href="#82-temperature-measurement-cluster-id-0x0402" title="Permanent link">#</a></h3>
 <p><strong>Cluster ID: 0x0402</strong></p>
 <p><strong>Attribute Set:</strong></p>
 <table>
@@ -13869,7 +13869,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p> MeasuredValue MeasuredValue represents the temperature in degrees Celsius as follows: MeasuredValue = 100 x temperature in degrees Celsius. Where -273.15°C &lt;= temperature &lt;= 327.67 ºC, corresponding to a MeasuredValue in the range 0x954d to 0x7fff. The maximum resolution this format allows is 0.01 ºC. A MeasuredValue of 0x8000 indicates that the temperature measurement is unknown MeasuredValue is updated continuously as new measurements are made. MinMeasuredValue and MaxMeasuredValue define the range of the sensor.  MinMeasuredValue The MinMeasuredValue attribute indicates the minimum value of MeasuredValue that is capable of being measured. A MinMeasuredValue of 0x8000 indicates that the minimum value is unknown  MaxMeasuredValue The MaxMeasuredValue attribute indicates the maximum value of MeasuredValue that is capable of being measured. A MaxMeasuredValue of 0x8000 indicates that the maximum value is unknown.  Tolerance The Tolerance attribute SHALL indicate the magnitude of the possible error that is associated with MeasuredValue, using the same units and resolution</p>
-<h3 id="83-pressure-measurement-cluster-id-0x0403">8.3 Pressure Measurement (Cluster ID: 0x0403)<a class="headerlink" href="#83-pressure-measurement-cluster-id-0x0403" title="Permanent link">&para;</a></h3>
+<h3 id="83-pressure-measurement-cluster-id-0x0403">8.3 Pressure Measurement (Cluster ID: 0x0403)<a class="headerlink" href="#83-pressure-measurement-cluster-id-0x0403" title="Permanent link">#</a></h3>
 <p><strong>Cluster ID: 0x0403</strong></p>
 <p><strong>Attribute Set:</strong></p>
 <table>
@@ -13923,7 +13923,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="84-flow-measurement-cluster-id-0x0404">8.4 Flow Measurement (Cluster ID: 0x0404)<a class="headerlink" href="#84-flow-measurement-cluster-id-0x0404" title="Permanent link">&para;</a></h3>
+<h3 id="84-flow-measurement-cluster-id-0x0404">8.4 Flow Measurement (Cluster ID: 0x0404)<a class="headerlink" href="#84-flow-measurement-cluster-id-0x0404" title="Permanent link">#</a></h3>
 <p><strong>Cluster ID: 0x0404</strong></p>
 <p><strong>Attribute Set:</strong></p>
 <table>
@@ -13978,7 +13978,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p> MeasuredValue MeasuredValue represents the pressure in kPa as follows: MeasuredValue = 10 x Pressure Where -3276.7 kPa &lt;= Pressure &lt;= 3276.7 kPa, corresponding to a MeasuredValue in the range 0x8001 to 0x7fff. MinMeasuredValue and MaxMeasuredValue define the range of the sensor A MeasuredValue of 0x8000 indicates that the pressure measurement is unknown MeasuredValue is updated continuously as new measurements are made.  MinMeasuredValue The MinMeasuredValue attribute indicates the minimum value of MeasuredValue that can be measured. A value of 0x8000 means this attribute is not defined  MaxMeasuredValue The MaxMeasuredValue attribute indicates the maximum value of MeasuredValue that can be measured. A value of 0x8000 means this attribute is not defined  Tolerance The Tolerance attribute SHALL indicate the magnitude of the possible error that is associated with MeasuredValue, using the same units and resolution</p>
-<h3 id="85-relative-humidity-measurement-cluster-id-0x0405">8.5 Relative Humidity Measurement (Cluster ID: 0x0405)<a class="headerlink" href="#85-relative-humidity-measurement-cluster-id-0x0405" title="Permanent link">&para;</a></h3>
+<h3 id="85-relative-humidity-measurement-cluster-id-0x0405">8.5 Relative Humidity Measurement (Cluster ID: 0x0405)<a class="headerlink" href="#85-relative-humidity-measurement-cluster-id-0x0405" title="Permanent link">#</a></h3>
 <p><strong>Cluster ID: 0x0405</strong></p>
 <p><strong>Attribute Set:</strong></p>
 <table>
@@ -14033,7 +14033,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p> MeasuredValue MeasuredValue represents the water content in % as follows: MeasuredValue = 100 x water content Where 0% &lt;= water content &lt;= 100%, corresponding to a MeasuredValue in the range 0 to 0x2710. The maximum resolution this format allows is 0.01% MinMeasuredValue and MaxMeasuredValue define the range of the sensor A MeasuredValue of 0xffff indicates that the measurement is unknown MeasuredValue is updated continuously as new measurements are made  MinMeasuredValue The MinMeasuredValue attribute indicates the minimum value of MeasuredValue that can be measured. A value of 0xffff means this attribute is not defined  MaxMeasuredValue The MaxMeasuredValue attribute indicates the maximum value of MeasuredValue that can be measured. A value of 0xffff means this attribute is not defined.  Tolerance The Tolerance attribute SHALL indicate the magnitude of the possible error that is associated with MeasuredValue, using the same units and resolution</p>
-<h3 id="86-occupancy-sensing-cluster-id-0x0406">8.6 Occupancy Sensing (Cluster ID: 0x0406)<a class="headerlink" href="#86-occupancy-sensing-cluster-id-0x0406" title="Permanent link">&para;</a></h3>
+<h3 id="86-occupancy-sensing-cluster-id-0x0406">8.6 Occupancy Sensing (Cluster ID: 0x0406)<a class="headerlink" href="#86-occupancy-sensing-cluster-id-0x0406" title="Permanent link">#</a></h3>
 <p><strong>Cluster ID: 0x0406</strong></p>
 <p><strong>Attribute Set:</strong></p>
 <table>
@@ -14315,8 +14315,8 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p> PhysicalContactOccupiedToUnoccupiedDelay The PhysicalContactOccupiedToUnoccupiedDelay attribute is 16 bits in length and specifies the time delay, in seconds, before the physical contact occupancy sensor changes to its unoccupied state after detecting the unoccupied event. The value of 0xffff indicates the sensor does not report occupied to unoccupied transition.  PhysicalContactUnoccupiedToOccupiedDelay The PhysicalContactUnoccupiedToOccupiedDelay attribute is 16 bits in length and specifies the time delay, in seconds, before the physical contact sensor changes to its occupied state after the detection of the occupied event. The value of 0xffff indicates the sensor does not report unoccupied to occupied transition.  PhysicalContactUnoccupiedToOccupiedThreshold The PhysicalContactUnoccupiedToOccupiedThreshold attribute is 8 bits in length and specifies the number of movement detection events that must occur in the period PhysicalContactUnoccupiedToOccupiedDelay, before the PIR sensor changes to its occupied state. This attribute is mandatory if the PhysicalContactUnoccupiedToOccupiedDelay attribute is implemented.</p>
-<h2 id="9-closures">9. Closures<a class="headerlink" href="#9-closures" title="Permanent link">&para;</a></h2>
-<h3 id="91-door-lock-cluster-id-0x0101">9.1 Door Lock (Cluster ID: 0x0101)<a class="headerlink" href="#91-door-lock-cluster-id-0x0101" title="Permanent link">&para;</a></h3>
+<h2 id="9-closures">9. Closures<a class="headerlink" href="#9-closures" title="Permanent link">#</a></h2>
+<h3 id="91-door-lock-cluster-id-0x0101">9.1 Door Lock (Cluster ID: 0x0101)<a class="headerlink" href="#91-door-lock-cluster-id-0x0101" title="Permanent link">#</a></h3>
 <p><strong>Cluster ID: 0x0500</strong></p>
 <p><strong>Basic Information Attribute Set for reference</strong></p>
 <table>
@@ -14785,7 +14785,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="lock-door-0x0024-0000">Lock Door (0x0024-0000)<a class="headerlink" href="#lock-door-0x0024-0000" title="Permanent link">&para;</a></h4>
+<h4 id="lock-door-0x0024-0000">Lock Door (0x0024-0000)<a class="headerlink" href="#lock-door-0x0024-0000" title="Permanent link">#</a></h4>
 <p>This command causes the lock device to lock the door. As of HA 1.2, this command includes an optional PIN/RFID code for the lock.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0024-0000</code></p>
@@ -14852,7 +14852,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="lock-door-response-0x0024-8000">Lock Door Response (0x0024-8000)<a class="headerlink" href="#lock-door-response-0x0024-8000" title="Permanent link">&para;</a></h4>
+<h4 id="lock-door-response-0x0024-8000">Lock Door Response (0x0024-8000)<a class="headerlink" href="#lock-door-response-0x0024-8000" title="Permanent link">#</a></h4>
 <p>This command is sent in response to a Lock command with one status byte payload. The Status field SHALL be set to SUCCESS or FAILURE.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0024-8000</code></p>
@@ -14871,7 +14871,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </table>
 <p>Status: 0x00, SUCCESS</p>
 <p>0x01, FAILURE</p>
-<h4 id="unlock-door-0x0024-0001">Unlock Door (0x0024-0001)<a class="headerlink" href="#unlock-door-0x0024-0001" title="Permanent link">&para;</a></h4>
+<h4 id="unlock-door-0x0024-0001">Unlock Door (0x0024-0001)<a class="headerlink" href="#unlock-door-0x0024-0001" title="Permanent link">#</a></h4>
 <p>This command causes the lock device to unlock the door. As of HA 1.2, this command includes an optional PIN/RFID code for the lock.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0024-0001</code></p>
@@ -14890,7 +14890,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="unlock-door-response-0x0024-8001">Unlock Door Response (0x0024-8001)<a class="headerlink" href="#unlock-door-response-0x0024-8001" title="Permanent link">&para;</a></h4>
+<h4 id="unlock-door-response-0x0024-8001">Unlock Door Response (0x0024-8001)<a class="headerlink" href="#unlock-door-response-0x0024-8001" title="Permanent link">#</a></h4>
 <p>This command is sent in response to the unlock command with one status byte payload. The Status field SHALL be set to SUCCESS or FAILURE.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0024-8001</code></p>
@@ -14909,7 +14909,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </table>
 <p>Status: 0x00, SUCCESS</p>
 <p>0x01, FAILURE</p>
-<h4 id="toggle-0x0024-0002">Toggle (0x0024-0002)<a class="headerlink" href="#toggle-0x0024-0002" title="Permanent link">&para;</a></h4>
+<h4 id="toggle-0x0024-0002">Toggle (0x0024-0002)<a class="headerlink" href="#toggle-0x0024-0002" title="Permanent link">#</a></h4>
 <p>This command causes the lock device to toggle the door lock. As of HA 1.2, this command includes an optional PIN/RFID code for the lock.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0024-0002</code></p>
@@ -14928,7 +14928,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="toggle-response-0x0024-8002">Toggle Response (0x0024-8002)<a class="headerlink" href="#toggle-response-0x0024-8002" title="Permanent link">&para;</a></h4>
+<h4 id="toggle-response-0x0024-8002">Toggle Response (0x0024-8002)<a class="headerlink" href="#toggle-response-0x0024-8002" title="Permanent link">#</a></h4>
 <p>This command is sent in response to the toggle command with one status byte payload. The Status field SHALL be set to SUCCESS or FAILURE.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0024-8002</code></p>
@@ -14947,7 +14947,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </table>
 <p>Status: 0x00, SUCCESS</p>
 <p>0x01, FAILURE</p>
-<h4 id="set-pin-code-0x0024-0005">Set PIN Code (0x0024-0005)<a class="headerlink" href="#set-pin-code-0x0024-0005" title="Permanent link">&para;</a></h4>
+<h4 id="set-pin-code-0x0024-0005">Set PIN Code (0x0024-0005)<a class="headerlink" href="#set-pin-code-0x0024-0005" title="Permanent link">#</a></h4>
 <p>Set a PIN into the lock.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0024-0005</code></p>
@@ -14972,7 +14972,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="set-pin-code-response-0x0024-8005">Set PIN Code Response (0x0024-8005)<a class="headerlink" href="#set-pin-code-response-0x0024-8005" title="Permanent link">&para;</a></h4>
+<h4 id="set-pin-code-response-0x0024-8005">Set PIN Code Response (0x0024-8005)<a class="headerlink" href="#set-pin-code-response-0x0024-8005" title="Permanent link">#</a></h4>
 <p>This command is sent in response to the set pin code command with one status byte payload. The Status field SHALL be set to SUCCESS or FAILURE.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0024-8005</code></p>
@@ -14991,7 +14991,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </table>
 <p>Status: 0x00, SUCCESS</p>
 <p>0x01, FAILURE</p>
-<h4 id="get-pin-code-0x0024-0006">Get PIN Code (0x0024-0006)<a class="headerlink" href="#get-pin-code-0x0024-0006" title="Permanent link">&para;</a></h4>
+<h4 id="get-pin-code-0x0024-0006">Get PIN Code (0x0024-0006)<a class="headerlink" href="#get-pin-code-0x0024-0006" title="Permanent link">#</a></h4>
 <p>Set a PIN into the lock.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0024-0006</code></p>
@@ -15008,7 +15008,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="get-pin-code-response-0x0024-8006">Get PIN Code Response (0x0024-8006)<a class="headerlink" href="#get-pin-code-response-0x0024-8006" title="Permanent link">&para;</a></h4>
+<h4 id="get-pin-code-response-0x0024-8006">Get PIN Code Response (0x0024-8006)<a class="headerlink" href="#get-pin-code-response-0x0024-8006" title="Permanent link">#</a></h4>
 <p>This command is sent in response to the get pin code command with following payload.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0024-8006</code></p>
@@ -15033,7 +15033,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="clear-pin-code-0x0024-0007">Clear PIN Code (0x0024-0007)<a class="headerlink" href="#clear-pin-code-0x0024-0007" title="Permanent link">&para;</a></h4>
+<h4 id="clear-pin-code-0x0024-0007">Clear PIN Code (0x0024-0007)<a class="headerlink" href="#clear-pin-code-0x0024-0007" title="Permanent link">#</a></h4>
 <p>Delete a PIN code associated with a specific user ID from the lock.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0024-0007</code></p>
@@ -15050,7 +15050,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="clear-pin-code-response-0x0024-8007">Clear PIN Code Response (0x0024-8007)<a class="headerlink" href="#clear-pin-code-response-0x0024-8007" title="Permanent link">&para;</a></h4>
+<h4 id="clear-pin-code-response-0x0024-8007">Clear PIN Code Response (0x0024-8007)<a class="headerlink" href="#clear-pin-code-response-0x0024-8007" title="Permanent link">#</a></h4>
 <p>This command is sent in response to the clear pin code command with one status byte payload. The Status field SHALL be set to SUCCESS or FAILURE.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0024-8007</code></p>
@@ -15069,13 +15069,13 @@ re-initiated afterwards by sending the insert command again.</p>
 </table>
 <p>Status: 0x00, SUCCESS</p>
 <p>0x01, FAILURE</p>
-<h4 id="clear-all-pin-code-0x0024-0008">Clear All PIN Code (0x0024-0008)<a class="headerlink" href="#clear-all-pin-code-0x0024-0008" title="Permanent link">&para;</a></h4>
+<h4 id="clear-all-pin-code-0x0024-0008">Clear All PIN Code (0x0024-0008)<a class="headerlink" href="#clear-all-pin-code-0x0024-0008" title="Permanent link">#</a></h4>
 <p>Delete all PIN codes from the lock.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0024-0008</code></p>
 <p><strong>Parameter</strong></p>
 <p>None.</p>
-<h4 id="clear-all-pin-code-response-0x0024-8008">Clear All PIN Code Response (0x0024-8008)<a class="headerlink" href="#clear-all-pin-code-response-0x0024-8008" title="Permanent link">&para;</a></h4>
+<h4 id="clear-all-pin-code-response-0x0024-8008">Clear All PIN Code Response (0x0024-8008)<a class="headerlink" href="#clear-all-pin-code-response-0x0024-8008" title="Permanent link">#</a></h4>
 <p>This command is sent in response to the clear all pin code command with one status byte payload. The Status field SHALL be set to SUCCESS or FAILURE.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0024-8008</code></p>
@@ -15094,7 +15094,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </table>
 <p>Status: 0x00, SUCCESS</p>
 <p>0x01, FAILURE</p>
-<h4 id="operating-event-notification-0x0024-8020">Operating Event Notification (0x0024-8020)<a class="headerlink" href="#operating-event-notification-0x0024-8020" title="Permanent link">&para;</a></h4>
+<h4 id="operating-event-notification-0x0024-8020">Operating Event Notification (0x0024-8020)<a class="headerlink" href="#operating-event-notification-0x0024-8020" title="Permanent link">#</a></h4>
 <p>The door lock server sends out operation event notification when the event is triggered by the various event sources. The specific operation event will only be sent out if the associated bitmask is enabled in the various attributes in the Event Masks Attribute Set.</p>
 <p><strong>Command id</strong></p>
 <p><code>0x0024-8020</code></p>
@@ -15240,8 +15240,8 @@ re-initiated afterwards by sending the insert command again.</p>
 <p>LocalTime: The ZigBee LocalTime that indicates when the event is triggered.</p>
 <p>Data: The operation event notification command contains a variable string,</p>
 <p>which can be used to pass data asso ciated with a particular event. Generally this field will be left empty. However, manufacturer can choose to use this field to store/display manufacturer-specific information.</p>
-<h2 id="10-security-and-safety">10. Security and Safety<a class="headerlink" href="#10-security-and-safety" title="Permanent link">&para;</a></h2>
-<h3 id="101-ias-zone-cluster-id-0x0500">10.1 IAS Zone (Cluster ID: 0x0500)<a class="headerlink" href="#101-ias-zone-cluster-id-0x0500" title="Permanent link">&para;</a></h3>
+<h2 id="10-security-and-safety">10. Security and Safety<a class="headerlink" href="#10-security-and-safety" title="Permanent link">#</a></h2>
+<h3 id="101-ias-zone-cluster-id-0x0500">10.1 IAS Zone (Cluster ID: 0x0500)<a class="headerlink" href="#101-ias-zone-cluster-id-0x0500" title="Permanent link">#</a></h3>
 <p><strong>Cluster ID: 0x0500</strong></p>
 <p><strong>Attribute Set</strong></p>
 <table>
@@ -15420,7 +15420,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h4 id="zone-status-change-notification-0x0023-0000">Zone Status Change Notification (0x0023-0000)<a class="headerlink" href="#zone-status-change-notification-0x0023-0000" title="Permanent link">&para;</a></h4>
+<h4 id="zone-status-change-notification-0x0023-0000">Zone Status Change Notification (0x0023-0000)<a class="headerlink" href="#zone-status-change-notification-0x0023-0000" title="Permanent link">#</a></h4>
 <p><strong>Command id</strong></p>
 <p><code>0x0023-0000</code></p>
 <p><strong>Parameter</strong></p>
@@ -15505,8 +15505,8 @@ re-initiated afterwards by sending the insert command again.</p>
 </tbody>
 </table>
 <p> The Extended Status field is reserved for additional status information and SHALL be set to zero</p>
-<h2 id="11-custom-cluster">11. Custom cluster<a class="headerlink" href="#11-custom-cluster" title="Permanent link">&para;</a></h2>
-<h3 id="111-custom-command-0xfc00-0000">11.1 Custom command (0xFC00-0000)<a class="headerlink" href="#111-custom-command-0xfc00-0000" title="Permanent link">&para;</a></h3>
+<h2 id="11-custom-cluster">11. Custom cluster<a class="headerlink" href="#11-custom-cluster" title="Permanent link">#</a></h2>
+<h3 id="111-custom-command-0xfc00-0000">11.1 Custom command (0xFC00-0000)<a class="headerlink" href="#111-custom-command-0xfc00-0000" title="Permanent link">#</a></h3>
 <p>The command is used to generate manufacture specific command. Note that gateway must support corresponding cluster to make this command works properly</p>
 <p><strong>Command id</strong></p>
 <p><code>0xFC00-0000</code></p>
@@ -15531,7 +15531,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="112-custom-command-response-0xfc00-8000">11.2 Custom command response (0xFC00-8000)<a class="headerlink" href="#112-custom-command-response-0xfc00-8000" title="Permanent link">&para;</a></h3>
+<h3 id="112-custom-command-response-0xfc00-8000">11.2 Custom command response (0xFC00-8000)<a class="headerlink" href="#112-custom-command-response-0xfc00-8000" title="Permanent link">#</a></h3>
 <p>The command is generated when gateway received manufacture specific command from device. Note that gateway must support corresponding cluster to make this command works properly</p>
 <p><strong>Command id</strong></p>
 <p><code>0xFC00-8000</code></p>
@@ -15556,7 +15556,7 @@ re-initiated afterwards by sending the insert command again.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="12-application-service-management-status-enumeration-description">12. Application Service Management Status Enumeration Description<a class="headerlink" href="#12-application-service-management-status-enumeration-description" title="Permanent link">&para;</a></h2>
+<h2 id="12-application-service-management-status-enumeration-description">12. Application Service Management Status Enumeration Description<a class="headerlink" href="#12-application-service-management-status-enumeration-description" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -15780,6 +15780,8 @@ re-initiated afterwards by sending the insert command again.</p>
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>

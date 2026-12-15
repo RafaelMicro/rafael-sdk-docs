@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    編譯第一個範例
+    編譯並燒錄 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    燒錄與除錯
+    在 VS Code 除錯
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -3139,8 +3139,8 @@
   
 
 
-<h1 id="rt58x-zigbeeble-multi-protocol-application-guide">RT58x Zigbee/BLE 多協定應用指南<a class="headerlink" href="#rt58x-zigbeeble-multi-protocol-application-guide" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">簡介<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<h1 id="rt58x-zigbeeble-multi-protocol-application-guide">RT58x Zigbee/BLE 多協定應用指南<a class="headerlink" href="#rt58x-zigbeeble-multi-protocol-application-guide" title="Permanent link">#</a></h1>
+<h2 id="introduction">簡介<a class="headerlink" href="#introduction" title="Permanent link">#</a></h2>
 <p>多協定應用程式會在單一 RT58x SoC 上同時執行兩個協定堆疊：透過 IEEE 802.15.4 的 Zigbee 堆疊，以及透過 BLE 的 Bluetooth LE host，兩者共用同一個 2.4 GHz 無線電。
 這讓產品在保有 Zigbee 功能的同時，還能提供 BLE channel，用於配置（provisioning）、
 診斷、序列埠透傳與韌體更新。</p>
@@ -3157,7 +3157,7 @@
 <a href="../Zigbee/zigbee_application_note.html">Zigbee Application Note</a> 與
 <a href="../BLE/RT58x_BLE_SDK_Application_Guide.html">RT58x BLE SDK Application Guide</a>；本指南著重於
 同時執行兩者時特有的事項。</p>
-<h2 id="table-of-contents">目錄<a class="headerlink" href="#table-of-contents" title="Permanent link">&para;</a></h2>
+<h2 id="table-of-contents">目錄<a class="headerlink" href="#table-of-contents" title="Permanent link">#</a></h2>
 <ol>
 <li><a href="#1-system-architecture">系統架構</a></li>
 <li><a href="#2-application-development">應用程式開發</a></li>
@@ -3167,8 +3167,8 @@
 <li><a href="#references">參考資料</a></li>
 </ol>
 <hr />
-<h2 id="1-system-architecture">1. 系統架構<a class="headerlink" href="#1-system-architecture" title="Permanent link">&para;</a></h2>
-<h3 id="11-multi-protocol-rf-mode">1.1 多協定 RF 模式<a class="headerlink" href="#11-multi-protocol-rf-mode" title="Permanent link">&para;</a></h3>
+<h2 id="1-system-architecture">1. 系統架構<a class="headerlink" href="#1-system-architecture" title="Permanent link">#</a></h2>
+<h3 id="11-multi-protocol-rf-mode">1.1 多協定 RF 模式<a class="headerlink" href="#11-multi-protocol-rf-mode" title="Permanent link">#</a></h3>
 <p>兩個堆疊共用同一個無線電，因此 RF 子系統必須以多協定模式啟動，且
 多協定 RF 韌體必須連結進映像檔。以下三處設定必須一致：</p>
 <table>
@@ -3208,7 +3208,7 @@ CONFIG_BLUETOOTH_LE_SERVICE_FOTA=y
 CONFIG_BLE_SUPPORT_NUM_CONN_MAX=1
 CONFIG_BUILD_COMPONENT_ZIGBEE=y
 </code></pre></div>
-<h3 id="12-task-architecture">1.2 Task 架構<a class="headerlink" href="#12-task-architecture" title="Permanent link">&para;</a></h3>
+<h3 id="12-task-architecture">1.2 Task 架構<a class="headerlink" href="#12-task-architecture" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code>  +---------------------------- User Application ----------------------------+
   |                                                                          |
   |   app_main_loop()  "app-zigbee"          ble_trsp_task()  "app-ble"      |
@@ -3251,7 +3251,7 @@ HCI TX task）和 <code>hosal_rf_init()</code>（<code>hoasl-rf</code>）所建�
 Zigbee 操作（network steering、flash 寫入）不會使 BLE 連線停頓，反之亦然。
 兩個堆疊的優先權皆高於任一應用程式 task，因此即使應用程式忙碌，
 協定時序仍能獲得保障。</p>
-<h3 id="13-concurrency-rules">1.3 並行規則<a class="headerlink" href="#13-concurrency-rules" title="Permanent link">&para;</a></h3>
+<h3 id="13-concurrency-rules">1.3 並行規則<a class="headerlink" href="#13-concurrency-rules" title="Permanent link">#</a></h3>
 <p>由於現在有兩個應用程式 task 與兩個堆疊並存，必須遵守三條規則。</p>
 <p><strong>1. 將每一個 ZBOSS 呼叫包在 <code>ZB_THREAD_SAFE()</code> 中。</strong> Zigbee 堆疊執行於 <code>zbStackTask</code>，因此任何
 從 <code>app-zigbee</code>、<code>app-ble</code> 或 timer callback 呼叫的
@@ -3307,7 +3307,7 @@ context 中執行的程式碼 — <code>zigbee_zcl_msg_handler()</code> 與 <cod
 WDT ISR 會使用它們（或僅設定旗標），且絕不呼叫會阻塞的 API。<code>main.c</code> 中的 WDT ISR 就是
 一個實際範例：它設定 <code>g_wdt_timeout_warn</code>，並讓 <code>app_main_loop()</code> 印出訊息，因為
 <code>log_error()</code> 需要取得 UART semaphore，而這無法在 ISR 中取得。</p>
-<h3 id="14-file-structure">1.4 檔案結構<a class="headerlink" href="#14-file-structure" title="Permanent link">&para;</a></h3>
+<h3 id="14-file-structure">1.4 檔案結構<a class="headerlink" href="#14-file-structure" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code>examples/zigbee-ble/zb-ble-lighting-app/
 ├── CMakeLists.txt
 ├── Kconfig
@@ -3340,7 +3340,7 @@ WDT ISR 會使用它們（或僅設定旗標），且絕不呼叫會阻塞的 AP
 </code></pre></div>
 <p>Zigbee 端的檔案所扮演的角色，與單一協定的 Zigbee 範例相同；四個
 <code>ble_*</code> 檔案以及 <code>main.c</code> 中的 BLE 部分，則是雙協定整合所新增的內容。</p>
-<h3 id="15-build-configuration">1.5 編譯設定<a class="headerlink" href="#15-build-configuration" title="Permanent link">&para;</a></h3>
+<h3 id="15-build-configuration">1.5 編譯設定<a class="headerlink" href="#15-build-configuration" title="Permanent link">#</a></h3>
 <ul>
 <li><strong><code>CMakeLists.txt</code></strong> — 列出原始檔（包含三個 <code>ble_*.c</code> 檔案）、啟用 BLE
   編譯選項、依晶片設定 EnhancedFlashDataset 區域、選擇 Zigbee 角色巨集，
@@ -3431,8 +3431,8 @@ WDT ISR 會使用它們（或僅設定旗標），且絕不呼叫會阻塞的 AP
   （<code>CONFIG_UART_STDIO_PORT=0</code>，TX GPIO17，RX GPIO16，115200）。</li>
 </ul>
 <hr />
-<h2 id="2-application-development">2. 應用程式開發<a class="headerlink" href="#2-application-development" title="Permanent link">&para;</a></h2>
-<h3 id="21-application-flow">2.1 應用程式流程<a class="headerlink" href="#21-application-flow" title="Permanent link">&para;</a></h3>
+<h2 id="2-application-development">2. 應用程式開發<a class="headerlink" href="#2-application-development" title="Permanent link">#</a></h2>
+<h3 id="21-application-flow">2.1 應用程式流程<a class="headerlink" href="#21-application-flow" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code>main()
  ├─ uart_stdio_init() / vHeapRegionsInt() / hosal_flash_init()
  ├─ enhanced_flash_dataset_init() ──► check_reboot_count()
@@ -3458,7 +3458,7 @@ WDT ISR 會使用它們（或僅設定旗標），且絕不呼叫會阻塞的 AP
    JOINED    → restore scene/startup state,                                      service handlers
                start the Zigbee OTA client
 </code></pre></div>
-<h3 id="22-initialization">2.2 初始化<a class="headerlink" href="#22-initialization" title="Permanent link">&para;</a></h3>
+<h3 id="22-initialization">2.2 初始化<a class="headerlink" href="#22-initialization" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">uart_stdio_init</span><span class="p">();</span>
 <span class="w">    </span><span class="n">vHeapRegionsInt</span><span class="p">();</span>
@@ -3496,7 +3496,7 @@ WDT ISR 會使用它們（或僅設定旗標），且絕不呼叫會阻塞的 AP
 </ol>
 <p>請注意，真正啟動上述所有 task 的是 <code>vTaskStartScheduler()</code>；在此之前沒有任何東西會執行，所以
 兩個堆疊是平行啟動，而非依序啟動。</p>
-<h3 id="23-zigbee-application-loop">2.3 Zigbee 應用程式迴圈<a class="headerlink" href="#23-zigbee-application-loop" title="Permanent link">&para;</a></h3>
+<h3 id="23-zigbee-application-loop">2.3 Zigbee 應用程式迴圈<a class="headerlink" href="#23-zigbee-application-loop" title="Permanent link">#</a></h3>
 <p><code>src/main.c</code> 中的 <code>app_main_loop()</code> 就是 <code>app-zigbee</code> task。在進入迴圈之前，它會向堆疊登錄
 endpoint 定義，並為每個 endpoint 安裝 ZCL handler：</p>
 <div class="highlight"><pre><span></span><code><span class="n">ZB_THREAD_SAFE</span><span class="p">(</span>
@@ -3537,7 +3537,7 @@ endpoint 定義，並為每個 endpoint 安裝 ZCL handler：</p>
 則改為設定會睡眠的 end device（<code>zb_set_network_ed_role()</code>、
 <code>ED_AGING_TIMEOUT_64MIN</code>、<code>zb_set_rx_on_when_idle(0)</code>，以及 1000 ms 的 keep-alive）。IEEE 位址取自
 OTP MAC 位址；若 OTP 欄位為空白，則退而使用 flash unique ID。</p>
-<h3 id="24-zigbee-stack-signal-handler">2.4 Zigbee 堆疊 Signal Handler<a class="headerlink" href="#24-zigbee-stack-signal-handler" title="Permanent link">&para;</a></h3>
+<h3 id="24-zigbee-stack-signal-handler">2.4 Zigbee 堆疊 Signal Handler<a class="headerlink" href="#24-zigbee-stack-signal-handler" title="Permanent link">#</a></h3>
 <p><code>src/zigbee_api.c</code> 中的 <code>zboss_signal_handler()</code> 執行於堆疊 context，並將 ZBOSS signal 轉換為
 應用程式事件：</p>
 <table>
@@ -3571,7 +3571,7 @@ OTP MAC 位址；若 OTP 欄位為空白，則退而使用 flash unique ID。</p
 <span class="n">ZB_SCHEDULE_APP_ALARM</span><span class="p">(</span><span class="n">zb_zcl_ota_upgrade_init_client</span><span class="p">,</span><span class="w"> </span><span class="n">param</span><span class="p">,</span>
 <span class="w">                      </span><span class="n">ZB_MILLISECONDS_TO_BEACON_INTERVAL</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000</span><span class="p">));</span>
 </code></pre></div>
-<h3 id="25-zcl-message-handling">2.5 ZCL 訊息處理<a class="headerlink" href="#25-zcl-message-handling" title="Permanent link">&para;</a></h3>
+<h3 id="25-zcl-message-handling">2.5 ZCL 訊息處理<a class="headerlink" href="#25-zcl-message-handling" title="Permanent link">#</a></h3>
 <p><code>src/zigbee_zcl_msg_handler.c</code> 中的 <code>zigbee_zcl_msg_handler()</code> 會接收所有送往
 應用程式 endpoint 的 ZCL command，並實作燈具的行為：屬性讀取與寫入、Basic
 reset、Identify、Groups（add / remove / remove-all，包含 add-if-identifying）、完整的 Scenes
@@ -3581,7 +3581,7 @@ Control（move、step、move-to-level，含與不含 On/Off）。調光漸變與
 由軟體 timer 驅動，最終的亮度則透過
 <code>pwm_ctl_set_level()</code> 套用。</p>
 <p>Handler 程式碼執行於堆疊 context，因此<strong>不得</strong>將其 ZBOSS 呼叫包在 <code>ZB_THREAD_SAFE()</code> 中。</p>
-<h3 id="26-endpoint-and-cluster-definition">2.6 Endpoint 與 Cluster 定義<a class="headerlink" href="#26-endpoint-and-cluster-definition" title="Permanent link">&para;</a></h3>
+<h3 id="26-endpoint-and-cluster-definition">2.6 Endpoint 與 Cluster 定義<a class="headerlink" href="#26-endpoint-and-cluster-definition" title="Permanent link">#</a></h3>
 <p><code>src/zcl_construction.c</code> 宣告屬性、cluster 與 endpoint。共定義兩個 endpoint：</p>
 <table>
 <thead>
@@ -3612,7 +3612,7 @@ Control（move、step、move-to-level，含與不含 On/Off）。調光漸變與
 <code>downloaded_file_ver</code>、<code>image_status</code>、<code>manufacturer</code>、<code>image_type</code> 等）在此宣告，並由應用程式透過
 <code>zigbee_api.h</code> 中的存取函式（<code>z_get_file_version()</code>、
 <code>z_set_file_version()</code>、<code>z_set_OTA_status()</code> 等）存取。預設的 <code>file_version</code> 為 <code>0x01010101</code>。</p>
-<h3 id="27-ble-application-task">2.7 BLE 應用程式 Task<a class="headerlink" href="#27-ble-application-task" title="Permanent link">&para;</a></h3>
+<h3 id="27-ble-application-task">2.7 BLE 應用程式 Task<a class="headerlink" href="#27-ble-application-task" title="Permanent link">#</a></h3>
 <p><code>ble_trsp_app_init()</code> 建立 BLE 端，並建立 <code>app-ble</code> task：</p>
 <div class="highlight"><pre><span></span><code><span class="n">g_app_msg_q</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">xQueueCreate</span><span class="p">(</span><span class="n">APP_QUEUE_SIZE</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">app_queue_t</span><span class="p">));</span>
 <span class="n">semaphore_cb</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">xSemaphoreCreateCounting</span><span class="p">(</span><span class="n">BLE_APP_CB_QUEUE_SIZE</span><span class="p">,</span><span class="w"> </span><span class="n">BLE_APP_CB_QUEUE_SIZE</span><span class="p">);</span>
@@ -3682,7 +3682,7 @@ BLE host 與 HCI TX task 的優先權，這些 task 由 <code>ble_host_stack_ini
 <span class="w">    </span><span class="k">break</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
-<h3 id="28-ble-host-callbacks-and-event-handling">2.8 BLE Host Callback 與事件處理<a class="headerlink" href="#28-ble-host-callbacks-and-event-handling" title="Permanent link">&para;</a></h3>
+<h3 id="28-ble-host-callbacks-and-event-handling">2.8 BLE Host Callback 與事件處理<a class="headerlink" href="#28-ble-host-callbacks-and-event-handling" title="Permanent link">#</a></h3>
 <p>三個 callback 會將 host 事件移入應用程式 queue；每個 callback 都會配置一個 <code>ble_tlv_t</code>、複製
 事件內容並投遞，失敗時則釋放 semaphore 並釋放緩衝區：</p>
 <table>
@@ -3755,7 +3755,7 @@ BLE host 與 HCI TX task 的優先權，這些 task 由 <code>ble_host_stack_ini
 </tbody>
 </table>
 <p>斷線時重新開始廣播，意味著裝置無需任何使用者操作，隨時都能透過 BLE 連上。</p>
-<h3 id="29-ble-application-requests">2.9 BLE 應用程式請求<a class="headerlink" href="#29-ble-application-requests" title="Permanent link">&para;</a></h3>
+<h3 id="29-ble-application-requests">2.9 BLE 應用程式請求<a class="headerlink" href="#29-ble-application-requests" title="Permanent link">#</a></h3>
 <p><code>ble_app_request_set()</code> 可從 task 或中斷 context 向 BLE task 投遞請求，
 並由 <code>app_peripheral_handler()</code> 執行：</p>
 <table>
@@ -3783,7 +3783,7 @@ BLE host 與 HCI TX task 的優先權，這些 task 由 <code>ble_host_stack_ini
 <p>廣播使用 <code>ADV_TYPE_ADV_IND</code>，間隔為 160 個單位（100 ms），涵蓋所有 channel，
 廣播 payload 僅攜帶 flags，裝置名稱 <code>LIGHTING_TRSP</code> 則放在 scan
 response 中。</p>
-<h3 id="210-ble-initialization-sequence-and-hci-pacing">2.10 BLE 初始化順序與 HCI 節流<a class="headerlink" href="#210-ble-initialization-sequence-and-hci-pacing" title="Permanent link">&para;</a></h3>
+<h3 id="210-ble-initialization-sequence-and-hci-pacing">2.10 BLE 初始化順序與 HCI 節流<a class="headerlink" href="#210-ble-initialization-sequence-and-hci-pacing" title="Permanent link">#</a></h3>
 <p><code>ble_init()</code> 在 <code>ble_trsp_task()</code> 開始時執行一次：</p>
 <ol>
 <li>登錄三個 host callback，</li>
@@ -3817,7 +3817,7 @@ response 中。</p>
 <p>這種節流在多協定編譯中特別重要：無線電是共用的，因此 HCI command 的消化速度
 比僅有 BLE 的應用程式更慢，連續發出初始化 command
 可能使 HCI queue 溢位。新增更多初始化步驟時，請保留這種節流機制。</p>
-<h3 id="211-persistence-recovery-and-watchdog">2.11 持久性資料、復原與 Watchdog<a class="headerlink" href="#211-persistence-recovery-and-watchdog" title="Permanent link">&para;</a></h3>
+<h3 id="211-persistence-recovery-and-watchdog">2.11 持久性資料、復原與 Watchdog<a class="headerlink" href="#211-persistence-recovery-and-watchdog" title="Permanent link">#</a></h3>
 <p><strong>持久性資料。</strong> EnhancedFlashDataset 儲存四個 key：</p>
 <table>
 <thead>
@@ -3867,8 +3867,8 @@ flash 抹除/寫入、OTA 區塊處理 — 而不是睡眠週期。啟動時會�
 <code>hosal_wdt_reset_event_get()</code>，因此即使當機導致警告無法
 印出，仍能回報先前發生過 watchdog reset。</p>
 <hr />
-<h2 id="3-ble-transparent-service-trsp">3. BLE Transparent Service (TRSP)<a class="headerlink" href="#3-ble-transparent-service-trsp" title="Permanent link">&para;</a></h2>
-<h3 id="31-service-and-characteristic-uuids">3.1 Service 與 Characteristic UUID<a class="headerlink" href="#31-service-and-characteristic-uuids" title="Permanent link">&para;</a></h3>
+<h2 id="3-ble-transparent-service-trsp">3. BLE Transparent Service (TRSP)<a class="headerlink" href="#3-ble-transparent-service-trsp" title="Permanent link">#</a></h2>
+<h3 id="31-service-and-characteristic-uuids">3.1 Service 與 Characteristic UUID<a class="headerlink" href="#31-service-and-characteristic-uuids" title="Permanent link">#</a></h3>
 <p>Transparent Service 是 Rafael 專有的 service，用來透過 BLE 模擬序列埠。此類
 service 的定義方式請參閱
 <a href="../BLE/RT58x_BLE_SDK_Service_Profile_Guide.html">RT58x BLE SDK Service &amp; Profile Guide</a>；實作位於
@@ -3919,7 +3919,7 @@ service 的定義方式請參閱
 </tr>
 </tbody>
 </table>
-<h3 id="32-profile-composition">3.2 Profile 組成<a class="headerlink" href="#32-profile-composition" title="Permanent link">&para;</a></h3>
+<h3 id="32-profile-composition">3.2 Profile 組成<a class="headerlink" href="#32-profile-composition" title="Permanent link">#</a></h3>
 <p><code>include/ble_profile.h</code> 宣告每條連線的 service 資訊與連線上限
 （<code>MAX_NUM_CONN_GAPS</code>、<code>_GATTS</code>、<code>_DIS</code>、<code>_TRSPS</code>、<code>_FOTAS</code>，皆為 1），而 <code>src/ble_profile_def.c</code>
 將這些 service 組合成 link 0 的屬性資料庫：</p>
@@ -3937,7 +3937,7 @@ service 的定義方式請參閱
 <code>gap_role = BLE_GAP_ROLE_PERIPHERAL</code>。<code>server_profile_init()</code> 會依序初始化每個 service，並
 登錄兩個應用程式 handler — <code>ble_svcs_trsps_evt_handler</code> 與
 <code>ble_svcs_fotas_evt_handler</code>。</p>
-<h3 id="33-ble-to-uart-data-path">3.3 BLE 到 UART 的資料路徑<a class="headerlink" href="#33-ble-to-uart-data-path" title="Permanent link">&para;</a></h3>
+<h3 id="33-ble-to-uart-data-path">3.3 BLE 到 UART 的資料路徑<a class="headerlink" href="#33-ble-to-uart-data-path" title="Permanent link">#</a></h3>
 <p>寫入 <code>UDATRW01</code> 的資料，會先交給頻內 command 解析器（§3.5），否則
 轉送至 TRSP UART：</p>
 <div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">ble_svcs_trsps_evt_handler</span><span class="p">(</span><span class="n">ble_evt_att_param_t</span><span class="w"> </span><span class="o">*</span><span class="n">p_param</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -3963,7 +3963,7 @@ service 的定義方式請參閱
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<h3 id="34-uart-to-ble-data-path">3.4 UART 到 BLE 的資料路徑<a class="headerlink" href="#34-uart-to-ble-data-path" title="Permanent link">&para;</a></h3>
+<h3 id="34-uart-to-ble-data-path">3.4 UART 到 BLE 的資料路徑<a class="headerlink" href="#34-uart-to-ble-data-path" title="Permanent link">#</a></h3>
 <p>TRSP UART 以中斷 RX 模式運作。<code>uart_data_handler()</code> 會累積字元，並在一行結束（<code>\n</code> 或 <code>\r</code>）
 或緩衝區達到 <code>g_trsp_mtu - 3</code> bytes 時送出緩衝區內容 —
 這是在協商後的 MTU 下，單一 notification 所能容納的最大 payload：</p>
@@ -3986,7 +3986,7 @@ service 的定義方式請參閱
 <p>兩個緩衝區輪流使用，而 <code>g_data_send_pending</code> 提供反壓（back-pressure）：當有傳送
 尚未完成時，新的 ISR 資料會被丟棄，而不是覆寫尚未傳送的緩衝區。
 若傳送失敗，該請求會重新排入 queue。</p>
-<h3 id="35-in-band-commands">3.5 頻內 command<a class="headerlink" href="#35-in-band-commands" title="Permanent link">&para;</a></h3>
+<h3 id="35-in-band-commands">3.5 頻內 command<a class="headerlink" href="#35-in-band-commands" title="Permanent link">#</a></h3>
 <p><code>handle_trsp_command()</code> 會在接收到的 TRSP payload 被轉送到 UART 之前先行檢查，這
 讓 BLE client 不需要額外的 GATT service 就能控制 Zigbee 端。此範例實作了
 一個 command：</p>
@@ -4007,8 +4007,8 @@ service 的定義方式請參閱
 函式 — 並請記得它執行於 <code>app-ble</code> task，因此每個 ZBOSS 呼叫都需要
 <code>ZB_THREAD_SAFE()</code>（§1.3）。</p>
 <hr />
-<h2 id="4-running-the-demo">4. 執行 Demo<a class="headerlink" href="#4-running-the-demo" title="Permanent link">&para;</a></h2>
-<h3 id="41-prerequisites">4.1 前置條件<a class="headerlink" href="#41-prerequisites" title="Permanent link">&para;</a></h3>
+<h2 id="4-running-the-demo">4. 執行 Demo<a class="headerlink" href="#4-running-the-demo" title="Permanent link">#</a></h2>
+<h3 id="41-prerequisites">4.1 前置條件<a class="headerlink" href="#41-prerequisites" title="Permanent link">#</a></h3>
 <ul>
 <li><strong>一片 RT58x EVB</strong>，已燒錄本範例。支援的目標：RT582、RT583、RT584H、RT584HA4 與
   RT584L EVB。</li>
@@ -4042,7 +4042,7 @@ service 的定義方式請參閱
 </tbody>
 </table>
 <p>只要有除錯主控台就足以跟著操作 demo。只有在想測試雙向透傳時，才需要將 TRSP UART 連接到第二個終端機。</p>
-<h3 id="42-build-and-flash">4.2 編譯與燒錄<a class="headerlink" href="#42-build-and-flash" title="Permanent link">&para;</a></h3>
+<h3 id="42-build-and-flash">4.2 編譯與燒錄<a class="headerlink" href="#42-build-and-flash" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code>cmake<span class="w"> </span>-DCUSTOM_CONFIG_DIR<span class="o">=</span><span class="s2">"examples/zigbee-ble/zb-ble-lighting-app/default-RT582-EVB.config"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">      </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build_zb_ble<span class="w"> </span>-G<span class="w"> </span>Ninja
 cmake<span class="w"> </span>--build<span class="w"> </span>build_zb_ble<span class="w"> </span>-j16
@@ -4056,7 +4056,7 @@ toolchain 設定與 Rafael extension 請參閱<a href="../SDK_Setup/sdk_setup.ht
 燒錄程序請參閱<a href="../SDK_Setup/sdk_build_examples.html">編譯範例</a>。</p>
 <p>若要變更設定，請在儲存庫根目錄執行 <code>python3 -m menuconfig</code>，並將結果儲存覆寫
 範例的 <code>.config</code> 檔案。</p>
-<h3 id="43-joining-a-zigbee-network">4.3 加入 Zigbee 網路<a class="headerlink" href="#43-joining-a-zigbee-network" title="Permanent link">&para;</a></h3>
+<h3 id="43-joining-a-zigbee-network">4.3 加入 Zigbee 網路<a class="headerlink" href="#43-joining-a-zigbee-network" title="Permanent link">#</a></h3>
 <p>Reset 後，裝置會記錄其版本與 MAC 位址、啟動兩個堆疊並開始 network
 steering。成功後，主控台會回報網路參數：</p>
 <div class="highlight"><pre><span></span><code>zb-ble-lighting-app version : &lt;version&gt;
@@ -4076,7 +4076,7 @@ coordinator 上啟用 permit-join 並 reset 裝置，以立即重試。網路參
 之後，裝置無需重新配置（commissioning）即可重新加入先前的網路。</p>
 <p>請注意，BLE peripheral 全程都在廣播 — 它不會等待 Zigbee 端
 加入網路，加入網路也不會中斷廣播。</p>
-<h3 id="44-controlling-the-light-over-zigbee">4.4 透過 Zigbee 控制燈具<a class="headerlink" href="#44-controlling-the-light-over-zigbee" title="Permanent link">&para;</a></h3>
+<h3 id="44-controlling-the-light-over-zigbee">4.4 透過 Zigbee 控制燈具<a class="headerlink" href="#44-controlling-the-light-over-zigbee" title="Permanent link">#</a></h3>
 <p>裝置加入網路後，燈具會回應 endpoint 1 上的標準 ZCL command：</p>
 <table>
 <thead>
@@ -4110,7 +4110,7 @@ coordinator 上啟用 permit-join 並 reset 裝置，以立即重試。網路參
 </table>
 <p>開機行為遵循 <code>StartUpOnOff</code> 與 <code>StartUpCurrentLevel</code> 屬性，這些屬性會在裝置加入網路時
 從 <code>startupdb</code> 還原。</p>
-<h3 id="45-connecting-over-ble">4.5 透過 BLE 連線<a class="headerlink" href="#45-connecting-over-ble" title="Permanent link">&para;</a></h3>
+<h3 id="45-connecting-over-ble">4.5 透過 BLE 連線<a class="headerlink" href="#45-connecting-over-ble" title="Permanent link">#</a></h3>
 <p>裝置以 <strong><code>LIGHTING_TRSP</code></strong> 為名稱廣播，廣播間隔為 100 ms；完整的 local
 name 位於 scan response 中。使用任何 BLE client 連線後，您應該會看到主控台回報
 連線與協商後的 MTU：</p>
@@ -4121,7 +4121,7 @@ BLE conn updated, ID=0
 </code></pre></div>
 <p>GATT 資料庫提供 GAP、GATT、Device Information、TRSP（§3.1）與 FOTA。斷線時，
 裝置會記錄原因並自動重新開始廣播。</p>
-<h3 id="46-transparent-data-transfer">4.6 透明資料傳輸<a class="headerlink" href="#46-transparent-data-transfer" title="Permanent link">&para;</a></h3>
+<h3 id="46-transparent-data-transfer">4.6 透明資料傳輸<a class="headerlink" href="#46-transparent-data-transfer" title="Permanent link">#</a></h3>
 <p><strong>BLE 到 UART：</strong> 將 payload 寫入 <code>UDATRW01</code> characteristic
 （<code>505152535455565758595A5B5C5D5E5F</code>），可使用 write 或 write-without-response。除非
 符合某個頻內 command，否則這些 byte 會出現在 TRSP UART（UART1，115200 8N1）上。</p>
@@ -4129,7 +4129,7 @@ BLE conn updated, ID=0
 然後在 TRSP UART 終端機中輸入一行。當您按下 Enter 時，該行會以
 notification 傳送，若達到 <code>MTU - 3</code> bytes 則會更早傳送。若未針對 notification 或 indication 啟用
 CCCD，則不會傳送任何資料。</p>
-<h3 id="47-factory-reset-over-ble">4.7 透過 BLE 恢復原廠設定<a class="headerlink" href="#47-factory-reset-over-ble" title="Permanent link">&para;</a></h3>
+<h3 id="47-factory-reset-over-ble">4.7 透過 BLE 恢復原廠設定<a class="headerlink" href="#47-factory-reset-over-ble" title="Permanent link">#</a></h3>
 <p>將字串 <code>Leave</code> 寫入 <code>UDATRW01</code>，會把 Zigbee 端 reset 為全新出廠狀態：</p>
 <div class="highlight"><pre><span></span><code>TRSP command: Leave -&gt; factory reset
 Device do factory reset
@@ -4142,8 +4142,8 @@ Device do factory reset
 <p>不使用 BLE client 也可以達成相同的恢復原廠設定，方法是在短時間內連續對裝置開關電源五次
 （§2.11）。</p>
 <hr />
-<h2 id="5-firmware-update-ota">5. 韌體更新（OTA）<a class="headerlink" href="#5-firmware-update-ota" title="Permanent link">&para;</a></h2>
-<h3 id="51-overview">5.1 概觀<a class="headerlink" href="#51-overview" title="Permanent link">&para;</a></h3>
+<h2 id="5-firmware-update-ota">5. 韌體更新（OTA）<a class="headerlink" href="#5-firmware-update-ota" title="Permanent link">#</a></h2>
+<h3 id="51-overview">5.1 概觀<a class="headerlink" href="#51-overview" title="Permanent link">#</a></h3>
 <p>此範例包含兩條獨立的韌體更新路徑：</p>
 <table>
 <thead>
@@ -4182,7 +4182,7 @@ Device do factory reset
 </tbody>
 </table>
 <p>兩者都會將新映像檔寫入相同的雙 bank flash 配置，並在下一次 reset 時由 bootloader 套用，因此<strong>同一時間只能進行一個更新</strong>。</p>
-<h3 id="52-firmware-update-over-ble-fota">5.2 透過 BLE 更新韌體（FOTA）<a class="headerlink" href="#52-firmware-update-over-ble-fota" title="Permanent link">&para;</a></h3>
+<h3 id="52-firmware-update-over-ble-fota">5.2 透過 BLE 更新韌體（FOTA）<a class="headerlink" href="#52-firmware-update-over-ble-fota" title="Permanent link">#</a></h3>
 <p>完整的 BLE FOTA 程序 — 雙 bank flash 配置、建置含系統
 資訊的 BLE <code>.bin</code>、使用 PC 工具產生 FOTA bin 檔案、從行動 App 執行更新，
 以及 FOTA command／資料協定 — 皆記載於
@@ -4226,7 +4226,7 @@ Device do factory reset
 <code>zigbee_app_init()</code> 呼叫）會讀取 bank 資訊，當
 <code>fotabank_ready == FOTA_IMAGE_READY</code> 且 <code>fota_result == FOTA_RESULT_SUCCESS</code> 時記錄 <code>OTA success</code>，並抹除該 sector，
 使結果只會回報一次。</p>
-<h3 id="53-firmware-update-over-zigbee-ota-upgrade-cluster">5.3 透過 Zigbee 更新韌體（OTA Upgrade Cluster）<a class="headerlink" href="#53-firmware-update-over-zigbee-ota-upgrade-cluster" title="Permanent link">&para;</a></h3>
+<h3 id="53-firmware-update-over-zigbee-ota-upgrade-cluster">5.3 透過 Zigbee 更新韌體（OTA Upgrade Cluster）<a class="headerlink" href="#53-firmware-update-over-zigbee-ota-upgrade-cluster" title="Permanent link">#</a></h3>
 <p>Endpoint 10 帶有一個 OTA Upgrade <strong>client</strong>，因此裝置也可由 Zigbee OTA
 server 更新。此 client 並非在開機時啟動，而是在裝置加入網路後兩秒，由
 <code>zboss_signal_handler()</code> 啟動：</p>
@@ -4266,7 +4266,7 @@ server 更新。此 client 並非在開機時啟動，而是在裝置加入網�
 </table>
 <p>目前的檔案版本會由 <code>zb_app_ota_status_chk()</code> 在啟動時記錄，該函式同時也執行
 §5.2 所述的 bank 資訊檢查 — 兩條更新路徑使用的是同一套機制。</p>
-<h3 id="54-notes-and-limitations">5.4 注意事項與限制<a class="headerlink" href="#54-notes-and-limitations" title="Permanent link">&para;</a></h3>
+<h3 id="54-notes-and-limitations">5.4 注意事項與限制<a class="headerlink" href="#54-notes-and-limitations" title="Permanent link">#</a></h3>
 <ul>
 <li><strong>一次只能進行一個更新。</strong> 兩條路徑都以同一個更新 bank 為目標。請勿在 BLE FOTA 傳輸進行中
   啟動 Zigbee OTA 下載，反之亦然。</li>
@@ -4287,7 +4287,7 @@ server 更新。此 client 並非在開機時啟動，而是在裝置加入網�
   另請參閱 <a href="../SDK_Overview/Flash_Layout_Overview.html">Flash 配置總覽</a>。</li>
 </ul>
 <hr />
-<h2 id="references">參考資料<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<h2 id="references">參考資料<a class="headerlink" href="#references" title="Permanent link">#</a></h2>
 <ul>
 <li><a href="../BLE/RT58x_BLE_SDK_OTA_Guide.html">RT58x BLE SDK OTA Guide</a> — 完整的 BLE FOTA 程序</li>
 <li><a href="../BLE/RT58x_BLE_SDK_Service_Profile_Guide.html">RT58x BLE SDK Service &amp; Profile Guide</a> — 建立與組合 GATT service</li>
@@ -4400,6 +4400,8 @@ server 更新。此 client 並非在開機時啟動，而是在裝置加入網�
     
     
       <script src="../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../javascripts/chip-selector.js"></script>
       
     
   </body>

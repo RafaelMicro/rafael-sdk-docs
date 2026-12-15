@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    編譯第一個範例
+    編譯並燒錄 Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    燒錄與除錯
+    在 VS Code 除錯
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2599,7 +2599,7 @@
   
 
 
-<h1 id="mesh-topology-and-ping-guide">Mesh 拓撲與 Ping 指南<a class="headerlink" href="#mesh-topology-and-ping-guide" title="Permanent link">&para;</a></h1>
+<h1 id="mesh-topology-and-ping-guide">Mesh 拓撲與 Ping 指南<a class="headerlink" href="#mesh-topology-and-ping-guide" title="Permanent link">#</a></h1>
 <p>MiuTool 的 <strong>Topology</strong> 分頁會繪製執行中 MIU mesh 的即時樣貌：
 每一台裝置、其 parent 是誰、哪些 router 彼此能夠收到對方，以及
 每條連結的品質如何。在進行 <a href="OTA-guide.html">OTA 作業</a>之前或之後，這是回答下列問題最快的方式：
@@ -2611,7 +2611,7 @@
     B --&gt;|"Thread diagnostics"| C["Every router&lt;br/&gt;and every child"]
     C --&gt; D["Topology graph&lt;br/&gt;+ device table"]</code></pre>
 <hr />
-<h2 id="1-prerequisites">1. 先決條件<a class="headerlink" href="#1-prerequisites" title="Permanent link">&para;</a></h2>
+<h2 id="1-prerequisites">1. 先決條件<a class="headerlink" href="#1-prerequisites" title="Permanent link">#</a></h2>
 <p><strong>所連接的裝置必須是 Leader 或 Router。</strong> 掃描會使用 Thread
 mesh-diagnostic command，而只有完整的 router 才能執行這些 command。睡眠中的 child
 （MTD）無法執行——請將工具連接到 FTD。</p>
@@ -2626,7 +2626,7 @@ Log 會顯示此訊息：</p>
 <div class="highlight"><pre><span></span><code>[!!] this firmware has no 'meshdiag' command — rebuild the FTD with OPENTHREAD_CONFIG_MESH_DIAG_ENABLE=1
 </code></pre></div>
 <hr />
-<h2 id="2-running-a-scan">2. 執行掃描<a class="headerlink" href="#2-running-a-scan" title="Permanent link">&para;</a></h2>
+<h2 id="2-running-a-scan">2. 執行掃描<a class="headerlink" href="#2-running-a-scan" title="Permanent link">#</a></h2>
 <div align="center">
 <img src="../../../../sdk/SubG/mesh-it-up/picture/topology-overview.jpg" width="800" alt="Topology 分頁">
 
@@ -2672,8 +2672,8 @@ Log 會顯示此訊息：</p>
 <p>在大型 mesh 上，phase 2 是最慢的部分。若您只需要網路的樣貌，
 請在 <strong>Options</strong> 選單中關閉 <strong>router details</strong>——掃描時間會縮短到原本的一小部分。</p>
 <hr />
-<h2 id="3-reading-the-graph">3. 閱讀圖形<a class="headerlink" href="#3-reading-the-graph" title="Permanent link">&para;</a></h2>
-<h3 id="31-legend">3.1 圖例<a class="headerlink" href="#31-legend" title="Permanent link">&para;</a></h3>
+<h2 id="3-reading-the-graph">3. 閱讀圖形<a class="headerlink" href="#3-reading-the-graph" title="Permanent link">#</a></h2>
+<h3 id="31-legend">3.1 圖例<a class="headerlink" href="#31-legend" title="Permanent link">#</a></h3>
 <p>圖例位於圖形的左下角。它包含各角色的顏色
 <strong>以及每個角色的即時台數</strong>、連結品質對照，以及裝置總數，
 因此匯出的圖片本身就能自我說明。</p>
@@ -2747,7 +2747,7 @@ parent-child 連結。顏色為 OpenThread 的連結品質，也就是接收端
 且兩者的分級常常不同。將游標移到連結上可同時看到兩端的分級，
 若有收集到 RSSI 也會一併顯示。</p>
 </blockquote>
-<h3 id="32-moving-around">3.2 瀏覽操作<a class="headerlink" href="#32-moving-around" title="Permanent link">&para;</a></h3>
+<h3 id="32-moving-around">3.2 瀏覽操作<a class="headerlink" href="#32-moving-around" title="Permanent link">#</a></h3>
 <table>
 <thead>
 <tr>
@@ -2797,8 +2797,8 @@ parent-child 連結。顏色為 OpenThread 的連結品質，也就是接收端
 </div>
 
 <hr />
-<h2 id="4-toolbar">4. 工具列<a class="headerlink" href="#4-toolbar" title="Permanent link">&para;</a></h2>
-<h3 id="41-options">4.1 Options<a class="headerlink" href="#41-options" title="Permanent link">&para;</a></h3>
+<h2 id="4-toolbar">4. 工具列<a class="headerlink" href="#4-toolbar" title="Permanent link">#</a></h2>
+<h3 id="41-options">4.1 Options<a class="headerlink" href="#41-options" title="Permanent link">#</a></h3>
 <p>共六個開關，皆為選用。前三個會讓掃描收集更多資料，
 因此耗時較長；後三個僅影響顯示，沒有額外成本。</p>
 <table>
@@ -2848,7 +2848,7 @@ parent-child 連結。顏色為 OpenThread 的連結品質，也就是接收端
 <em>圖 4：Options 選單</em>
 </div>
 
-<h3 id="42-role-and-search">4.2 Role 與 Search<a class="headerlink" href="#42-role-and-search" title="Permanent link">&para;</a></h3>
+<h3 id="42-role-and-search">4.2 Role 與 Search<a class="headerlink" href="#42-role-and-search" title="Permanent link">#</a></h3>
 <p><strong>Role</strong> 會將檢視縮小到單一角色（<code>leader</code>、<code>router</code>、<code>child</code>、
 <code>sleepy-child</code>）。<strong>Search</strong> 可比對 RLOC16、extended MAC、bin type 或韌體
 版本；按下 Enter 可將檢視跳到第一個符合項目。符合的數量
@@ -2858,7 +2858,7 @@ parent-child 連結。顏色為 OpenThread 的連結品質，也就是接收端
 <p>常見用法：OTA 之後，在 <strong>Search</strong> 中輸入舊的韌體版本，即可
 準確看出哪些裝置沒有套用更新，以及它們位於 mesh 中的哪個位置。</p>
 <hr />
-<h2 id="5-ping">5. Ping<a class="headerlink" href="#5-ping" title="Permanent link">&para;</a></h2>
+<h2 id="5-ping">5. Ping<a class="headerlink" href="#5-ping" title="Permanent link">#</a></h2>
 <p><strong>Ping</strong> 面板用來量測裝置是否真的可連線，以及
 封包在 mesh 中往返所需的時間。</p>
 <p><strong>單一裝置。</strong> 從 <strong>Target</strong> 清單中選擇該裝置（或在圖形中點選它，這會
@@ -2919,7 +2919,7 @@ parent-child 連結。顏色為 OpenThread 的連結品質，也就是接收端
 真正重要的是 <strong>lost</strong> 封包。</p>
 </blockquote>
 <hr />
-<h2 id="6-export">6. 匯出<a class="headerlink" href="#6-export" title="Permanent link">&para;</a></h2>
+<h2 id="6-export">6. 匯出<a class="headerlink" href="#6-export" title="Permanent link">#</a></h2>
 <p><strong>Export</strong> 會要求輸入一個檔名，並在其旁寫入三個檔案：</p>
 <table>
 <thead>
@@ -2946,7 +2946,7 @@ parent-child 連結。顏色為 OpenThread 的連結品質，也就是接收端
 <p>這些 CSV 為含 BOM 的 UTF-8，因此 Excel 可直接開啟。這是將網路狀態
 附加到測試報告的常用方式。</p>
 <hr />
-<h2 id="7-troubleshooting">7. 疑難排解<a class="headerlink" href="#7-troubleshooting" title="Permanent link">&para;</a></h2>
+<h2 id="7-troubleshooting">7. 疑難排解<a class="headerlink" href="#7-troubleshooting" title="Permanent link">#</a></h2>
 <table>
 <thead>
 <tr>
@@ -2986,7 +2986,7 @@ parent-child 連結。顏色為 OpenThread 的連結品質，也就是接收端
 </tbody>
 </table>
 <hr />
-<h2 id="8-related-documents">8. 相關文件<a class="headerlink" href="#8-related-documents" title="Permanent link">&para;</a></h2>
+<h2 id="8-related-documents">8. 相關文件<a class="headerlink" href="#8-related-documents" title="Permanent link">#</a></h2>
 <ul>
 <li><a href="OTA-guide.html"><code>OTA-guide.md</code></a> — 更新整個 mesh 的韌體</li>
 <li><a href="example/miu-ftd-guide.html"><code>miu-ftd-guide.md</code></a> — 編譯並執行 FTD 範例</li>
@@ -3094,6 +3094,8 @@ parent-child 連結。顏色為 OpenThread 的連結品質，也就是接收端
     
     
       <script src="../../../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../../../javascripts/chip-selector.js"></script>
       
     
   </body>

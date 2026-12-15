@@ -563,7 +563,7 @@
   
   
   <span class="md-ellipsis">
-    Build Your First Example
+    Build and Flash Hello World
     
   </span>
   
@@ -586,7 +586,7 @@
   
   
   <span class="md-ellipsis">
-    Flash and Debug
+    Debug in VS Code
     
   </span>
   
@@ -933,7 +933,7 @@
   
   
   <span class="md-ellipsis">
-    RT584 (RT584H / RT584L / RT584HA4 / RF1301)
+    RT584 (RT584H / RT584L / RT584HA4 / RT584LC4 / RF1301)
     
   </span>
   
@@ -2497,8 +2497,8 @@
   
 
 
-<h1 id="zigbee-application-note">Zigbee Application Note<a class="headerlink" href="#zigbee-application-note" title="Permanent link">&para;</a></h1>
-<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<h1 id="zigbee-application-note">Zigbee Application Note<a class="headerlink" href="#zigbee-application-note" title="Permanent link">#</a></h1>
+<h2 id="introduction">Introduction<a class="headerlink" href="#introduction" title="Permanent link">#</a></h2>
 <p>This article primarily introduces the information required for developing Zigbee applications using the RT58x platform, including:</p>
 <ul>
 <li>Rafael Zigbee Application Software Flow</li>
@@ -2509,7 +2509,7 @@
 </ul>
 <p>This note covers the Zigbee device examples under <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/examples/zigbee"><code>examples/zigbee/</code></a> —
 lights, switches, plugs, locks and sensors.</p>
-<h2 id="rafael-zigbee-application-software-flow">Rafael Zigbee Application Software Flow<a class="headerlink" href="#rafael-zigbee-application-software-flow" title="Permanent link">&para;</a></h2>
+<h2 id="rafael-zigbee-application-software-flow">Rafael Zigbee Application Software Flow<a class="headerlink" href="#rafael-zigbee-application-software-flow" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code>  +---------------------------- User Application ----------------------------+
   |                                                                          |
   |   Application input: button / sensor / timer   (device_api.c)            |
@@ -2565,7 +2565,7 @@ lights, switches, plugs, locks and sensors.</p>
 <p>The application-event path is entered from two places only: the example's own input handling, and <code>zboss_signal_handler()</code> reporting a change of network state. The ZCL message handler acts on commands directly — it updates attributes, drives the hardware and answers over the air — rather than raising application events.</p>
 <p>The lowest layer, labeled as RT58X Hardware Platform, represents the physical hardware components and integrated circuits that perform the actual signal transmission, peripheral operations, and RF communications as instructed by the software tasks described above.</p>
 <p>Rafael Zigbee Application Software Flow design enables Zigbee applications to efficiently translate user actions into concrete device behavior and communicate with other devices within the wireless network, fulfilling the goals of smart connected device applications.</p>
-<h3 id="calling-zboss-apis-from-the-application-task">Calling ZBOSS APIs from the Application Task<a class="headerlink" href="#calling-zboss-apis-from-the-application-task" title="Permanent link">&para;</a></h3>
+<h3 id="calling-zboss-apis-from-the-application-task">Calling ZBOSS APIs from the Application Task<a class="headerlink" href="#calling-zboss-apis-from-the-application-task" title="Permanent link">#</a></h3>
 <p>The Zigbee stack runs in its own task (zbStackTask), so ZBOSS APIs called from <code>app_main_loop</code> — or
 from any other application task — must be serialised against it. Wrap every such call in
 <code>ZB_THREAD_SAFE()</code>, which takes and releases the stack lock (<code>zbLock()</code> / <code>zbUnlock()</code>):</p>
@@ -2579,7 +2579,7 @@ defined in
 <a href="https://github.com/RafaelMicro/Rafael-IoT-SDK/blob/main/components/network/zigbee/zboss_port/include/zigbee_platform.h"><code>components/network/zigbee/zboss_port/include/zigbee_platform.h</code></a>.
 Code that already runs in stack context — the ZCL message handler and <code>zboss_signal_handler()</code> —
 holds the lock and must not take it again.</p>
-<h2 id="zigbee-example-source-code-file-structure">Zigbee Example Source Code File Structure<a class="headerlink" href="#zigbee-example-source-code-file-structure" title="Permanent link">&para;</a></h2>
+<h2 id="zigbee-example-source-code-file-structure">Zigbee Example Source Code File Structure<a class="headerlink" href="#zigbee-example-source-code-file-structure" title="Permanent link">#</a></h2>
 <p><div class="highlight"><pre><span></span><code>examples/zigbee/lighting-app/
 ├── CMakeLists.txt
 ├── Kconfig
@@ -2671,7 +2671,7 @@ The FreeRTOS configuration used by the example: <code>rtos/CMakeLists.txt</code>
 sizes, tick rate and heap settings here.</p>
 </li>
 </ul>
-<h2 id="zigbee-device-examples">Zigbee Device Examples<a class="headerlink" href="#zigbee-device-examples" title="Permanent link">&para;</a></h2>
+<h2 id="zigbee-device-examples">Zigbee Device Examples<a class="headerlink" href="#zigbee-device-examples" title="Permanent link">#</a></h2>
 <p>The table below lists the Zigbee device examples and the endpoint definition each one declares in
 its <code>zcl_construction.c</code>. Every example additionally declares a second endpoint carrying only the
 OTA Upgrade cluster, and supports all five EVB targets. The role column is the role configured in
@@ -2752,7 +2752,7 @@ can be built from any of these examples.</p>
 <p>To create a new device type, start from the example whose cluster set is closest to the target
 device and modify <code>zcl_construction.c</code> (attributes, clusters, endpoints), <code>zigbee_zcl_msg_handler.c</code>
 (command handling) and <code>device_api.c</code> (hardware control).</p>
-<h2 id="rt58x-evaluation-board-operation">RT58x Evaluation Board Operation<a class="headerlink" href="#rt58x-evaluation-board-operation" title="Permanent link">&para;</a></h2>
+<h2 id="rt58x-evaluation-board-operation">RT58x Evaluation Board Operation<a class="headerlink" href="#rt58x-evaluation-board-operation" title="Permanent link">#</a></h2>
 <ul>
 <li>GPIO availability per chip is listed in the
   <a href="../SDK_Overview/pin_out.html">GPIO pinout table</a>. The pins an example drives are compile-time
@@ -2766,7 +2766,7 @@ device and modify <code>zcl_construction.c</code> (attributes, clusters, endpoin
   flashing.</li>
 <li>See <a href="../SDK_Setup/sdk-setup-jlink.html">J-Link setup</a> for JLink debugging.</li>
 </ul>
-<h2 id="compilation-and-image-update-procedure">Compilation and Image update Procedure<a class="headerlink" href="#compilation-and-image-update-procedure" title="Permanent link">&para;</a></h2>
+<h2 id="compilation-and-image-update-procedure">Compilation and Image update Procedure<a class="headerlink" href="#compilation-and-image-update-procedure" title="Permanent link">#</a></h2>
 <p>Each Zigbee example is built by pointing CMake at one of its <code>default-&lt;CHIP&gt;-EVB.config</code> files:</p>
 <div class="highlight"><pre><span></span><code>cmake<span class="w"> </span>-DCUSTOM_CONFIG_DIR<span class="o">=</span><span class="s2">"examples/zigbee/lighting-app/default-RT582-EVB.config"</span><span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build_zigbee<span class="w"> </span>-G<span class="w"> </span>Ninja
 cmake<span class="w"> </span>--build<span class="w"> </span>build_zigbee<span class="w"> </span>-j16
@@ -2887,6 +2887,8 @@ procedure, please refer to:
     
     
       <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+        <script src="../../javascripts/chip-selector.js"></script>
       
     
   </body>
