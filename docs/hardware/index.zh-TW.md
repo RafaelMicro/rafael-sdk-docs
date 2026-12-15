@@ -4,65 +4,75 @@
 
 <div class="tech-picker" data-interactive markdown>
 
+<div class="tech-row" data-band="2.4 GHz" markdown>
+
 [:material-bluetooth: Bluetooth LE](#){ .tech data-tech="ble" role="button" }
 [:material-lightbulb-group: Bluetooth Mesh](#){ .tech data-tech="mesh" role="button" }
 [:material-zigbee: Zigbee](#){ .tech data-tech="zigbee" role="button" }
 [:material-hexagon-multiple-outline: Thread](#){ .tech data-tech="thread" role="button" }
-[:material-radio-tower: Sub-GHz](#){ .tech data-tech="subg" role="button" }
 [:material-home-automation: Matter](#){ .tech data-tech="matter" role="button" }
+
+</div>
+
+<div class="tech-row" data-band="Sub-GHz" markdown>
+
+[:material-radio-tower: 自訂協定](#){ .tech data-tech="subg" role="button" }
+[:material-hexagon-multiple-outline: Thread mesh（Mesh It Up）](#){ .tech data-tech="miu" role="button" }
+
+</div>
 
 </div>
 
 <p class="chip-status" data-none="共 {total} 顆晶片，選技術來縮小範圍。" data-some="符合 {n} / {total} 顆。" data-zero="沒有一顆晶片同時支援這些技術。"></p>
 
 <div class="chip-grid">
-  <a class="chip-card" href="rt58x.html" data-tech="ble mesh zigbee thread subg">
+  <a class="chip-card" href="rt58x.html" data-tech="ble mesh zigbee thread subg miu">
     <span class="core">M3</span><span class="name">RT581</span>
     <span class="mem">1 MB flash · 144 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="subg">Sub-GHz</span><span data-tech="subg">Thread（Sub-GHz）</span></span>
+    <span class="tags"><span class="band">2.4 GHz</span><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span></span><span class="tags"><span class="band">Sub-GHz</span><span data-tech="subg">自訂協定</span><span data-tech="miu">Mesh It Up</span></span>
     <span class="note">2.4 GHz 多協定加 Sub-GHz</span>
   </a>
   <a class="chip-card" href="rt58x.html" data-tech="ble mesh zigbee thread">
     <span class="core">M3</span><span class="name">RT582</span>
     <span class="mem">1 MB flash · 144 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span></span>
+    <span class="tags"><span class="band">2.4 GHz</span><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span></span>
     <span class="note">2.4 GHz 多協定</span>
   </a>
   <a class="chip-card" href="rt58x.html" data-tech="ble mesh zigbee thread matter">
     <span class="core">M3</span><span class="name">RT583</span>
     <span class="mem">2 MB flash · 144 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
+    <span class="tags"><span class="band">2.4 GHz</span><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
     <span class="note">RT582 的 2 MB 版</span>
   </a>
   <a class="chip-card" href="rt584.html" data-tech="ble mesh zigbee thread matter">
     <span class="core m33">M33</span><span class="name">RT584H</span>
     <span class="mem">2 MB flash · 192 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
+    <span class="tags"><span class="band">2.4 GHz</span><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
     <span class="note">5x5 封裝 · Secure Boot</span>
   </a>
   <a class="chip-card" href="rt584.html" data-tech="ble mesh zigbee thread matter">
     <span class="core m33">M33</span><span class="name">RT584L</span>
     <span class="mem">2 MB flash · 192 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
+    <span class="tags"><span class="band">2.4 GHz</span><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
     <span class="note">4x4 封裝 · Secure Boot</span>
   </a>
   <a class="chip-card" href="rt584.html" data-tech="ble mesh zigbee thread matter">
     <span class="core m33">M33</span><span class="name">RT584HA4</span>
     <span class="mem">4 MB flash · 192 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
+    <span class="tags"><span class="band">2.4 GHz</span><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
     <span class="note">RT584H 的 4 MB 版</span>
   </a>
   <a class="chip-card" href="rt584.html" data-tech="ble mesh zigbee thread matter">
     <span class="core m33">M33</span><span class="name">RT584LC4</span>
     <span class="mem">4 MB flash · 192 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
+    <span class="tags"><span class="band">2.4 GHz</span><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="matter">Matter</span></span>
     <span class="note">RT584L 的 4 MB 版</span>
   </a>
-  <a class="chip-card" href="rt584.html" data-tech="subg">
+  <a class="chip-card" href="rt584.html" data-tech="subg miu">
     <span class="core m33">M33</span><span class="name">RF1301</span>
     <span class="mem">1 MB flash · 192 KB RAM</span>
-    <span class="tags"><span data-tech="subg">Sub-GHz</span><span data-tech="subg">Thread（Sub-GHz）</span></span>
-    <span class="note">Sub-GHz 專用：點對點，或 Thread mesh（Mesh It Up）</span>
+    <span class="tags"><span class="band">Sub-GHz</span><span data-tech="subg">自訂協定</span><span data-tech="miu">Mesh It Up</span></span>
+    <span class="note">Sub-GHz 專用：自訂協定，或 Thread mesh（Mesh It Up）</span>
   </a>
 </div>
 
@@ -110,11 +120,11 @@
 
 :material-hexagon-multiple-outline: Thread
 
-智慧家庭裝置用的 IPv6 mesh 網路，使用 2.4 GHz。
+2.4 GHz 的 Thread。SDK 只提供 CLI 範例，給 Matter 與 OTBR（OpenThread Border Router）使用。
 
-範例：`examples/thread/ot-cli-ftd`
+範例：`examples/thread/ot-cli-ftd`、`examples/thread/ot-cli-ncp`
 
-Sub-GHz 上的 Thread（RT581、RF1301）：請看 [Mesh It Up](../sdk/SubG/mesh-it-up/README.md)。
+Sub-GHz 的 Thread mesh 請選下排的 Mesh It Up。
 
 [開啟 Thread 使用手冊 →](../sdk/Thread/Thread_User_Guid.md){ .md-button .md-button--primary }
 
@@ -122,15 +132,25 @@ Sub-GHz 上的 Thread（RT581、RF1301）：請看 [Mesh It Up](../sdk/SubG/mesh
 
 <div class="tech-start" data-tech="subg" markdown>
 
-:material-radio-tower: Sub-GHz
+:material-radio-tower: Sub-GHz 自訂協定
 
-長距離、可穿樓層：建築物網路、表計、警報。
+長距離、可穿樓層：表計、警報、遙控。
 
-範例：`examples/sub-g/subg-trx`（點對點）或 `examples/sub-g/mesh-it-up/miu-ftd`（Thread mesh）
-
-Mesh It Up 是 Rafael 以 OpenThread 為基礎、跑在 Sub-GHz 的 Thread mesh。
+範例：`examples/sub-g/subg-trx`
 
 [開啟 Sub-GHz 總覽 →](../sdk/SubG/README.md){ .md-button .md-button--primary }
+
+</div>
+
+<div class="tech-start" data-tech="miu" markdown>
+
+:material-hexagon-multiple-outline: Mesh It Up（Sub-GHz Thread）
+
+Rafael 客製化的 Sub-GHz Thread，以 OpenThread 為基礎，跑在 RT581、RF1301。
+
+範例：`examples/sub-g/mesh-it-up/miu-ftd`（router）、`examples/sub-g/mesh-it-up/miu-mtd`（低功耗終端）
+
+[開啟 Mesh It Up 總覽 →](../sdk/SubG/mesh-it-up/README.md){ .md-button .md-button--primary }
 
 </div>
 
@@ -157,8 +177,9 @@ Mesh It Up 是 Rafael 以 OpenThread 為基礎、跑在 Sub-GHz 的 Thread mesh�
     | Bluetooth LE | ✓ | ✓ | ✓ | ✓ | ✓ | — |
     | Bluetooth Mesh | ✓ | ✓ | ✓ | ✓ | ✓ | — |
     | Zigbee | ✓ | ✓ | ✓ | ✓ | ✓ | — |
-    | Thread | ✓ | ✓ | ✓ | ✓ | ✓ | — |
-    | Sub-GHz（含 Mesh It Up） | ✓ | — | — | — | — | ✓ |
+    | Thread（2.4 GHz） | ✓ | ✓ | ✓ | ✓ | ✓ | — |
+    | Mesh It Up（客製化 Sub-GHz Thread） | ✓ | — | — | — | — | ✓ |
+    | Sub-GHz 自訂協定 | ✓ | — | — | — | — | ✓ |
     | Matter（[另有 SDK](https://github.com/RafaelMicro/Rafael_Matter_SDK)） | — | — | ✓ | ✓ | ✓ | — |
 
     ✓ 表示晶片支援。

@@ -30,7 +30,7 @@ SDK for Rafael Micro RT58x, RT584 and RF1301 wireless SoCs.
 <a class="va-card" href="hardware/index.html#tech=mesh"><span class="va-ic twemoji">:material-lightbulb-group:</span><b>Bluetooth Mesh</b><small>Lighting and large node counts</small></a>
 <a class="va-card" href="hardware/index.html#tech=zigbee"><span class="va-ic twemoji">:material-zigbee:</span><b>Zigbee</b><small>Coordinator, router, end device</small></a>
 <a class="va-card" href="hardware/index.html#tech=thread"><span class="va-ic twemoji">:material-hexagon-multiple-outline:</span><b>Thread</b><small>OpenThread, CLI and RCP</small></a>
-<a class="va-card" href="hardware/index.html#tech=subg"><span class="va-ic twemoji">:material-radio-tower:</span><b>Sub-GHz</b><small>Long range, low power, Mesh It Up</small></a>
+<a class="va-card" href="hardware/index.html#tech=subg,miu"><span class="va-ic twemoji">:material-radio-tower:</span><b>Sub-GHz</b><small>Long range, low power, Mesh It Up</small></a>
 <a class="va-card" href="https://github.com/RafaelMicro/Rafael_Matter_SDK"><span class="va-ic twemoji">:material-home-automation:</span><b>Matter</b><small>Separate SDK: Rafael Matter SDK ↗</small></a>
 
 </div>

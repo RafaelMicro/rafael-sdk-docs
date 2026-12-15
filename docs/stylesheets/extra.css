@@ -5,6 +5,7 @@
   --rafael-gold: #c9a24a;
   --rafael-gold-dark: #9a7a28;
   --rafael-green: #99b323;
+  --rafael-stripe: linear-gradient(90deg, var(--rafael-gold), var(--rafael-green));
 }
 
 [data-md-color-primary="custom"] {
@@ -23,6 +24,8 @@
 
 [data-md-color-scheme="default"] {
   --md-typeset-a-color: var(--rafael-gold-dark);
+  --md-default-bg-color: #f8f5ee;
+  --md-code-bg-color: #efeadf;
 }
 
 [data-md-color-scheme="slate"] {
@@ -31,7 +34,7 @@
 }
 
 /* tabs bar a shade darker than the header, like the site's nav */
-.md-tabs { background-color: #3f3f3f; }
+.md-tabs { background-color: #3f3f3f; border-bottom: 3px solid; border-image: var(--rafael-stripe) 1; }
 .md-tabs__link--active, .md-tabs__item:hover .md-tabs__link { color: var(--rafael-gold); opacity: 1; }
 
 .md-header__button.md-logo img { height: 1.9rem; }
@@ -52,9 +55,9 @@
 .md-typeset .grid.cards > ul > li:hover { border-color: var(--rafael-gold); }
 
 .md-typeset h1 { color: var(--md-default-fg-color); font-weight: 600; }
-.md-typeset h2 { border-bottom: 2px solid var(--rafael-gold); padding-bottom: .2em; }
+.md-typeset h2 { padding-bottom: .25em; background: var(--rafael-stripe) left bottom / 100% 2px no-repeat; }
 
-.md-footer { background-color: var(--rafael-charcoal-dark); }
+.md-footer { background-color: var(--rafael-charcoal-dark); border-top: 3px solid; border-image: var(--rafael-stripe) 1; }
 
 .sdk-version {
   display: inline-block;
@@ -89,6 +92,10 @@ html[lang="zh"] body, html[lang="zh-CN"] body {
 
 /* technology pills (home page links and chip selector toggles) */
 .tech-picker > p { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0 1rem; }
+.tech-row { display: flex; align-items: center; gap: .8rem; border-top: 1px solid var(--md-default-fg-color--lightest); }
+.tech-row:first-child { border-top: 0; }
+.tech-row::before { content: attr(data-band); flex: 0 0 4.2rem; font-weight: 700; font-size: .72rem; color: var(--md-default-fg-color--light); }
+.tech-row > p { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0; }
 .md-typeset a.tech {
   display: inline-flex; align-items: center; gap: .4em;
   padding: .45em 1em; border: 1px solid var(--md-default-fg-color--lighter); border-radius: 999px;
@@ -97,8 +104,8 @@ html[lang="zh"] body, html[lang="zh-CN"] body {
 }
 .md-typeset a.tech:hover { border-color: var(--rafael-gold); color: var(--md-typeset-a-color); }
 .md-typeset a.tech.is-on {
-  background: var(--rafael-gold); border-color: var(--rafael-gold); color: #2b2b2b;
-  box-shadow: 0 2px 10px rgba(201, 162, 74, .4);
+  background: linear-gradient(135deg, var(--rafael-gold), var(--rafael-green)); border-color: transparent; color: #2b2b2b;
+  box-shadow: 0 2px 10px rgba(153, 179, 35, .35);
 }
 .md-typeset a.tech .twemoji { color: inherit; }
 
@@ -127,6 +134,8 @@ html[lang="zh"] body, html[lang="zh-CN"] body {
   background: var(--md-default-fg-color--lightest); color: var(--md-default-fg-color--light);
   transition: background-color .15s, color .15s;
 }
+.chip-card .tags + .tags { margin-top: .25rem; }
+.md-typeset .chip-card .tags span.band { flex-basis: 100%; background: none; padding: 0; font-size: .52rem; letter-spacing: .04em; }
 .chip-card .tags span.hit { background: var(--rafael-gold); color: #2b2b2b; }
 .chip-card .note { display: block; font-size: .6rem; color: var(--md-default-fg-color--light); margin-top: .5rem; }
 .chip-grid.filtering a.chip-card:not(.match) { opacity: .3; filter: grayscale(1); }
@@ -134,7 +143,7 @@ html[lang="zh"] body, html[lang="zh-CN"] body {
 
 /* "start here" panels per technology */
 .tech-starts { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: .8rem; margin-bottom: 1rem; }
-.tech-start { display: none; border-left: 4px solid var(--rafael-gold); border-radius: 6px; padding: .2rem 1rem .4rem; background: var(--md-accent-fg-color--transparent); }
+.tech-start { display: none; border-radius: 6px; padding: .2rem 1rem .4rem 1.2rem; background: linear-gradient(var(--rafael-gold), var(--rafael-green)) left / 4px 100% no-repeat, var(--md-accent-fg-color--transparent); }
 .tech-start.is-on { display: block; animation: tech-in .25s ease-out; }
 .tech-start p { margin: .5em 0; font-size: .72rem; }
 .tech-start p:first-child { font-weight: 700; font-size: .8rem; }
