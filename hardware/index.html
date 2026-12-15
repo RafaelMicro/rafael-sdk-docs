@@ -2323,6 +2323,14 @@
             <div class="md-content" data-md-component="content">
               <article class="md-content__inner md-typeset">
                 
+
+<nav class="crumbs" aria-label="breadcrumb">
+  <a href="../index.html">Home</a>
+  <span class="sep">›</span><span>Hardware</span>
+  <span class="sep">›</span><span class="here">Choose a Chip</span>
+</nav>
+
+
                   
 
 
@@ -2346,7 +2354,7 @@
   <a class="chip-card" href="rt58x.html" data-tech="ble mesh zigbee thread subg">
     <span class="core">M3</span><span class="name">RT581</span>
     <span class="mem">1 MB flash · 144 KB RAM</span>
-    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="subg">Sub-GHz</span></span>
+    <span class="tags"><span data-tech="ble">BLE</span><span data-tech="mesh">Mesh</span><span data-tech="zigbee">Zigbee</span><span data-tech="thread">Thread</span><span data-tech="subg">Sub-GHz</span><span data-tech="subg">Thread (Sub-GHz)</span></span>
     <span class="note">2.4 GHz multiprotocol plus Sub-GHz</span>
   </a>
   <a class="chip-card" href="rt58x.html" data-tech="ble mesh zigbee thread">
@@ -2388,8 +2396,8 @@
   <a class="chip-card" href="rt584.html" data-tech="subg">
     <span class="core m33">M33</span><span class="name">RF1301</span>
     <span class="mem">1 MB flash · 192 KB RAM</span>
-    <span class="tags"><span data-tech="subg">Sub-GHz</span></span>
-    <span class="note">Sub-GHz only</span>
+    <span class="tags"><span data-tech="subg">Sub-GHz</span><span data-tech="subg">Thread (Sub-GHz)</span></span>
+    <span class="note">Sub-GHz only: point to point, or Thread mesh (Mesh It Up)</span>
   </a>
 </div>
 
@@ -2416,14 +2424,16 @@
 </div>
 <div class="tech-start" data-tech="thread">
 <p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m9.37 4 1.41 2.5L9.37 9H6.63l-1.4-2.5L6.63 4zm.88-2h-4.5c-.19 0-.36.11-.44.26L3.09 6.22 3 6.5l.09.28 2.22 3.96c.08.15.25.26.44.26h4.5c.19 0 .36-.11.44-.26l2.22-3.96.09-.28-.09-.28-2.22-3.96a.5.5 0 0 0-.44-.26m8.37 7.5L20 12l-1.38 2.5h-2.74L14.5 12l1.38-2.5zm.88-2H15c-.19 0-.36.11-.44.26l-2.22 3.96-.09.28.09.28 2.22 3.96c.08.15.25.26.44.26h4.5c.19 0 .36-.11.44-.26l2.22-3.96.09-.28-.09-.28-2.22-3.96a.5.5 0 0 0-.44-.26M9.37 15l1.41 2.5L9.37 20H6.63l-1.4-2.5 1.4-2.5zm.88-2h-4.5c-.19 0-.36.11-.44.26l-2.22 3.96-.09.28.09.28 2.22 3.96c.08.15.25.26.44.26h4.5c.19 0 .36-.11.44-.26l2.22-3.96.09-.28-.09-.28-2.22-3.96a.5.5 0 0 0-.44-.26"/></svg></span> Thread</p>
-<p>IPv6 mesh networks for smart home devices.</p>
+<p>IPv6 mesh networks for smart home devices, on 2.4 GHz.</p>
 <p>Example: <code>examples/thread/ot-cli-ftd</code></p>
+<p>Thread over Sub-GHz (RT581, RF1301): see <a href="../sdk/SubG/mesh-it-up/index.html">Mesh It Up</a>.</p>
 <p><a class="md-button md-button--primary" href="../sdk/Thread/Thread_User_Guid.html">Open the Thread User Guide →</a></p>
 </div>
 <div class="tech-start" data-tech="subg">
 <p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 1 2 2 2 2 0 0 1-.47 1.29L16.7 22h-2.13L12 14.93 9.43 22H7.3l3.17-8.71A2 2 0 0 1 10 12a2 2 0 0 1 2-2m0-2a4 4 0 0 0-4 4c0 .5.1 1 .28 1.46l-.88 2.4A6.03 6.03 0 0 1 6 12a6 6 0 0 1 6-6 6 6 0 0 1 6 6c0 1.47-.53 2.81-1.4 3.86l-.88-2.4C15.9 13 16 12.5 16 12a4 4 0 0 0-4-4m0-4a8 8 0 0 0-8 8c0 2.36 1 4.5 2.64 5.94l-.72 2A10 10 0 0 1 2 12 10 10 0 0 1 12 2a10 10 0 0 1 10 10c0 3.23-1.54 6.11-3.92 7.94l-.72-2C19 16.5 20 14.36 20 12a8 8 0 0 0-8-8"/></svg></span> Sub-GHz</p>
 <p>Long range and through floors: building networks, metering, alarms.</p>
-<p>Example: <code>examples/sub-g/subg-trx</code> (point to point) or <code>examples/sub-g/mesh-it-up/miu-ftd</code> (mesh)</p>
+<p>Example: <code>examples/sub-g/subg-trx</code> (point to point) or <code>examples/sub-g/mesh-it-up/miu-ftd</code> (Thread mesh)</p>
+<p>Mesh It Up is Rafael's Thread mesh on Sub-GHz, based on OpenThread.</p>
 <p><a class="md-button md-button--primary" href="../sdk/SubG/index.html">Open the Sub-GHz Overview →</a></p>
 </div>
 <div class="tech-start" data-tech="matter">
@@ -2633,6 +2643,7 @@
 
 
                 
+
               </article>
             </div>
           
